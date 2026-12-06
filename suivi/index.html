@@ -166,8 +166,9 @@ async function ouvrir() {
   } catch (e) {
     return message('Lien inconnu', "Ce lien ne correspond à aucun élève. Vérifie qu'il est complet, ou demande ton étiquette à ton professeur.");
   }
-  document.title = 'Suivi – ' + fiche.prenom;
-  document.getElementById('titre').textContent = fiche.prenom + ' ' + fiche.initiale + '.';
+  const qui = fiche.anonymat || (fiche.prenom + ' ' + fiche.initiale + '.');  // numéro d'anonymat (décembre 2026)
+  document.title = 'Suivi – ' + qui;
+  document.getElementById('titre').textContent = qui;
   document.getElementById('lead').textContent = "Tes évaluations corrigées et tes documents. Clique sur une ligne pour voir ton corrigé.";
   const liste = el('div', 'evals');
   if (!fiche.evaluations.length) liste.append(el('p', 'vide', "Aucune évaluation corrigée pour l'instant."));
