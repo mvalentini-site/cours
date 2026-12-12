@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avancement d'une réaction – magnésium et acide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;
+  --mg:#66645f;--h:#b23a28;--eau:#a9cbe6;--mg2:#2a6b42;--h2:#e8b04a;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:98px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:185px;}
+
+/* schéma */
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:78vh;background:#fffdf6;}
+#svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.verre{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.esp text{font-size:10.5px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;}
+.esp.sombre text{fill:var(--ink);}
+.legende{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:5px 16px;font-size:14px;list-style:none;margin:10px 8px 4px;}
+.legende li{display:flex;gap:8px;align-items:center;}
+.pastille{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.pastille.sombre{color:var(--ink);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+
+/* tableau d'avancement */
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:7px 6px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;white-space:nowrap;}
+thead th.mg{border-bottom:4px solid var(--mg);} thead th.h{border-bottom:4px solid var(--h);}
+thead th.mg2{border-bottom:4px solid var(--mg2);} thead th.h2{border-bottom:4px solid var(--h2);}
+tbody th{text-align:left;font-weight:500;font-size:14px;background:var(--paper);}
+td small{display:block;font-size:13px;color:var(--faded);white-space:nowrap;}
+td b{font-size:18px;font-weight:800;}
+tr.actif td,tr.actif th{background:#fdf3d3;}
+.masque td .val{visibility:hidden;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:10px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs li:last-child{border-bottom:none;padding-bottom:0;}
+.masque-calc .res{visibility:hidden;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:72px;margin-bottom:0;}
+.bilan.fini{border-left-color:var(--green);}
+</style>
+</head>
+<body class="une-colonne en-onglets">
+
+<header class="topbar">
+  <div class="crumb"><a href="../index.html#outils">Outils</a><span>/</span><b>Avancement d'une réaction</b></div>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="kicker">Outil · Avancement · 1re Spé · Activité 3.2</div>
+    <h1>Avancement d'une réaction</h1>
+    <div class="meta">Un ruban de magnésium tombe dans 10,0 mL d'acide chlorhydrique à 1,0 mol·L⁻¹.
+      Choisis sa longueur, lance la réaction et suis les espèces chimiques et le tableau d'avancement.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Longueur du ruban
+      <input type="range" id="L" min="1" max="8" step="0.5" value="4"><output id="Lv"></output></label>
+    <label class="reglage">Avancement <i>x</i>
+      <input type="range" id="X" min="0" max="1000" step="1" value="0"><output id="Xv"></output></label>
+    <div class="boutons">
+      <button class="btn plein" id="go"></button>
+      <button class="btn" id="raz">Recommencer</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 640 600" role="img" aria-label="Tube à essai contenant l'acide et le ruban de magnésium, relié à une éprouvette graduée qui recueille le dihydrogène">
+        <!-- tube à essai -->
+        <path d="M36 285H246V500A105 60 0 0 1 36 500Z" fill="#dcebf5"/>
+        <!-- cuve à eau et éprouvette -->
+        <rect x="330" y="440" width="290" height="130" fill="#cfe3f0"/>
+        <rect id="eauEpr" x="430" width="120" fill="#cfe3f0"/>
+        <line id="niveau" x1="430" x2="550" stroke="#5f93b8" stroke-width="2"/>
+        <path d="M330 440H430M550 440H620" stroke="#5f93b8" stroke-width="2"/>
+        <path class="verre" d="M330 410V570H620V410"/>
+        <path class="verre" d="M430 505V60H550V505"/>
+        <g id="grad"></g>
+        <!-- tube à dégagement -->
+        <path d="M141 80V20H376V538H490V495" fill="none" stroke="#1c1208" stroke-width="31" stroke-linejoin="round"/>
+        <path d="M141 81V20H376V538H490V494" fill="none" stroke="#fffdf6" stroke-width="27" stroke-linejoin="round"/>
+        <path d="M28 40H125V66H36ZM157 40H254L246 66H157Z" fill="#b9a88c" stroke="#1c1208" stroke-width="2"/>
+        <path class="verre" d="M36 66V500A105 60 0 0 0 246 500V66"/>
+        <path d="M36 285H246" stroke="#5f93b8" stroke-width="2"/>
+        <g id="ruban"><rect id="lame" x="118" width="46" rx="3" fill="#d3d1cb" stroke="#8d8b85" stroke-width="1.5"/></g>
+        <g id="cote"><path id="coteL" fill="none" stroke="#5f4e33" stroke-width="1.5"/><text id="coteT" class="leg" x="184" dominant-baseline="central"></text></g>
+        <g id="parts"></g>
+        <text class="leg" x="141" y="588" text-anchor="middle">Tube à essai (agrandi)</text>
+        <text class="leg" x="475" y="590" text-anchor="middle">Cuve à eau</text>
+        <text class="leg" x="490" y="50" text-anchor="middle">Éprouvette graduée</text>
+        <text id="vol" x="560" y="130" font-size="19" font-weight="800" fill="#1c1208"></text>
+      </svg>
+      <ul class="legende">
+        <li><span class="pastille" style="background:var(--mg)">Mg</span> solide, dans le ruban</li>
+        <li><span class="pastille" style="background:var(--h)">H⁺</span> en solution, dans le tube</li>
+        <li><span class="pastille" style="background:var(--mg2)">Mg²⁺</span> en solution, dans le tube</li>
+        <li><span class="pastille sombre" style="background:var(--h2)">H₂</span> gaz, dans l'éprouvette</li>
+        <li><span class="pastille sombre" style="background:var(--eau)">H₂O</span> solvant, partout dans la solution</li>
+      </ul>
+      <p class="petit">Un rond de Mg, H⁺, Mg²⁺ ou H₂ représente environ 0,25 mmol. Les molécules d'eau sont bien plus
+        nombreuses en réalité : on n'en dessine que quelques-unes. Les ions chlorure Cl⁻, spectateurs, ne sont pas dessinés.
+        Le premier gaz recueilli est en réalité l'air du tube, poussé par H₂ : son volume est égal à celui du H₂ formé.</p>
+    </section>
+
+    <div>
+      <section class="carte">
+        <h3>Tableau d'avancement (quantités en mmol)</h3>
+        <div class="tab-wrap"><table id="tab">
+          <thead><tr><th></th><th><i>x</i></th><th class="mg">Mg(s) &nbsp;+</th><th class="h">2 H⁺(aq) &nbsp;→</th><th class="mg2">Mg²⁺(aq) &nbsp;+</th><th class="h2">H₂(g)</th></tr></thead>
+          <tbody>
+            <tr id="r0"></tr><tr id="r1"></tr><tr id="r2"></tr>
+          </tbody></table></div>
+        <label class="coche"><input type="checkbox" id="masque"> Masquer les valeurs pour s'entraîner</label>
+      </section>
+      <section class="carte" id="carteCalc">
+        <h3>Les calculs</h3>
+        <ul class="calculs" id="calc"></ul>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 3.2 ---------- */
+const MU=0.0148, M=24.3, VM=24, C=1.0, V0=10.0;      // g/cm, g/mol, L/mol, mol/L, mL
+const N0H=C*V0;                                       // mmol
+const ROND=0.25;                                      // mmol représentées par un rond
+const DUREE=14, CHUTE=0.9;                            // s
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fr=(v,d=2)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',');
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const doux=u=>u*u*(3-2*u);
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- état : tout le dessin se déduit de L, d (chute) et p = x/xf ---------- */
+let L=4, d=0, p=0, marche=false, t=0;
+let n0=0, N=0, parts=[], haut=0;
+
+/* ---------- géométrie ---------- */
+const CX=141, HAUT0=70, FOND=554, GAZ0=60, PXML=2.6, PAS=21;
+// emplacements des espèces en solution (grille légèrement désordonnée, hors du ruban)
+let graine=7; const alea=()=>(graine=(graine*16807)%2147483647)/2147483647;
+const places=[];
+for(let j=0;j<12;j++) for(let i=0;i<9;i++){
+  const x=51+i*22.5, y=300+j*22.5;
+  if(Math.abs(x-CX)<36 && y>330) continue;
+  if(y>496 && ((x-CX)/91)**2+((y-500)/46)**2>1) continue;
+  places.push([x+(alea()-.5)*1.5, y+(alea()-.5)*1.5]);
+}
+for(let i=places.length-1;i>0;i--){const j=Math.floor(alea()*(i+1));[places[i],places[j]]=[places[j],places[i]];}
+// trajet du gaz
+const TRAJET=[[CX,62],[CX,20],[376,20],[376,538],[490,538],[490,480]];
+const suivre=(pts,u)=>{
+  const l=pts.slice(1).map((q,i)=>Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1]));
+  let s=borne(u)*l.reduce((a,b)=>a+b,0);
+  for(let i=0;i<l.length;i++){ if(s<=l[i]||i===l.length-1){const k=l[i]?borne(s/l[i]):0;
+    return [pts[i][0]+k*(pts[i+1][0]-pts[i][0]),pts[i][1]+k*(pts[i+1][1]-pts[i][1])];} s-=l[i]; }
+};
+
+const COUL={'Mg':'--mg','H⁺':'--h','H₂O':'--eau','Mg²⁺':'--mg2','H₂':'--h2'};
+function rond(nom,r){
+  const g=document.createElementNS(NS,'g'); g.setAttribute('class','esp'+(nom==='H₂O'||nom==='H₂'?' sombre':''));
+  g.innerHTML=`<circle r="${r}" style="fill:var(${COUL[nom]})"/><text>${nom}</text>`;
+  $('parts').appendChild(g); return {g,ph:Math.random()*6.3};
+}
+function poser(o,x,y,agite,visible=true){
+  o.g.style.display=visible?'':'none'; if(!visible) return;
+  if(agite&&!reduit){x+=agite*Math.sin(t*1.7+o.ph);y+=agite*Math.cos(t*1.3+o.ph*2);}
+  o.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+}
+
+/* ---------- préparation pour une longueur donnée ---------- */
+let H=[],EAU=[],EV=[];
+function preparer(){
+  n0=1000*MU*L/M; N=Math.round(n0/ROND); haut=Math.ceil(N/2)*PAS;
+  $('parts').textContent='';
+  EAU=places.slice(40,52).map(q=>({...rond('H₂O',11.5),q}));
+  H=places.slice(0,40).map(q=>({...rond('H⁺',10.5),q}));
+  EV=[];
+  for(let k=0;k<N;k++){
+    const i=N-1-k;                                     // le ruban est rongé par le haut
+    // l'ion formé prend la place libérée par un H⁺, la plus éloignée des autres Mg²⁺
+    let c=null, mieux=-1;
+    H.slice(0,2*k+2).forEach(({q})=>{const e=Math.min(1e6,...EV.map(v=>Math.hypot(v.c[0]-q[0],v.c[1]-q[1])));
+      if(e>mieux){mieux=e;c=q;}});
+    EV.push({i,c,mg:rond('Mg',10),ion:rond('Mg²⁺',12),gaz:rond('H₂',11)});
+  }
+  $('coteL').setAttribute('d',`M172 ${HAUT0}h8M176 ${HAUT0}v${haut}M172 ${HAUT0+haut}h8`);
+  $('coteT').setAttribute('y',HAUT0+haut/2); $('coteT').textContent=fr(L,1)+' cm';
+}
+
+/* ---------- dessin ---------- */
+const DU=0.17;                                         // durée d'un événement, en fraction de p
+function dessiner(){
+  const yBas=HAUT0+haut+(FOND-HAUT0-haut)*d*d;         // bas du ruban
+  const reste=haut*(1-p);
+  $('lame').setAttribute('y',yBas-reste); $('lame').setAttribute('height',Math.max(0,reste));
+  $('lame').style.display=p>=1?'none':'';
+  $('cote').style.display=d>0?'none':'';
+
+  const v=n0*p*VM, h=v*PXML, yNiv=GAZ0+h;
+  $('eauEpr').setAttribute('y',yNiv); $('eauEpr').setAttribute('height',Math.max(0,505-yNiv));
+  $('niveau').setAttribute('y1',yNiv); $('niveau').setAttribute('y2',yNiv);
+  $('vol').textContent=fr(v,0)+' mL'; $('vol').setAttribute('y',Math.max(80,yNiv+6));
+
+  EAU.forEach(o=>poser(o,o.q[0],o.q[1],2.5));
+  const rangs=Math.ceil(N/4);
+  for(let k=2*N;k<40;k++) poser(H[k],H[k].q[0],H[k].q[1],2.5);
+  EV.forEach((e,k)=>{
+    const u=borne((p-(k/N)*(1-DU))/DU);
+    const mx=CX+(e.i%2?PAS/2:-PAS/2), my=yBas-PAS/2-Math.floor(e.i/2)*PAS;
+    const a=doux(borne(u/.35)), b=doux(borne((u-.35)/.65));
+    poser(e.mg,mx,my,0,u<.35);
+    [2*k,2*k+1].forEach((q,s)=>{const o=H[q], cx=mx+(s?14:-14);
+      poser(o,o.q[0]+(cx-o.q[0])*a,o.q[1]+(my-o.q[1])*a,2.5*(1-a),u<.35);});
+    const c=e.c;
+    poser(e.ion,mx+(c[0]-mx)*b,my+(c[1]-my)*b,2.5*b,u>=.35);
+    if(u<.35){poser(e.gaz,0,0,0,false);return;}
+    const g=(u-.35)/.65, rang=(Math.floor(k/4)*(rangs===5?2:Math.max(1,rangs-1)))%rangs, col=k%4;   // ronds répartis dans tout le gaz
+    const xf=445+col*30, f=(rang+.5+(col%2?.2:-.2))/rangs, yf=GAZ0+13+f*Math.max(0,h-26);
+    const q=u>=1?[xf,yf]:suivre([[mx,my],...TRAJET,[xf,Math.min(470,yf)]],g);
+    poser(e.gaz,q[0],q[1],u>=1?2:0);
+  });
+}
+
+/* ---------- tableau et calculs ---------- */
+const cel=(expr,val)=>`<td><span class="val">${expr?`<small>${expr}</small>`:''}<b>${val}</b></span></td>`;
+function ecrire(){
+  const x=n0*p, fini=p>=1, a=fr(n0), h=fr(N0H);
+  $('Lv').textContent=fr(L,1)+' cm'; $('Xv').textContent=fr(x)+' mmol';
+  $('X').value=Math.round(p*1000);
+  $('r0').innerHTML='<th>État initial</th><td><b>0</b></td>'+cel('',a)+cel('',h)+cel('','0')+cel('','0');
+  $('r1').innerHTML=`<th>En cours</th><td><small>x =</small><b>${fr(x)}</b></td>`
+    +cel(a+' − x',fr(n0-x))+cel(h+' − 2x',fr(N0H-2*x))+cel('x',fr(x))+cel('x',fr(x));
+  $('r2').innerHTML=fini
+    ?`<th>État final</th>`+cel('x<sub>f</sub> =',a)+cel(`${a} − x<sub>f</sub>`,'0')+cel(`${h} − 2x<sub>f</sub>`,fr(N0H-2*n0))+cel('x<sub>f</sub>',a)+cel('x<sub>f</sub>',a)
+    :'<th>État final</th>'+'<td>…</td>'.repeat(5);
+  $('r0').className=p===0?'actif':''; $('r1').className=p>0&&!fini?'actif':''; $('r2').className=fini?'actif':'';
+  $('calc').innerHTML=
+    `<li>n₀(Mg) = μ × L / M = 0,0148 × ${fr(L,1)} / 24,3 = <b class="res">${a} mmol</b></li>`
+   +`<li>n₀(H⁺) = C × V = 1,0 × 10,0 = <b class="res">${h} mmol</b> (toujours la même)</li>`
+   +(fini?`<li>V(H₂) = ${fr(n0*VM,1)} mL, donc x<sub>f</sub> = n<sub>f</sub>(H₂) = V / V<sub>m</sub> = ${fr(n0*VM,1)} / 24 = <b class="res">${a} mmol</b></li>`
+         :'<li>Le volume de H₂ mesuré à la fin donnera l\'avancement final x<sub>f</sub>.</li>');
+  const m=$('masque').checked;
+  $('tab').className=m?'masque':''; $('carteCalc').className='carte'+(m?' masque-calc':'');
+  $('bilan').classList.toggle('fini',fini);
+  const txt=fini
+    ?`<b>La réaction est terminée.</b> Le ruban a disparu : il ne reste plus de Mg. Il reste des ions H⁺ dans le tube${m?'':` (${fr(N0H-2*n0)} mmol)`}, avec les ions Mg²⁺ formés. Le dihydrogène est dans l'éprouvette.`
+    :p>0?'<b>La réaction est en cours.</b> Chaque atome de Mg réagit avec deux ions H⁺ : il se forme un ion Mg²⁺, qui passe en solution, et une molécule H₂, qui s\'échappe.'
+    :'<b>État initial.</b> Le ruban est au-dessus de l\'acide : rien ne réagit encore.';
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  $('go').textContent=marche?'Pause':fini?'Revoir':(p>0||d>0)?'Reprendre':'Faire tomber le ruban';
+}
+
+/* ---------- animation ---------- */
+let avant=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; t+=dt;
+  if(marche){
+    if(d<1) d=borne(d+dt/CHUTE); else p=borne(p+dt/DUREE);
+    if(p>=1) marche=false;
+    ecrire();
+  }
+  dessiner(); requestAnimationFrame(boucle);
+}
+const zero=()=>{marche=false;d=0;p=0;};
+$('L').oninput=e=>{L=+e.target.value;zero();preparer();ecrire();};
+$('X').oninput=e=>{marche=false;p=e.target.value/1000;d=1;ecrire();};
+$('go').onclick=()=>{if(p>=1) zero(); marche=!marche; ecrire();};
+$('raz').onclick=()=>{zero();ecrire();};
+$('masque').onchange=ecrire;
+
+let gr=''; for(let v=0;v<=120;v+=10){const y=GAZ0+v*PXML, g=v%20===0;
+  gr+=`<path d="M550 ${y}h${g?-14:-8}" stroke="#1c1208" stroke-width="1.5"/>`+(g&&v?`<text x="426" y="${y}" text-anchor="end" font-size="12" fill="#5f4e33" dominant-baseline="central">${v}</text>`:'');}
+$('grad').innerHTML=gr;
+preparer(); ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>
