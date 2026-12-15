@@ -133,7 +133,27 @@ def titre_activite(cle, docs):
     return f"Activité {cle} · {reste[:1].upper()}{reste[1:]}".strip(" ·")
 
 
-def corps(docs):
+def outils_par_chapitre():
+    """Outils interactifs à proposer dans chaque chapitre : champ « chapitres » de PAGES.outils dans index.html."""
+    par = {}
+    for ligne in (SITE / "index.html").read_text(encoding="utf-8").splitlines():
+        m = re.search(r"file:'(Outils/[^']+)', title:'((?:[^'\\]|\\.)*)', sub:'((?:[^'\\]|\\.)*)'.*chapitres:\[([^\]]*)\]", ligne)
+        if m and not ligne.lstrip().startswith("//"):
+            fichier, titre, sous = (x.replace("\\'", "'") for x in m.groups()[:3])
+            for ch in re.findall(r"'([^']+)'", m.group(4)):
+                par.setdefault(ch, []).append((fichier, titre, sous))
+    return par
+
+
+def bloc_outils(outils):
+    cartes = "\n".join(
+        f'        <a class="piece outil" href="../../{html.escape(f)}"><span class="nom"><b>{html.escape(t)}</b>'
+        f'<small>{html.escape(s)}</small></span><span class="fmt">Outil</span></a>' for f, t, s in outils)
+    return ('    <section class="rubrique outils">\n      <h2>Outils interactifs</h2>\n'
+            f'      <div class="pieces">\n{cartes}\n      </div>\n    </section>')
+
+
+def corps(docs, outils=()):
     groupes = {c: [] for c in RUBRIQUES}
     activites = {}
     for nom, url in docs:
@@ -175,6 +195,8 @@ def corps(docs):
         blocs.append(section("act", "Activités", contenu))
     if groupes["cours"]:
         blocs.insert(0, section("cours", RUBRIQUES["cours"], pieces(groupes["cours"])))
+    if outils:
+        blocs.append(bloc_outils(outils))
     for c in ("atelier", "exo", "autre"):
         if groupes[c]:
             blocs.append(section(c, RUBRIQUES[c], pieces(groupes[c])))
@@ -217,6 +239,7 @@ def chapitres_de(racine):
 def generer(niveau, drive):
     cfg = NIVEAUX[niveau]
     produits = {}
+    outils = outils_par_chapitre()
     for d, num, partie, titre in chapitres_de(drive / cfg["dossier"]):
         if cfg["chapitres"] is not None and num not in cfg["chapitres"]:
             continue
@@ -230,7 +253,7 @@ def generer(niveau, drive):
                 .replace("{{CLASSE}}", cfg["classe"]).replace("{{NIVEAU}}", niveau)
                 .replace("{{NOM_NIVEAU}}", cfg["nom"]).replace("{{KICKER}}", cfg["kicker"])
                 .replace("{{V_PARCOURS}}", version("parcours.css")).replace("{{V_DOCUMENTS}}", version("documents.css"))
-                .replace("{{MENU}}", menu(niveau)).replace("{{RELEVE}}", date_releve(d)).replace("{{CORPS}}", corps(docs)))
+                .replace("{{MENU}}", menu(niveau)).replace("{{RELEVE}}", date_releve(d)).replace("{{CORPS}}", corps(docs, outils.get(f"{niveau}/{ident[2:]}", ()))))
         sortie = SITE / chemin
         sortie.parent.mkdir(parents=True, exist_ok=True)
         sortie.write_text(page, encoding="utf-8", newline="\n")

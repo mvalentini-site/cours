@@ -273,20 +273,22 @@ const PAGES = {
     { file:'5eme/jeux/ch10-propagation-lumiere.html', title:'Ombres et lumière', sub:'Sources et objets diffusants · vision · ombres', tag:'Ch. 10 · Propagation de la lumière', color:'#6b3a1c' }
   ],
   'outils': [
-    { ico:'pointage', file:'Outils/pointage-mouvement.html', title:'Pointage vidéo — lycée', sub:'Image par image · vecteurs v et a · énergies', tag:'Cinématique', color:'#3a1c6b' },
-    { ico:'pointage', file:'Outils/pointage-postbac.html', title:'Pointage vidéo — postbac', sub:'Axe le long du plan incliné · incertitudes d\'ajustement · série de lâchers et écart normalisé', tag:'Cinématique', color:'#3a1c6b' },
-    { ico:'graphe', file:'Outils/tableur-graphes.html', title:'Tableur-grapheur', sub:'Saisie · collage Excel · grandeurs calculées · modélisation', tag:'Traitement de données', color:'#1c5e6b' },
-    { ico:'incertitude', file:'Outils/incertitudes.html', title:'Incertitudes', sub:'Type A · type B · composée · écart normalisé', tag:'Mesure et incertitudes', color:'#3a3a1c' },
-    { ico:'de', file:'Outils/desintegration-radioactive.html', title:'Désintégration radioactive', sub:'Lancer de dés · demi-vie · datation au carbone 14', tag:'Radioactivité', color:'#2a5c3a' },
-    { ico:'colorimetre', file:'Outils/colorimetre.html', title:'Colorimètre', sub:'Absorbance · 7 longueurs d\'onde · spectre d\'absorption', tag:'Spectrophotométrie', color:'#1c3d6e' },
-    { ico:'tablette', file:'Outils/luminosite-angle.html', title:'Luminosité et orientation', sub:'Caméra et gyroscope de la tablette · I = f(θ) · lois de Lambert et de Malus', tag:'Capteurs', color:'#1c3d6e' },
-    { ico:'tubes', file:'Outils/dosage-etalonnage.html', title:'Dosage par étalonnage', sub:'Échelle de teintes · blanc · droite A = f(C) · Dakin, Bétadine', tag:'Dosages', color:'#1c3d6e' },
-    { ico:'tubes', file:'Outils/avancement-magnesium.html', title:'Avancement d\'une réaction', sub:'Magnésium et acide · ruban de 1 à 8 cm · espèces chimiques animées · tableau complété en direct', tag:'Avancement', color:'#1c3d6e' },
-    { ico:'becher', file:'Outils/geometrie-molecules.html', title:'Modéliser une molécule', sub:'Modèles 3D · de Lewis à la géométrie · méthode VSEPR · construis ta molécule', tag:'Géométrie des molécules', color:'#1c3d6e' },
-    { ico:'becher', file:'Outils/geometrie-molecules.html?polarite#NH3', title:'Polarité des molécules', sub:'NH₃ polaire · liaisons polarisées δ+ / δ− · centres G⁺ et G⁻ · polaire ou apolaire', tag:'Polarité des molécules', color:'#1c3d6e' },
-    { ico:'spectre', file:'Outils/spectre-ir.html', title:'Spectres infrarouges', sub:'23 molécules · bandes caractéristiques · liaison ↔ spectre · mode énigme', tag:'Spectroscopie IR', color:'#1c3d6e' },
-    { ico:'circuit', file:'Outils/circuits-electriques.html', title:'Circuits électriques', sub:'Pile · lampes · moteur · DEL · interrupteur · ampèremètre et voltmètre · courant animé', tag:'Électricité', color:'#6b3a1c' },
-    { ico:'code', file:'Outils/python.html', title:'Python en ligne', sub:'Éditeur · exécution dans le navigateur · numpy et matplotlib · exemples', tag:'Programmation', color:'#2f4a5c' },
+    // bloc = rubrique de l'onglet Outils ; chapitres = pages de chapitres où l'outil est aussi proposé
+    // (« niveau/numéro », lu par generer_chapitres.py : garder une ligne par outil)
+    { ico:'graphe', file:'Outils/tableur-graphes.html', title:'Tableur-grapheur', sub:'Saisie · collage Excel · grandeurs calculées · modélisation', tag:'Traitement de données', color:'#1c5e6b', bloc:'Mesures et données' },
+    { ico:'incertitude', file:'Outils/incertitudes.html', title:'Incertitudes', sub:'Type A · type B · composée · écart normalisé', tag:'Mesure et incertitudes', color:'#3a3a1c', bloc:'Mesures et données' },
+    { ico:'code', file:'Outils/python.html', title:'Python en ligne', sub:'Éditeur · exécution dans le navigateur · numpy et matplotlib · exemples', tag:'Programmation', color:'#2f4a5c', bloc:'Mesures et données' },
+    { ico:'pointage', file:'Outils/pointage-mouvement.html', title:'Pointage vidéo — lycée', sub:'Image par image · vecteurs v et a · énergies', tag:'Cinématique', color:'#3a1c6b', bloc:'Mouvements', chapitres:['1ere-spe/12','1ere-spe/14'] },
+    { ico:'pointage', file:'Outils/pointage-postbac.html', title:'Pointage vidéo — postbac', sub:'Axe le long du plan incliné · incertitudes d\'ajustement · série de lâchers et écart normalisé', tag:'Cinématique', color:'#3a1c6b', bloc:'Mouvements' },
+    { ico:'colorimetre', file:'Outils/colorimetre.html', title:'Colorimètre', sub:'Absorbance · 7 longueurs d\'onde · spectre d\'absorption', tag:'Spectrophotométrie', color:'#1c3d6e', bloc:'Chimie', chapitres:['1ere-spe/01b'] },
+    { ico:'tubes', file:'Outils/dosage-etalonnage.html', title:'Dosage par étalonnage', sub:'Échelle de teintes · blanc · droite A = f(C) · Dakin, Bétadine', tag:'Dosages', color:'#1c3d6e', bloc:'Chimie', chapitres:['1ere-spe/01b'] },
+    { ico:'tubes', file:'Outils/avancement-magnesium.html', title:'Avancement d\'une réaction', sub:'Magnésium et acide · ruban de 1 à 8 cm · espèces chimiques animées · tableau complété en direct', tag:'Avancement', color:'#1c3d6e', bloc:'Chimie', chapitres:['1ere-spe/03'] },
+    { ico:'becher', file:'Outils/geometrie-molecules.html', title:'Modéliser une molécule', sub:'Modèles 3D · de Lewis à la géométrie · méthode VSEPR · construis ta molécule', tag:'Géométrie des molécules', color:'#1c3d6e', bloc:'Chimie', chapitres:['1ere-spe/05'] },
+    { ico:'becher', file:'Outils/geometrie-molecules.html?polarite#NH3', title:'Polarité des molécules', sub:'NH₃ polaire · liaisons polarisées δ+ / δ− · centres G⁺ et G⁻ · polaire ou apolaire', tag:'Polarité des molécules', color:'#1c3d6e', bloc:'Chimie', chapitres:['1ere-spe/05'] },
+    { ico:'spectre', file:'Outils/spectre-ir.html', title:'Spectres infrarouges', sub:'23 molécules · bandes caractéristiques · liaison ↔ spectre · mode énigme', tag:'Spectroscopie IR', color:'#1c3d6e', bloc:'Chimie', chapitres:['1ere-spe/07'] },
+    { ico:'de', file:'Outils/desintegration-radioactive.html', title:'Désintégration radioactive', sub:'Lancer de dés · demi-vie · datation au carbone 14', tag:'Radioactivité', color:'#2a5c3a', bloc:'Électricité, lumière et radioactivité' },
+    { ico:'tablette', file:'Outils/luminosite-angle.html', title:'Luminosité et orientation', sub:'Caméra et gyroscope de la tablette · I = f(θ) · lois de Lambert et de Malus', tag:'Capteurs', color:'#1c3d6e', bloc:'Électricité, lumière et radioactivité' },
+    { ico:'circuit', file:'Outils/circuits-electriques.html', title:'Circuits électriques', sub:'Pile · lampes · moteur · DEL · interrupteur · ampèremètre et voltmètre · courant animé', tag:'Électricité', color:'#6b3a1c', bloc:'Électricité, lumière et radioactivité', chapitres:['5eme/08','4eme/09','4eme/10'] },
     // --- outils désactivés : retirer les // pour les réafficher ---
     // { ico:'ressort', file:'Outils/oscillateur-labo-a3.html', title:'Oscillateur harmonique', sub:'Masse-ressort · fréquence · énergie', tag:'Mécanique', color:'#1c3d6e' },
     // { ico:'becher', file:'Outils/masse-volumique-labo.html', title:'Masse volumique', sub:'ρ × V = m · visualisation à l\'échelle', tag:'Matière', color:'#2a5c3a' },
@@ -364,7 +366,11 @@ function renderSection(ti){
   return '<div class="hero" style="--c:'+ti.color+'"><div class="kicker">'+(hasChaps?'Liste des chapitres':'Physique-chimie')+'</div>'
     +'<h1><em>'+escH(ti.title)+'</em></h1>'
     +'<p class="lead">'+countLabel(chaps,pages)+'</p></div>'
-    +'<section class="bloc" style="--c:'+ti.color+'"><div class="grid">'+items+'</div></section>'
+    +(!hasChaps && pages.some(p=>p.bloc)   // pages rangées par rubrique (onglet Outils)
+      ? [...new Set(pages.map(p=>p.bloc||'Autres'))].map(b=>
+          '<section class="bloc" style="--c:'+ti.color+'"><div class="bloc-head"><h2>'+escH(b)+'</h2></div>'
+          +'<div class="grid">'+pages.filter(p=>(p.bloc||'Autres')===b).map(cardHTML).join('')+'</div></section>').join('')
+      : '<section class="bloc" style="--c:'+ti.color+'"><div class="grid">'+items+'</div></section>')
     +(hasChaps && pages.length   // chapitres + pages : un bloc par valeur de « bloc » (Jeux par défaut)
       ? [...new Set(pages.map(p=>p.bloc||'Jeux'))].map(b=>{
           const ps=pages.filter(p=>(p.bloc||'Jeux')===b);

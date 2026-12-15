@@ -38,3 +38,8 @@ html{overflow-y:scroll;}
   .topbar{height:auto;flex-wrap:wrap;padding-block:10px;gap:6px;}
   .topbar nav{display:flex;width:100%;overflow-x:auto;padding-bottom:2px;}
 }
+
+/* Outils interactifs du site proposés dans le chapitre */
+.outils{--c:var(--olive);}
+.piece.outil .nom b{display:block;font-weight:600;}
+.piece.outil .nom small{display:block;font-size:13px;color:var(--faded);margin-top:2px;line-height:1.35;}
