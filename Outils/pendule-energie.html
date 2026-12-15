@@ -179,12 +179,12 @@ function dessiner(){
   const ep=pot(th), ec=om*om*LF/(2*G), e=[ep,ec,Math.max(0,E0-ep-ec)];
   $('barres').innerHTML=BARRES.map(([nom,c],i)=>{const X=476+i*54, h=300*e[i]/EMAX;
     return `<rect x="${X}" y="${(420-h).toFixed(1)}" width="40" height="${h.toFixed(1)}" style="fill:var(${c})"/>`
-      +`<text class="leg" x="${X+20}" y="438" text-anchor="middle" style="font-size:12px">${nom}</text>`;}).join('')
+      +`<text class="leg" x="${X+20}" y="${i===1?452:438}" text-anchor="middle" style="font-size:12px">${nom}</text>`;}).join('')
     +`<path d="M472 ${420-300*E0/EMAX}H630" stroke="#1c1208" stroke-width="1.5" stroke-dasharray="6 4"/>`
     +`<text class="leg" x="630" y="${412-300*E0/EMAX}" text-anchor="end" style="font-size:13px">énergie de départ</text>`;
 }
-let rg=''; for(let c=0;c<=40;c+=5){const X=OX+6.6*c; rg+=`<path d="M${X} 404v${c%10?8:14}" stroke="#5f4e33" stroke-width="1.5"/>`+(c%10?'':`<text class="leg" x="${X}" y="434" text-anchor="middle" style="font-size:12px">${c}${c===40?' cm':''}</text>`);}
-$('regle').innerHTML=rg+`<path d="M${OX} 404H${OX+264}" stroke="#5f4e33" stroke-width="1.5"/>`;
+let rg=''; for(let c=0;c<=40;c+=5){const X=OX+6.6*c; rg+=`<path d="M${X} 404v${c%10?8:14}" stroke="#5f4e33" stroke-width="1.5"/>`+(c%10?'':`<text class="leg" x="${X}" y="434" text-anchor="middle" style="font-size:12px">${c}</text>`);}
+$('regle').innerHTML=rg+`<path d="M${OX} 404H${OX+264}" stroke="#5f4e33" stroke-width="1.5"/><text class="leg" x="${OX-12}" y="434" text-anchor="end" style="font-size:12px">cm</text>`;
 
 /* ---------- textes ---------- */
 function ecrire(){
@@ -196,7 +196,7 @@ function ecrire(){
     :'<tr><th>…</th><td>…</td><td>…</td></tr>';
   const m=mesures[D]||{};
   const txt=fini?`<b>Le pendule s'est arrêté au bout de ${fr(ts)} s.</b> Il n'a plus d'énergie de position ni d'énergie cinétique : toute son énergie de départ a été transférée à l'air, sous forme d'énergie thermique, par les frottements.`
-    :ts>0?`<b>Le pendule se balance.</b> En descendant, il perd de l'énergie de position et gagne de l'énergie cinétique : il va de plus en plus vite. En remontant, c'est l'inverse. À chaque passage, les frottements de l'air transfèrent un peu de cette énergie sous forme thermique : il remonte un peu moins haut.`
+    :ts>0||marche?`<b>Le pendule se balance.</b> En descendant, il perd de l'énergie de position et gagne de l'énergie cinétique : il va de plus en plus vite. En remontant, c'est l'inverse. À chaque passage, les frottements de l'air transfèrent un peu de cette énergie sous forme thermique : il remonte un peu moins haut.`
     :`<b>Le pendule est écarté de ${D} cm.</b> En l'écartant, on l'a soulevé : il a gagné de l'énergie potentielle de position. Plus on l'écarte, plus il est haut et plus il en a.`;
   if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
   $('bilan').classList.toggle('fini',fini);

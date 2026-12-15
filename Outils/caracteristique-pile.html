@@ -210,7 +210,7 @@ function ecrire(){
     s+=`<path d="M${X(0)} ${Y(d.b)}L${X(icc)} ${Y(0)}" stroke="#2f6f9f" stroke-width="2"/>`
       +`<circle cx="${X(0)}" cy="${Y(d.b)}" r="4" fill="#2f6f9f"/><circle cx="${X(icc)}" cy="${Y(0)}" r="4" fill="#2f6f9f"/>`
       +`<text x="${X(0)+10}" y="${Y(d.b)-8}" font-size="13" font-weight="600" fill="#2f6f9f">E = ${fr(d.b)} V</text>`
-      +`<text x="${X(icc)-8}" y="${Y(0)-22}" text-anchor="end" font-size="13" font-weight="600" fill="#2f6f9f">court-circuit (U = 0 V)</text>`; }
+      +`<text x="${X(icc)+7}" y="${Y(0)-14}" font-size="12" font-weight="600" fill="#2f6f9f">court-circuit</text>`; }
   pts.forEach(p=>{s+=`<path d="M${X(p.i)-5} ${Y(p.U)}h10M${X(p.i)} ${Y(p.U)-5}v10" stroke="#1c1208" stroke-width="2"/>`;});
   s+=`<circle cx="${X(cur.i)}" cy="${Y(cur.U)}" r="7" fill="none" stroke="#b23a28" stroke-width="2.5"/>`;
   $('graphe').innerHTML=s;

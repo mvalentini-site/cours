@@ -207,7 +207,7 @@ $('L').oninput=e=>{L=+e.target.value;ecrire();};
 $('W').oninput=e=>{W=+e.target.value;ecrire();};
 $('H').oninput=e=>{H=+e.target.value;ecrire();};
 $('masque').onchange=ecrire;
-$('noter').onclick=()=>{const v=volume(); if(!mesures.some(p=>p.i===mat&&p.v===v&&p.l===L)) mesures.push({i:mat,v,l:L,m:pesee(mat,L,W,H)}); ecrire();};
+$('noter').onclick=()=>{const v=volume(); if(!mesures.some(p=>p.i===mat&&p.l===L&&p.w===W&&p.h===H)) mesures.push({i:mat,v,l:L,w:W,h:H,m:pesee(mat,L,W,H)}); ecrire();};
 $('vider').onclick=()=>{mesures.length=0;ecrire();};
 ecrire();
 </script>
