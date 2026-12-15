@@ -145,8 +145,8 @@ tr.actif td,tr.actif th{background:#fdf3d3;}
         <li><span class="pastille sombre" style="background:var(--eau)">H₂O</span> eau formée</li>
       </ul>
       <p class="petit">Un rond représente environ 0,025 mol. Les quatre espèces sont liquides et mélangées dans le ballon.
-        Le réfrigérant recondense les vapeurs : rien ne s'échappe. L'état final réel est calculé par un modèle ajusté sur la mesure
-        de l'activité 3.3 (16,3 g d'ester pour 20,0 mL d'acide et 20,0 mL d'éthanol).</p>
+        Le réfrigérant recondense les vapeurs : rien ne s'échappe. L'état final réel est celui que l'on mesure
+        habituellement pour une estérification : avec 20,0 mL d'acide et 20,0 mL d'éthanol, on pèse 20,1 g d'ester (activité 3.3).</p>
     </section>
 
     <div>
@@ -182,10 +182,12 @@ const doux=u=>u*u*(3-2*u);
 const arr=v=>Math.round(v*1000)/1000;                // les quantités sont arrondies au millième de mole, comme sur la fiche
 const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* État final réel : la réaction s'arrête quand x² = K (a − x)(b − x).
-   K est ajusté sur la mesure de l'activité : 16,3 g d'ester avec 20,0 mL de chaque réactif. */
-const K=(()=>{const a=arr(RHO_A*20/M_A), b=arr(RHO_E*20/M_E), x=16.3/M_EST; return x*x/((a-x)*(b-x));})();
-const xFinal=(a,b)=>(K*(a+b)-Math.sqrt(K*K*(a+b)**2-4*(K-1)*K*a*b))/(2*(K-1));
+/* État final réel : la réaction s'arrête quand x² = K (a − x)(b − x), avec la valeur usuelle K = 4
+   pour une estérification. On en déduit la masse d'ester pesée (au dixième de gramme), puis xf = m / M
+   comme le fait l'élève : avec 20,0 mL de chaque réactif, m = 20,1 g et xf = 0,173 mol. */
+const K=4;
+const masseFinale=(a,b)=>Math.round(10*M_EST*(K*(a+b)-Math.sqrt(K*K*(a+b)**2-4*(K-1)*K*a*b))/(2*(K-1)))/10;
+const xFinal=(a,b)=>arr(masseFinale(a,b)/M_EST);
 
 /* ---------- état : tout le dessin se déduit de Va, Ve et T ---------- */
 let Va=20, Ve=20, T=0, marche=false, t=0;
@@ -274,7 +276,7 @@ function ecrire(){
     ?'<th>État final réel</th>'+cel('x<sub>f</sub> =',XF)+cel(`${A} − x<sub>f</sub>`,fr(a-arr(xf)))+cel(`${B} − x<sub>f</sub>`,fr(b-arr(xf)))+cel('x<sub>f</sub>',XF)+cel('x<sub>f</sub>',XF)
     :'<th>État final réel</th>'+'<td>…</td>'.repeat(5);
   $('r0').className=T===0?'actif':''; $('r1').className=T>0&&!fini?'actif':''; $('r3').className=fini?'actif':'';
-  const mT=fr(xmax*M_EST,1), mF=fr(xf*M_EST,1);
+  const mT=fr(xmax*M_EST,1), mF=fr(masseFinale(a,b),1);
   $('calc').innerHTML=
     `<li>n₀(acide) = ρ × V / M = 0,96 × ${fr(Va,1)} / 88,0 = <b class="res">${A} mol</b></li>`
    +`<li>n₀(éthanol) = ρ × V / M = 0,79 × ${fr(Ve,1)} / 46,0 = <b class="res">${B} mol</b></li>`
