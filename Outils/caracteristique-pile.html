@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La caractéristique d'une pile – source réelle de tension</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:76px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:185px;}
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:78vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.legende{display:grid;gap:6px;font-size:14px;list-style:none;margin:10px 8px 4px;}
+.legende li{display:flex;gap:8px;align-items:center;}
+.pastille{display:inline-block;width:22px;height:22px;border-radius:4px;flex-shrink:0;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:7px 6px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;font-size:14px;}
+tbody th{text-align:left;font-weight:500;font-size:14px;background:var(--paper);}
+td b{font-size:17px;font-weight:800;}
+tr.actif td,tr.actif th{background:#fdf3d3;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:10px;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.masque-calc .res{visibility:hidden;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;}
+.bilan.fini{border-left-color:var(--green);}
+.materiaux{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%;}
+.btn.mat{display:flex;align-items:center;gap:7px;padding:6px 12px;}
+.btn.mat[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:600;}
+.puce{width:14px;height:14px;border-radius:50%;border:1px solid rgba(28,18,8,.5);}
+#graphe{display:block;width:100%;height:auto;background:#fff;}
+.resultat p{font-size:15px;margin-top:8px;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker">Outil · Électricité · 1re Spé · Activité 13C</div>
+    <h1>La caractéristique d'une pile</h1>
+    <div class="meta">Une pile de 4,5 V alimente un rhéostat. Fais varier sa résistance, relève la tension U et l'intensité i
+      sur les multimètres, puis trace U = f(i) pour trouver la force électromotrice E et la résistance interne r.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="boutons" role="group" aria-label="Calibre du rhéostat">
+      <button class="btn mat" id="g1" type="button">1 à 10 Ω</button>
+      <button class="btn mat" id="g2" type="button">10 à 100 Ω</button>
+    </div>
+    <label class="reglage">Résistance R du rhéostat
+      <input type="range" id="R" min="1" max="10" step="1" value="5"><output id="Rv"></output></label>
+    <div class="boutons">
+      <button class="btn plein" id="noter">Noter la mesure</button>
+      <button class="btn" id="tout">Noter toute la série</button>
+      <button class="btn" id="vider">Effacer</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 640 420" role="img" aria-label="Circuit : pile, ampèremètre en série, rhéostat, voltmètre en dérivation aux bornes de la pile">
+        <!-- fils -->
+        <path d="M80 70H560V340H80Z" fill="none" stroke="#1c1208" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M80 120H215V165M215 235V290H80" fill="none" stroke="#1c1208" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="80" cy="120" r="4.5" fill="#1c1208"/><circle cx="80" cy="290" r="4.5" fill="#1c1208"/>
+        <g id="courant"></g>
+        <!-- pile -->
+        <rect x="56" y="180" width="48" height="50" fill="#fffdf6"/>
+        <path d="M52 192H108" stroke="#1c1208" stroke-width="3"/><path d="M66 216H94" stroke="#1c1208" stroke-width="7"/>
+        <path d="M80 70V192M80 216V340" stroke="#1c1208" stroke-width="2.5"/>
+        <text x="40" y="190" font-size="20" font-weight="800" fill="#b23a28" text-anchor="middle">+</text>
+        <text x="40" y="228" font-size="20" font-weight="800" fill="#2f6f9f" text-anchor="middle">−</text>
+        <text class="leg" x="30" y="262" text-anchor="middle" style="font-size:13px">pile</text>
+        <text class="leg" x="30" y="278" text-anchor="middle" style="font-size:13px">4,5 V</text>
+        <!-- ampèremètre -->
+        <rect x="300" y="32" width="170" height="76" rx="8" fill="#e8b04a" stroke="#1c1208" stroke-width="2.5"/>
+        <rect x="314" y="44" width="142" height="40" rx="4" fill="#1c2a1c"/>
+        <text id="affA" x="448" y="74" text-anchor="end" font-size="26" font-weight="800" fill="#9be88a" style="font-variant-numeric:tabular-nums"></text>
+        <text x="385" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1c1208">ampèremètre (en série)</text>
+        <text x="292" y="62" text-anchor="end" font-size="12" fill="#5f4e33">mA</text><text x="478" y="62" font-size="12" fill="#5f4e33">COM</text>
+        <!-- voltmètre -->
+        <rect x="130" y="165" width="170" height="70" rx="8" fill="#e8b04a" stroke="#1c1208" stroke-width="2.5"/>
+        <rect x="144" y="175" width="142" height="36" rx="4" fill="#1c2a1c"/>
+        <text id="affV" x="278" y="203" text-anchor="end" font-size="26" font-weight="800" fill="#9be88a" style="font-variant-numeric:tabular-nums"></text>
+        <text x="215" y="228" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1c1208">voltmètre (en dérivation)</text>
+        <text x="223" y="158" font-size="12" fill="#5f4e33">V</text><text x="223" y="250" font-size="12" fill="#5f4e33">COM</text>
+        <!-- rhéostat -->
+        <rect x="540" y="140" width="40" height="130" fill="#fffdf6" stroke="#1c1208" stroke-width="2.5"/>
+        <path id="curseur" stroke="#b23a28" stroke-width="3" fill="#b23a28"/>
+        <text class="leg" x="530" y="130" text-anchor="end" style="font-size:13px">rhéostat</text>
+        <text id="Rs" x="530" y="300" text-anchor="end" font-size="19" font-weight="800" fill="#1c1208"></text>
+        <!-- sens du courant -->
+        <path d="M180 56H250M250 56l-10 -6v12z" stroke="#b23a28" stroke-width="2" fill="#b23a28"/>
+        <text x="215" y="46" text-anchor="middle" font-size="16" font-style="italic" font-weight="600" fill="#b23a28">i</text>
+        <path d="M118 250V186M118 186l-6 10h12z" stroke="#2f6f9f" stroke-width="2" fill="#2f6f9f"/>
+        <text x="122" y="262" font-size="16" font-style="italic" font-weight="600" fill="#2f6f9f">U</text>
+      </svg>
+      <p class="petit">Les points rouges montrent le sens du courant : ils vont d'autant plus vite que l'intensité est grande.
+        Le voltmètre mesure la tension U aux bornes de la pile, l'ampèremètre l'intensité i du courant qui la traverse.
+        Les valeurs sont celles d'un modèle de pile plate de 4,5 V, avec les petites imprécisions d'une vraie mesure.</p>
+    </section>
+
+    <div>
+      <section class="carte">
+        <h3>Caractéristique U = f(i)</h3>
+        <svg id="graphe" viewBox="0 0 520 320" role="img" aria-label="Graphique de la tension U en fonction de l'intensité i"></svg>
+        <label class="coche" style="margin-top:8px"><input type="checkbox" id="modele"> Modéliser par une droite et la prolonger jusqu'aux axes</label>
+        <div id="resultat" class="resultat"></div>
+      </section>
+      <section class="carte">
+        <h3>Mes mesures</h3>
+        <div class="tab-wrap"><table id="tab">
+          <thead><tr><th>R (Ω)</th><th>U mesurée (V)</th><th>i mesurée (mA)</th></tr></thead>
+          <tbody id="lignes"></tbody></table></div>
+      </section>
+      <section class="carte bilan" id="bilan"></section>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+/* ---------- modèle : source réelle de tension, U = E − r × i ---------- */
+const E=4.5, RI=1.5;                                 // force électromotrice (V), résistance interne (Ω)
+const GAMMES=[[1,10,1],[10,100,10]];
+const $=id=>document.getElementById(id);
+const fr=(v,d=2)=>v.toFixed(d).replace('.',',');
+// lecture des multimètres : valeur du modèle à ±0,4 % près (toujours la même pour un même réglage), puis arrondie à l'affichage
+const ecart=(R,k)=>{const s=Math.sin(R*12.9898+k*78.233)*43758.5453; return 1+0.008*((s-Math.floor(s))-.5);};
+const lire=R=>{const i=E/(R+RI); return {R,U:Math.round((E-RI*i)*ecart(R,1)*100)/100,i:Math.round(1000*i*ecart(R,2))};};
+
+/* ---------- état ---------- */
+let gamme=0, R=5, phase=0;
+const mesures=new Map();
+
+/* ---------- dessin du circuit ---------- */
+const BOUCLE=[[80,192],[80,70],[560,70],[560,340],[80,340],[80,216]];     // du + vers le −, par l'extérieur
+const LONG=BOUCLE.slice(1).map((q,k)=>Math.hypot(q[0]-BOUCLE[k][0],q[1]-BOUCLE[k][1])), TOTAL=LONG.reduce((a,b)=>a+b,0);
+function point(s){ for(let k=0;k<LONG.length;k++){ if(s<=LONG[k]){const u=s/LONG[k]; return [BOUCLE[k][0]+u*(BOUCLE[k+1][0]-BOUCLE[k][0]),BOUCLE[k][1]+u*(BOUCLE[k+1][1]-BOUCLE[k][1])];} s-=LONG[k]; } return BOUCLE[5]; }
+function dessiner(){
+  let s=''; for(let d=phase%44;d<TOTAL;d+=44){const [x,y]=point(d); s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#b23a28"/>`;}
+  $('courant').innerHTML=s;
+}
+function reglage(){
+  const m=lire(R), [a,b]=GAMMES[gamme], y=258-106*(R-a)/(b-a);
+  $('affA').textContent=m.i+' mA'; $('affV').textContent=fr(m.U)+' V';
+  $('Rs').textContent='R = '+R+' Ω'; $('Rv').textContent=R+' Ω';
+  $('curseur').setAttribute('d',`M612 ${y}H584M584 ${y}l10 -6v12z`);
+}
+
+/* ---------- graphique, tableau, modélisation ---------- */
+const X=i=>55+440*i/3500, Y=U=>285-260*U/5;         // i en mA, U en V
+function droite(){                                   // régression linéaire sur les mesures notées
+  const p=[...mesures.values()], n=p.length; if(n<3) return null;
+  const mx=p.reduce((s,q)=>s+q.i/1000,0)/n, my=p.reduce((s,q)=>s+q.U,0)/n;
+  const a=p.reduce((s,q)=>s+(q.i/1000-mx)*(q.U-my),0)/p.reduce((s,q)=>s+(q.i/1000-mx)**2,0);
+  return {a,b:my-a*mx};
+}
+function ecrire(){
+  reglage();
+  $('g1').setAttribute('aria-pressed',gamme===0); $('g2').setAttribute('aria-pressed',gamme===1);
+  const pts=[...mesures.values()].sort((p,q)=>p.R-q.R), cur=lire(R), d=$('modele').checked?droite():null;
+  let s='';
+  for(let i=0;i<=3500;i+=500) s+=`<path d="M${X(i)} 285v5" stroke="#1c1208"/><path d="M${X(i)} 25V285" stroke="rgba(28,18,8,.07)"/><text class="leg" x="${X(i)}" y="304" text-anchor="middle" style="font-size:12px">${i}</text>`;
+  for(let u=0;u<=5;u++) s+=`<path d="M55 ${Y(u)}h-5" stroke="#1c1208"/><path d="M55 ${Y(u)}H495" stroke="rgba(28,18,8,.07)"/><text class="leg" x="45" y="${Y(u)+4}" text-anchor="end" style="font-size:12px">${u}</text>`;
+  s+=`<path d="M55 20V285H505" fill="none" stroke="#1c1208" stroke-width="1.5"/><text class="leg" x="505" y="318" text-anchor="end" style="font-size:12px">i (mA)</text><text class="leg" x="8" y="14" style="font-size:12px">U (V)</text>`;
+  if(d){ const icc=-d.b/d.a*1000;
+    s+=`<path d="M${X(0)} ${Y(d.b)}L${X(icc)} ${Y(0)}" stroke="#2f6f9f" stroke-width="2"/>`
+      +`<circle cx="${X(0)}" cy="${Y(d.b)}" r="4" fill="#2f6f9f"/><circle cx="${X(icc)}" cy="${Y(0)}" r="4" fill="#2f6f9f"/>`
+      +`<text x="${X(0)+10}" y="${Y(d.b)-8}" font-size="13" font-weight="600" fill="#2f6f9f">E = ${fr(d.b)} V</text>`
+      +`<text x="${X(icc)-8}" y="${Y(0)-22}" text-anchor="end" font-size="13" font-weight="600" fill="#2f6f9f">court-circuit (U = 0 V)</text>`; }
+  pts.forEach(p=>{s+=`<path d="M${X(p.i)-5} ${Y(p.U)}h10M${X(p.i)} ${Y(p.U)-5}v10" stroke="#1c1208" stroke-width="2"/>`;});
+  s+=`<circle cx="${X(cur.i)}" cy="${Y(cur.U)}" r="7" fill="none" stroke="#b23a28" stroke-width="2.5"/>`;
+  $('graphe').innerHTML=s;
+  $('lignes').innerHTML=pts.length?pts.map(p=>`<tr${p.R===R?' class="actif"':''}><th>${p.R}</th><td><b>${fr(p.U)}</b></td><td><b>${p.i}</b></td></tr>`).join(''):'<tr><th>…</th><td>…</td><td>…</td></tr>';
+  $('resultat').innerHTML=!$('modele').checked?'':!d?'<p>Note au moins trois mesures pour tracer la droite.</p>'
+    :`<p>Équation de la droite : <b>U = ${fr(d.b)} − ${fr(-d.a)} × i</b> (U en V, i en A).</p>`
+     +`<p>On compare à U = E − r × i : l'ordonnée à l'origine donne <b>E = ${fr(d.b)} V</b>, le coefficient directeur donne <b>r = ${fr(-d.a)} Ω</b>.</p>`
+     +`<p>La droite coupe l'axe des abscisses (U = 0 V) pour l'intensité de court-circuit : <b>i<sub>cc</sub> = E / r ≈ ${fr(-d.b/d.a,1)} A</b>.</p>`;
+  const txt=`<b>Avec R = ${R} Ω :</b> U = ${fr(cur.U)} V et i = ${cur.i} mA. Quand la résistance du rhéostat diminue, l'intensité augmente et la tension aux bornes de la pile baisse : la pile n'est pas une source idéale de tension.`;
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+}
+function choisir(g){ gamme=g; const [a,b,p]=GAMMES[g]; $('R').min=a; $('R').max=b; $('R').step=p; R=g?50:5; $('R').value=R; ecrire(); }
+
+/* ---------- animation du courant ---------- */
+let avant=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms;
+  phase+=dt*(12+90*E/(R+RI)); dessiner(); requestAnimationFrame(boucle);
+}
+$('g1').onclick=()=>choisir(0); $('g2').onclick=()=>choisir(1);
+$('R').oninput=e=>{R=+e.target.value;ecrire();};
+$('noter').onclick=()=>{mesures.set(R,lire(R));ecrire();};
+$('tout').onclick=()=>{const [a,b,p]=GAMMES[gamme]; for(let r=a;r<=b;r+=p) mesures.set(r,lire(r)); ecrire();};
+$('vider').onclick=()=>{mesures.clear();ecrire();};
+$('modele').onchange=ecrire;
+choisir(0); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

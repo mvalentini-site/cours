@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le pendule qui s'arrête – formes d'énergie</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--ep:#2f6f9f;--ec:#2a6b42;--eth:#c8612f;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:76px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:185px;}
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:78vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.legende{display:grid;gap:6px;font-size:14px;list-style:none;margin:10px 8px 4px;}
+.legende li{display:flex;gap:8px;align-items:center;}
+.pastille{display:inline-block;width:22px;height:22px;border-radius:4px;flex-shrink:0;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:7px 6px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;font-size:14px;}
+tbody th{text-align:left;font-weight:500;font-size:14px;background:var(--paper);}
+td b{font-size:17px;font-weight:800;}
+tr.actif td,tr.actif th{background:#fdf3d3;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:10px;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.masque-calc .res{visibility:hidden;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;}
+.bilan.fini{border-left-color:var(--green);}
+.papier{font-size:15.5px;font-weight:600;}
+thead th.sans{border-bottom:4px solid #5f6b78;} thead th.avec{border-bottom:4px solid #b9a88c;}
+#compare p{font-size:15px;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker">Outil · Énergie · 5e · Activité 7A</div>
+    <h1>Le pendule qui s'arrête</h1>
+    <div class="meta">Écarte le pendule, lâche-le et chronomètre son balancement jusqu'à l'arrêt.
+      Recommence en l'entourant de papier froissé, puis compare les durées et suis les formes d'énergie.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Écartement
+      <input type="range" id="D" min="5" max="40" step="5" value="20"><output id="Dv"></output></label>
+    <label class="coche papier"><input type="checkbox" id="papier"> Entourer de papier froissé</label>
+    <div class="boutons">
+      <button class="btn plein" id="go"></button>
+      <button class="btn" id="vit"></button>
+      <button class="btn" id="raz">Recommencer</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 640 520" role="img" aria-label="Pendule suspendu à une potence, avec le diagramme de ses formes d'énergie">
+        <!-- potence -->
+        <path d="M20 500H290" stroke="#1c1208" stroke-width="8" stroke-linecap="round"/>
+        <path d="M40 500V40H200" fill="none" stroke="#1c1208" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M40 90L90 40" stroke="#1c1208" stroke-width="4"/>
+        <!-- repères -->
+        <path d="M200 40V420" stroke="#87704c" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path id="arc" fill="none" stroke="#87704c" stroke-width="1.5"/>
+        <path id="trace" fill="none" stroke="#c9b27a" stroke-width="2" stroke-dasharray="2 6"/>
+        <g id="regle"></g>
+        <!-- pendule -->
+        <line id="fil" x1="200" y1="40" stroke="#1c1208" stroke-width="2"/>
+        <g id="masse">
+          <path id="froisse" d="M-34 -6L-22 -27L-4 -22L8 -35L25 -22L35 -2L24 12L30 27L8 30L-6 36L-24 24L-28 8Z" fill="#fffdf6" stroke="#87704c" stroke-width="1.8" stroke-linejoin="round"/>
+          <path id="plis" d="M-22 -27L-8 -4L-28 8M8 -35L4 -8L35 -2M-6 36L2 12L24 12M-8 -4L4 -8L2 12Z" fill="none" stroke="#b9a88c" stroke-width="1.2"/>
+          <circle r="15" fill="#5f6b78" stroke="#1c1208" stroke-width="2"/>
+        </g>
+        <circle cx="200" cy="40" r="5" fill="#1c1208"/>
+        <text id="chrono" x="150" y="478" text-anchor="middle" font-size="26" font-weight="800" fill="#1c1208"></text>
+        <text class="leg" x="150" y="455" text-anchor="middle">Chronomètre</text>
+        <!-- énergies -->
+        <text class="leg" x="552" y="60" text-anchor="middle">Énergie du pendule</text>
+        <path d="M470 420H632" stroke="#1c1208" stroke-width="2"/>
+        <g id="barres"></g>
+      </svg>
+      <ul class="legende">
+        <li><span class="pastille" style="background:var(--ep)"></span> énergie potentielle de position : le pendule est en hauteur</li>
+        <li><span class="pastille" style="background:var(--ec)"></span> énergie cinétique : le pendule est en mouvement</li>
+        <li><span class="pastille" style="background:var(--eth)"></span> énergie thermique : transférée à l'air par les frottements</li>
+      </ul>
+      <p class="petit">Le fil mesure 50 cm. L'écartement est la distance entre le pendule et la verticale au moment où on le lâche.
+        On arrête le chronomètre quand le pendule ne se balance presque plus (moins de 1 cm de chaque côté).
+        Les durées sont celles d'un modèle : tes mesures en classe peuvent être différentes.</p>
+    </section>
+
+    <div>
+      <section class="carte">
+        <h3>Durée du balancement (en s)</h3>
+        <div class="tab-wrap"><table id="tab">
+          <thead><tr><th>Écartement</th><th class="sans">Pendule seul</th><th class="avec">Avec papier froissé</th></tr></thead>
+          <tbody id="lignes"></tbody></table></div>
+        <div class="boutons" style="margin-top:10px"><button class="btn" id="vider">Effacer le tableau</button></div>
+      </section>
+      <section class="carte bilan" id="bilan"></section>
+      <section class="carte" id="compare"></section>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+/* ---------- modèle ---------- */
+const LF=0.50, G=9.81;                               // longueur du fil (m), pesanteur (N/kg)
+const FROT={false:[0.085,0.02],true:[0.26,0.22]};    // frottements [proportionnel à la vitesse, à son carré] : seul, avec papier
+const ARRET=1.15*Math.PI/180;                        // on arrête le chronomètre sous 1 cm d'écartement (1,15°)
+const $=id=>document.getElementById(id);
+const fr=(v,d=1)=>v.toFixed(d).replace('.',',');
+const pot=th=>1-Math.cos(th);                        // énergies en unité m·g·L
+const EMAX=pot(Math.asin(40/50));
+
+/* ---------- état ---------- */
+let D=20, papier=false, th=0, om=0, ts=0, marche=false, fini=false, rapide=1, E0=0;
+const mesures={};                                    // écartement → {false: durée seul, true: durée avec papier}
+const depart=()=>{th=Math.asin(D/(100*LF)); om=0; ts=0; marche=false; fini=false; E0=pot(th);};
+
+function pas(dt){                                    // un pas de calcul du mouvement
+  const [a,b]=FROT[papier];
+  om+=(-(G/LF)*Math.sin(th)-a*om-b*om*Math.abs(om))*dt; th+=om*dt; ts+=dt;
+  if(pot(th)+om*om*LF/(2*G)<pot(ARRET)){fini=true;marche=false;(mesures[D]=mesures[D]||{})[papier]=ts;}
+}
+
+/* ---------- dessin ---------- */
+const PX=6.6*100*LF, OX=200, OY=40;                  // 6,6 px par cm
+const BARRES=[['position','--ep'],['cinétique','--ec'],['thermique','--eth']];
+function dessiner(){
+  const x=OX+PX*Math.sin(th), y=OY+PX*Math.cos(th), th0=Math.asin(D/(100*LF));
+  $('fil').setAttribute('x2',x); $('fil').setAttribute('y2',y);
+  $('masse').setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-th*180/Math.PI).toFixed(1)})`);
+  $('froisse').style.display=$('plis').style.display=papier?'':'none';
+  $('trace').setAttribute('d',`M${OX+PX*Math.sin(th0)} ${OY+PX*Math.cos(th0)}A${PX} ${PX} 0 0 1 ${OX-PX*Math.sin(th0)} ${OY+PX*Math.cos(th0)}`);
+  $('arc').setAttribute('d',`M${OX} ${OY+70}A70 70 0 0 0 ${OX+70*Math.sin(th0)} ${OY+70*Math.cos(th0)}`);
+  $('chrono').textContent=fr(ts)+' s';
+  const ep=pot(th), ec=om*om*LF/(2*G), e=[ep,ec,Math.max(0,E0-ep-ec)];
+  $('barres').innerHTML=BARRES.map(([nom,c],i)=>{const X=476+i*54, h=300*e[i]/EMAX;
+    return `<rect x="${X}" y="${(420-h).toFixed(1)}" width="40" height="${h.toFixed(1)}" style="fill:var(${c})"/>`
+      +`<text class="leg" x="${X+20}" y="438" text-anchor="middle" style="font-size:12px">${nom}</text>`;}).join('')
+    +`<path d="M472 ${420-300*E0/EMAX}H630" stroke="#1c1208" stroke-width="1.5" stroke-dasharray="6 4"/>`
+    +`<text class="leg" x="630" y="${412-300*E0/EMAX}" text-anchor="end" style="font-size:13px">énergie de départ</text>`;
+}
+let rg=''; for(let c=0;c<=40;c+=5){const X=OX+6.6*c; rg+=`<path d="M${X} 404v${c%10?8:14}" stroke="#5f4e33" stroke-width="1.5"/>`+(c%10?'':`<text class="leg" x="${X}" y="434" text-anchor="middle" style="font-size:12px">${c}${c===40?' cm':''}</text>`);}
+$('regle').innerHTML=rg+`<path d="M${OX} 404H${OX+264}" stroke="#5f4e33" stroke-width="1.5"/>`;
+
+/* ---------- textes ---------- */
+function ecrire(){
+  $('Dv').textContent=D+' cm';
+  $('go').textContent=marche?'Pause':fini?'Relâcher':ts>0?'Reprendre':'Lâcher le pendule';
+  $('vit').textContent=rapide===1?'Accélérer ×4':'Vitesse normale';
+  const cles=Object.keys(mesures).map(Number).sort((a,b)=>a-b), c=v=>v===undefined?'…':`<b>${fr(v)}</b>`;
+  $('lignes').innerHTML=cles.length?cles.map(k=>`<tr${k===D?' class="actif"':''}><th>${k} cm</th><td>${c(mesures[k][false])}</td><td>${c(mesures[k][true])}</td></tr>`).join('')
+    :'<tr><th>…</th><td>…</td><td>…</td></tr>';
+  const m=mesures[D]||{};
+  const txt=fini?`<b>Le pendule s'est arrêté au bout de ${fr(ts)} s.</b> Il n'a plus d'énergie de position ni d'énergie cinétique : toute son énergie de départ a été transférée à l'air, sous forme d'énergie thermique, par les frottements.`
+    :ts>0?`<b>Le pendule se balance.</b> En descendant, il perd de l'énergie de position et gagne de l'énergie cinétique : il va de plus en plus vite. En remontant, c'est l'inverse. À chaque passage, les frottements de l'air transfèrent un peu de cette énergie sous forme thermique : il remonte un peu moins haut.`
+    :`<b>Le pendule est écarté de ${D} cm.</b> En l'écartant, on l'a soulevé : il a gagné de l'énergie potentielle de position. Plus on l'écarte, plus il est haut et plus il en a.`;
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  $('bilan').classList.toggle('fini',fini);
+  const cmp=m[false]!==undefined&&m[true]!==undefined
+    ?`<h3>Je compare, pour ${D} cm</h3><p>Seul : ${fr(m[false])} s. Avec le papier froissé : ${fr(m[true])} s. Entouré de papier, le pendule frotte davantage avec l'air : son énergie est transférée plus vite, il s'arrête plus tôt.</p>`
+    :`<h3>Je compare</h3><p>Fais la mesure avec le même écartement, une fois avec le pendule seul et une fois avec le papier froissé.</p>`;
+  if($('compare').innerHTML!==cmp) $('compare').innerHTML=cmp;
+}
+
+/* ---------- animation ---------- */
+let avant=0;
+function boucle(ms){
+  let dt=Math.min(.05,(ms-avant)/1000||0)*rapide; avant=ms;
+  if(marche){ for(let n=Math.ceil(dt/0.002),i=0;i<n&&marche;i++) pas(dt/n); if(fini) ecrire(); }
+  dessiner(); requestAnimationFrame(boucle);
+}
+$('D').oninput=e=>{D=+e.target.value;depart();ecrire();};
+$('papier').onchange=e=>{papier=e.target.checked;depart();ecrire();};
+$('go').onclick=()=>{if(fini) depart(); marche=!marche; ecrire();};
+$('vit').onclick=()=>{rapide=rapide===1?4:1;ecrire();};
+$('raz').onclick=()=>{depart();ecrire();};
+$('vider').onclick=()=>{for(const k in mesures) delete mesures[k];ecrire();};
+depart(); ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>
