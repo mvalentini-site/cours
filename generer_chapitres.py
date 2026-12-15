@@ -11,6 +11,7 @@ Exclus : plans de travail et fiches de suivi, évaluations, consignes de correct
 sources (.tex, .html, .md), vidéos brutes (.avi), fichiers de logiciels, dossiers techniques.
 Pour 1ere-spe, le script met aussi à jour le champ « file » de data/sommaire-1ere-spe.json.
 """
+import hashlib
 import html
 import json
 import re
@@ -193,6 +194,12 @@ def menu(niveau):
         for e in MENU)
 
 
+def version(css):
+    """Empreinte de la feuille de style, ajoutée au lien : le navigateur recharge le style dès qu'il change."""
+    f = SITE / "assets" / "css" / css
+    return hashlib.md5(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8] if f.exists() else "1"
+
+
 def slug(s):
     s = unicodedata.normalize("NFD", s.replace("’", "'").replace("\u202f", " "))
     s = "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
@@ -222,6 +229,7 @@ def generer(niveau, drive):
         page = (GABARIT.replace("{{TITRE}}", html.escape(titre)).replace("{{NUMERO}}", numero)
                 .replace("{{CLASSE}}", cfg["classe"]).replace("{{NIVEAU}}", niveau)
                 .replace("{{NOM_NIVEAU}}", cfg["nom"]).replace("{{KICKER}}", cfg["kicker"])
+                .replace("{{V_PARCOURS}}", version("parcours.css")).replace("{{V_DOCUMENTS}}", version("documents.css"))
                 .replace("{{MENU}}", menu(niveau)).replace("{{RELEVE}}", date_releve(d)).replace("{{CORPS}}", corps(docs)))
         sortie = SITE / chemin
         sortie.parent.mkdir(parents=True, exist_ok=True)
@@ -255,8 +263,8 @@ GABARIT = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{NUMERO}} – {{TITRE}}</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/parcours.css">
-<link rel="stylesheet" href="../../assets/css/documents.css">
+<link rel="stylesheet" href="../../assets/css/parcours.css?v={{V_PARCOURS}}">
+<link rel="stylesheet" href="../../assets/css/documents.css?v={{V_DOCUMENTS}}">
 <!-- Page générée par generer_chapitres.py — ne pas modifier à la main -->
 </head>
 <body class="{{CLASSE}}">
