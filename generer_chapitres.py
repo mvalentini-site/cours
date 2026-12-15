@@ -26,16 +26,16 @@ NIVEAUX = {
                  "kicker": "Physique-chimie · 1re Spécialité", "chapitres": None},
     "5eme": {"dossier": "00 5ème", "classe": "niveau-5e", "nom": "5ème",
              "kicker": "Physique-chimie · 5ème", "chapitres": None},
-    # 4ème : seuls les chapitres listés sont publiés (None = tous)
+    # "chapitres" : None = tous, ou un ensemble de numéros à publier, par exemple {"02", "03"}
     "4eme": {"dossier": "00 4ème", "classe": "niveau-4e", "nom": "4ème",
-             "kicker": "Physique-chimie · 4ème", "chapitres": {"02"}},
+             "kicker": "Physique-chimie · 4ème", "chapitres": None},
 }
 
 EXCLUS = re.compile(
     r"^(\.|audios|[a-g]\d\.jpg$|eval|éval|evaluation|évaluation|corrig[ée] [ée]val|consigne de correction|da - |valeurs |"
-    r"r[ée]sul?tats|capture |exercice[ _]not[ée]|exo[ _]not[ée]|fiche mat[ée]riel|img|archives?\b|ancien\b|claude outputs|"
-    r"plan de travail|plan_de_travail|plan ateliers|pdt|comp[ée]tences|tableaux_comp|fiche (de )?suivi)"
-    r"|\(1\)\.\w+$|\.(tex|html|md|avi|lab|h5p|sty|log|aux)$", re.I)
+    r"r[ée]sul?tats|capture\b|\d[a-z]{1,2}\.pdf$|exercices?[ _]not[ée]|exo[ _]not[ée]|corrig[ée] exercices not[ée]s|chapitre \d+ - exercices not[ée]s|fiche mat[ée]riel|img|archives?\b|ancien\b|claude outputs|"
+    r"plan de travail|plan_de_travail|plan ateliers|pdt|comp[ée]tences|tableaux?[ _]comp|fiche (de )?suivi)"
+    r"|\(1\)\.\w+$|exercices? not[ée]s?|^\d[a-z]{1,2}( 📁)?$|\.(tex|html|md|avi|lab|h5p|sty|log|aux)$", re.I)
 
 FORMATS = {
     ".pdf": "PDF", ".docx": "Word", ".odt": "ODT", ".mp4": "Vidéo", ".py": "Python", ".txt": "Texte",
@@ -61,7 +61,7 @@ def rubrique(nom, url):
     if (re.search(r"exercices|\bexos?\b|corrig[ée] des|corrig[ée] td|corrige_|flash test|devoir maison|qcm", n)
             or re.match(r"^(td |exo|sujet |ece_|pc-gene|1gen_|pcm_|\d{4}_\d\d_dr)", n)):
         return "exo"
-    if (re.match(r"^(fs |fr |cours|ft ?\d?|fte |fm |fiche m[ée]thode|outil math|vid[ée]os?|seance_|diapo|chapitre \d|le[cç]on)", n)
+    if (re.match(r"^(fs |fr |cours|fiche de cours|ft ?\d?|fte |fm |fiche m[ée]thode|outil math|vid[ée]os?|seance_|diapo|chapitre \d|le[cç]on)", n)
             or "_vid_" in n or n.endswith(".mp4") or "/presentation/" in url):
         return "cours"
     if re.match(r"^ateliers?\b", n):
