@@ -51,6 +51,7 @@ RUBRIQUES = {  # dans l'ordre d'affichage ; les activités se placent après « 
 # « Act 7A », « Act_1E », « Ac 15C », « Fiche_eval_groupe_Act1D », « Protocole Activité 4B »
 # et les activités courtes « Activité 3.1 - Les réactions de l'airbag »
 CLE_ACT = re.compile(r"(?<![a-z])(?:act|ac|activit[ée])[ _]?(\d{1,2}(?:[a-z]|\.\d))(?![a-z0-9])", re.I)
+CLE_DIAPO = re.compile(r"^diapo\s+((?:\d{1,2}\.\d(?:\s*(?:et|,|-)\s*)?)+)", re.I)
 PREFIXE_ACT = re.compile(r"^(?:act|ac|activit[ée])[ _]?\d{1,2}(?:[a-z]|\.\d)[ _-]*", re.I)
 
 
@@ -145,18 +146,48 @@ def corps(docs):
         return f'    <section class="rubrique {cle}">\n      <h2>{html.escape(titre)}</h2>\n{contenu}\n    </section>'
 
     blocs = []
-    if groupes["cours"]:
-        blocs.append(section("cours", RUBRIQUES["cours"], pieces(groupes["cours"])))
     if activites:
+        ordre = sorted(activites, key=lambda k: (int(re.match(r"\d+", k).group()), k))
+        # « Diapo 3.1 et 3.2 - … » : placé à côté des activités qu'il accompagne, sur deux colonnes
+        diapos = {}
+        for d in list(groupes["cours"]):
+            m = CLE_DIAPO.match(d[0])
+            cles = [c for c in re.findall(r"\d{1,2}\.\d", m.group(1)) if c in activites] if m else []
+            if cles:
+                diapos.setdefault(cles[0], []).append((d, len(cles)))
+                groupes["cours"].remove(d)
         lignes = []
-        for cle in sorted(activites, key=lambda k: (int(re.match(r"\d+", k).group()), k)):
-            lignes.append(f'      <h3>{html.escape(titre_activite(cle, activites[cle]))}</h3>\n'
-                          + pieces(activites[cle]))
-        blocs.append(section("act", "Activités", "\n".join(lignes)))
+        for n, cle in enumerate(ordre, 1):
+            bloc = (f'<h3>{html.escape(titre_activite(cle, activites[cle]))}</h3>\n'
+                    + pieces(activites[cle]))
+            if not diapos:
+                lignes.append("      " + bloc)
+                continue
+            lignes.append(f'      <div class="duo-act" style="grid-row:{n}">\n      {bloc}\n      </div>')
+            if cle in diapos:
+                portee = max(p for _, p in diapos[cle])
+                lignes.append(f'      <div class="duo-diapo" style="grid-row:{n} / span {portee}">\n'
+                              f'      <h3>Diaporama</h3>\n' + pieces([d for d, _ in diapos[cle]]) + '\n      </div>')
+        contenu = "\n".join(lignes)
+        if diapos:
+            contenu = f'      <div class="duo">\n{contenu}\n      </div>'
+        blocs.append(section("act", "Activités", contenu))
+    if groupes["cours"]:
+        blocs.insert(0, section("cours", RUBRIQUES["cours"], pieces(groupes["cours"])))
     for c in ("atelier", "exo", "autre"):
         if groupes[c]:
             blocs.append(section(c, RUBRIQUES[c], pieces(groupes[c])))
     return "\n\n".join(blocs)
+
+
+MENU = [("accueil", "Accueil"), ("1ere-spe", "1res Spé"), ("1ere-ens", "Ens. Sci."), ("5eme", "5ème"),
+        ("4eme", "4ème"), ("outils", "Outils")]
+
+
+def menu(niveau):
+    """Le menu du site, comme sur l'accueil, avec le niveau de la page mis en avant."""
+    return "\n".join(f'    <a href="../../index.html#{i}"' + (' aria-current="page"' if i == niveau else "") + f'>{nom}</a>'
+                     for i, nom in MENU)
 
 
 def slug(s):
@@ -188,7 +219,7 @@ def generer(niveau, drive):
         page = (GABARIT.replace("{{TITRE}}", html.escape(titre)).replace("{{NUMERO}}", numero)
                 .replace("{{CLASSE}}", cfg["classe"]).replace("{{NIVEAU}}", niveau)
                 .replace("{{NOM_NIVEAU}}", cfg["nom"]).replace("{{KICKER}}", cfg["kicker"])
-                .replace("{{RELEVE}}", date_releve(d)).replace("{{CORPS}}", corps(docs)))
+                .replace("{{MENU}}", menu(niveau)).replace("{{RELEVE}}", date_releve(d)).replace("{{CORPS}}", corps(docs)))
         sortie = SITE / chemin
         sortie.parent.mkdir(parents=True, exist_ok=True)
         sortie.write_text(page, encoding="utf-8", newline="\n")
@@ -229,6 +260,9 @@ GABARIT = """<!DOCTYPE html>
 
 <header class="topbar">
   <div class="crumb"><a href="../../index.html#{{NIVEAU}}">← {{NOM_NIVEAU}}</a><span>/</span><b>{{NUMERO}}</b></div>
+  <nav>
+{{MENU}}
+  </nav>
 </header>
 
 <main class="page">
