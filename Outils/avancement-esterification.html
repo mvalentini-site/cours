@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avancement d'une estérification – un arôme d'ananas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;
+  --ac:#b23a28;--et:#2f6f9f;--es:#e8b04a;--eau:#a9cbe6;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 260px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:98px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:185px;}
+
+/* schéma */
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:78vh;background:#fffdf6;}
+#svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.verre{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.esp text{font-size:10.5px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;}
+.esp.sombre text{fill:var(--ink);}
+.legende{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:5px 16px;font-size:14px;list-style:none;margin:10px 8px 4px;}
+.legende li{display:flex;gap:8px;align-items:center;}
+.pastille{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.pastille.sombre{color:var(--ink);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+
+/* tableau d'avancement */
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:7px 6px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;white-space:nowrap;}
+thead th.ac{border-bottom:4px solid var(--ac);} thead th.et{border-bottom:4px solid var(--et);}
+thead th.es{border-bottom:4px solid var(--es);} thead th.eau{border-bottom:4px solid var(--eau);}
+tr.total td,tr.total th{border-top:2px solid var(--ink);}
+tbody th{text-align:left;font-weight:500;font-size:14px;background:var(--paper);}
+td small{display:block;font-size:13px;color:var(--faded);white-space:nowrap;}
+td b{font-size:18px;font-weight:800;}
+tr.actif td,tr.actif th{background:#fdf3d3;}
+.masque td .val{visibility:hidden;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:10px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs li:last-child{border-bottom:none;padding-bottom:0;}
+.masque-calc .res{visibility:hidden;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:72px;margin-bottom:0;}
+.bilan.fini{border-left-color:var(--green);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker">Outil · Avancement · 1re Spé · Activité 3.3</div>
+    <h1>Avancement d'une estérification</h1>
+    <div class="meta">On chauffe à reflux de l'acide butanoïque et de l'éthanol pour fabriquer l'arôme d'ananas, le butanoate d'éthyle.
+      Choisis les volumes de départ, lance le chauffage et compare l'état final réel à celui d'une réaction totale.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Acide butanoïque
+      <input type="range" id="Va" min="5" max="40" step="1" value="20"><output id="Vav"></output></label>
+    <label class="reglage">Éthanol
+      <input type="range" id="Ve" min="5" max="40" step="1" value="20"><output id="Vev"></output></label>
+    <label class="reglage">Durée de chauffage
+      <input type="range" id="T" min="0" max="180" step="1" value="0"><output id="Tv"></output></label>
+    <div class="boutons">
+      <button class="btn plein" id="go"></button>
+      <button class="btn" id="raz">Recommencer</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 640 600" role="img" aria-label="Ballon chauffé à reflux contenant l'acide, l'éthanol, l'ester et l'eau, et diagramme des quantités de matière">
+        <defs><clipPath id="dansBallon"><circle cx="190" cy="395" r="134"/></clipPath></defs>
+        <!-- chauffe-ballon -->
+        <path id="chauffe" d="M22 440H358V560A18 18 0 0 1 340 578H40A18 18 0 0 1 22 560Z" fill="#6b6259" stroke="#1c1208" stroke-width="2"/>
+        <!-- réfrigérant à eau -->
+        <rect x="150" y="34" width="80" height="150" rx="8" fill="#dcebf5" stroke="#1c1208" stroke-width="2.5"/>
+        <path d="M230 60H262M150 160H118" stroke="#1c1208" stroke-width="9" stroke-linecap="round"/>
+        <path d="M230 60H262M150 160H118" stroke="#dcebf5" stroke-width="5" stroke-linecap="round"/>
+        <rect x="172" y="14" width="36" height="260" fill="#fffdf6"/>
+        <path class="verre" d="M172 270V14M208 14V270"/>
+        <!-- ballon -->
+        <circle cx="190" cy="395" r="135" fill="#fffdf6"/>
+        <rect x="40" y="322" width="300" height="220" fill="#f3e6c4" clip-path="url(#dansBallon)"/>
+        <path d="M76 322H304" stroke="#c9b27a" stroke-width="2"/>
+        <path class="verre" d="M172 270V262A135 135 0 1 0 208 262V270"/>
+        <g id="parts"></g>
+        <text class="leg" x="268" y="64" dominant-baseline="central">sortie d'eau</text>
+        <text class="leg" x="112" y="164" text-anchor="end" dominant-baseline="central">eau froide</text>
+        <text class="leg" x="238" y="120" dominant-baseline="central">réfrigérant</text>
+        <text class="leg" x="190" y="566" text-anchor="middle" fill="#fff" style="fill:#fff">chauffe-ballon</text>
+        <text id="chrono" x="190" y="596" text-anchor="middle" font-size="15" font-weight="800" fill="#1c1208"></text>
+        <!-- diagramme des quantités -->
+        <text class="leg" x="410" y="96">Quantités (mol)</text>
+        <path d="M410 520H626" stroke="#1c1208" stroke-width="2"/>
+        <g id="barres"></g>
+        <path id="ligneMax" stroke="#1c1208" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text id="texteMax" class="leg" text-anchor="end" x="626"></text>
+      </svg>
+      <ul class="legende">
+        <li><span class="pastille" style="background:var(--ac)">Ac</span> acide butanoïque</li>
+        <li><span class="pastille" style="background:var(--et)">Ét</span> éthanol</li>
+        <li><span class="pastille sombre" style="background:var(--es)">Est</span> ester : butanoate d'éthyle</li>
+        <li><span class="pastille sombre" style="background:var(--eau)">H₂O</span> eau formée</li>
+      </ul>
+      <p class="petit">Un rond représente environ 0,025 mol. Les quatre espèces sont liquides et mélangées dans le ballon.
+        Le réfrigérant recondense les vapeurs : rien ne s'échappe. L'état final réel est calculé par un modèle ajusté sur la mesure
+        de l'activité 3.3 (16,3 g d'ester pour 20,0 mL d'acide et 20,0 mL d'éthanol).</p>
+    </section>
+
+    <div>
+      <section class="carte">
+        <h3>Tableau d'avancement (quantités en mol)</h3>
+        <div class="tab-wrap"><table id="tab">
+          <thead><tr><th></th><th><i>x</i></th><th class="ac">Acide &nbsp;+</th><th class="et">Éthanol &nbsp;→</th><th class="es">Ester &nbsp;+</th><th class="eau">Eau</th></tr></thead>
+          <tbody>
+            <tr id="r0"></tr><tr id="r1"></tr><tr id="r2" class="total"></tr><tr id="r3"></tr>
+          </tbody></table></div>
+        <label class="coche"><input type="checkbox" id="masque"> Masquer les valeurs pour s'entraîner</label>
+      </section>
+      <section class="carte" id="carteCalc">
+        <h3>Les calculs</h3>
+        <ul class="calculs" id="calc"></ul>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 3.3 ---------- */
+const RHO_A=0.96, M_A=88.0, RHO_E=0.79, M_E=46.0, M_EST=116.0;   // g/mL et g/mol
+const ROND=0.025;                                    // mol représentées par un rond
+const T_FIN=60, T_MAX=180;                           // min : la réaction n'évolue plus après 1 h
+const D1=14, D2=6;                                   // s d'animation : première heure, puis les deux suivantes
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fr=(v,d=3)=>Math.abs(v)<5e-5?'0':v.toFixed(d).replace('.',',');
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const doux=u=>u*u*(3-2*u);
+const arr=v=>Math.round(v*1000)/1000;                // les quantités sont arrondies au millième de mole, comme sur la fiche
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* État final réel : la réaction s'arrête quand x² = K (a − x)(b − x).
+   K est ajusté sur la mesure de l'activité : 16,3 g d'ester avec 20,0 mL de chaque réactif. */
+const K=(()=>{const a=arr(RHO_A*20/M_A), b=arr(RHO_E*20/M_E), x=16.3/M_EST; return x*x/((a-x)*(b-x));})();
+const xFinal=(a,b)=>(K*(a+b)-Math.sqrt(K*K*(a+b)**2-4*(K-1)*K*a*b))/(2*(K-1));
+
+/* ---------- état : tout le dessin se déduit de Va, Ve et T ---------- */
+let Va=20, Ve=20, T=0, marche=false, t=0;
+let a=0, b=0, xmax=0, xf=0, N=0;
+const avance=()=>T>=T_FIN?1:1-(1-T/T_FIN)**3;        // p = x / xf : rapide au début, puis de plus en plus lent
+
+/* ---------- emplacements des espèces dans le ballon ---------- */
+let graine=11; const alea=()=>(graine=(graine*16807)%2147483647)/2147483647;
+const places=[];
+for(let y=346;y<520;y+=25) for(let x=66+((y-346)/25%2?12.5:0);x<320;x+=25)
+  if(Math.hypot(x-190,y-395)<118) places.push([x+(alea()-.5)*3,y+(alea()-.5)*3]);
+for(let i=places.length-1;i>0;i--){const j=Math.floor(alea()*(i+1));[places[i],places[j]]=[places[j],places[i]];}
+
+const ESP={Ac:['--ac',0],'Ét':['--et',0],Est:['--es',1],'H₂O':['--eau',1]};
+function rond(nom){
+  const g=document.createElementNS(NS,'g'); g.setAttribute('class','esp'+(ESP[nom][1]?' sombre':''));
+  g.innerHTML=`<circle r="11.5" style="fill:var(${ESP[nom][0]})"/><text>${nom}</text>`;
+  $('parts').appendChild(g); return {g,ph:Math.random()*6.3};
+}
+function poser(o,x,y,agite,visible=true){
+  o.g.style.display=visible?'':'none'; if(!visible) return;
+  if(agite&&!reduit){x+=agite*Math.sin(t*1.7+o.ph);y+=agite*Math.cos(t*1.3+o.ph*2);}
+  o.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+}
+
+/* ---------- préparation pour des volumes donnés ---------- */
+let AC=[],ET=[],EV=[];
+function preparer(){
+  a=arr(RHO_A*Va/M_A); b=arr(RHO_E*Ve/M_E); xmax=Math.min(a,b); xf=xFinal(a,b);
+  const nA=Math.max(1,Math.round(a/ROND)), nE=Math.max(1,Math.round(b/ROND));
+  N=borne(Math.round(xf/ROND),1,Math.max(1,Math.min(nA,nE)-1));     // il reste toujours des deux réactifs
+  $('parts').textContent='';
+  AC=places.slice(0,nA).map(q=>({...rond('Ac'),q}));
+  ET=places.slice(nA,nA+nE).map(q=>({...rond('Ét'),q}));
+  EV=[]; const libres=ET.slice();
+  for(let k=0;k<N;k++){                              // chaque acide réagit avec l'éthanol libre le plus proche
+    const ac=AC[k]; let i=0;
+    libres.forEach((e,j)=>{if(Math.hypot(e.q[0]-ac.q[0],e.q[1]-ac.q[1])<Math.hypot(libres[i].q[0]-ac.q[0],libres[i].q[1]-ac.q[1])) i=j;});
+    EV.push({ac,et:libres.splice(i,1)[0],est:rond('Est'),eau:rond('H₂O')});
+  }
+}
+
+/* ---------- dessin ---------- */
+const DU=0.3;                                        // durée d'un événement, en fraction de p
+const Y0=520, ECH=560;                               // diagramme : ligne de base et pixels par mole
+const BARRES=[['acide','--ac'],['éthanol','--et'],['ester','--es'],['eau','--eau']];
+function dessiner(){
+  const p=avance(), x=xf*p;
+  $('chauffe').setAttribute('fill',T>0?'#c8612f':'#6b6259');
+  $('chrono').textContent=T===0?'Avant le chauffage':'Chauffage : '+(T<60?Math.round(T)+' min':Math.floor(T/60)+' h '+String(Math.round(T%60)).padStart(2,'0'));
+  AC.slice(N).forEach(o=>poser(o,o.q[0],o.q[1],2.5));
+  const pris=new Set(EV.map(e=>e.et));
+  ET.forEach(o=>{if(!pris.has(o)) poser(o,o.q[0],o.q[1],2.5);});
+  EV.forEach((e,k)=>{
+    const u=borne((p-(k/N)*(1-DU))/DU), A=e.ac.q, E=e.et.q, m=[(A[0]+E[0])/2,(A[1]+E[1])/2];
+    const r=doux(borne(u/.4)), s=doux(borne((u-.4)/.6));
+    poser(e.ac,A[0]+(m[0]-12-A[0])*r,A[1]+(m[1]-A[1])*r,2.5*(1-r),u<.4);
+    poser(e.et,E[0]+(m[0]+12-E[0])*r,E[1]+(m[1]-E[1])*r,2.5*(1-r),u<.4);
+    poser(e.est,m[0]-12+(A[0]-m[0]+12)*s,m[1]+(A[1]-m[1])*s,2.5*s,u>=.4);
+    poser(e.eau,m[0]+12+(E[0]-m[0]-12)*s,m[1]+(E[1]-m[1])*s,2.5*s,u>=.4);
+  });
+  const v=[a-x,b-x,x,x];
+  $('barres').innerHTML=BARRES.map(([nom,c],i)=>{const X=420+i*52, h=v[i]*ECH;
+    return `<rect x="${X}" y="${(Y0-h).toFixed(1)}" width="38" height="${h.toFixed(1)}" style="fill:var(${c})"/>`
+      +`<text x="${X+19}" y="${(Y0-h-7).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1c1208">${$('masque').checked?'':fr(v[i])}</text>`
+      +`<text class="leg" x="${X+19}" y="${Y0+18}" text-anchor="middle" style="font-size:13px">${nom}</text>`;}).join('');
+  const yM=Y0-xmax*ECH;
+  $('ligneMax').setAttribute('d',`M518 ${yM}H626`);
+  $('texteMax').setAttribute('y',yM-22); $('texteMax').innerHTML='x<tspan baseline-shift="sub" font-size="10">max</tspan> : si totale';
+}
+
+/* ---------- tableau et calculs ---------- */
+const cel=(expr,val)=>`<td><span class="val">${expr?`<small>${expr}</small>`:''}<b>${val}</b></span></td>`;
+function ecrire(){
+  const p=avance(), x=xf*p, fini=T>=T_FIN, A=fr(a), B=fr(b), XM=fr(xmax), XF=fr(arr(xf));
+  const lim=a<b?'acide':b<a?'éthanol':'';
+  $('Vav').textContent=fr(Va,1)+' mL'; $('Vev').textContent=fr(Ve,1)+' mL';
+  $('Tv').textContent=(T<60?Math.round(T)+' min':Math.floor(T/60)+' h '+String(Math.round(T%60)).padStart(2,'0'));
+  $('T').value=Math.round(T);
+  $('r0').innerHTML='<th>État initial</th><td><b>0</b></td>'+cel('',A)+cel('',B)+cel('','0')+cel('','0');
+  $('r1').innerHTML=`<th>En cours</th><td><small>x =</small><b>${fr(x)}</b></td>`
+    +cel(A+' − x',fr(a-x))+cel(B+' − x',fr(b-x))+cel('x',fr(x))+cel('x',fr(x));
+  $('r2').innerHTML='<th>État final si la<br>réaction était totale</th>'+cel('x<sub>max</sub> =',XM)
+    +cel(`${A} − x<sub>max</sub>`,fr(a-xmax))+cel(`${B} − x<sub>max</sub>`,fr(b-xmax))+cel('x<sub>max</sub>',XM)+cel('x<sub>max</sub>',XM);
+  $('r3').innerHTML=fini
+    ?'<th>État final réel</th>'+cel('x<sub>f</sub> =',XF)+cel(`${A} − x<sub>f</sub>`,fr(a-arr(xf)))+cel(`${B} − x<sub>f</sub>`,fr(b-arr(xf)))+cel('x<sub>f</sub>',XF)+cel('x<sub>f</sub>',XF)
+    :'<th>État final réel</th>'+'<td>…</td>'.repeat(5);
+  $('r0').className=T===0?'actif':''; $('r1').className=T>0&&!fini?'actif':''; $('r3').className=fini?'actif':'';
+  const mT=fr(xmax*M_EST,1), mF=fr(xf*M_EST,1);
+  $('calc').innerHTML=
+    `<li>n₀(acide) = ρ × V / M = 0,96 × ${fr(Va,1)} / 88,0 = <b class="res">${A} mol</b></li>`
+   +`<li>n₀(éthanol) = ρ × V / M = 0,79 × ${fr(Ve,1)} / 46,0 = <b class="res">${B} mol</b></li>`
+   +`<li>Acide limitant : x<sub>max</sub> = ${A} mol. Éthanol limitant : x<sub>max</sub> = ${B} mol.<br>On garde la plus petite valeur : <b class="res">x<sub>max</sub> = ${XM} mol`
+     +(lim?`, l'${lim} est le réactif limitant`:', le mélange est stœchiométrique')+`</b></li>`
+   +`<li>Si la réaction était totale : m(ester) = x<sub>max</sub> × M = ${XM} × 116,0 = <b class="res">${mT} g</b></li>`
+   +(fini?`<li>On pèse ${mF} g d'ester, donc x<sub>f</sub> = m / M = ${mF} / 116,0 = <b class="res">${XF} mol</b></li>`
+         :'<li>La masse d\'ester pesée à la fin donnera l\'avancement final x<sub>f</sub>.</li>');
+  const m=$('masque').checked;
+  $('tab').className=m?'masque':''; $('carteCalc').className='carte'+(m?' masque-calc':'');
+  $('bilan').classList.toggle('fini',fini);
+  const txt=T>T_FIN
+    ?`<b>On continue de chauffer : rien ne change.</b> ${m?'L\'avancement n\'augmente plus':`L'avancement reste à x<sub>f</sub> = ${XF} mol, plus petit que x<sub>max</sub> = ${XM} mol`}. Il reste de l'acide et de l'éthanol avec l'ester et l'eau : la réaction est <b>non totale</b>.`
+    :fini?`<b>La réaction n'évolue plus.</b> Les quatre espèces sont présentes dans le ballon${m?'':` : x<sub>f</sub> = ${XF} mol alors que x<sub>max</sub> = ${XM} mol`}. ${lim?`Le réactif limitant, l'${lim}, n'est pas entièrement consommé.`:'Aucun des deux réactifs n\'est entièrement consommé.'} Chauffe plus longtemps pour voir si cela change.`
+    :T>0?'<b>La réaction est en cours.</b> Une molécule d\'acide réagit avec une molécule d\'éthanol : il se forme une molécule d\'ester et une molécule d\'eau. La réaction ralentit peu à peu.'
+    :'<b>État initial.</b> L\'acide et l\'éthanol sont mélangés dans le ballon, à froid : la réaction est trop lente pour être visible.';
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  $('go').textContent=marche?'Pause':T>=T_MAX?'Revoir':T>0?'Reprendre':'Chauffer à reflux';
+}
+
+/* ---------- animation ---------- */
+let avant=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; t+=dt;
+  if(marche){
+    T=Math.min(T_MAX,T+dt*(T<T_FIN?T_FIN/D1:(T_MAX-T_FIN)/D2));
+    if(T>=T_MAX) marche=false;
+    ecrire();
+  }
+  dessiner(); requestAnimationFrame(boucle);
+}
+const zero=()=>{marche=false;T=0;};
+$('Va').oninput=e=>{Va=+e.target.value;zero();preparer();ecrire();};
+$('Ve').oninput=e=>{Ve=+e.target.value;zero();preparer();ecrire();};
+$('T').oninput=e=>{marche=false;T=+e.target.value;ecrire();};
+$('go').onclick=()=>{if(T>=T_MAX) zero(); marche=!marche; ecrire();};
+$('raz').onclick=()=>{zero();ecrire();};
+$('masque').onchange=ecrire;
+
+preparer(); ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>
