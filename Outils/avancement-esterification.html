@@ -145,7 +145,7 @@ tr.actif td,tr.actif th{background:#fdf3d3;}
         <li><span class="pastille sombre" style="background:var(--eau)">H₂O</span> eau formée</li>
       </ul>
       <p class="petit">Un rond représente environ 0,025 mol. Les quatre espèces sont liquides et mélangées dans le ballon.
-        Le réfrigérant recondense les vapeurs : rien ne s'échappe. L'état final réel est celui que l'on mesure
+        Le réfrigérant recondense les vapeurs : rien ne s'échappe. La réaction se fait dans les deux sens en même temps : c'est pour cela qu'elle n'est pas totale. L'état final réel est celui que l'on mesure
         habituellement pour une estérification : avec 20,0 mL d'acide et 20,0 mL d'éthanol, on pèse 20,1 g d'ester (activité 3.3).</p>
     </section>
 
@@ -213,8 +213,10 @@ function poser(o,x,y,agite,visible=true){
   o.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
 }
 
+const DU=0.3;                                        // durée d'un événement, en fraction de p
+
 /* ---------- préparation pour des volumes donnés ---------- */
-let AC=[],ET=[],EV=[];
+let AC=[],ET=[],EV=[],SP={};
 function preparer(){
   a=arr(RHO_A*Va/M_A); b=arr(RHO_E*Ve/M_E); xmax=Math.min(a,b); xf=xFinal(a,b);
   const nA=Math.max(1,Math.round(a/ROND)), nE=Math.max(1,Math.round(b/ROND));
@@ -228,10 +230,45 @@ function preparer(){
     libres.forEach((e,j)=>{if(Math.hypot(e.q[0]-ac.q[0],e.q[1]-ac.q[1])<Math.hypot(libres[i].q[0]-ac.q[0],libres[i].q[1]-ac.q[1])) i=j;});
     EV.push({ac,et:libres.splice(i,1)[0],est:rond('Est'),eau:rond('H₂O')});
   }
+  SP={ac:rond('Ac'),et:rond('Ét'),est:rond('Est'),eau:rond('H₂O')}; ech=null;   // ronds de réserve pour les échanges
+}
+
+/* ---------- équilibre dynamique ----------
+   Les deux réactions ont lieu en même temps. De temps en temps, un ester et une eau redonnent un acide et un éthanol
+   pendant qu'un autre acide et un autre éthanol réagissent : les quantités ne changent pas, les molécules oui. */
+const DX=1.8;                                        // s : durée d'un échange
+let ech=null, prochain=0;
+const avancee=k=>borne((avance()-(k/N)*(1-DU))/DU);  // progression de l'événement k
+function echanger(dt){
+  if(reduit||T===0){ech=null;return;}
+  if(ech){
+    if(avancee(ech.k)<1){ech=null;return;}           // on est revenu en arrière avec le curseur
+    ech.w+=dt/DX;
+    if(ech.w>=1){                                    // l'échange est fait : les deux paires ont changé de place
+      const e=EV[ech.k];
+      [e.ac.q,ech.f.q]=[ech.f.q,e.ac.q]; [e.et.q,ech.g.q]=[ech.g.q,e.et.q];
+      ech=null; prochain=t+.6+Math.random()*1.2;
+    }
+    return;
+  }
+  if(t<prochain) return;
+  const faits=EV.map((e,k)=>k).filter(k=>avancee(k)>=1), pris=new Set(EV.map(e=>e.et));
+  const acides=AC.slice(N), ethanols=ET.filter(o=>!pris.has(o));
+  if(!faits.length||!acides.length||!ethanols.length) return;
+  const f=acides[Math.floor(Math.random()*acides.length)];
+  const g=ethanols.reduce((m,o)=>Math.hypot(o.q[0]-f.q[0],o.q[1]-f.q[1])<Math.hypot(m.q[0]-f.q[0],m.q[1]-f.q[1])?o:m);
+  ech={k:faits[Math.floor(Math.random()*faits.length)],f,g,w:0};
+}
+// une paire se rapproche (r), puis la paire formée s'écarte vers les deux emplacements (s)
+function paire(avant1,avant2,apres1,apres2,P,Q,w){
+  const m=[(P[0]+Q[0])/2,(P[1]+Q[1])/2], r=doux(borne(w/.4)), s=doux(borne((w-.4)/.6));
+  poser(avant1,P[0]+(m[0]-12-P[0])*r,P[1]+(m[1]-P[1])*r,0,w<.4);
+  poser(avant2,Q[0]+(m[0]+12-Q[0])*r,Q[1]+(m[1]-Q[1])*r,0,w<.4);
+  poser(apres1,m[0]-12+(P[0]-m[0]+12)*s,m[1]+(P[1]-m[1])*s,0,w>=.4);
+  poser(apres2,m[0]+12+(Q[0]-m[0]-12)*s,m[1]+(Q[1]-m[1])*s,0,w>=.4);
 }
 
 /* ---------- dessin ---------- */
-const DU=0.3;                                        // durée d'un événement, en fraction de p
 const Y0=520, ECH=560;                               // diagramme : ligne de base et pixels par mole
 const BARRES=[['acide','--ac'],['éthanol','--et'],['ester','--es'],['eau','--eau']];
 function dessiner(){
@@ -249,6 +286,11 @@ function dessiner(){
     poser(e.est,m[0]-12+(A[0]-m[0]+12)*s,m[1]+(A[1]-m[1])*s,2.5*s,u>=.4);
     poser(e.eau,m[0]+12+(E[0]-m[0]-12)*s,m[1]+(E[1]-m[1])*s,2.5*s,u>=.4);
   });
+  if(ech){
+    const e=EV[ech.k];
+    paire(e.est,e.eau,SP.ac,SP.et,e.ac.q,e.et.q,ech.w);          // sens inverse : ester + eau → acide + éthanol
+    paire(ech.f,ech.g,SP.est,SP.eau,ech.f.q,ech.g.q,ech.w);      // sens direct : acide + éthanol → ester + eau
+  } else Object.values(SP).forEach(o=>poser(o,0,0,0,false));
   const v=[a-x,b-x,x,x];
   $('barres').innerHTML=BARRES.map(([nom,c],i)=>{const X=420+i*52, h=v[i]*ECH;
     return `<rect x="${X}" y="${(Y0-h).toFixed(1)}" width="38" height="${h.toFixed(1)}" style="fill:var(${c})"/>`
@@ -289,8 +331,8 @@ function ecrire(){
   $('tab').className=m?'masque':''; $('carteCalc').className='carte'+(m?' masque-calc':'');
   $('bilan').classList.toggle('fini',fini);
   const txt=T>T_FIN
-    ?`<b>On continue de chauffer : rien ne change.</b> ${m?'L\'avancement n\'augmente plus':`L'avancement reste à x<sub>f</sub> = ${XF} mol, plus petit que x<sub>max</sub> = ${XM} mol`}. Il reste de l'acide et de l'éthanol avec l'ester et l'eau : la réaction est <b>non totale</b>.`
-    :fini?`<b>La réaction n'évolue plus.</b> Les quatre espèces sont présentes dans le ballon${m?'':` : x<sub>f</sub> = ${XF} mol alors que x<sub>max</sub> = ${XM} mol`}. ${lim?`Le réactif limitant, l'${lim}, n'est pas entièrement consommé.`:'Aucun des deux réactifs n\'est entièrement consommé.'} Chauffe plus longtemps pour voir si cela change.`
+    ?`<b>On continue de chauffer : rien ne change.</b> ${m?'L\'avancement n\'augmente plus':`L'avancement reste à x<sub>f</sub> = ${XF} mol, plus petit que x<sub>max</sub> = ${XM} mol`}. Il reste de l'acide et de l'éthanol avec l'ester et l'eau : la réaction est <b>non totale</b>. Regarde le ballon : des molécules réagissent encore, dans les deux sens.`
+    :fini?`<b>La réaction n'évolue plus.</b> Les quatre espèces sont présentes dans le ballon${m?'':` : x<sub>f</sub> = ${XF} mol alors que x<sub>max</sub> = ${XM} mol`}. ${lim?`Le réactif limitant, l'${lim}, n'est pas entièrement consommé.`:'Aucun des deux réactifs n\'est entièrement consommé.'} Pourtant les molécules réagissent toujours : quand un ester et une eau redonnent un acide et un éthanol, un autre acide et un autre éthanol réagissent. C'est un <b>équilibre dynamique</b>. Chauffe plus longtemps pour voir si les quantités changent.`
     :T>0?'<b>La réaction est en cours.</b> Une molécule d\'acide réagit avec une molécule d\'éthanol : il se forme une molécule d\'ester et une molécule d\'eau. La réaction ralentit peu à peu.'
     :'<b>État initial.</b> L\'acide et l\'éthanol sont mélangés dans le ballon, à froid : la réaction est trop lente pour être visible.';
   if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
@@ -306,7 +348,7 @@ function boucle(ms){
     if(T>=T_MAX) marche=false;
     ecrire();
   }
-  dessiner(); requestAnimationFrame(boucle);
+  echanger(dt); dessiner(); requestAnimationFrame(boucle);
 }
 const zero=()=>{marche=false;T=0;};
 $('Va').oninput=e=>{Va=+e.target.value;zero();preparer();ecrire();};
