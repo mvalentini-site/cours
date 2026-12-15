@@ -180,14 +180,17 @@ def corps(docs):
     return "\n\n".join(blocs)
 
 
+# Le menu de l'accueil (TABS_LEFT et TABS_RIGHT de index.html) : même barre, même place sur toutes les pages
 MENU = [("accueil", "Accueil"), ("1ere-spe", "1res Spé"), ("1ere-ens", "Ens. Sci."), ("5eme", "5ème"),
-        ("4eme", "4ème"), ("outils", "Outils")]
+        ("4eme", "4ème"), ("outils", "Outils"), ("actus", "Actus"), None,
+        ("postbac", "Post Bac."), ("profs", "Profs"), ("apropos", "À propos")]
 
 
 def menu(niveau):
-    """Le menu du site, comme sur l'accueil, avec le niveau de la page mis en avant."""
-    return "\n".join(f'    <a href="../../index.html#{i}"' + (' aria-current="page"' if i == niveau else "") + f'>{nom}</a>'
-                     for i, nom in MENU)
+    return "\n".join(
+        '    <span class="sep" aria-hidden="true"></span>' if e is None else
+        f'    <a href="../../index.html#{e[0]}"' + (' aria-current="page"' if e[0] == niveau else "") + f'>{e[1]}</a>'
+        for e in MENU)
 
 
 def slug(s):
@@ -259,14 +262,14 @@ GABARIT = """<!DOCTYPE html>
 <body class="{{CLASSE}}">
 
 <header class="topbar">
-  <div class="crumb"><a href="../../index.html#{{NIVEAU}}">← {{NOM_NIVEAU}}</a><span>/</span><b>{{NUMERO}}</b></div>
-  <nav>
+  <a class="brand" href="../../index.html#accueil">Cahier de physique-chimie</a>
+  <nav aria-label="Sections">
 {{MENU}}
   </nav>
 </header>
 
 <main class="page">
-  <div class="kicker">{{KICKER}} · {{NUMERO}}</div>
+  <div class="kicker"><a href="../../index.html#{{NIVEAU}}">← {{NOM_NIVEAU}}</a> · {{NUMERO}}</div>
   <h1>{{TITRE}}</h1>
   <p class="lead">Chaque lien ouvre le document dans Google Drive, dans un nouvel onglet.</p>
 
