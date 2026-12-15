@@ -1,0 +1,934 @@
+{
+ "titre": "Nommer les molécules de la brasserie",
+ "niveau": "1re spécialité",
+ "total": 10,
+ "questions": [
+  {
+   "q": "1",
+   "max": 3,
+   "attendu": "Pour A, B et D : groupe entouré + nom du groupe (0,5) et famille (0,5). A : hydroxyle, alcool ; B : carbonyle, aldéhyde (refuser « cétone ») ; D : carboxyle, acide carboxylique.",
+   "correction": "A : groupe hydroxyle -OH, famille des alcools. B : groupe carbonyle (en bout de chaîne, -CHO), famille des aldéhydes. D : groupe carboxyle -COOH, famille des acides carboxyliques."
+  },
+  {
+   "q": "2",
+   "max": 2,
+   "attendu": "Suffixe -ol car alcool (0,5) · chaîne principale de 3 C contenant le C lié à OH : propan (0,5) · numérotation : C lié à OH = C1 (0,5) · méthyl en 2 → 2-méthylpropanol (0,5). Le numéro 1 du OH n'est pas exigé (consigne donnée en classe). Refuser butanol / 2-méthylbutanol pour le dernier demi-point.",
+   "correction": "Alcool : suffixe « -ol ». Chaîne principale : 3 carbones (propan). On numérote à partir du carbone lié à -OH : C1. Ramification CH<sub>3</sub> sur C2. Nom : <b>2-méthylpropanol</b>."
+  },
+  {
+   "q": "3",
+   "max": 1.5,
+   "attendu": "B : 2-méthylpropanal (0,5) · D : acide 2-méthylpropanoïque (0,5) · pas de numéro car le groupe -CHO / -COOH est forcément en bout de chaîne, son carbone porte toujours le n° 1 (0,5).",
+   "correction": "B : <b>2-méthylpropanal</b> ; D : <b>acide 2-méthylpropanoïque</b>. Le groupe -CHO ou -COOH est forcément en bout de chaîne : son carbone porte toujours le numéro 1, inutile de l'écrire."
+  },
+  {
+   "q": "4",
+   "max": 1,
+   "attendu": "CH3-CO-CH2-CH3 : 4 carbones (0,5) · C=O sur un carbone interne (C2) et valences respectées (0,5). Refuser C=O en bout de chaîne (butanal).",
+   "correction": "CH<sub>3</sub>-CO-CH<sub>2</sub>-CH<sub>3</sub> : 4 carbones, le C=O est sur le carbone n° 2 (cétone)."
+  },
+  {
+   "q": "5",
+   "max": 1.5,
+   "attendu": "A : C4H10O ; B : C4H8O ; C : C4H8O ; D : C4H8O2 (0,25 chacune) · B et C : même formule brute, formules semi-développées différentes → isomères (0,5).",
+   "correction": "A : C<sub>4</sub>H<sub>10</sub>O ; B : C<sub>4</sub>H<sub>8</sub>O ; C : C<sub>4</sub>H<sub>8</sub>O ; D : C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>. B et C ont la même formule brute mais des formules semi-développées différentes : ce sont des isomères."
+  },
+  {
+   "q": "6",
+   "max": 1,
+   "attendu": "Erreur : numérotation de gauche à droite, le OH se retrouve en 4 ; il faut donner le plus petit numéro au C qui porte OH, donc numéroter de droite à gauche (0,5) · nom correct : 3-méthylpentan-2-ol (0,5).",
+   "correction": "Le stagiaire a numéroté dans le mauvais sens : le carbone qui porte -OH doit avoir le plus petit numéro. Nom correct : <b>3-méthylpentan-2-ol</b>."
+  }
+ ],
+ "copies": [
+  {
+   "id": "A",
+   "titre": "Feuille A",
+   "pages": [
+    "A1.jpg",
+    "A2.jpg"
+   ],
+   "reperes": {
+    "1": [
+     {
+      "p": 0,
+      "y": 0.55
+     }
+    ],
+    "2": [
+     {
+      "p": 0,
+      "y": 0.71
+     }
+    ],
+    "3": [
+     {
+      "p": 1,
+      "y": 0.18
+     }
+    ],
+    "4": [
+     {
+      "p": 1,
+      "y": 0.33
+     }
+    ],
+    "5": [
+     {
+      "p": 1,
+      "y": 0.46
+     }
+    ],
+    "6": [
+     {
+      "p": 1,
+      "y": 0.68
+     }
+    ]
+   },
+   "appreciation": "Le tableau des groupes et des familles et la question 6 sont réussis. Revoyez le choix de la chaîne principale (3 carbones dans B et D) et le décompte des atomes d'hydrogène dans les formules brutes et semi-développées.",
+   "questions": [
+    {
+     "q": "1",
+     "max": 3,
+     "lu": "Groupes non entourés sur les formules → à vérifier (case)\nA : « groupe hydroxyle » / « alcool » → juste\nB : « groupe carbonyle » / « aldéhyde » → juste\nD : « groupe carboxyle » / « acide carboxylique » → juste\n(3)",
+     "propose": 3,
+     "doute": "Aucun groupe entouré : 3 si on ne l'exige pas, sinon 1,5.",
+     "options": [
+      {
+       "delta": -1.5,
+       "id": "q1-entoure",
+       "label": "Exiger le groupe entouré sur la formule pour le demi-point du nom du groupe"
+      }
+     ],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 3,
+     "commentaire": "Tableau juste ; il fallait aussi entourer le groupe caractéristique sur chaque formule."
+    },
+    {
+     "q": "2",
+     "max": 2,
+     "lu": "« 4. anol car il s'agit d'un alcool » → suffixe juste (0,5)\n« 3. prop car il y a 3 carbones » → chaîne juste (0,5)\nNumérotation non détaillée, mais le méthyl est bien placé en 2 → accepté (0,5)\n« 1. 2 car le -CH3 se situe sur le deuxième CH », « nom : 2-méthylpropanol » → méthyl en 2 (0,5)",
+     "propose": 2,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 2,
+     "commentaire": "Bonne démarche ; justifiez que le carbone lié à OH porte le n° 1 : 2-méthylpropanol."
+    },
+    {
+     "q": "3",
+     "max": 1.5,
+     "lu": "« B : méthylbutanal » → chaîne fausse (propanal), suffixe -al juste (0,25)\n« D : méthylbutanoïque » → chaîne fausse, « acide » manquant (0)\n« l'indice de position du groupe carbonyle et carboxyle vaut toujours 1 : il n'est pas indiqué » → juste (0,5)\n(0,75 arrondi à 1)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Explication juste, mais la chaîne principale a 3 carbones : 2-méthylpropanal et acide 2-méthylpropanoïque."
+    },
+    {
+     "q": "4",
+     "max": 1,
+     "lu": "« but → 4 carbones, butan-2-one, one → cétone » → 4 carbones (0,5)\n« CH3–CH–CH(=O)–CH3 » → C=O sur un carbone interne mais valences non respectées (CH au lieu de CH2, H en trop sur le C=O) (0)",
+     "propose": 0.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 0.5,
+     "commentaire": "Bonne idée, mais vérifiez les valences : CH3–CO–CH2–CH3."
+    },
+    {
+     "q": "5",
+     "max": 1.5,
+     "lu": "« A : C4H10O » → juste (0,25)\n« B : C4H8O2 » → faux (C4H8O) (0)\n« C : C4H6O » (chiffre surchargé) → faux (0)\n« D : C4H8O2 » → juste (0,25)\n« les isomères sont les molécules B et D car elles ont la même formule brute mais pas la même formule semi-développée » → définition juste, cohérente avec vos formules (report) (0,5)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Définition des isomères juste ; recomptez les atomes de B (C4H8O) et C (C4H8O) : ce sont B et C les isomères."
+    },
+    {
+     "q": "6",
+     "max": 1,
+     "lu": "« l'erreur du stagiaire est dans la numérotation 4 : le -OH se situe sur le 2e -CH et pas le quatrième » → juste (0,5)\n« nom : 3-méthylpentan-2-ol » → juste (0,5)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Très bien."
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "titre": "Feuille B",
+   "pages": [
+    "B1.jpg",
+    "B2.jpg"
+   ],
+   "reperes": {
+    "1": [
+     {
+      "p": 0,
+      "y": 0.55
+     }
+    ],
+    "2": [
+     {
+      "p": 0,
+      "y": 0.71
+     }
+    ],
+    "3": [
+     {
+      "p": 1,
+      "y": 0.18
+     },
+     {
+      "p": 1,
+      "y": 0.83
+     }
+    ],
+    "4": [
+     {
+      "p": 1,
+      "y": 0.33
+     }
+    ],
+    "5": [
+     {
+      "p": 1,
+      "y": 0.46
+     }
+    ],
+    "6": [
+     {
+      "p": 1,
+      "y": 0.68
+     }
+    ]
+   },
+   "appreciation": "Très bon travail sur les groupes, les formules et la numérotation. À retravailler : le choix de la chaîne principale, qui doit contenir le carbone du groupe caractéristique (question 3).",
+   "questions": [
+    {
+     "q": "1",
+     "max": 3,
+     "lu": "Groupes entourés sur A, B et D\nA : « groupe hydroxyle » / « alcool » → juste\nB : « groupe carbonyle » / « aldéhyde » → juste\nD : « groupe carboxyle » / « acide carboxylique » → juste\n(3)",
+     "propose": 3,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 3,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "2",
+     "max": 2,
+     "lu": "« -HO = hydroxyle = alcool : an-x-ol » → suffixe (0,5)\n« 3 atomes de carbone = radical : prop » → chaîne (0,5)\n« x = 1 car le groupe caractéristique se trouve sur la 1ère molécule » → numérotation (0,5)\n« 2-méthyl : la ramification est sur la 2ème molécule » ; « 2-méthylpropanol » → méthyl en 2, « 1 » oublié dans le nom final (0,5)",
+     "propose": 2,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 2,
+     "commentaire": "Très bonne démarche ; nom juste : 2-méthylpropanol."
+    },
+    {
+     "q": "3",
+     "max": 1.5,
+     "lu": "« B : 2 ramifications CH3 sur le 1er atome carbone donc préfixe diméthyl, 2 atomes carbones sur la chaîne principale donc éth, suffixe anal : diméthyléthanal » → chaîne fausse, suffixe -al juste (0,25)\n« D : … acide …anoïque, acide diméthyléthanoïque » (en bas de page) → chaîne fausse, forme acide …oïque juste (0,25)\nPourquoi pas de numéro : (pas de réponse) (0)",
+     "propose": 0.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 0.5,
+     "commentaire": "La chaîne principale contient le carbone du groupe : 3 carbones, d'où 2-méthylpropanal et acide 2-méthylpropanoïque ; ce carbone est toujours le n° 1, d'où l'absence de numéro."
+    },
+    {
+     "q": "4",
+     "max": 1,
+     "lu": "« CH3–C(=O)–CH2–CH3 » → juste (1)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "5",
+     "max": 1.5,
+     "lu": "« A : C4H10O ; B : C4H8O ; C : C4H8O ; D : C4H8O2 » → toutes justes (1)\n« B et C sont isomères car leur formule brute est identique mais leurs familles sont différentes donc leur agencement aussi » → juste (0,5)",
+     "propose": 1.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1.5,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "6",
+     "max": 1,
+     "lu": "« il a compté en partant de la gauche, alors que pour que x soit le plus petit, il faut partir de la droite donc x = 2 » → juste (0,5)\n« 3-méthylpentan-2-ol » → juste (0,5)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Très bien."
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "titre": "Feuille C",
+   "pages": [
+    "C1.jpg",
+    "C2.jpg"
+   ],
+   "reperes": {
+    "1": [
+     {
+      "p": 0,
+      "y": 0.55
+     }
+    ],
+    "2": [
+     {
+      "p": 0,
+      "y": 0.71
+     }
+    ],
+    "3": [
+     {
+      "p": 1,
+      "y": 0.18
+     }
+    ],
+    "4": [
+     {
+      "p": 1,
+      "y": 0.33
+     }
+    ],
+    "5": [
+     {
+      "p": 1,
+      "y": 0.46
+     }
+    ],
+    "6": [
+     {
+      "p": 1,
+      "y": 0.68
+     }
+    ]
+   },
+   "appreciation": "Excellent travail, complet et bien justifié.",
+   "questions": [
+    {
+     "q": "1",
+     "max": 3,
+     "lu": "Groupes entourés sur A, B et D\nA : « groupe hydroxyle » / « alcool » → juste\nB : « groupe carbonyle » / « aldéhyde » → juste\nD : « groupe carboxyle » / « acide carboxylique » → juste\n(3)",
+     "propose": 3,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 3,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "2",
+     "max": 2,
+     "lu": "« le groupe caractéristique est le groupe hydroxyle … alcool, alors le suffixe est an-x-ol » → suffixe (0,5)\n« la chaîne principale est composée de 3 atomes de carbone, le radical est donc prop » → chaîne (0,5)\nNumérotation 1-2-3 écrite sur la formule à partir du carbone lié à OH → (0,5)\n« ramification … CH3 placé au 2ème atome de carbone … 2-méthylpropanol » → méthyl en 2, « 1 » oublié dans le nom final (0,5)",
+     "propose": 2,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 2,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "3",
+     "max": 1.5,
+     "lu": "« B : 2-méthylpropanal » → juste (0,5)\n« D : Acide 2-méthylpropanoïque » → juste (0,5)\n« … ils sont tous deux placés en bout de chaîne, par conséquent leur numéro dans la chaîne principale est 1 » → juste (0,5)",
+     "propose": 1.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1.5,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "4",
+     "max": 1,
+     "lu": "« CH3–CH2–C(=O)–CH3 » → juste (1)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "5",
+     "max": 1.5,
+     "lu": "« A : C4H10O ; B : C4H8O ; C : C4H8O ; D : C4H8O2 » → toutes justes (1)\n« B et C sont isomères car leurs formules brutes sont identiques cependant les familles … sont différentes (cétone … aldéhyde), et sont agencées de manière différente » → juste (0,5)",
+     "propose": 1.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1.5,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "6",
+     "max": 1,
+     "lu": "« le numéro le plus petit … doit d'abord être associé au groupe caractéristique … l'erreur du stagiaire a été de ne pas compter les atomes … de sorte que le plus petit numéro soit associé au groupe caractéristique » → juste (0,5)\n« 3-méthylpentan-2-ol » → juste (0,5)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Très bien."
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "titre": "Feuille D",
+   "pages": [
+    "D1.jpg",
+    "D2.jpg"
+   ],
+   "reperes": {
+    "1": [
+     {
+      "p": 0,
+      "y": 0.55
+     }
+    ],
+    "2": [
+     {
+      "p": 0,
+      "y": 0.71
+     }
+    ],
+    "3": [
+     {
+      "p": 1,
+      "y": 0.18
+     }
+    ],
+    "4": [
+     {
+      "p": 1,
+      "y": 0.33
+     }
+    ],
+    "5": [
+     {
+      "p": 1,
+      "y": 0.46
+     }
+    ],
+    "6": [
+     {
+      "p": 1,
+      "y": 0.68
+     }
+    ]
+   },
+   "appreciation": "Excellent travail, clair et bien justifié. Seul détail : le numéro du groupe OH s'écrit dans le nom d'un alcool, même quand il vaut 1.",
+   "questions": [
+    {
+     "q": "1",
+     "max": 3,
+     "lu": "Groupes entourés sur A, B et D\nA : « Groupe hydroxyle » / « alcool » → juste\nB : « Groupe carbonyle » / « aldéhyde » → juste\nD : « Groupe carboxyle » / « acide carboxylique » → juste\n(3)",
+     "propose": 3,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 3,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "2",
+     "max": 2,
+     "lu": "« Suffixe : la famille est l'alcool donc le suffixe est an-x-ol » → (0,5)\n« Chaîne principale : il y a trois atomes de carbone donc ce sera prop » → (0,5)\n« Numérotation : le groupe est placé au début de la chaîne donc on prendra 1 (donc non nécessaire) » → (0,5)\n« Ramification : … placé en seconde position … Nom : 2-méthylpropanol » (« 2-méthylpropan-3-ol » barré) → méthyl en 2, « 1 » omis dans le nom (0,5)",
+     "propose": 2,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 2,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "3",
+     "max": 1.5,
+     "lu": "« B est 2-méthylpropanal » → juste (0,5)\n« D est acide 2-méthylpropanoïque » → juste (0,5)\n« le groupe caractéristique se trouve en position 1, il n'est donc pas nécessaire d'écrire l'indice de position » → juste (0,5)",
+     "propose": 1.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1.5,
+     "commentaire": "Très bien ; précisez que c'est parce que le groupe est forcément en bout de chaîne."
+    },
+    {
+     "q": "4",
+     "max": 1,
+     "lu": "« CH3–CH2–C(=O)–CH3 » (proposition aldéhyde barrée) → juste (1)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "5",
+     "max": 1.5,
+     "lu": "« A : C4H10O ; B : C4H8O ; C : C4H8O ; D : C4H8O2 » → toutes justes (1)\n« B et C sont isomères car leur formule brute est similaire. En revanche leur formule semi-développée est différente » → juste (0,5)",
+     "propose": 1.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1.5,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "6",
+     "max": 1,
+     "lu": "« Le stagiaire n'a pas pris l'indice de position du groupe fonctionnel le plus petit. S'il partait de droite à gauche … » → juste (0,5)\n« 3-méthylpentan-2-ol » → juste (0,5)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Très bien."
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "titre": "Feuille E",
+   "pages": [
+    "E1.jpg",
+    "E2.jpg"
+   ],
+   "reperes": {
+    "1": [
+     {
+      "p": 0,
+      "y": 0.55
+     }
+    ],
+    "2": [
+     {
+      "p": 0,
+      "y": 0.71
+     }
+    ],
+    "3": [
+     {
+      "p": 1,
+      "y": 0.17
+     }
+    ],
+    "4": [
+     {
+      "p": 1,
+      "y": 0.34
+     }
+    ],
+    "5": [
+     {
+      "p": 1,
+      "y": 0.45
+     }
+    ],
+    "6": [
+     {
+      "p": 1,
+      "y": 0.68
+     }
+    ]
+   },
+   "appreciation": "Bon travail de groupe : les groupes caractéristiques, le nom de A et la correction du stagiaire sont réussis. À revoir : compter soigneusement les atomes pour les formules brutes et respecter les 4 liaisons du carbone dans une formule semi-développée.",
+   "questions": [
+    {
+     "q": "1",
+     "max": 3,
+     "lu": "(groupes non entourés sur les formules)\nA : « hydroxyle » / « alcool » → juste (1)\nB : « carbonyle » / « aldéhyde » → juste (1)\nD : « carboxyle » / « acide carboxilique » → juste (1)",
+     "propose": 3,
+     "doute": "Aucun groupe n'est entouré sur les formules : 3 si on ne l'exige pas, 1,5 si l'entourage fait partie du demi-point du nom.",
+     "options": [
+      {
+       "delta": -1.5,
+       "id": "q1-entoure",
+       "label": "Exiger le groupe entouré sur la formule pour le demi-point du nom du groupe"
+      }
+     ],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 3,
+     "commentaire": "Noms et familles justes ; pensez à entourer les groupes sur les formules."
+    },
+    {
+     "q": "2",
+     "max": 2,
+     "lu": "« chaîne ppale : 3 atomes de carbone = prop » → juste (0,5)\n« numérotation : On part de l'atome de carbone qui a le groupe caractéristique » → juste (0,5)\n« ramification : 1 CH3 à la deuxième = 2 méthyl » → juste (0,5)\n« suffixe : an-x-ol » ; « Nom : 2 méthylpropanol » (au crayon) → suffixe juste, le 1 manque dans le nom mais la numérotation est expliquée (0,5)",
+     "propose": 2,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 2,
+     "commentaire": "Bonne démarche ; nom juste : 2-méthylpropanol."
+    },
+    {
+     "q": "3",
+     "max": 1.5,
+     "lu": "« Molécule B : 2-méthylpropanal » → juste (0,5)\nD : (pas de réponse) → (0)\n« Aucun numéro n'indique la position du groupe car il n'y a pas d'autres manières de les placer. La cétone est toujours minimum deuxième et l'aldéhyde est toujours première. » → idée juste : le groupe est en bout de chaîne, C1 (0,5)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "B et l'explication sont justes ; il manque le nom de D : acide 2-méthylpropanoïque."
+    },
+    {
+     "q": "4",
+     "max": 1,
+     "lu": "« CH3 – CH2 – CH(=O) – CH3 » → 4 carbones (0,5)\nC=O sur un carbone interne, mais ce carbone porte encore un H : 5 liaisons, valence non respectée (0)",
+     "propose": 0.5,
+     "doute": "Le C=O est bien sur un carbone interne, mais avec un H en trop : 1 si on accepte, sinon 0,5.",
+     "options": [
+      {
+       "delta": 0.5,
+       "id": "q4-valence",
+       "label": "Accepter le C=O sur un carbone interne même si la valence du carbone n'est pas respectée (H en trop)"
+      }
+     ],
+     "coche": [],
+     "decision": "modif",
+     "noteFinale": 0,
+     "commentaire": "Le C=O est bien au milieu, mais ce carbone ne peut pas garder un H : CH3–CO–CH2–CH3."
+    },
+    {
+     "q": "5",
+     "max": 1.5,
+     "lu": "« A = C4H10O » → juste (0,25)\n« B = C4H9O » → faux, C4H8O (0)\n« C = C4H8O » → juste (0,25)\n« D = C4H9O » → faux, C4H8O2 (0)\n« La molécule B et D sont isomères car elles ont les mêmes atomes (= la même formule brut) mais ils ne s'assemblent pas pareil. » → définition juste et cohérente avec vos formules (report), mais les isomères sont B et C (0,5)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Définition des isomères juste ; recomptez les H de B et les O de D : les isomères sont B et C (C4H8O)."
+    },
+    {
+     "q": "6",
+     "max": 1,
+     "lu": "« il s'est trompé sur la numérotation. » → juste, mais il fallait dire que le C portant OH doit avoir le plus petit numéro (0,5)\n« 3-méthylpentan-2-ol » → juste (0,5)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Juste ; précisez que le carbone portant OH doit avoir le plus petit numéro."
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "titre": "Feuille F",
+   "pages": [
+    "F1.jpg",
+    "F2.jpg"
+   ],
+   "reperes": {
+    "1": [
+     {
+      "p": 0,
+      "y": 0.43
+     },
+     {
+      "p": 0,
+      "y": 0.56
+     }
+    ],
+    "2": [
+     {
+      "p": 0,
+      "y": 0.71
+     }
+    ],
+    "3": [
+     {
+      "p": 1,
+      "y": 0.17
+     }
+    ],
+    "4": [
+     {
+      "p": 1,
+      "y": 0.33
+     }
+    ],
+    "5": [
+     {
+      "p": 1,
+      "y": 0.45
+     }
+    ],
+    "6": [
+     {
+      "p": 1,
+      "y": 0.68
+     }
+    ]
+   },
+   "appreciation": "Les groupes caractéristiques, les formules brutes et la formule de la butanone sont très bien réussis. À retravailler : repérer la chaîne principale la plus longue (3 carbones pour B et D) et écrire jusqu'au bout le nom corrigé.",
+   "questions": [
+    {
+     "q": "1",
+     "max": 3,
+     "lu": "(HO entouré sur A, OH seul entouré sur D, rien sur B)\nA : « Hydroxyle » / « alcool » → juste (1)\nB : « Carbonyle » / « aldhéhyde » → juste (1)\nD : « Carboxyle » / « acide carboxylique » → juste (1)",
+     "propose": 3,
+     "doute": "Groupe de B non entouré et seul OH entouré sur D : 3 si on ne l'exige pas, 2,5 si l'entourage fait partie du demi-point du nom.",
+     "options": [
+      {
+       "delta": -0.5,
+       "id": "q1-entoure",
+       "label": "Exiger le groupe entouré sur la formule pour le demi-point du nom du groupe"
+      }
+     ],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 3,
+     "commentaire": "Noms et familles justes ; entourez tout le groupe (–CHO sur B, –COOH sur D)."
+    },
+    {
+     "q": "2",
+     "max": 2,
+     "lu": "« Chaine principale : 3 carbones (prop) » → juste (0,5)\n« Numérotation : gauche vers droite » → juste (0,5)\n« Ramification : ∅ » ; « 2 méthylpropanol » → ramification non justifiée, mais le méthyl en 2 est dans le nom (0,5)\n« Suffixe : an- -ol » → juste (0,5)",
+     "propose": 2,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 2,
+     "commentaire": "Bonne démarche, mais justifiez la ramification méthyl sur C2 : 2-méthylpropanol."
+    },
+    {
+     "q": "3",
+     "max": 1.5,
+     "lu": "« B = 1-diméthyléthanal » (chaîne éthane, numérotation droite vers gauche, ramification di, suffixe anal) → faux, chaîne principale de 3 C : 2-méthylpropanal ; suffixe -al juste (0,5 pour les suffixes)\n« D = acide 1-méthyléthanoïque » (chaîne éthane, suffixe acide … anoïque) → faux : acide 2-méthylpropanoïque (0)\nPourquoi pas de numéro : (pas de réponse) (0)",
+     "propose": 0.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 0.5,
+     "commentaire": "Les suffixes -al et acide …-oïque sont justes, mais la chaîne principale a 3 carbones : 2-méthylpropanal et acide 2-méthylpropanoïque."
+    },
+    {
+     "q": "4",
+     "max": 1,
+     "lu": "« CH3 – CH2 – C(=O) – CH3 » → juste (1)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "5",
+     "max": 1.5,
+     "lu": "« A = C4H10O », « B = C4H8O », « C = C4H8O », « D = C4H8O2 » → justes (1)\n« Les deux molécules isomères sont la B et la C car elles ont la même formule brut : C4H8O » → juste (0,5)",
+     "propose": 1.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1.5,
+     "commentaire": "Très bien ; ajoutez que leurs formules semi-développées sont différentes."
+    },
+    {
+     "q": "6",
+     "max": 1,
+     "lu": "« Elle part de la gauche alors qu'elle peut partir de la droite et mettre deux pour que ce soit le plus petit chiffre. » → erreur bien identifiée (0,5)\n« 3-méthylpentan-4-ol » → c'est le nom du stagiaire, pas le nom correct (0)",
+     "propose": 0.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 0.5,
+     "commentaire": "L'erreur est bien expliquée, mais le nom correct est 3-méthylpentan-2-ol."
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "titre": "Feuille G",
+   "pages": [
+    "G1.jpg",
+    "G2.jpg"
+   ],
+   "reperes": {
+    "1": [
+     {
+      "p": 0,
+      "y": 0.44
+     },
+     {
+      "p": 0,
+      "y": 0.57
+     }
+    ],
+    "2": [
+     {
+      "p": 0,
+      "y": 0.71
+     }
+    ],
+    "3": [
+     {
+      "p": 1,
+      "y": 0.18
+     }
+    ],
+    "4": [
+     {
+      "p": 1,
+      "y": 0.34
+     }
+    ],
+    "5": [
+     {
+      "p": 1,
+      "y": 0.46
+     }
+    ],
+    "6": [
+     {
+      "p": 1,
+      "y": 0.69
+     }
+    ]
+   },
+   "appreciation": "Très bon travail : les noms des molécules et la formule de la butanone sont justes. Pensez à justifier quand on vous le demande (pourquoi aucun numéro pour B et D) et à vérifier chaque formule brute.",
+   "questions": [
+    {
+     "q": "1",
+     "max": 3,
+     "lu": "(aucun groupe entouré ; traits et carbones notés sur B et D)\nA : « hydroxyle » / « alcool » → juste (1)\nB : « carbonyle en bout de chaine » / « aldéhyde » → juste (1)\nD : « carboxyle » / « acide carboxylique » → juste (1)",
+     "propose": 3,
+     "doute": "Aucun groupe n'est entouré sur les formules : 3 si on ne l'exige pas, 1,5 si l'entourage fait partie du demi-point du nom.",
+     "options": [
+      {
+       "delta": -1.5,
+       "id": "q1-entoure",
+       "label": "Exiger le groupe entouré sur la formule pour le demi-point du nom du groupe"
+      }
+     ],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 3,
+     "commentaire": "Noms et familles justes ; pensez à entourer les groupes sur les formules."
+    },
+    {
+     "q": "2",
+     "max": 2,
+     "lu": "« 1. 3 atômes de carbone sur la chaine principale » → juste (0,5)\n« 2. Numérotation : groupe hydroxyle » → juste (0,5)\n« 3. Ramification : methyl » → juste (0,5)\n« 4. Suffixe : -ol » ; « Nom : 2-methylpropan-1-ol » → juste (0,5)",
+     "propose": 2,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 2,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "3",
+     "max": 1.5,
+     "lu": "« B : 2-methylpropanal » → juste (0,5)\n« D : acide 2-methylpropanoïque » → juste (0,5)\nPourquoi pas de numéro : (pas de réponse) (0)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Noms justes ; il fallait expliquer que le groupe est forcément en bout de chaîne, sur le carbone n° 1."
+    },
+    {
+     "q": "4",
+     "max": 1,
+     "lu": "« CH3 – CO – CH2 – CH3 » → juste (1)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Très bien."
+    },
+    {
+     "q": "5",
+     "max": 1.5,
+     "lu": "« A : C4H10O », « B : C4H8O », « C : C4H8O » → justes (0,75)\n« D : C8HO » → faux, C4H8O2 (0)\n« B et C isomères : même formule brute » → juste (0,5)",
+     "propose": 1.5,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "modif",
+     "noteFinale": 1,
+     "commentaire": "Juste pour les isomères ; la formule de D est C4H8O2, et leurs formules semi-développées diffèrent."
+    },
+    {
+     "q": "6",
+     "max": 1,
+     "lu": "« Il a pas bien numéroté la chaine principale » → juste (0,5)\n« Nom correct : 3-méthylpentan-2-ol » → juste (0,5)",
+     "propose": 1,
+     "doute": "",
+     "options": [],
+     "coche": [],
+     "decision": "ok",
+     "noteFinale": 1,
+     "commentaire": "Juste ; précisez que le carbone portant OH doit avoir le plus petit numéro."
+    }
+   ]
+  }
+ ]
+}

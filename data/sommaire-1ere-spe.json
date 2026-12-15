@@ -7,55 +7,63 @@
       "num": "01",
       "title": "La mole",
       "partie": "Partie 1",
-      "file": "1ere-spe/ch01-mole/index.html",
+      "file": "1ere-spe/ch01-la-mole/index.html",
       "hidden": false
     },
     {
       "num": "01",
       "title": "Dosage par étalonnage",
       "partie": "Partie 2",
-      "file": "1ere-spe/ch01b-dosage/index.html",
+      "file": "1ere-spe/ch01b-dosage-par-etalonnage/index.html",
       "hidden": false
     },
     {
       "num": "02",
       "title": "Oxydoréduction",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch02-oxydoreduction/index.html"
     },
     {
       "num": "03",
       "title": "Avancement",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch03-avancement/index.html"
     },
     {
       "num": "04",
       "title": "Titrages",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch04-titrages/index.html"
     },
     {
       "num": "05",
       "title": "De la structure à la polarité",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch05-de-la-structure-a-la-polarite/index.html"
     },
     {
       "num": "06",
       "title": "Cohésion de la matière",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch06-cohesion-de-la-matiere/index.html"
     },
     {
       "num": "07",
       "title": "Structure des entités organiques",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch07-structure-des-entites-organiques/index.html"
     },
     {
       "num": "08",
       "title": "Synthèses chimiques",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch08-syntheses-chimiques/index.html"
     },
     {
       "num": "09",
       "title": "Combustions",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch09-combustions/index.html"
     },
     {
       "cat": "Mouvements et interactions"
@@ -63,18 +71,19 @@
     {
       "num": "10",
       "title": "Interactions et champs",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch10-interactions-et-champs/index.html"
     },
     {
       "num": "11",
       "title": "Fluides au repos",
-      "file": "1ere-spe/ch11-fluides/index.html",
-      "hidden": true
+      "file": "1ere-spe/ch11-fluides-au-repos/index.html",
+      "hidden": false
     },
     {
       "num": "12",
       "title": "Mouvement d'un système",
-      "file": "1ere-spe/ch12-mouvement/index.html",
+      "file": "1ere-spe/ch12-mouvement-d-un-systeme/index.html",
       "hidden": false
     },
     {
@@ -83,12 +92,14 @@
     {
       "num": "13",
       "title": "Énergie des systèmes électriques",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch13-energie-des-systemes-electriques/index.html"
     },
     {
       "num": "14",
       "title": "Énergie mécanique",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch14-energie-mecanique/index.html"
     },
     {
       "cat": "Ondes et signaux"
@@ -96,22 +107,26 @@
     {
       "num": "15",
       "title": "Ondes mécaniques",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch15-ondes-mecaniques/index.html"
     },
     {
       "num": "16",
       "title": "Lentilles minces",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch16-lentilles-minces/index.html"
     },
     {
       "num": "17",
       "title": "Couleurs",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch17-couleurs/index.html"
     },
     {
       "num": "18",
       "title": "Lumière, onde et particules",
-      "hidden": true
+      "hidden": false,
+      "file": "1ere-spe/ch18-lumiere-onde-et-particules/index.html"
     }
   ]
 }
