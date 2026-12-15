@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment je corrige</title>
+<meta name="description" content="Comment les copies de physique-chimie sont corrigées : lecture assistée par une IA, décision du professeur, corrigé individuel. Démonstration sur de vraies copies anonymisées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#f6f1e4;--paper2:#ede7d3;--surface:#fdfaf0;
+  --ink:#1c1208;--faded:#5f4e33;--faded2:#87704c;--rule:rgba(28,18,8,.16);
+  --accent:#1c4a4a;--blue:#1c3d6e;--green:#2a5c3a;--red:#a63020;--orange:#a8590f;
+  --font:'Bricolage Grotesque',system-ui,sans-serif;
+}
+html{font-size:17px}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5;min-height:100vh}
+a{color:inherit}
+.topbar{background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,4vw,48px);min-height:52px;font-size:14px;flex-wrap:wrap}
+.topbar .crumb{display:flex;gap:10px;align-items:center}
+.topbar .crumb a{text-decoration:none;opacity:.7}
+.topbar .crumb a:hover{opacity:1}
+.topbar nav a{text-decoration:none;padding:6px 12px;border-radius:999px;opacity:.7}
+.topbar nav a:hover{opacity:1;background:rgba(255,255,255,.12)}
+main{max-width:1160px;margin:0 auto;padding:40px clamp(16px,4vw,48px) 96px}
+.kicker{font-size:14px;color:var(--faded);margin-bottom:6px}
+h1{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:18px;font-variation-settings:'opsz' 96;max-width:20ch}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.015em;line-height:1.15;margin:56px 0 14px}
+.chapo{font-size:19px;max-width:62ch;color:var(--ink)}
+.chapo + .chapo{margin-top:12px}
+p.txt{max-width:66ch;margin:10px 0}
+.principes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.principe{background:var(--surface);border:1px solid var(--rule);padding:16px 18px}
+.principe b{display:block;font-size:16px;margin-bottom:4px}
+.principe span{font-size:15px;color:var(--faded)}
+
+.etapes{list-style:none;position:relative;margin-top:10px;max-width:760px}
+.etapes::before{content:'';position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--rule)}
+.etape{position:relative;padding:0 0 26px 62px}
+.etape:last-child{padding-bottom:0}
+.etape .n{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--paper);font-weight:800;display:flex;align-items:center;justify-content:center;border:4px solid var(--paper)}
+.etape h3{font-size:18px;font-weight:700;line-height:1.3;padding-top:7px}
+.etape p{font-size:15.5px;color:var(--faded);max-width:62ch;margin-top:4px}
+
+/* démonstration */
+.demo-intro{max-width:66ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 14px}
+.bar .lbl{font-size:14px;color:var(--faded);margin-right:4px}
+.chip{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--rule);background:var(--surface);padding:5px 12px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible,.qcard:focus-visible,.tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.tab{font:inherit;font-size:15px;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer;color:var(--faded)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media (max-width:900px){.demo{grid-template-columns:1fr}}
+.scan{position:sticky;top:16px;background:var(--surface);border:1px solid var(--rule)}
+@media (max-width:900px){.scan{position:static}}
+.scan .head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--faded);padding:8px 12px;border-bottom:1px solid var(--rule)}
+.scan .vp{height:min(78vh,900px);overflow:auto;background:var(--paper2);padding:8px}
+@media (max-width:900px){.scan .vp{height:60vh}}
+.pg{position:relative;margin-bottom:8px}
+.pg img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.pg .mask{position:absolute;left:0;right:0;top:0;height:13.3%;background:repeating-linear-gradient(-45deg,#eee6cf 0 8px,#e5dcc2 8px 16px);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--faded)}
+.rep{position:absolute;left:0;transform:translateY(-50%);background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:0 6px 6px 0;opacity:.45;transition:opacity .2s}
+.rep.on{opacity:1;background:var(--orange)}
+.score{display:flex;gap:22px;align-items:baseline;margin-bottom:12px;flex-wrap:wrap}
+.score div{display:flex;flex-direction:column}
+.score small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--faded)}
+.score b{font-size:28px;font-weight:800;line-height:1.1}
+.score .fin b{color:var(--green)}
+.qs{display:flex;flex-direction:column;gap:10px}
+/* carte de question : même format que la page de validation du professeur */
+.qcard{background:var(--surface);border:1px solid var(--rule);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.qcard.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.qcard[data-state="ok"]{border-color:color-mix(in srgb,var(--green) 45%,var(--rule))}
+.qcard[data-state="modif"]{border-color:var(--blue)}
+.qh{display:flex;align-items:flex-start;gap:10px 14px;flex-wrap:wrap}
+.qn{font-weight:800;font-size:18px;line-height:1.2;flex:0 0 46px}
+.qn small{display:block;font-size:12px;color:var(--faded);font-weight:500}
+.eye{font:inherit;font-size:12px;margin-top:3px;border:1px solid var(--rule);background:var(--paper);color:var(--blue);padding:1px 6px;cursor:pointer}
+.qs-score{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 12px}
+.scale{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.scale button{min-width:40px;height:34px;border:1px solid var(--rule);background:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;position:relative;color:var(--ink)}
+.scale button.prop{border-color:var(--faded);border-style:dashed}
+.scale button.prop::after{content:"";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--faded)}
+.scale button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;border-style:solid}
+.qcard[data-state="modif"] .scale button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+.decide{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--faded);min-height:30px}
+.btn{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--rule);background:var(--surface);padding:5px 12px;cursor:pointer;color:var(--ink)}
+.btn.vert{background:var(--green);border-color:var(--green);color:#fff}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.rouge{background:var(--red);border-color:var(--red);color:#fff}
+.btn.bleu{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--faded);text-decoration:underline;padding-inline:4px}
+.st-ok{color:var(--green);font-weight:700}.st-mod{color:var(--blue);font-weight:700}
+.qcard .l{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--faded)}
+.qcard ul{list-style:none;margin-top:2px}
+.qcard li{font-size:14.5px;padding:2px 0}
+.qcard .elv{color:var(--blue)}
+.qcard .com{color:var(--orange)}
+.qcard .com.ok{color:var(--green)}
+.qcard .doute{font-size:14px;background:#fbefd9;border:1px solid #e7c48a;padding:6px 9px}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{display:flex;align-items:flex-start;gap:8px;font-size:14px;cursor:pointer}
+.opt input{width:16px;height:16px;margin-top:3px;accent-color:var(--green);flex:none}
+.opt .dl{font-weight:700;color:var(--faded);font-size:13px}
+.qcard details summary{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--faded);cursor:pointer}
+.qcard details p{font-size:13.5px;color:var(--faded);margin-top:4px}
+.cm label{color:var(--green)}
+.rq{width:100%;border:1px dashed var(--rule);background:transparent;padding:5px 9px;font:inherit;font-size:14.5px;line-height:1.4;resize:none;overflow:hidden;color:var(--ink);margin-top:2px}
+.rq:focus{border-style:solid;border-color:var(--green);outline:none}
+.vrai{font-size:12.5px;color:var(--faded)}
+.appr{background:var(--surface);border:1px solid var(--rule);padding:12px 14px;margin-top:12px;font-size:15px}
+.appr .l{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--faded);margin-bottom:4px}
+.appr textarea{width:100%;min-height:70px;resize:vertical;border:1px solid var(--rule);padding:8px 10px;background:var(--paper);font:inherit;font-size:14.5px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--faded);margin-bottom:8px}
+.legend .elv{color:var(--blue);font-weight:600}.legend .com{color:var(--orange);font-weight:600}.legend .com.ok{color:var(--green)}
+/* corrigé élève */
+.corr{background:#fff;border:1px solid var(--rule);padding:22px clamp(14px,3vw,30px);font-family:Georgia,'Times New Roman',serif}
+.corr h3{text-align:center;font-size:20px}
+.corr .sub{text-align:center;font-size:15px;color:#444;margin-bottom:12px}
+.corr .eleve{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:10px}
+.corr .eleve span:last-child{border:1px solid #333;padding:1px 8px;font-weight:700}
+.tw{overflow-x:auto}
+.corr table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+.corr th,.corr td{border:1px solid #888;padding:6px 8px;vertical-align:top;text-align:left}
+.corr td.n{text-align:center;white-space:nowrap}
+.corr .ap{margin-top:12px;font-size:14.5px}
+.note{font-size:14px;color:var(--faded);max-width:70ch;margin-top:14px}
+footer{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 40px;font-size:13px;color:var(--faded)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="crumb"><a href="../index.html#apropos">À propos</a><span>/</span><b>Comment je corrige</b></div>
+  <nav><a href="../index.html#accueil">Accueil</a></nav>
+</header>
+
+<main>
+  <p class="kicker">Transparence · corrections des évaluations</p>
+  <h1>Comment je corrige vos copies</h1>
+  <p class="chapo">Depuis cette année, je corrige les évaluations avec l'aide d'une intelligence artificielle (Claude, d'Anthropic). Elle lit les copies scannées et me propose une note, question par question. <b>C'est moi qui décide de chaque note.</b></p>
+  <p class="chapo">Cette page explique le fonctionnement et le montre sur de vraies copies d'élèves, rendues anonymes.</p>
+
+  <div class="principes">
+    <div class="principe"><b>Le professeur décide</b><span>Aucune note n'est rendue sans que je l'aie validée. Je peux changer chaque point proposé.</span></div>
+    <div class="principe"><b>Mon barème, mes règles</b><span>La lecture suit mon corrigé et mon barème, et les règles que j'ai fixées au fil des corrections.</span></div>
+    <div class="principe"><b>Copies protégées</b><span>Les copies scannées restent dans mon espace privé. Rien de nominatif n'est publié.</span></div>
+    <div class="principe"><b>Un retour pour chacun</b><span>Chaque élève reçoit un corrigé individuel : la bonne réponse et un commentaire sur la sienne.</span></div>
+  </div>
+
+  <h2>Les étapes</h2>
+  <ol class="etapes">
+    <li class="etape"><span class="n">1</span><h3>Je scanne les copies</h3><p>Au photocopieur, avec le sujet, le corrigé et le barème de l'évaluation.</p></li>
+    <li class="etape"><span class="n">2</span><h3>L'IA lit et propose</h3><p>Pour chaque question, elle recopie ce que l'élève a écrit, compare à mon corrigé et propose des points. Quand elle hésite (réponse illisible, cas que le barème ne tranche pas), elle le signale au lieu de deviner.</p></li>
+    <li class="etape"><span class="n">3</span><h3>Je valide, copie par copie</h3><p>Dans une page de validation privée, je lis la copie à côté des propositions, je tranche les hésitations et je corrige ce qui ne va pas. Mes décisions servent ensuite à mieux proposer aux corrections suivantes.</p></li>
+    <li class="etape"><span class="n">4</span><h3>Chaque élève reçoit son corrigé</h3><p>Une feuille par élève : la réponse attendue, un commentaire sur sa réponse, ses points et une appréciation. Il le retrouve aussi sur sa page de suivi personnelle.</p></li>
+    <li class="etape"><span class="n">5</span><h3>Une remédiation sous 12/20</h3><p>Un élève sous 12/20 reçoit un exercice construit sur les erreurs de l'évaluation, avec ses propres valeurs numériques. S'il le réussit, sa note augmente (jusqu'à 1,5 point, sans dépasser 12/20).</p></li>
+  </ol>
+
+  <h2>Démonstration sur de vraies copies</h2>
+  <p class="demo-intro">Exercice noté en groupe de 1re spécialité : <b>« Nommer les molécules de la brasserie »</b> (chapitre 7, sur 10). Chaque groupe rendait une feuille tirée au sort ; la note valait pour tout le groupe. Les noms ont été effacés des scans et les feuilles renommées A à G.</p>
+
+  <div class="bar" role="group" aria-label="Feuille">
+    <span class="lbl">Feuille</span>
+    <span id="chips"></span>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-val" aria-selected="true">Ce que je vois pour valider</button>
+    <button class="tab" role="tab" id="tab-corr" aria-selected="false">Ce que l'élève reçoit</button>
+  </div>
+  <div id="vue"><p class="note">Chargement…</p></div>
+  <p class="note">Couleurs : en bleu, ce que l'élève a écrit ; en vert ou orange, la remarque de correction. Choisis les points de chaque question (la note proposée par l'IA est en pointillés) ou valide-la ; coche une case pour trancher un doute ; modifie le commentaire si tu veux. « voir » fait défiler la copie jusqu'à la réponse, « Voir mes décisions » remplit avec les notes que j'ai réellement retenues. Rien n'est enregistré.</p>
+</main>
+
+<footer>Cahier de physique-chimie · M. Valentini</footer>
+
+<script>
+(function(){
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  function el(tag, attrs, ...kids){
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})){
+      if (v == null || v === false) continue;
+      if (k === "class") e.className = v;
+      else if (k === "html") e.innerHTML = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k != null && k !== false) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+    return e;
+  }
+  const fmt = n => String(Math.round(n * 4) / 4).replace(".", ",");
+  const retenu = q => q.decision ? q.noteFinale : q.propose;
+  const ok = q => q.max && retenu(q) >= q.max;
+  let D = null, cur = 0, vue = "val", qsel = null;
+  // couleur du bouton « Valider » : vert à partir de 75 %, orange à 50 %, rouge en dessous ; bleu s'il y a un point à trancher
+  const coul = (n, max) => { const r = max ? n / max : 0; return r >= 0.75 - 1e-9 ? "vert" : r >= 0.5 - 1e-9 ? "orange" : "rouge"; };
+
+  // le visiteur part des propositions de l'IA, comme le professeur à l'ouverture d'une copie ; la décision réelle est gardée à part
+  function prepare(d){
+    d.copies.forEach(x => {
+      x.appreciation0 = x.appreciation;
+      x.questions.forEach(q => { q.vrai = q.decision ? q.noteFinale : q.propose; q.vraiCoche = q.coche || []; q.commentaire0 = q.commentaire; q.decision = null; q.noteFinale = null; q.coche = []; });
+    });
+    return d;
+  }
+
+  // ligne de lecture : « ce que l'élève a écrit » → remarque de correction
+  function ligne(t, plein){
+    const li = el("li");
+    let k = -1, d = 0;
+    for (let j = 0; j < t.length; j++){ const c = t[j]; if (c === "«") d++; else if (c === "»") d = Math.max(0, d - 1); else if (c === "→" && !d){ k = j; break; } }
+    const elv = k < 0 ? t : t.slice(0, k), com = k < 0 ? "" : t.slice(k);
+    elv.split(/(«[^»]*»)/).forEach(s => { if (s) li.append(/^«/.test(s) ? el("span", {class:"elv"}, s) : s); });
+    if (com) li.append(el("span", {class: "com" + (plein || /juste|\(1\)|\(0,5\)\s*$|très bien|accepté/i.test(com) && !/manqu|faux|fausse|erreur|absent|non /i.test(com) ? " ok" : "")}, com));
+    return li;
+  }
+
+  function chips(){
+    const c = $("#chips"); c.textContent = "";
+    D.copies.forEach((x, i) => c.append(el("button", {class:"chip", "aria-pressed": String(i === cur), onclick: () => { cur = i; qsel = null; chips(); rendre(); }}, "Feuille " + x.id), " "));
+  }
+
+  function scanVue(x){
+    const vp = el("div", {class:"vp"});
+    x.pages.forEach((f, p) => {
+      const pg = el("div", {class:"pg"}, el("img", {src:"correction/" + f, alt:"Feuille " + x.id + ", page " + (p + 1) + " (anonymisée)", loading:"lazy"}),
+        el("div", {class:"mask"}, "nom effacé"));
+      Object.entries(x.reperes || {}).forEach(([q, L]) => L.filter(r => r.p === p).forEach(r =>
+        pg.append(el("span", {class:"rep" + (q === qsel ? " on" : ""), "data-q": q, style:"top:" + (r.y * 100) + "%"}, "Q" + q))));
+      vp.append(pg);
+    });
+    return el("div", {class:"scan"}, el("div", {class:"head"}, el("span", {}, "Copie scannée · feuille " + x.id), el("span", {}, x.pages.length + " pages")), vp);
+  }
+
+  function aller(q, scan){
+    qsel = q;
+    document.querySelectorAll(".rep").forEach(r => r.classList.toggle("on", r.dataset.q === q));
+    document.querySelectorAll(".qcard").forEach(c => c.classList.toggle("on", c.dataset.q === q));
+    const r = scan.querySelector('.rep[data-q="' + q + '"]'), vp = scan.querySelector(".vp");
+    if (r && vp) vp.scrollTo({top: r.offsetTop + r.parentElement.offsetTop - 40, behavior: "smooth"});
+  }
+
+  function validation(x){
+    const scan = scanVue(x);
+    const tp = () => x.questions.reduce((a, q) => a + q.propose, 0), tf = () => x.questions.reduce((a, q) => a + retenu(q), 0);
+    const nbDec = () => x.questions.filter(q => q.decision).length;
+    const scoreF = el("b", {}), scoreL = el("small", {});
+    const majScore = () => { scoreF.textContent = fmt(tf()) + "/" + D.total; scoreL.textContent = "Retenu · " + nbDec() + "/" + x.questions.length + " validées"; };
+    const qs = el("div", {class:"qs"});
+    const dessine = () => {
+      qs.textContent = "";
+      x.questions.forEach(q => qs.append(carte(q)));
+      majScore();
+    };
+    function choisir(q, v){ q.noteFinale = v; q.decision = v === q.propose ? "ok" : "modif"; q.coche = []; dessine(); }
+    function carte(q){
+      const ref = D.questions.find(r => r.q === q.q) || {};
+      const scale = el("div", {class:"scale", role:"group", "aria-label":"Note question " + q.q});
+      for (let v = 0; v <= q.max + 1e-9; v += 0.5){
+        const val = Math.round(v * 2) / 2;
+        scale.append(el("button", {type:"button", class: val === q.propose ? "prop" : null, title: val === q.propose ? "Note proposée par l'IA" : null,
+          "aria-pressed": String(!!q.decision && val === retenu(q)), onclick: () => choisir(q, val)}, fmt(val)));
+      }
+      const decide = el("div", {class:"decide"});
+      if (!q.decision){
+        decide.append(el("button", {type:"button", class:"btn " + (q.doute ? "bleu" : coul(q.propose, q.max)), title: q.doute ? "Point à trancher" : null,
+          onclick: () => { q.decision = "ok"; q.noteFinale = q.propose; dessine(); }}, "Valider " + fmt(q.propose)));
+      } else {
+        decide.append(q.decision === "ok" ? el("span", {class:"st-ok"}, "Validé") : el("span", {class:"st-mod"}, "Modifié · proposé " + fmt(q.propose)),
+          el("button", {type:"button", class:"btn ghost", onclick: () => { q.decision = null; q.noteFinale = null; q.coche = []; dessine(); }}, "annuler"));
+      }
+      const opts = (q.options || []).length ? el("div", {class:"opts"}, q.options.map(o => {
+        const cb = el("input", {type:"checkbox"}); cb.checked = q.coche.includes(o.id);
+        cb.addEventListener("change", () => {
+          q.coche = cb.checked ? q.coche.concat(o.id) : q.coche.filter(i => i !== o.id);
+          const delta = q.options.filter(p => q.coche.includes(p.id)).reduce((a, p) => a + p.delta, 0);
+          q.noteFinale = Math.min(q.max, Math.max(0, q.propose + delta)); q.decision = q.noteFinale === q.propose ? "ok" : "modif";
+          const garde = q.coche; dessine(); q.coche = garde;
+        });
+        return el("label", {class:"opt"}, cb, el("span", {}, o.label, " ", el("span", {class:"dl"}, "(" + (o.delta > 0 ? "+" : "") + fmt(o.delta) + ")")));
+      })) : null;
+      const cm = el("textarea", {class:"rq", rows:"1", "aria-label":"Commentaire pour l'élève, question " + q.q});
+      cm.value = q.commentaire || "";
+      const ajuste = () => { cm.style.height = "auto"; cm.style.height = cm.scrollHeight + 2 + "px"; };
+      cm.addEventListener("input", () => { q.commentaire = cm.value; ajuste(); }); requestAnimationFrame(ajuste);
+      return el("article", {class:"qcard" + (q.q === qsel ? " on" : ""), "data-q": q.q, "data-state": q.decision || "todo"},
+        el("div", {class:"qh"},
+          el("div", {class:"qn"}, "Q" + q.q, el("small", {}, "/" + fmt(q.max)),
+            x.reperes && x.reperes[q.q] ? el("button", {type:"button", class:"eye", title:"Voir la réponse sur la copie", onclick: () => aller(q.q, scan)}, "voir") : null),
+          el("div", {class:"qs-score"}, scale, decide)),
+        el("div", {}, el("span", {class:"l"}, "Ce que je lis sur la copie"), el("ul", {}, q.lu.split("\n").filter(Boolean).map(t => ligne(t, ok(q))))),
+        q.doute ? el("p", {class:"doute"}, el("b", {}, "À trancher : "), q.doute) : null,
+        opts,
+        el("details", {}, el("summary", {}, "Attendu"), el("p", {}, ref.attendu || "")),
+        el("div", {class:"cm"}, el("span", {class:"l"}, el("label", {}, "Commentaire pour l'élève")), cm),
+        el("p", {class:"vrai"}, "Ma décision réelle : " + fmt(q.vrai) + "/" + fmt(q.max) + (q.vrai !== q.propose ? " (proposé " + fmt(q.propose) + ")" : "")));
+    }
+    const ta = el("textarea", {"aria-label":"Appréciation"}); ta.value = x.appreciation || "";
+    ta.addEventListener("input", () => { x.appreciation = ta.value; });
+    const sansDoute = () => x.questions.filter(q => !q.decision && !q.doute);
+    const droite = el("div", {},
+      el("div", {class:"score"}, el("div", {}, el("small", {}, "Proposé par l'IA"), el("b", {}, fmt(tp()) + "/" + D.total)),
+        el("div", {class:"fin"}, scoreL, scoreF)),
+      el("div", {class:"legend"}, el("span", {class:"elv"}, "« … » réponse de l'élève"), el("span", {class:"com ok"}, "→ c'est juste"), el("span", {class:"com"}, "→ correction : manque ou erreur")),
+      qs,
+      el("div", {class:"appr"}, el("span", {class:"l"}, "Appréciation"), ta),
+      el("div", {class:"actions"},
+        el("button", {type:"button", class:"btn", onclick: () => { sansDoute().forEach(q => { q.decision = "ok"; q.noteFinale = q.propose; }); dessine(); }}, "Valider les questions sans doute"),
+        el("button", {type:"button", class:"btn ghost", onclick: () => {
+          x.appreciation = x.appreciation0; ta.value = x.appreciation;
+          x.questions.forEach(q => { q.decision = null; q.noteFinale = null; q.coche = []; q.commentaire = q.commentaire0; }); dessine(); }}, "Tout reprendre"),
+        el("button", {type:"button", class:"btn ghost", title:"Remplit avec les notes que j'ai réellement validées", onclick: () => {
+          x.questions.forEach(q => { q.noteFinale = q.vrai; q.decision = q.vrai === q.propose ? "ok" : "modif"; q.coche = q.vraiCoche.slice(); }); dessine(); }}, "Voir mes décisions")));
+    dessine();
+    return el("div", {class:"demo"}, scan, droite);
+  }
+
+  function corrige(x){
+    const tf = x.questions.reduce((a, q) => a + retenu(q), 0);
+    const tb = el("tbody");
+    x.questions.forEach(q => {
+      const ref = D.questions.find(r => r.q === q.q) || {};
+      tb.append(el("tr", {}, el("td", {class:"n"}, q.q), el("td", {html: ref.correction || ""}), el("td", {}, q.commentaire || ""), el("td", {class:"n"}, fmt(retenu(q)) + " / " + fmt(q.max))));
+    });
+    return el("div", {},
+      el("p", {class:"note", style:"margin:0 0 10px"}, "Le corrigé reprend les notes et les commentaires de l'onglet précédent : modifie-les, il suit."),
+      el("div", {class:"corr"},
+        el("h3", {}, "Corrigé individuel"), el("p", {class:"sub"}, "Exercice : " + D.titre),
+        el("div", {class:"eleve"}, el("span", {}, "Élève : ", el("b", {}, "(nom de l'élève)")), el("span", {}, fmt(tf) + " / " + D.total)),
+        el("div", {class:"tw"}, el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Q"), el("th", {}, "Correction"), el("th", {}, "Commentaire"), el("th", {}, "Note"))), tb)),
+        el("p", {class:"ap"}, el("b", {}, "Appréciation. "), x.appreciation || "")));
+  }
+
+  function rendre(){
+    const v = $("#vue"); v.textContent = "";
+    const x = D.copies[cur];
+    v.append(vue === "val" ? validation(x) : corrige(x));
+    $("#tab-val").setAttribute("aria-selected", String(vue === "val"));
+    $("#tab-corr").setAttribute("aria-selected", String(vue === "corr"));
+  }
+  $("#tab-val").addEventListener("click", () => { vue = "val"; rendre(); });
+  $("#tab-corr").addEventListener("click", () => { vue = "corr"; rendre(); });
+
+  fetch("correction/data.json").then(r => r.json()).then(d => { D = prepare(d); chips(); rendre(); })
+    .catch(() => { $("#vue").innerHTML = '<p class="note">La démonstration n\'a pas pu se charger.</p>'; });
+})();
+</script>
+</body>
+</html>

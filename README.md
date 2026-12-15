@@ -1,27 +1,21 @@
-# Cahier de physique-chimie — site « parcours »
+# Cahier de physique-chimie
 
-Site GitHub Pages : https://mvalentini-site.github.io/cours/ (dépôt `mvalentini-site/cours`).
+Site GitHub Pages : https://mvalentini.fr (dépôt `mvalentini-site/cours`, branche `main`, chaque push publie).
 
 ```
 ./
-├── index.html                    ← accueil à onglets (Accueil, 1res Spé, Ens. Sci., 5ème, Outils | Post Bac., À propos)
-├── progression-1ere-spe.html     ← progression annuelle 1res Spé (données : data/sessions-1ere-spe.json)
-├── assets/
-│   ├── css/parcours.css          ← style commun (pages chapitre + accueil)
-│   └── js/parcours.js            ← visionneuse + étapes cochées
-├── gabarit/chapitre-modele.html  ← à copier pour chaque nouveau chapitre
-├── data/
-│   ├── sommaire-1ere-spe.json    ← sommaire 1res Spé (modifiable depuis le mode admin de l'accueil)
-│   └── sessions-1ere-spe.json
-├── 1ere-spe/
-│   ├── ch01-mole/index.html
-│   └── ch11-fluides/index.html
-├── 5eme/
-│   ├── ch01-matiere/index.html
-│   └── documents/                ← tous les documents Drive des chapitres (hors évals)
-│       ├── index.html            ← généré, ne pas modifier à la main
-│       └── generer.py            ← `python generer.py` relit les « Liens de partage.md » de G:\Mon Drive\00 5ème
-└── Outils/                       ← outils interactifs (pointage vidéo, Mariotte, Melde…) et leurs vidéos
+├── index.html                    ← accueil à onglets (Accueil, 1res Spé, Ens. Sci., 5ème, 4ème, Outils | Post Bac., À propos)
+├── generer_chapitres.py          ← génère les pages de chapitres à partir des « Liens de partage.md » du Drive
+├── assets/css/parcours.css       ← style commun (accueil, outils, suivi)
+├── assets/css/documents.css      ← style des pages de chapitres
+├── data/sommaire-1ere-spe.json   ← sommaire 1res Spé (mode admin de l'accueil ; champ « file » écrit par le générateur)
+├── 1ere-spe/chXX-titre/index.html  ┐
+├── 5eme/chXX-titre/index.html      ├ une page par chapitre, générée : ne pas modifier à la main
+├── 4eme/chXX-titre/index.html      ┘
+├── 5eme/jeux/                    ← jeux de défis par chapitre
+├── Outils/                       ← outils interactifs (pointage vidéo, Mariotte, Melde…) et leurs vidéos
+├── actualites/ , a-propos/       ← actualité scientifique, « Comment je corrige »
+└── suivi/                        ← suivi individuel des élèves (chiffré)
 ```
 
 ## Suivi des élèves (`suivi/`)
@@ -29,28 +23,22 @@ Page personnelle de chaque élève : `https://mvalentini.fr/suivi/#<code>` (non 
 `suivi/d/*.bin` est chiffré (AES-GCM, clé tirée du code du lien) et généré par
 `G:\Mon Drive\Évaluations et corrections\outils\suivi.py` : ne pas modifier à la main. Aucune donnée en clair dans le dépôt.
 
-## Créer un chapitre
-1. Copier `gabarit/chapitre-modele.html` dans `NIVEAU/chXX-nom/index.html`.
-2. Sur `<body>`, poser `class="niveau-1spe|niveau-ens|niveau-5e"` et `data-page="identifiant-unique"`.
-3. Remplacer chaque `ID_DRIVE` par l'identifiant du fichier partagé.
-4. Référencer la page sur l'accueil :
-   - **1res Spé** : mode admin (⚙ en bas à droite de l'onglet 1res Spé) → modifier le chapitre, champ « Lien » = `1ere-spe/chXX-nom/index.html`, le dévoiler, Publier.
-   - **5ème / Ens. Sci.** : ajouter une ligne dans `SOMMAIRES` en haut du script de `index.html`.
-   - **Outils** : ajouter une ligne dans `PAGES.outils`.
+## Pages de chapitres
+Une page sobre par chapitre : la liste des documents Drive, rangés en Cours, Activités (énoncé et corrigé),
+Ateliers, Exercices et corrigés, Autres documents. Pas d'onglets, pas d'étapes à cocher, pas de plan de travail.
 
-## Liens Drive
-- Fichier (pdf, docx, odt, jpg, mp4) : `https://drive.google.com/file/d/ID/preview`
-- Google Doc : `https://docs.google.com/document/d/ID/preview`
-- Vidéo YouTube dans la visionneuse : `https://www.youtube.com/embed/ID`
-- Le dossier Drive doit être partagé en « Tous les utilisateurs disposant du lien ».
-- Un fichier `.html` (ex. un calculateur) ne s'affiche pas via Drive : le déposer dans le dossier du chapitre et le lier en relatif.
+Mettre à jour après un changement dans le Drive :
+1. Refaire le relevé des liens du chapitre (le script du Drive réécrit son « Liens de partage.md »).
+2. `python generer_chapitres.py` (tous les niveaux) ou `python generer_chapitres.py 1ere-spe`.
+3. Vérifier en local (`python -m http.server 8765`), puis commit et push.
 
-## Couleurs des étapes (`style="--c:var(--…)"`)
-green = TP · blue = documentaire · brown = lecture · red = entraînement · purple = atelier · olive = expert · ink = bilan
-
-## Étapes cochées
-Mémorisées dans le navigateur de l'élève (localStorage), clé `parcours:` + `data-page`.
-Rien n'est envoyé nulle part ; le bouton « Tout décocher » remet à zéro.
+- Dossiers : `chXX-titre-du-chapitre` (numéro du dossier Drive, « b » pour une partie 2).
+- Exclus des pages : plans de travail, fiches de suivi, évaluations, consignes de correction, sources `.tex`/`.html`.
+- **4ème** : seuls les chapitres listés dans `NIVEAUX["4eme"]["chapitres"]` du script sont générés.
+- **1res Spé** : le script pointe chaque chapitre du sommaire vers sa page et le rend visible. Pour masquer un chapitre, mode admin.
+- **5ème / 4ème** : le sommaire est la liste `SOMMAIRES` en haut du script de `index.html`.
+- **Outils** : ajouter une ligne dans `PAGES.outils` de `index.html`.
+- Les dossiers Drive doivent être partagés avec les élèves (lien).
 
 ## Mode admin (accueil, onglet 1res Spé)
 Clic sur ⚙ Admin puis mot de passe ; publication directe de

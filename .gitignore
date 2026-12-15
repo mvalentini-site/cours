@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# Windows et Google Drive
+desktop.ini
+Thumbs.db
+*.tmp
+~$*
+*Edit conflict*
+* - Copie.*
