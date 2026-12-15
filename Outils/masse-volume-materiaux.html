@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La masse d'un morceau de matériau – masse volumique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:76px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:185px;}
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:78vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.legende{display:grid;gap:6px;font-size:14px;list-style:none;margin:10px 8px 4px;}
+.legende li{display:flex;gap:8px;align-items:center;}
+.pastille{display:inline-block;width:22px;height:22px;border-radius:4px;flex-shrink:0;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:7px 6px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;font-size:14px;}
+tbody th{text-align:left;font-weight:500;font-size:14px;background:var(--paper);}
+td b{font-size:17px;font-weight:800;}
+tr.actif td,tr.actif th{background:#fdf3d3;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:10px;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.masque-calc .res{visibility:hidden;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;}
+.bilan.fini{border-left-color:var(--green);}
+.materiaux{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%;}
+.btn.mat{display:flex;align-items:center;gap:7px;padding:6px 12px;}
+.btn.mat[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:600;}
+.puce{width:14px;height:14px;border-radius:3px;border:1px solid rgba(28,18,8,.5);}
+#graphe{display:block;width:100%;height:auto;background:#fff;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker">Outil · Masse volumique · 4e · Activité 5A</div>
+    <h1>La masse d'un morceau de matériau</h1>
+    <div class="meta">Choisis un matériau et les dimensions du morceau. Calcule son volume, puis sa masse avec m = ρ × V,
+      et vérifie avec la balance. Garde tes mesures pour comparer les matériaux.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="materiaux" id="mats" role="group" aria-label="Matériau"></div>
+    <label class="reglage">Longueur L
+      <input type="range" id="L" min="1" max="20" step="0.5" value="10"><output id="Lv"></output></label>
+    <label class="reglage">Largeur l
+      <input type="range" id="W" min="1" max="10" step="0.5" value="4"><output id="Wv"></output></label>
+    <label class="reglage">Hauteur h
+      <input type="range" id="H" min="0.5" max="5" step="0.5" value="2"><output id="Hv"></output></label>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 175 640 280" role="img" aria-label="Morceau de matériau posé sur une balance">
+        <!-- balance -->
+        <path d="M110 330H530L560 440H80Z" fill="#d9d4c7" stroke="#1c1208" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M70 312H570V330H70Z" fill="#b9b3a4" stroke="#1c1208" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="215" y="358" width="210" height="60" rx="6" fill="#1c2a1c" stroke="#1c1208" stroke-width="2"/>
+        <text id="affiche" x="410" y="400" text-anchor="end" font-size="34" font-weight="800" fill="#9be88a" style="font-variant-numeric:tabular-nums"></text>
+        <g id="pave"></g>
+        <g id="cotes"></g>
+      </svg>
+      <p class="petit">Le morceau est dessiné à l'échelle. La balance affiche la masse au dixième de gramme : elle peut être
+        un peu différente de la masse calculée, parce qu'un vrai morceau n'est jamais parfaitement régulier ni parfaitement mesuré.
+        Masses volumiques de l'activité : sapin 0,55 ; hêtre 0,75 ; chêne 0,80 ; PVC 1,35 ; aluminium 2,70 ; zinc 7,13 ; fer 8,0 g/cm³.</p>
+    </section>
+
+    <div>
+      <section class="carte" id="carteCalc">
+        <h3>Les calculs</h3>
+        <ul class="calculs" id="calc"></ul>
+        <label class="coche"><input type="checkbox" id="masque"> Masquer les résultats pour s'entraîner</label>
+        <div class="boutons" style="margin-top:10px"><button class="btn plein" id="noter">Noter cette mesure dans le tableau</button></div>
+      </section>
+      <section class="carte">
+        <h3>Mes mesures</h3>
+        <div class="tab-wrap"><table id="tab">
+          <thead><tr><th>Matériau</th><th>Volume<br>(cm³)</th><th>Masse volumique<br>(g/cm³)</th><th>Masse calculée<br>(g)</th><th>Masse mesurée<br>(g)</th></tr></thead>
+          <tbody id="lignes"></tbody></table></div>
+        <div class="boutons" style="margin-top:10px"><button class="btn" id="vider">Effacer le tableau</button></div>
+      </section>
+      <section class="carte">
+        <h3>La masse en fonction du volume</h3>
+        <svg id="graphe" viewBox="0 0 520 300" role="img" aria-label="Graphique de la masse en fonction du volume"></svg>
+        <p class="petit" style="margin:6px 0 0">Pour un même matériau, les points sont alignés avec l'origine : la masse est proportionnelle au volume.</p>
+      </section>
+      <section class="carte bilan" id="porte"></section>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 5A ---------- */
+const MATS=[['Sapin',0.55,'#e3c891','#b8975a'],['Hêtre',0.75,'#d9a877','#a8764a'],['Chêne',0.80,'#b98a54','#86602f'],
+  ['PVC',1.35,'#dfe7ee','#9fb0bf'],['Aluminium',2.70,'#cfd4d8','#8d959c'],['Zinc',7.13,'#aab4bd','#6f7b86'],['Fer',8.0,'#7d8389','#4d5258']];
+const $=id=>document.getElementById(id);
+const fr=(v,d=1)=>v.toFixed(d).replace('.',',');
+const nb=v=>fr(v,Number.isInteger(v)?0:(Number.isInteger(v*10)?1:2));     // sans zéros inutiles
+
+/* ---------- état ---------- */
+let mat=0, L=10, W=4, H=2;
+const mesures=[];
+const volume=()=>L*W*H, masse=()=>MATS[mat][1]*volume();
+// la balance : la masse calculée, à ±2 % près, toujours la même pour un même morceau
+function pesee(i,l,w,h){ const s=Math.sin(i*12.9898+l*78.233+w*37.719+h*4.581)*43758.5453; return Math.round(MATS[i][1]*l*w*h*(1+0.04*((s-Math.floor(s))-.5))*10)/10; }
+
+/* ---------- dessin du pavé, en perspective ---------- */
+const E=11, AX=[1,0], AY=[.5,-.35];                   // 11 px par cm ; la largeur part vers l'arrière
+function dessiner(){
+  const l=L*E, w=W*E, h=H*E, dx=w*AY[0], dy=w*AY[1], x0=320-(l+dx)/2, y0=312+dy*0;
+  const P=(a,b,c)=>[x0+a*l+b*dx, y0-c*h+b*dy].map(v=>v.toFixed(1)).join(' ');
+  const [nom,rho,clair,fonce]=MATS[mat];
+  $('pave').innerHTML=
+     `<path d="M${P(0,0,0)}L${P(1,0,0)}L${P(1,0,1)}L${P(0,0,1)}Z" fill="${clair}" stroke="#1c1208" stroke-width="2" stroke-linejoin="round"/>`
+    +`<path d="M${P(0,0,1)}L${P(1,0,1)}L${P(1,1,1)}L${P(0,1,1)}Z" fill="${clair}" stroke="#1c1208" stroke-width="2" stroke-linejoin="round" style="filter:brightness(1.08)"/>`
+    +`<path d="M${P(1,0,0)}L${P(1,1,0)}L${P(1,1,1)}L${P(1,0,1)}Z" fill="${fonce}" stroke="#1c1208" stroke-width="2" stroke-linejoin="round"/>`;
+  const t=(x,y,s,a='middle')=>`<text class="leg" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" style="font-size:15px;font-weight:600;fill:#1c1208">${s}</text>`;
+  $('cotes').innerHTML=t(320,y0-h+Math.min(0,dy)-12,`L = ${nb(L)} cm · l = ${nb(W)} cm · h = ${nb(H)} cm`);
+  const m=pesee(mat,L,W,H);
+  $('affiche').textContent=fr(m)+' g';
+}
+
+/* ---------- calculs, tableau, graphique ---------- */
+function graphe(){
+  const pts=mesures.concat([{i:mat,v:volume(),m:pesee(mat,L,W,H),courant:true}]);
+  const vmax=Math.max(100,...pts.map(p=>p.v))*1.1, mmax=Math.max(50,...pts.map(p=>p.m),MATS[mat][1]*vmax*0.6)*1.1;
+  const X=v=>60+440*v/vmax, Y=m=>260-235*m/mmax;
+  const pasDe=max=>{const p=10**Math.floor(Math.log10(max/4)); return [1,2,5,10].map(k=>k*p).find(k=>max/k<=6);};
+  let s='';
+  for(let v=0,p=pasDe(vmax);v<=vmax;v+=p) s+=`<path d="M${X(v)} 260v5" stroke="#1c1208"/><text class="leg" x="${X(v)}" y="280" text-anchor="middle" style="font-size:12px">${v}</text>`;
+  for(let m=0,p=pasDe(mmax);m<=mmax;m+=p) s+=`<path d="M60 ${Y(m)}h-5" stroke="#1c1208"/><path d="M60 ${Y(m)}H500" stroke="rgba(28,18,8,.08)"/><text class="leg" x="50" y="${Y(m)+4}" text-anchor="end" style="font-size:12px">${m}</text>`;
+  s+=`<path d="M60 20V260H505" fill="none" stroke="#1c1208" stroke-width="1.5"/><text class="leg" x="505" y="296" text-anchor="end" style="font-size:12px">volume (cm³)</text><text class="leg" x="8" y="14" style="font-size:12px">masse (g)</text>`;
+  new Set(pts.map(p=>p.i)).forEach(i=>{const fin=Math.min(vmax,mmax/MATS[i][1]);
+    s+=`<path d="M${X(0)} ${Y(0)}L${X(fin)} ${Y(MATS[i][1]*fin)}" stroke="${MATS[i][3]}" stroke-width="2"/>`
+      +`<text x="${Math.min(X(fin),470)}" y="${Math.max(Y(MATS[i][1]*fin)-5,12)}" text-anchor="end" font-size="12" font-weight="600" fill="${MATS[i][3]}">${MATS[i][0]}</text>`;});
+  pts.forEach(p=>{s+=`<circle cx="${X(p.v)}" cy="${Y(p.m)}" r="${p.courant?7:5}" fill="${p.courant?'none':MATS[p.i][3]}" stroke="#1c1208" stroke-width="${p.courant?2.5:1.5}"/>`;});
+  $('graphe').innerHTML=s;
+}
+function ecrire(){
+  const [nom,rho]=MATS[mat], V=volume(), m=masse();
+  $('Lv').textContent=nb(L)+' cm'; $('Wv').textContent=nb(W)+' cm'; $('Hv').textContent=nb(H)+' cm';
+  [...$('mats').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mat));
+  $('calc').innerHTML=
+    `<li>V = L × l × h = ${nb(L)} × ${nb(W)} × ${nb(H)} = <b class="res">${nb(V)} cm³</b></li>`
+   +`<li>Masse volumique : ρ(${nom.toLowerCase()}) = ${fr(rho,2)} g/cm³</li>`
+   +`<li>m = ρ × V = ${fr(rho,2)} × ${nb(V)} = <b class="res">${fr(m)} g</b></li>`
+   +`<li>La balance affiche <b>${fr(pesee(mat,L,W,H))} g</b>.</li>`;
+  $('carteCalc').className='carte'+($('masque').checked?' masque-calc':'');
+  $('lignes').innerHTML=mesures.length?mesures.map(p=>`<tr><th>${MATS[p.i][0]}</th><td>${nb(p.v)}</td><td>${fr(MATS[p.i][1],2)}</td><td><b>${fr(MATS[p.i][1]*p.v)}</b></td><td><b>${fr(p.m)}</b></td></tr>`).join('')
+    :'<tr><th>…</th><td>…</td><td>…</td><td>…</td><td>…</td></tr>';
+  const VP=200*80*5, kg=v=>fr(v/1000,v<100000?1:0);
+  $('porte').innerHTML=`<b>Et pour une porte du décor ?</b> Elle mesure 200 cm × 80 cm × 5 cm, soit V = ${VP.toLocaleString('fr-FR')} cm³. `
+    +`En ${nom.toLowerCase()}, elle aurait une masse de <span class="res"><b>${kg(rho*VP)} kg</b></span>`
+    +(mat===0?'.':` ; en sapin, seulement <span class="res"><b>${kg(0.55*VP)} kg</b></span>.`);
+  $('porte').className='carte bilan'+($('masque').checked?' masque-calc':'');
+  dessiner(); graphe();
+}
+
+MATS.forEach(([nom,rho,clair],i)=>{const b=document.createElement('button'); b.className='btn mat'; b.type='button';
+  b.innerHTML=`<span class="puce" style="background:${clair}"></span>${nom}`; b.onclick=()=>{mat=i;ecrire();}; $('mats').appendChild(b);});
+$('L').oninput=e=>{L=+e.target.value;ecrire();};
+$('W').oninput=e=>{W=+e.target.value;ecrire();};
+$('H').oninput=e=>{H=+e.target.value;ecrire();};
+$('masque').onchange=ecrire;
+$('noter').onclick=()=>{const v=volume(); if(!mesures.some(p=>p.i===mat&&p.v===v&&p.l===L)) mesures.push({i:mat,v,l:L,m:pesee(mat,L,W,H)}); ecrire();};
+$('vider').onclick=()=>{mesures.length=0;ecrire();};
+ecrire();
+</script>
+</body>
+</html>

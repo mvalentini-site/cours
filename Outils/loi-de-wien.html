@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La loi de Wien – spectre d'une source chaude</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:76px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:185px;}
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:78vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.legende{display:grid;gap:6px;font-size:14px;list-style:none;margin:10px 8px 4px;}
+.legende li{display:flex;gap:8px;align-items:center;}
+.pastille{display:inline-block;width:22px;height:22px;border-radius:4px;flex-shrink:0;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:7px 6px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;font-size:14px;}
+tbody th{text-align:left;font-weight:500;font-size:14px;background:var(--paper);}
+td b{font-size:17px;font-weight:800;}
+tr.actif td,tr.actif th{background:#fdf3d3;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:10px;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.masque-calc .res{visibility:hidden;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;}
+.bilan.fini{border-left-color:var(--green);}
+.materiaux{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%;}
+.btn.mat{display:flex;align-items:center;gap:7px;padding:6px 12px;}
+.btn.mat[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:600;}
+.puce{width:14px;height:14px;border-radius:50%;border:1px solid rgba(28,18,8,.5);}
+#graphe{display:block;width:100%;height:auto;background:#fff;}
+.perso{flex:1 1 380px;}
+.perso input{flex:0 0 110px;font:inherit;font-size:17px;font-weight:600;padding:6px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);}
+.perso select{font:inherit;font-size:15px;padding:6px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);}
+.oeil{display:flex;align-items:center;gap:14px;font-size:15px;margin-bottom:12px;}
+.disque{width:64px;height:64px;border-radius:50%;flex-shrink:0;border:2px solid var(--ink);box-shadow:0 0 0 6px #1c1208;margin:6px;}
+#bande{display:block;width:100%;height:46px;border:1px solid var(--ink);}
+.echelle{display:flex;justify-content:space-between;font-size:12.5px;color:var(--faded);margin-top:3px;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker">Outil · Rayonnement · Enseignement scientifique 1re</div>
+    <h1>La loi de Wien</h1>
+    <div class="meta">Choisis une source ou écris sa température. Observe son spectre d'émission : la longueur d'onde
+      du maximum, λ<sub>max</sub>, se déplace quand la température change.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="materiaux" id="sources" role="group" aria-label="Source lumineuse"></div>
+    <label class="reglage perso">Source personnalisée : température
+      <input type="number" id="temp" min="-270" max="40000" step="1" inputmode="decimal">
+      <select id="unite" aria-label="Unité"><option value="C">°C</option><option value="K">K</option></select></label>
+    <label class="reglage">
+      <input type="range" id="curseur" min="0" max="1000" step="1" aria-label="Température"><output id="Tv"></output></label>
+  </section>
+
+  <div class="plan">
+    <section class="carte">
+      <h3>Spectre d'émission de la source</h3>
+      <svg id="graphe" viewBox="0 0 620 380" role="img" aria-label="Intensité lumineuse émise en fonction de la longueur d'onde"></svg>
+      <p class="petit" style="margin:6px 0 0">La courbe est tracée en valeur relative : son maximum est toujours à la même hauteur.
+        En réalité, une source plus chaude émet beaucoup plus de lumière, à toutes les longueurs d'onde.</p>
+    </section>
+
+    <div>
+      <section class="carte">
+        <h3>Ce que voit l'œil</h3>
+        <div class="oeil"><span id="couleur" class="disque"></span><span id="vue"></span></div>
+        <canvas id="bande" width="800" height="60" role="img" aria-label="Partie visible du spectre, de 400 à 800 nanomètres"></canvas>
+        <div class="echelle"><span>400 nm</span><span>500</span><span>600</span><span>700</span><span>800 nm</span></div>
+        <p class="petit" style="margin:6px 0 0">Bande du haut : la partie visible du spectre de la source. Plus une couleur est sombre, moins la source en émet.</p>
+      </section>
+      <section class="carte" id="carteCalc">
+        <h3>Avec la loi de Wien</h3>
+        <ul class="calculs" id="calc"></ul>
+        <label class="coche"><input type="checkbox" id="masque"> Masquer les résultats pour s'entraîner</label>
+      </section>
+      <section class="carte bilan" id="bilan"></section>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+/* ---------- sources proposées (températures de surface, en kelvins) ---------- */
+const SOURCES=[['Sol terrestre',288],['Corps humain',310],['Fer rougeoyant',1070],['Flamme de bougie',1700],['Lampe à filament',2700],
+  ['Bételgeuse',3500],['Soleil',5800],['Sirius',9900],['Rigel',12000]];
+const WIEN=2.898e-3, C2=1.4388e-2;                   // constante de Wien (m·K) ; h·c/k (m·K)
+const $=id=>document.getElementById(id);
+const fr=(v,d=0)=>v.toFixed(d).replace('.',',');
+const sig=(v,n=3)=>{const d=Math.max(0,n-1-Math.floor(Math.log10(Math.abs(v)))); return fr(v,d);};
+const planck=(l,T)=>{const x=C2/(l*T); return x>600?0:1/(l**5*(Math.exp(x)-1));};      // l en m, valeur relative
+
+/* ---------- état ---------- */
+let T=5800, choix=6;
+// curseur logarithmique, de 100 K à 30 000 K
+const versT=v=>Math.round(100*Math.pow(300,v/1000)), versCurseur=t=>1000*Math.log(t/100)/Math.log(300);
+
+/* ---------- couleurs ---------- */
+function couleurOnde(nm){                            // couleur d'une radiation de 400 à 800 nm
+  let r=0,g=0,b=0;
+  if(nm<440){r=(440-nm)/60;b=1;} else if(nm<490){g=(nm-440)/50;b=1;} else if(nm<510){g=1;b=(510-nm)/20;}
+  else if(nm<580){r=(nm-510)/70;g=1;} else if(nm<645){r=1;g=(645-nm)/65;} else r=1;
+  const f=nm<420?.3+.7*(nm-380)/40:nm>700?Math.max(0,.3+.7*(800-nm)/100):1;
+  return [r*f,g*f,b*f];
+}
+function couleurSource(T){                           // couleur apparente d'un corps chaud
+  if(T<800) return [0,0,0];
+  const t=T/100; let r,g,b;
+  r=t<=66?255:329.7*Math.pow(t-60,-0.1332);
+  g=t<=66?99.47*Math.log(t)-161.12:288.12*Math.pow(t-60,-0.0755);
+  b=t>=66?255:t<=19?0:138.52*Math.log(t-10)-305.04;
+  const f=Math.min(1,(T-800)/700)**.6;               // un corps à peine rougeoyant est sombre
+  return [r,g,b].map(v=>Math.max(0,Math.min(255,v))*f/255);
+}
+const css=c=>`rgb(${c.map(v=>Math.round(255*Math.max(0,Math.min(1,v)))).join(',')})`;
+
+/* ---------- dessin ---------- */
+function dessiner(){
+  const lmax=WIEN/T, grand=lmax>2e-6, U=grand?1e-6:1e-9, unite=grand?'µm':'nm';       // axe en nm ou en µm
+  const brut=Math.max(5*lmax,grand?0:1000e-9)/U, p10=10**Math.floor(Math.log10(brut/5)), pas=[1,2,5,10].map(k=>k*p10).find(k=>brut/k<=8);
+  const fin=Math.ceil(brut/pas)*pas*U, X=l=>60+540*l/fin, Y=v=>320-270*v, pic=planck(lmax,T);
+  let s='';
+  // domaine visible en couleurs, sous la courbe
+  if(fin<40e-6){ for(let nm=400;nm<800;nm+=4){ const l=nm*1e-9, v=planck(l,T)/pic, w=X(4e-9)-X(0)+.6;
+      s+=`<rect x="${X(l).toFixed(2)}" y="${Y(v).toFixed(1)}" width="${w.toFixed(2)}" height="${(320-Y(v)).toFixed(1)}" fill="${css(couleurOnde(nm))}"/>`; }
+    s+=`<rect x="${X(400e-9)}" y="322" width="${X(800e-9)-X(400e-9)}" height="7" fill="#1c1208"/>`
+      +`<text class="leg" x="${Math.max(X(600e-9),96)}" y="344" text-anchor="middle" style="font-size:12px;font-weight:600">visible</text>`
+      +(X(400e-9)>120?`<text class="leg" x="${(60+X(400e-9))/2}" y="344" text-anchor="middle" style="font-size:12px">ultraviolet</text>`:'')
+      +(X(800e-9)<520?`<text class="leg" x="${(X(800e-9)+600)/2}" y="344" text-anchor="middle" style="font-size:12px">infrarouge</text>`:''); }
+  else s+=`<text class="leg" x="330" y="344" text-anchor="middle" style="font-size:12px">infrarouge (le visible, de 0,4 à 0,8 µm, est tout à gauche)</text>`;
+  for(let k=0;k*pas*U<=fin*1.001;k++){ const l=k*pas*U; s+=`<path d="M${X(l)} 320v5" stroke="#1c1208"/><text class="leg" x="${X(l)}" y="362" text-anchor="middle" style="font-size:12px">${fr(k*pas,pas<1?1:0)}</text>`; }
+  let d=''; for(let i=1;i<=540;i++){ const l=fin*i/540; d+=(i===1?'M':'L')+X(l).toFixed(1)+' '+Y(planck(l,T)/pic).toFixed(1); }
+  s+=`<path d="${d}" fill="none" stroke="#1c1208" stroke-width="2.5"/>`
+    +`<path d="M60 40V320H605" fill="none" stroke="#1c1208" stroke-width="1.5"/>`
+    +`<text class="leg" x="605" y="378" text-anchor="end" style="font-size:12px">longueur d'onde λ (${unite})</text><text class="leg" x="8" y="26" style="font-size:12px">intensité lumineuse (valeur relative)</text>`
+    +`<path d="M${X(lmax)} ${Y(1)}V320" stroke="#b23a28" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${X(lmax)}" cy="${Y(1)}" r="5" fill="#b23a28"/>`
+    +`<text x="${X(lmax)+10}" y="${Y(1)-6}" font-size="14" font-weight="800" fill="#b23a28">${$('masque').checked?'λmax':'λmax = '+sig(lmax/U)+' '+unite}</text>`;
+  $('graphe').innerHTML=s;
+  // bande visible : chaque couleur est d'autant plus lumineuse que la source en émet
+  const c=$('bande').getContext('2d');
+  for(let x=0;x<800;x++){ const nm=400+x/2, v=Math.pow(planck(nm*1e-9,T)/pic,.3); c.fillStyle=css(couleurOnde(nm).map(k=>k*v)); c.fillRect(x,0,1,60); }
+  $('couleur').style.background=css(couleurSource(T));
+}
+
+/* ---------- textes ---------- */
+function ecrire(){
+  const lmax=WIEN/T, nm=lmax*1e9, dom=nm<400?'l\'ultraviolet':nm<=800?'le visible':'l\'infrarouge';
+  [...$('sources').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===choix));
+  $('Tv').textContent=fr(T)+' K';
+  const expo=Math.floor(Math.log10(lmax)), mant=fr(lmax/10**expo,2), sup=String(expo).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+  $('calc').innerHTML=
+    `<li>Température : θ = ${fr(T-273)} °C, donc T = θ + 273 = <b>${fr(T)} K</b></li>`
+   +`<li>λ<sub>max</sub> = 2,898 × 10⁻³ / T = 2,898 × 10⁻³ / ${fr(T)} = <b class="res">${mant} × 10${sup} m</b></li>`
+   +`<li>soit λ<sub>max</sub> = <b class="res">${nm<2000?sig(nm)+' nm':sig(nm/1000)+' µm'}</b>, dans <b class="res">${dom}</b></li>`;
+  $('carteCalc').className='carte'+($('masque').checked?' masque-calc':'');
+  $('vue').textContent=T<800?'La source n\'émet pas de lumière visible : elle ne rayonne que dans l\'infrarouge. On ne la voit que si elle est éclairée.'
+    :T<1500?'La source rougeoie : elle émet un peu de lumière rouge, et surtout de l\'infrarouge.'
+    :T<4000?'La source brille d\'une lumière jaune orangé : elle émet plus de rouge que de bleu.'
+    :T<7000?'La source paraît blanche : elle émet toutes les couleurs du visible.'
+    :'La source paraît blanc bleuté : elle émet plus de bleu que de rouge, et beaucoup d\'ultraviolet.';
+  const txt=`<b>Plus la source est chaude, plus λ<sub>max</sub> est petite.</b> Le maximum du spectre se déplace vers le bleu et l'ultraviolet quand la température augmente, vers le rouge et l'infrarouge quand elle diminue. C'est ainsi qu'on mesure la température de surface d'une étoile à partir de son spectre.`;
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  dessiner();
+}
+function regler(t,i=-1,source){
+  T=Math.max(3,Math.min(40000,Math.round(t))); choix=i;
+  if(source!=='champ') $('temp').value=$('unite').value==='C'?T-273:T;
+  if(source!=='curseur') $('curseur').value=Math.max(0,Math.min(1000,versCurseur(T)));
+  ecrire();
+}
+SOURCES.forEach(([nom,t],i)=>{const b=document.createElement('button'); b.className='btn mat'; b.type='button';
+  b.innerHTML=`<span class="puce" style="background:${css(couleurSource(t))}"></span>${nom}`; b.onclick=()=>regler(t,i); $('sources').appendChild(b);});
+$('temp').oninput=e=>{const v=parseFloat(e.target.value.replace(',','.')); if(isFinite(v)) regler($('unite').value==='C'?v+273:v,-1,'champ');};
+$('unite').onchange=()=>{$('temp').value=$('unite').value==='C'?T-273:T;};
+$('curseur').oninput=e=>regler(versT(+e.target.value),-1,'curseur');
+$('masque').onchange=ecrire;
+regler(5800,6);
+</script>
+</body>
+</html>
