@@ -58,8 +58,8 @@ tr.actif td,tr.actif th{background:#fdf3d3;}
 .v{font-size:30px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;}
 .grand .v{font-size:40px;}
 .v small{font-size:15px;font-weight:600;color:var(--faded);}
-#ang{min-width:240px;}
-.perso{flex:0 1 auto;}
+.incl{flex:1 1 420px;}
+.perso{flex:0 1 auto;flex-wrap:wrap;}
 .perso input{flex:0 0 100px;font:inherit;font-size:17px;font-weight:600;padding:6px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);}
 </style>
 <link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
@@ -95,7 +95,7 @@ tr.actif td,tr.actif th{background:#fdf3d3;}
 
 <main>
   <section class="carte commandes">
-    <label class="reglage">Inclinaison du faisceau
+    <label class="reglage incl">Inclinaison du faisceau
       <input type="range" id="ang" min="-80" max="80" step="1" value="0"><output id="angv"></output></label>
     <div class="boutons">
       <button class="btn" id="moins" aria-label="Diminuer de 1 degré">− 1°</button>
@@ -235,7 +235,7 @@ $('modele').onchange=ecrire;
 function puissance(fin){const v=+$('p0').value; if(!(v>=100&&v<=2000)){if(fin){$('p0').value=P0;} return;}
   const n=Math.round(v); if(fin) $('p0').value=n; if(n===P0) return;
   P0=n; echelle(); const avait=mesures.size>0; mesures.clear(); $('msg').textContent=avait?'Puissance modifiée : mesures effacées.':''; ecrire();}
-$('p0').oninput=()=>puissance(false); $('p0').onchange=()=>puissance(true);
+$('p0').onchange=()=>puissance(true);   // prise en compte une fois la saisie terminée
 $('noter').onclick=()=>{mesures.set(th,{a:th,s:surface(th),p:capteur(th)});$('msg').textContent='';ecrire();};
 $('vider').onclick=()=>{mesures.clear();$('msg').textContent='';ecrire();};
 $('copier').onclick=async()=>{const t='Angle (°)\tSurface éclairée (m²)\tPuissance reçue par m² (W/m²)\n'+[...mesures.values()].sort((a,b)=>a.a-b.a).map(m=>`${m.a}\t${fr(m.s,1)}\t${m.p}`).join('\n');
