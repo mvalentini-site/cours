@@ -58,6 +58,9 @@ tr.actif td,tr.actif th{background:#fdf3d3;}
 .v{font-size:30px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;}
 .grand .v{font-size:40px;}
 .v small{font-size:15px;font-weight:600;color:var(--faded);}
+#ang{min-width:240px;}
+.perso{flex:0 1 auto;}
+.perso input{flex:0 0 100px;font:inherit;font-size:17px;font-weight:600;padding:6px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);}
 </style>
 <link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
 </head>
@@ -98,6 +101,8 @@ tr.actif td,tr.actif th{background:#fdf3d3;}
       <button class="btn" id="moins" aria-label="Diminuer de 1 degré">− 1°</button>
       <button class="btn" id="plus" aria-label="Augmenter de 1 degré">+ 1°</button>
     </div>
+    <label class="reglage perso">Puissance reçue par m² quand θ = 0°
+      <input type="number" id="p0" min="100" max="2000" step="10" value="1000" inputmode="numeric"><span>W/m²</span></label>
     <label class="coche"><input type="checkbox" id="voir" checked> Afficher la valeur de l'angle</label>
     <div class="boutons"><button class="btn plein" id="noter">Noter la mesure</button></div>
   </section>
@@ -112,7 +117,7 @@ tr.actif td,tr.actif th{background:#fdf3d3;}
         <h3 style="margin:6px 8px">Vue de dessus : la tache de lumière sur le sol</h3>
         <svg id="dessus" viewBox="0 0 640 250" role="img" aria-label="Vue de dessus de la tache lumineuse, avec le capteur de 1 mètre carré"></svg>
         <p class="petit">Chaque carreau mesure 0,5 m de côté. Le carré bleu est le capteur : 1 m × 1 m, soit 1 m².
-          Le faisceau transporte toujours la même puissance, 4 000 W : seule la surface éclairée change.</p>
+          Le faisceau transporte toujours la même puissance, <span id="ptot">4 000</span> W : seule la surface éclairée change.</p>
       </section>
     </div>
 
@@ -132,7 +137,7 @@ tr.actif td,tr.actif th{background:#fdf3d3;}
       <section class="carte">
         <h3>Puissance reçue par m² en fonction de l'angle θ</h3>
         <svg id="graphe" viewBox="0 0 520 300" role="img" aria-label="Graphique des mesures notées"></svg>
-        <label class="coche" style="margin-top:8px"><input type="checkbox" id="modele"> Tracer la courbe du modèle : P = 1 000 × cos θ</label>
+        <label class="coche" style="margin-top:8px"><input type="checkbox" id="modele"> Tracer la courbe du modèle : P = <span id="pmod">1 000</span> × cos θ</label>
       </section>
       <section class="carte bilan" id="bilan"></section>
     </div>
@@ -142,7 +147,7 @@ tr.actif td,tr.actif th{background:#fdf3d3;}
 
 <script>
 /* ---------- modèle ---------- */
-const P0=1000, S0=4;                                 // W/m² quand les rayons arrivent selon la normale ; section du faisceau (m²)
+let P0=1000; const S0=4;                                 // W/m² quand les rayons arrivent selon la normale ; section du faisceau (m²)
 const RAYON=Math.sqrt(S0/Math.PI);                   // rayon du faisceau : 1,13 m
 const $=id=>document.getElementById(id);
 const fr=(v,d=0)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -158,7 +163,7 @@ const mesures=new Map();
 
 /* ---------- vue de côté ---------- */
 function cote(){
-  const cx=300, cy=340, L=255, E=35, bw=RAYON*E, a=rad(th), ux=Math.sin(a), uy=-Math.cos(a), lx=cx+ux*L, ly=cy+uy*L;
+  const cx=300, cy=340, E=35, bw=RAYON*E, a=rad(th), ux=Math.sin(a), uy=-Math.cos(a), L=Math.min(255,225/Math.abs(ux)), lx=cx+ux*L, ly=cy+uy*L;
   const demi=bw/Math.cos(a), px=-uy, py=ux, R=170;
   let t='';
   for(let d=-90;d<=90;d+=5){const r=rad(d), g=d%30===0?13:d%10===0?8:4;
@@ -196,15 +201,19 @@ function dessus(){
 }
 
 /* ---------- lectures, tableau, graphique ---------- */
-const X=a=>60+440*(a+90)/180, Y=p=>265-240*p/1100;
+const X=a=>60+440*(a+90)/180;
+let PAS=200, YMAX=1100;
+const Y=p=>265-240*p/YMAX;
+function echelle(){PAS=[20,50,100,200,500].find(q=>P0/q<=6); YMAX=Math.ceil(P0*1.05/PAS)*PAS; if(YMAX<P0*1.08) YMAX=P0*1.1;}
 function ecrire(){
   const p=capteur(th);
+  $('ptot').textContent=fr(P0*S0); $('pmod').textContent=fr(P0);
   $('ang').value=th; $('angv').textContent=voir?sg(th)+'°':'?';
   $('rA').textContent=voir?sg(th)+'°':'?'; $('rS').innerHTML=fr(surface(th),1)+' <small>m²</small>'; $('rP').innerHTML=fr(p)+' <small>W</small>';
   const pts=[...mesures.values()].sort((a,b)=>a.a-b.a);
   $('lignes').innerHTML=pts.length?pts.map(m=>`<tr${m.a===th?' class="actif"':''}><th>${voir?sg(m.a):'…'}</th><td><b>${fr(m.s,1)}</b></td><td><b>${fr(m.p)}</b></td></tr>`).join(''):'<tr><th>…</th><td>…</td><td>…</td></tr>';
   let s='';
-  for(let v=0;v<=1000;v+=200) s+=`<path d="M60 ${Y(v)}H500" stroke="rgba(28,18,8,.08)"/><text class="leg" x="52" y="${Y(v)+4}" text-anchor="end" style="font-size:12px">${fr(v)}</text>`;
+  for(let v=0;v<=YMAX;v+=PAS) s+=`<path d="M60 ${Y(v)}H500" stroke="rgba(28,18,8,.08)"/><text class="leg" x="52" y="${Y(v)+4}" text-anchor="end" style="font-size:12px">${fr(v)}</text>`;
   for(let a=-90;a<=90;a+=30) s+=`<path d="M${X(a)} 265v5" stroke="#1c1208"/><text class="leg" x="${X(a)}" y="284" text-anchor="middle" style="font-size:12px">${sg(a)}°</text>`;
   s+=`<path d="M${X(0)} 15V265" stroke="rgba(28,18,8,.25)" stroke-dasharray="4 4"/>`;
   s+=`<path d="M60 15V265H505" fill="none" stroke="#1c1208" stroke-width="1.5"/><text class="leg" x="505" y="298" text-anchor="end" style="font-size:12px">angle θ entre les rayons et la normale</text><text class="leg" x="8" y="12" style="font-size:12px">W/m²</text>`;
@@ -212,8 +221,8 @@ function ecrire(){
   pts.forEach(m=>{s+=`<path d="M${X(m.a)-5} ${Y(m.p)}h10M${X(m.a)} ${Y(m.p)-5}v10" stroke="#1c1208" stroke-width="2"/>`;});
   s+=`<circle cx="${X(th)}" cy="${Y(p)}" r="7" fill="none" stroke="#b23a28" stroke-width="2.5"/>`;
   $('graphe').innerHTML=s;
-  const txt=th===0?'<b>Les rayons arrivent selon la normale.</b> La tache est la plus petite possible : les 4 000 W du faisceau se répartissent sur 4 m², et le capteur de 1 m² reçoit environ 1 000 W.'
-    :`<b>Les rayons sont inclinés${voir?' de '+Math.abs(th)+'° vers la '+(th<0?'gauche':'droite'):''}.</b> La tache s'étale : les mêmes 4 000 W se répartissent sur ${fr(surface(th),1)} m². Le capteur de 1 m² n'en intercepte plus qu'une partie : il reçoit moins de puissance. C'est pourquoi le sol reçoit moins d'énergie solaire près des pôles, le matin et le soir, et en hiver.`;
+  const txt=th===0?'<b>Les rayons arrivent selon la normale.</b> La tache est la plus petite possible : les '+fr(P0*S0)+' W du faisceau se répartissent sur 4 m², et le capteur de 1 m² reçoit environ '+fr(P0)+' W.'
+    :`<b>Les rayons sont inclinés${voir?' de '+Math.abs(th)+'° vers la '+(th<0?'gauche':'droite'):''}.</b> La tache s'étale : les mêmes ${fr(P0*S0)} W se répartissent sur ${fr(surface(th),1)} m². Le capteur de 1 m² n'en intercepte plus qu'une partie : il reçoit moins de puissance. C'est pourquoi le sol reçoit moins d'énergie solaire près des pôles, le matin et le soir, et en hiver.`;
   if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
   cote(); dessus();
 }
@@ -222,6 +231,11 @@ $('ang').oninput=e=>regler(+e.target.value);
 $('moins').onclick=()=>regler(th-1); $('plus').onclick=()=>regler(th+1);
 $('voir').onchange=e=>{voir=e.target.checked;ecrire();};
 $('modele').onchange=ecrire;
+// changer la puissance du faisceau efface les mesures, qui ne seraient plus comparables
+function puissance(fin){const v=+$('p0').value; if(!(v>=100&&v<=2000)){if(fin){$('p0').value=P0;} return;}
+  const n=Math.round(v); if(fin) $('p0').value=n; if(n===P0) return;
+  P0=n; echelle(); const avait=mesures.size>0; mesures.clear(); $('msg').textContent=avait?'Puissance modifiée : mesures effacées.':''; ecrire();}
+$('p0').oninput=()=>puissance(false); $('p0').onchange=()=>puissance(true);
 $('noter').onclick=()=>{mesures.set(th,{a:th,s:surface(th),p:capteur(th)});$('msg').textContent='';ecrire();};
 $('vider').onclick=()=>{mesures.clear();$('msg').textContent='';ecrire();};
 $('copier').onclick=async()=>{const t='Angle (°)\tSurface éclairée (m²)\tPuissance reçue par m² (W/m²)\n'+[...mesures.values()].sort((a,b)=>a.a-b.a).map(m=>`${m.a}\t${fr(m.s,1)}\t${m.p}`).join('\n');
