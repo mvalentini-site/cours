@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batterie et moteur – chaîne énergétique et autonomie</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.reglages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+@media(max-width:1000px){.reglages{grid-template-columns:minmax(0,1fr);}}
+.groupe h3{display:flex;align-items:center;gap:8px;}
+.pastille{width:12px;height:12px;border-radius:50%;display:inline-block;border:1.5px solid var(--ink);}
+.reglage{display:flex;align-items:center;gap:10px;font-size:15px;margin:6px 0;}
+.reglage span.nom{min-width:120px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:86px;text-align:right;font-variant-numeric:tabular-nums;}
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;font-size:15px;}
+.btn{font:inherit;font-size:15px;padding:7px 13px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.actif{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:200px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;}
+@media(max-width:1100px){.plan{grid-template-columns:minmax(0,1fr);}}
+svg{display:block;width:100%;height:auto;}
+svg text{font-family:var(--font);}
+#schema,#chaine{background:#fffdf6;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 4px 2px;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px 6px;text-align:center;font-size:15px;}
+td:first-child{text-align:left;}
+thead th{background:var(--paper2);font-weight:600;font-size:14px;}
+tr.recu td{background:#eef3fb;} tr.utile td{background:#eaf5ec;} tr.perte td{background:#fbefe9;}
+td b{font-weight:800;}
+.formule{font-size:13.5px;color:var(--faded);white-space:nowrap;}
+.cache .val{color:transparent;text-shadow:0 0 9px rgba(28,18,8,.55);user-select:none;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;margin-top:8px;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;}
+.jauge{position:relative;width:220px;height:34px;border:2px solid var(--ink);border-radius:5px;background:#fff;}
+.jauge::after{content:'';position:absolute;right:-8px;top:9px;width:6px;height:12px;background:var(--ink);border-radius:0 2px 2px 0;}
+.jauge .niv{position:absolute;left:2px;top:2px;bottom:2px;background:#4fb83f;border-radius:2px;}
+.jauge .seuil{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed #a63020;}
+.jauge b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.ecran{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;background:#1c2a1c;color:#9be88a;padding:2px 14px;border-radius:6px;min-width:160px;text-align:right;}
+.gros{font-size:22px;font-weight:800;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;}
+.bilan.alerte{border-left-color:var(--red);}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch13-energie-des-systemes-electriques/index.html">Outil · Énergie électrique · 1re Spé · Chapitre 13</a></div>
+    <h1>Batterie et moteur</h1>
+    <div class="meta">Une batterie (générateur réel de force électromotrice E et de résistance interne r) alimente un moteur
+      électrique de rendement η. Règle la batterie, le moteur et l'intensité du courant : la chaîne énergétique,
+      les puissances, les énergies mises en jeu et l'autonomie se calculent toutes seules.</div>
+  </aside>
+
+<main>
+  <section class="carte">
+    <div class="presets"><span>Exemples :</span>
+      <button class="btn" data-p="trott">Trottinette</button>
+      <button class="btn" data-p="voiture">Voiture radiocommandée</button>
+      <button class="btn" data-p="drone">Drone</button>
+      <button class="btn" data-p="bateau">Bateau électrique</button>
+    </div>
+    <div class="reglages">
+      <div class="groupe">
+        <h3><span class="pastille" style="background:#e8b04a"></span>Batterie</h3>
+        <label class="reglage"><span class="nom">f.é.m. E</span><input type="range" id="E" min="1.5" max="60" step="0.1"><output id="Ev"></output></label>
+        <label class="reglage"><span class="nom">Résistance interne r</span><input type="range" id="R" min="0" max="0.5" step="0.005"><output id="Rv"></output></label>
+        <label class="reglage"><span class="nom">Capacité Q</span><input type="range" id="Q" min="0.5" max="200" step="0.5"><output id="Qv"></output></label>
+      </div>
+      <div class="groupe">
+        <h3><span class="pastille" style="background:#2f6f9f"></span>Moteur</h3>
+        <label class="reglage"><span class="nom">Rendement η</span><input type="range" id="ETA" min="0.30" max="0.98" step="0.01"><output id="ETAv"></output></label>
+        <p class="petit" style="margin-left:0">η = E<sub>utile</sub> / E<sub>reçue</sub> : part de l'énergie électrique reçue par le moteur
+          qui est convertie en énergie mécanique.</p>
+      </div>
+      <div class="groupe">
+        <h3><span class="pastille" style="background:#a63020"></span>Utilisation</h3>
+        <label class="reglage"><span class="nom">Intensité I</span><input type="range" id="I" min="0.1" max="60" step="0.1"><output id="Iv"></output></label>
+        <label class="reglage"><span class="nom">Durée Δt</span><input type="range" id="DT" min="1" max="600" step="1"><output id="DTv"></output></label>
+        <label class="coche"><input type="checkbox" id="lim80" checked> Ne pas décharger la batterie sous 20 % (on n'utilise que 80 % de Q)</label>
+      </div>
+    </div>
+  </section>
+
+  <div class="plan">
+    <section class="carte">
+      <h3>Le circuit</h3>
+      <svg id="schema" viewBox="0 0 640 400" role="img" aria-label="Batterie modélisée par une source idéale E en série avec sa résistance interne r, reliée à un moteur ; un voltmètre mesure U aux bornes de la batterie, un ampèremètre mesure I">
+        <!-- batterie : générateur réel -->
+        <rect x="34" y="70" width="190" height="270" rx="10" fill="#fdf3d3" stroke="#87704c" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="129" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#5f4e33">batterie</text>
+        <!-- fils -->
+        <path id="boucle" d="M224 110 H520 V170 M520 250 V330 H224 M224 330 H130 V275 M130 225 V185 M130 135 V110 H224" fill="none" stroke="#1c1208" stroke-width="2.5"/>
+        <path id="flux" d="M130 225 V185 M130 135 V110 H520 V170 M520 250 V330 H130 V275" fill="none" stroke="#a63020" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 22"/>
+        <!-- source idéale E -->
+        <circle cx="130" cy="250" r="25" fill="#fff" stroke="#1c1208" stroke-width="2.5"/>
+        <path d="M130 228V272" stroke="#1c1208" stroke-width="2"/>
+        <text x="96" y="256" text-anchor="end" font-size="18" font-weight="800" fill="#1c1208">E</text>
+        <!-- résistance interne r -->
+        <rect x="114" y="135" width="32" height="50" fill="#fff" stroke="#1c1208" stroke-width="2.5"/>
+        <text x="100" y="166" text-anchor="end" font-size="18" font-weight="800" fill="#1c1208">r</text>
+        <g id="chaleurR" opacity="0">
+          <path d="M162 150c6-6 -6-12 0-18s-6-12 0-18M176 154c6-6 -6-12 0-18s-6-12 0-18M190 150c6-6 -6-12 0-18s-6-12 0-18" fill="none" stroke="#d2582c" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <!-- bornes -->
+        <circle cx="224" cy="110" r="6" fill="#a63020" stroke="#1c1208" stroke-width="1.5"/><text x="232" y="98" font-size="15" font-weight="800" fill="#a63020">+</text>
+        <circle cx="224" cy="330" r="6" fill="#1c1208"/><text x="232" y="352" font-size="17" font-weight="800">−</text>
+        <!-- voltmètre aux bornes -->
+        <path d="M224 110 H270 V180 M270 260 V330 H224" fill="none" stroke="#1c1208" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <g transform="translate(232 180)">
+          <rect width="104" height="80" rx="8" fill="#e8b04a" stroke="#1c1208" stroke-width="2"/>
+          <rect x="8" y="8" width="88" height="34" rx="4" fill="#1c2a1c"/>
+          <text id="affU" x="90" y="33" text-anchor="end" font-size="20" font-weight="800" fill="#9be88a" style="font-variant-numeric:tabular-nums"></text>
+          <text x="52" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1c1208">V : tension U</text>
+        </g>
+        <!-- ampèremètre -->
+        <g transform="translate(352 72)">
+          <rect width="104" height="76" rx="8" fill="#e8b04a" stroke="#1c1208" stroke-width="2"/>
+          <rect x="8" y="8" width="88" height="34" rx="4" fill="#1c2a1c"/>
+          <text id="affI" x="90" y="33" text-anchor="end" font-size="20" font-weight="800" fill="#9be88a" style="font-variant-numeric:tabular-nums"></text>
+          <text x="52" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1c1208">A : intensité I</text>
+        </g>
+        <!-- moteur -->
+        <circle cx="520" cy="210" r="40" fill="#2f6f9f" stroke="#1c1208" stroke-width="2.5"/>
+        <text x="520" y="219" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">M</text>
+        <g id="chaleurM" opacity="0">
+          <path d="M488 158c6-6 -6-12 0-18s-6-12 0-18M520 152c6-6 -6-12 0-18s-6-12 0-18M552 158c6-6 -6-12 0-18s-6-12 0-18" fill="none" stroke="#d2582c" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <!-- arbre et roue -->
+        <rect x="560" y="205" width="30" height="10" fill="#9a9a96" stroke="#1c1208" stroke-width="1.5"/>
+        <g id="roue" transform="rotate(0 604 210)">
+          <circle cx="604" cy="210" r="26" fill="#d8d4cb" stroke="#1c1208" stroke-width="2.5"/>
+          <path d="M604 186V234M580 210H628M587 193L621 227M621 193L587 227" stroke="#1c1208" stroke-width="2"/>
+          <circle cx="604" cy="210" r="6" fill="#1c1208"/>
+        </g>
+        <text x="604" y="262" text-anchor="middle" font-size="13" fill="#5f4e33">roue / hélice</text>
+        <text x="129" y="372" text-anchor="middle" font-size="13" fill="#5f4e33">modèle : U = E − r × I</text>
+      </svg>
+      <p class="petit">Les points rouges représentent le sens conventionnel du courant (de la borne + vers la borne − à l'extérieur) ;
+        ils vont d'autant plus vite que I est grande. Les vaguelettes montrent l'échauffement par effet Joule.</p>
+    </section>
+
+    <section class="carte">
+      <h3>La chaîne énergétique</h3>
+      <svg id="chaine" viewBox="0 0 640 400" role="img" aria-label="Chaîne énergétique : la batterie convertit l'énergie chimique en énergie électrique, le moteur convertit l'énergie électrique en énergie mécanique ; chacun dissipe de l'énergie thermique">
+        <defs>
+                  </defs>
+        <g id="fleches"></g>
+        <rect x="150" y="80" width="120" height="70" rx="8" fill="#fdf3d3" stroke="#1c1208" stroke-width="2"/>
+        <text x="210" y="112" text-anchor="middle" font-size="17" font-weight="800">Batterie</text>
+        <text x="210" y="132" text-anchor="middle" font-size="12" fill="#5f4e33">convertisseur</text>
+        <rect x="380" y="80" width="120" height="70" rx="8" fill="#dce8f4" stroke="#1c1208" stroke-width="2"/>
+        <text x="440" y="112" text-anchor="middle" font-size="17" font-weight="800">Moteur</text>
+        <text x="440" y="132" text-anchor="middle" font-size="12" fill="#5f4e33">convertisseur</text>
+        <ellipse cx="60" cy="115" rx="52" ry="34" fill="#fff" stroke="#1c1208" stroke-width="2"/>
+        <text x="60" y="111" text-anchor="middle" font-size="12.5" font-weight="700">réservoir</text>
+        <text x="60" y="127" text-anchor="middle" font-size="12.5" font-weight="700">chimique</text>
+        <ellipse cx="580" cy="115" rx="52" ry="34" fill="#fff" stroke="#1c1208" stroke-width="2"/>
+        <text x="580" y="111" text-anchor="middle" font-size="12.5" font-weight="700">roue /</text>
+        <text x="580" y="127" text-anchor="middle" font-size="12.5" font-weight="700">hélice</text>
+        <ellipse cx="325" cy="350" rx="140" ry="32" fill="#fff" stroke="#1c1208" stroke-width="2"/>
+        <text x="325" y="355" text-anchor="middle" font-size="14" font-weight="700">environnement (air ambiant)</text>
+        <g id="etiquettes" font-size="13"></g>
+      </svg>
+      <p class="petit">L'épaisseur de chaque flèche est proportionnelle à la puissance transférée.</p>
+    </section>
+  </div>
+
+  <section class="carte" id="tableau">
+    <h3>Puissances et énergies mises en jeu pendant Δt = <span id="dtTitre"></span></h3>
+    <div class="tab-wrap"><table>
+      <thead><tr><th>Transfert</th><th>Relation</th><th>Puissance</th><th>Énergie (J)</th><th>Énergie (W·h)</th></tr></thead>
+      <tbody id="lignes"></tbody>
+    </table></div>
+    <label class="coche"><input type="checkbox" id="masquer"> Masquer les résultats pour m'entraîner à les calculer</label>
+  </section>
+
+  <div class="plan">
+    <section class="carte">
+      <h3>Autonomie</h3>
+      <div class="ligne">
+        <div class="jauge" aria-hidden="true"><div class="niv" id="niv"></div><div class="seuil" id="seuil"></div><b id="pct"></b></div>
+        <div class="ecran" id="horloge">0 h 00 min</div>
+      </div>
+      <div class="ligne" style="margin-top:12px">
+        <button class="btn plein" id="lancer">Lancer la décharge (accélérée)</button>
+        <button class="btn" id="recharger">Recharger</button>
+      </div>
+      <p style="margin-top:12px;font-size:15px" class="val-zone">Autonomie : <span class="gros val" id="auto"></span></p>
+      <p class="petit" style="margin-left:0" id="autoCalc"></p>
+    </section>
+    <section class="carte bilan" id="bilan" aria-live="polite"></section>
+  </div>
+
+  <section class="carte faire">
+    <h3>Ce que tu peux faire</h3>
+    <ul>
+      <li>Dessine la chaîne énergétique sur ton cahier, puis compare avec celle de la page.</li>
+      <li>Coche « Masquer les résultats », calcule U, P<sub>reçue</sub>, P<sub>utile</sub> et les pertes, puis décoche pour vérifier.</li>
+      <li>Double l'intensité I : comment évoluent la puissance utile, les pertes par effet Joule dans la batterie (r × I²) et l'autonomie ?</li>
+      <li>Mets r = 0 : que devient U ? Que devient le rendement global de l'ensemble batterie + moteur ?</li>
+      <li>Avec la trottinette, cherche l'intensité qui donne la plus grande puissance utile. Que vaut alors U par rapport à E ?</li>
+    </ul>
+  </section>
+  <p class="retour"><a href="../1ere-spe/ch13-energie-des-systemes-electriques/index.html">← Retour au chapitre 13 : Énergie des systèmes électriques</a></p>
+</main>
+</div>
+
+<script>
+/* Modèle (programme de 1re spécialité, chapitre 13)
+   batterie : U = E − r·I ; puissance convertie (chimique → électrique) P_g = E·I ; pertes Joule P_J = r·I² ; puissance fournie au moteur P_e = U·I
+   moteur   : P_u = η·P_e (mécanique) ; P_th = (1 − η)·P_e (thermique)
+   autonomie : Δt_max = Q_utilisable / I  (E et r supposés constants pendant la décharge) */
+const $=id=>document.getElementById(id);
+const EX={
+  trott:  {E:37.0,R:0.20,Q:10, ETA:0.80,I:8,  DT:30},
+  voiture:{E:7.4, R:0.05,Q:2.5,ETA:0.65,I:6,  DT:10},
+  drone:  {E:11.1,R:0.03,Q:5,  ETA:0.75,I:20, DT:10},
+  bateau: {E:48.0,R:0.03,Q:150,ETA:0.72,I:30, DT:120}
+};
+let p={...EX.trott}, t=0, enMarche=false, phase=0, angle=0, avant=0;
+
+/* ---------- format français ---------- */
+const sup={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function nb(v,c=3){                                   // c chiffres significatifs, virgule, écriture scientifique au-delà de 10⁵
+  if(!isFinite(v)) return '—';
+  if(v===0) return '0';
+  const a=Math.abs(v), e=Math.floor(Math.log10(a));
+  if(e>=4||e<-3){const m=v/10**e; return m.toFixed(c-1).replace('.',',')+' × 10'+String(e).split('').map(x=>sup[x]).join('');}
+  const d=Math.max(0,c-1-e); return (+v.toFixed(d)).toFixed(d).replace('.',',');
+}
+const fx=(v,d)=>v.toFixed(d).replace('.',',');
+function duree(h){                                   // heures → « 1 h 15 min » ou « 12 min 30 s »
+  if(!isFinite(h)) return '—';
+  const s=Math.round(h*3600);
+  if(s>=3600){const hh=Math.floor(s/3600), mm=Math.round((s-hh*3600)/60); return mm===60?(hh+1)+' h 00 min':hh+' h '+String(mm).padStart(2,'0')+' min';}
+  const mm=Math.floor(s/60), ss=s-mm*60; return mm+' min '+String(ss).padStart(2,'0')+' s';
+}
+
+/* ---------- calcul ---------- */
+function calcul(){
+  const {E,R,Q,ETA,I,DT}=p, U=E-R*I;
+  const Pg=E*I, PJ=R*I*I, Pe=U*I, Pu=ETA*Pe, Pth=Pe-Pu, s=DT*60;
+  const frac=$('lim80').checked?0.8:1, Qu=Q*frac, auto=Qu/I;   // h
+  return {E,R,Q,ETA,I,U,Pg,PJ,Pe,Pu,Pth,s,frac,Qu,auto,glob:Pu/Pg};
+}
+
+/* ---------- chaîne énergétique ---------- */
+function chaine(c){
+  const k=30/Math.max(c.Pg,1e-9), w=P=>Math.max(1.5,P*k);     // épaisseur ∝ puissance (flèche reçue = 34 px)
+  const fl=(x1,y1,x2,y2,P,col)=>{                            // flèche pleine : corps d'épaisseur ∝ P, pointe fixe
+    const e=w(P)/2, L=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/L, uy=(y2-y1)/L, nx=-uy, ny=ux, tl=Math.min(16,L/2), tw=e+7;
+    const bx=x2-ux*tl, by=y2-uy*tl, pt=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
+    return `<path d="M${pt(x1+nx*e,y1+ny*e)}L${pt(bx+nx*e,by+ny*e)}L${pt(bx+nx*tw,by+ny*tw)}L${pt(x2,y2)}L${pt(bx-nx*tw,by-ny*tw)}L${pt(bx-nx*e,by-ny*e)}L${pt(x1-nx*e,y1-ny*e)}Z" fill="${col}"/>`;};
+  $('fleches').innerHTML=
+     fl(112,115,150,115,c.Pg,'#7a6a4a')
+    +fl(270,115,380,115,c.Pe,'#2f6f9f')
+    +fl(500,115,528,115,c.Pu,'#2a8a3a')
+    +fl(210,150,210,318,c.PJ,'#d2582c')
+    +fl(440,150,440,318,c.Pth,'#d2582c');
+  const J=v=>nb(v*c.s)+' J';
+  const lab=(x,y,a,t1,t2,col)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-weight="700" fill="${col}">${t1}</text>`
+     +`<text class="val" x="${x}" y="${y+16}" text-anchor="${a}" fill="${col}">${t2}</text>`;
+  $('etiquettes').innerHTML=
+     lab(60,175,'middle','énergie chimique','')
+    +lab(321,62,'middle','énergie électrique',J(c.Pe),'#2f6f9f')
+    +lab(580,175,'middle','énergie mécanique',J(c.Pu),'#2a8a3a')
+    +lab(222,230,'start','énergie thermique',J(c.PJ),'#b2441c')
+    +lab(222,262,'start','(effet Joule dans r)','','#b2441c')
+    +lab(452,230,'start','énergie thermique',J(c.Pth),'#b2441c')
+    +lab(452,262,'start','(le moteur chauffe)','','#b2441c');
+}
+
+/* ---------- tableau ---------- */
+function tableau(c){
+  const L=(cl,nom,rel,P)=>`<tr class="${cl}"><td>${nom}</td><td class="formule">${rel}</td><td class="val"><b>${nb(P)} W</b></td>`
+    +`<td class="val">${nb(P*c.s)} J</td><td class="val">${nb(P*c.s/3600)} W·h</td></tr>`;
+  $('lignes').innerHTML=
+     `<tr><td>Tension aux bornes de la batterie</td><td class="formule">U = E − r × I</td><td class="val" colspan="3"><b>U = ${nb(c.U)} V</b></td></tr>`
+    +L('recu','Énergie convertie par la batterie (chimique → électrique)','P = E × I',c.Pg)
+    +L('perte','Énergie thermique dissipée dans la batterie (effet Joule)','P<sub>J</sub> = r × I²',c.PJ)
+    +L('recu','Énergie électrique reçue par le moteur','P<sub>reçue</sub> = U × I',c.Pe)
+    +L('utile','Énergie mécanique utile','P<sub>utile</sub> = η × P<sub>reçue</sub>',c.Pu)
+    +L('perte','Énergie thermique dissipée par le moteur','P<sub>reçue</sub> − P<sub>utile</sub>',c.Pth)
+    +`<tr><td>Rendement global batterie + moteur</td><td class="formule">E<sub>utile</sub> / E<sub>convertie</sub> = η × U / E</td><td class="val" colspan="3"><b>${fx(c.glob,2)}</b> (soit ${Math.round(c.glob*100)} %)</td></tr>`;
+  $('dtTitre').textContent=p.DT+' min = '+nb(c.s)+' s';
+}
+
+/* ---------- affichages ---------- */
+function ecrire(){
+  const c=calcul();
+  $('Ev').textContent=fx(p.E,1)+' V'; $('Rv').textContent=fx(p.R,3)+' Ω'; $('Qv').textContent=nb(p.Q)+' A·h';
+  $('ETAv').textContent=fx(p.ETA,2); $('Iv').textContent=fx(p.I,1)+' A'; $('DTv').textContent=p.DT+' min';
+  $('affU').textContent=fx(c.U,2)+' V'; $('affI').textContent=fx(c.I,1)+' A';
+  chaine(c); tableau(c);
+  $('auto').textContent=duree(c.auto);
+  $('autoCalc').innerHTML=`Δt<sub>max</sub> = Q<sub>utilisable</sub> / I = ${c.frac<1?'0,80 × ':''}${nb(p.Q)} A·h / ${fx(p.I,1)} A = <span class="val">${nb(c.auto)} h</span>`
+    +` · énergie mécanique sur toute l'autonomie : <span class="val">${nb(c.Pu*c.auto)} W·h</span>`;
+  $('seuil').style.left=(c.frac<1?20:0)+'%'; $('seuil').style.display=c.frac<1?'':'none';
+  jauge(c);
+  // messages
+  let txt, alerte=false;
+  const Imax=p.R>0?p.E/(2*p.R):Infinity;
+  if(c.s/3600>c.auto){txt=`<b>Attention :</b> la durée choisie (${p.DT} min) dépasse l'autonomie (${duree(c.auto)}). La batterie serait ${c.frac<1?'descendue sous 20 %':'vide'} avant la fin.`; alerte=true;}
+  else txt=`<b>Bilan :</b> sur ${p.DT} min, la batterie utilise ${Math.round(c.I*c.s/3600/p.Q*100)} % de sa capacité.`;
+  const pj=c.PJ/c.Pg*100;
+  txt+=` Les pertes par effet Joule dans la batterie représentent <b class="val">${fx(pj,1).replace(',0','')} %</b> de l'énergie qu'elle convertit.`;
+  if(p.I>Imax) txt+=` <br><b>Au-delà de I = E / (2r) = ${nb(Imax)} A</b>, augmenter I fait <i>baisser</i> la puissance fournie au moteur : la tension U chute trop.`;
+  if(c.U<0.5*p.E){txt+=` <br>La tension U est tombée sous la moitié de E : la batterie chauffe beaucoup.`; alerte=true;}
+  $('bilan').innerHTML=txt; $('bilan').classList.toggle('alerte',alerte);
+  document.body.classList.toggle('cache',$('masquer').checked);
+}
+function jauge(c){
+  const charge=Math.max(0,1-p.I*t/p.Q);                    // t en heures
+  $('niv').style.width=`calc(${(charge*100).toFixed(1)}% - 4px)`;
+  $('niv').style.background=charge<=1-c.frac+1e-9&&c.frac<1?'#d2582c':charge<0.35?'#e8b04a':'#4fb83f';
+  $('pct').textContent=Math.round(charge*100)+' %';
+  $('horloge').textContent=duree(t).replace(' s',' s');
+  $('lancer').textContent=enMarche?'Pause':(t>0&&t<c.auto-1e-9?'Reprendre la décharge':'Lancer la décharge (accélérée)');
+}
+
+/* ---------- réglages ---------- */
+function bornerI(){
+  const max=Math.min(200,p.R>0?Math.floor(p.E/p.R*0.9*10)/10:200);
+  $('I').max=max; if(p.I>max) p.I=max; $('I').value=p.I;
+}
+function charger(nom){
+  p={...EX[nom]}; t=0; enMarche=false;
+  ['E','R','Q','ETA','DT'].forEach(k=>$(k).value=p[k]); bornerI();
+  document.querySelectorAll('.presets .btn').forEach(b=>b.classList.toggle('actif',b.dataset.p===nom));
+  ecrire();
+}
+['E','R','Q','ETA','I','DT'].forEach(k=>$(k).addEventListener('input',()=>{
+  p[k]=+$(k).value; if(k==='E'||k==='R') bornerI();
+  document.querySelectorAll('.presets .btn').forEach(b=>b.classList.remove('actif'));
+  if(k==='I'||k==='Q') t=Math.min(t,calcul().auto);
+  ecrire();
+}));
+document.querySelectorAll('.presets .btn').forEach(b=>b.onclick=()=>charger(b.dataset.p));
+$('lim80').onchange=ecrire; $('masquer').onchange=ecrire;
+$('lancer').onclick=()=>{const c=calcul(); if(!enMarche&&t>=c.auto-1e-9) t=0; enMarche=!enMarche; jauge(c);};
+$('recharger').onclick=()=>{t=0; enMarche=false; jauge(calcul());};
+
+/* ---------- animation ---------- */
+function boucle(ms){
+  const dt=Math.max(0,Math.min(.05,(ms-avant)/1000||0)); avant=ms;
+  const c=calcul();
+  phase-=dt*(6+2.2*Math.sqrt(c.I)*6);                       // points du courant
+  $('flux').setAttribute('stroke-dashoffset',phase.toFixed(1));
+  angle+=dt*Math.sqrt(c.Pu/Math.max(c.Pg,1e-9))*720*Math.min(1,0.25+c.I/20);
+  $('roue').setAttribute('transform',`rotate(${(angle%360).toFixed(1)} 604 210)`);
+  const pulse=0.75+0.25*Math.sin(ms/220);
+  $('chaleurR').setAttribute('opacity',(Math.min(1,c.PJ/c.Pg*6)*pulse).toFixed(2));
+  $('chaleurM').setAttribute('opacity',(Math.min(1,(1-c.ETA)*2.2)*pulse).toFixed(2));
+  if(enMarche){
+    t+=dt*c.auto/12;                                        // toute l'autonomie défile en 12 s
+    if(t>=c.auto){t=c.auto; enMarche=false;}
+    jauge(c);
+  }
+  requestAnimationFrame(boucle);
+}
+charger('trott'); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>
