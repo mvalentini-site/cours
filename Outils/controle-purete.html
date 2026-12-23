@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le lot est-il pur ? – recristallisation, chromatographie et banc Kofler</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;
+  --acide:#ffffff;--impur:#d9822b;--eau:#dcebf5;--uv:#d7efc4;--tache:#4b3b6b;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.en-onglets .onglets{overflow:visible;}
+.en-onglets .panneau{padding:14px 14px 4px;min-height:0;margin-bottom:12px;display:block;}
+
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:98px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover:not(:disabled),.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600;}
+
+.schema{padding:8px;}
+.schema svg{display:block;width:100%;height:auto;background:#fffdf6;}
+#svgR,#svgC{max-height:72vh;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.verre{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:10px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.mesure{font-size:15px;line-height:1.55;}
+.mesure b.gros{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);line-height:1.5;}
+.calculs li:last-child{border-bottom:none;padding-bottom:0;}
+.masque-calc .res{visibility:hidden;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:60px;line-height:1.5;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;}
+.masque-tab td{color:transparent;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+#plaque{cursor:ns-resize;}
+#svgK{cursor:ew-resize;touch-action:none;}
+#svgC{touch-action:none;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch08-syntheses-chimiques/index.html">Outil · Synthèses chimiques · 1re Spé · Activité 8.4</a></div>
+    <h1>Le lot est-il pur ?</h1>
+    <div class="meta">Contrôle qualité : un lot de conservateur E210 sort de la synthèse sans avoir été purifié.
+      Recristallise le produit brut, puis analyse le brut et les cristaux par chromatographie sur couche mince et au banc Kofler.</div>
+  </aside>
+
+<main>
+  <div class="onglets" role="tablist">
+    <button class="onglet actif" role="tab" aria-selected="true" data-t="recri" style="--c:var(--green)">
+      <span class="num">1</span><span class="lib">Recristalliser (doc. 2)</span></button>
+    <button class="onglet" role="tab" aria-selected="false" data-t="ccm" style="--c:var(--purple)">
+      <span class="num">2</span><span class="lib">Chromatographie (doc. 3)</span></button>
+    <button class="onglet" role="tab" aria-selected="false" data-t="kofler" style="--c:var(--red)">
+      <span class="num">3</span><span class="lib">Banc Kofler (doc. 4)</span></button>
+  </div>
+
+  <!-- ============ 1. RECRISTALLISATION ============ -->
+  <section class="panneau" id="t-recri" role="tabpanel">
+    <div class="plan">
+      <div class="carte schema"><svg id="svgR" viewBox="0 0 640 470" role="img" aria-label="Erlenmeyer contenant le produit brut et l'eau, sur une plaque chauffante"></svg></div>
+      <div>
+        <section class="carte commandes">
+          <label class="reglage">Eau distillée
+            <input type="range" id="V" min="5" max="50" step="1" value="25"><output id="Vv"></output></label>
+          <div class="boutons">
+            <button class="btn plein" id="bChauffe">Chauffer</button>
+            <button class="btn" id="bFroid" disabled>Refroidir : air puis glace</button>
+            <button class="btn" id="bFiltre" disabled>Filtrer, rincer, sécher, peser</button>
+            <button class="btn" id="bRazR">Recommencer</button>
+          </div>
+        </section>
+        <section class="carte mesure" id="mesR" aria-live="polite"></section>
+        <section class="carte" id="carteCalcR">
+          <h3>Les calculs (document 1)</h3>
+          <ul class="calculs" id="calcR"></ul>
+          <label class="coche"><input type="checkbox" id="voirR"> Afficher les résultats des calculs</label>
+        </section>
+        <p class="petit">On pèse 1,0 g de produit brut. Dans cette simulation, il contient environ 0,95 g d'acide benzoïque et 0,05 g d'alcool benzylique
+          (valeur choisie pour l'exemple). Seules les solubilités à 0 °C et à 100 °C sont données par le document 1 ; entre les deux, la simulation les fait varier progressivement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. CCM ============ -->
+  <section class="panneau" id="t-ccm" role="tabpanel" hidden>
+    <div class="plan">
+      <div class="carte schema"><svg id="svgC" viewBox="0 0 640 520" role="img" aria-label="Plaque de chromatographie dans la cuve, avec les dépôts A, B, C et D"></svg></div>
+      <div>
+        <section class="carte commandes">
+          <div class="boutons">
+            <button class="btn plein" id="bCuve">Placer la plaque dans la cuve</button>
+            <button class="btn" id="bSortir" disabled>Retirer la plaque et marquer le front</button>
+            <button class="btn" id="bUV" disabled>Révéler sous la lampe UV</button>
+            <button class="btn" id="bRazC">Nouvelle plaque</button>
+          </div>
+          <label class="reglage">Règle : repère à
+            <input type="range" id="Y" min="0" max="700" step="5" value="0"><output id="Yv"></output></label>
+        </section>
+        <section class="carte mesure" id="mesC" aria-live="polite"></section>
+        <section class="carte" id="carteTab">
+          <h3>Mesures sur la plaque</h3>
+          <table id="tabC"><thead><tr><th>Dépôt</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody></tbody></table>
+          <label class="coche"><input type="checkbox" id="voirC"> Afficher les mesures (pour te corriger)</label>
+        </section>
+        <p class="petit">Dépôts sur la ligne tracée à 1 cm du bas : <b>A</b> alcool benzylique, <b>B</b> acide benzoïque du commerce, <b>C</b> produit brut,
+          <b>D</b> cristaux recristallisés (ceux de l'onglet 1). Les rapports frontaux de la simulation sont des valeurs d'exemple.
+          Fais glisser le repère sur la plaque, ou utilise le curseur « Règle ».</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. KOFLER ============ -->
+  <section class="panneau" id="t-kofler" role="tabpanel" hidden>
+    <section class="carte commandes">
+      <div class="boutons" id="echK">
+        <button class="btn choix" data-e="brut" aria-pressed="true">Produit brut</button>
+        <button class="btn choix" data-e="recri" aria-pressed="false">Cristaux recristallisés</button>
+        <button class="btn choix" data-e="ref" aria-pressed="false">Acide benzoïque du commerce</button>
+      </div>
+      <label class="reglage" style="flex-basis:420px">Pousser les cristaux vers le côté chaud
+        <input type="range" id="P" min="0" max="1000" step="1" value="0"></label>
+      <div class="reglage" style="flex-basis:520px"><label for="I">Index de lecture</label>
+        <input type="range" id="I" min="600" max="2400" step="1" value="1000"><output id="Iv"></output>
+        <button class="btn" id="Im" style="padding:4px 10px" aria-label="Reculer l'index de 0,5 °C">−</button><button class="btn" id="Ip" style="padding:4px 10px" aria-label="Avancer l'index de 0,5 °C">+</button></div>
+    </section>
+    <div class="carte schema"><svg id="svgK" viewBox="0 0 1000 395" role="img" aria-label="Banc Kofler : plaque chauffante graduée, cristaux poussés du côté froid vers le côté chaud, et loupe autour de l'index"></svg></div>
+    <div class="plan">
+      <section class="carte mesure" id="mesK" aria-live="polite"></section>
+      <section class="carte">
+        <h3>Ce que tu observes</h3>
+        <p class="mesure" style="font-size:14.5px">Les cristaux blancs sont solides. Là où ils deviennent transparents et brillants, ils ont fondu : c'est du liquide.
+          Place l'index à l'endroit où les premiers cristaux fondent, puis là où tout est liquide, et lis la température dans la loupe.</p>
+        <p class="petit" style="margin:8px 0 0">Ne touche jamais la plaque. Les températures de fusion simulées du produit brut et des cristaux sont des valeurs d'exemple.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="carte faire">
+    <h3>Ce que tu peux faire</h3>
+    <ul>
+      <li>Question 1 : régler le volume d'eau et chauffer ; observer si tout le solide se dissout à 100 °C avec 25 mL, puis avec moins d'eau.</li>
+      <li>Questions 2 et 3 : refroidir, observer ce qui cristallise et ce qui reste dissous, comparer la masse pesée à 1,0 g, puis recommencer avec plus d'eau.</li>
+      <li>Questions 4 et 5 : faire migrer la plaque, la retirer quand l'éluant est à 1 cm du haut, révéler, puis mesurer H et chaque h avec le repère.</li>
+      <li>Question 6 : au banc Kofler, lire où le brut commence et finit de fondre, puis la température de fusion des cristaux.</li>
+      <li>Question 7 : comparer ce qu'apporte chaque analyse.</li>
+    </ul>
+  </section>
+  <p class="retour"><a href="../1ere-spe/ch08-syntheses-chimiques/index.html">← Retour au chapitre 8 : Synthèses chimiques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 8.4 (document 1) ---------- */
+const S0=1.7, S100=56;                     // g/L, solubilité de l'acide benzoïque à 0 °C et à 100 °C
+const S_ALC=40;                            // g/L, alcool benzylique à 20 °C
+const TF=122;                              // °C, acide benzoïque pur
+const M_BRUT=1.0, M_ACIDE=0.95, M_IMP=0.05, V_RINCE=5;   // g, g, g, mL (composition choisie pour la simulation)
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fr=(v,d=2)=>(Math.abs(v)<5e-9?0:v).toFixed(d).replace('.',',');
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// solubilité entre 0 et 100 °C : variation progressive (exponentielle) entre les deux valeurs du document 1
+const solub=T=>S0*Math.pow(S100/S0,borne(T,0,100)/100);
+let graine=5; const alea=()=>(graine=(graine*16807)%2147483647)/2147483647;
+
+/* =====================================================================
+   1. RECRISTALLISATION
+   ===================================================================== */
+let R={phase:0,T:20,cible:20,V:25,nonDissous:0,masse:null,pur:true};
+// phase 0 : départ (20 °C) ; 1 : chauffage ; 2 : à 100 °C ; 3 : refroidissement ; 4 : froid (0 °C) ; 5 : filtré et pesé
+const GRAINS=[]; for(let i=0;i<70;i++){ const u=alea(), v=alea(); GRAINS.push([200+(u-.5)*150*(1-v*.4), 432-v*24, 2+alea()*2.5, alea()*3]); }
+const IMPS=[]; for(let i=0;i<7;i++) IMPS.push([200+(alea()-.5)*120, 430-alea()*18, alea()*6.3]);
+const AIG=[]; for(let i=0;i<70;i++) AIG.push([200+(alea()-.5)*170, 434-alea()*30, alea()*3.14]);
+const FLOT=[]; for(let i=0;i<7;i++) FLOT.push([alea(),alea(),alea()*6.3]);
+const niveau=V=>436-V*4.6;                 // hauteur du liquide dans l'erlenmeyer (dessin)
+const largeur=y=>32+(436-y)*0;             // (réservé)
+function solideAcide(){                    // masse d'acide benzoïque solide à la température actuelle
+  const dissous=Math.min(M_ACIDE,solub(R.T)*R.V/1000);
+  return M_ACIDE-dissous;
+}
+let tR=0;
+function dessinerR(){
+  const V=R.V, yN=niveau(V), sol=solideAcide(), frac=sol/M_ACIDE;
+  // contour de l'erlenmeyer : col 180-220, corps jusqu'à 90-310
+  const corps='M182 70V170L92 430Q90 440 100 440H300Q310 440 308 430L218 170V70';
+  const xg=y=>182-(y-170)/(430-170)*90, xd=y=>218+(y-170)/(430-170)*90;
+  let s=`<defs><clipPath id="dedans"><path d="${corps}Z"/></clipPath></defs>`;
+  // plaque chauffante
+  const chaud=borne((R.T-20)/80);
+  s+=`<rect x="60" y="442" width="280" height="22" rx="4" fill="#6b6259" stroke="#1c1208" stroke-width="2"/>`;
+  s+=`<rect x="80" y="440" width="240" height="4" fill="${R.cible>=100||R.phase===1?'#d9534f':'#8a8178'}"/>`;
+  if(R.phase===4||(R.phase===3&&R.T<20)) s+=`<rect x="70" y="380" width="260" height="64" rx="10" fill="#e4f1f8" stroke="#8fb6cf" stroke-width="1.5" opacity=".8"/>`;
+  // liquide
+  s+=`<g clip-path="url(#dedans)"><rect x="80" y="${yN}" width="240" height="${440-yN}" fill="var(--eau)"/>`;
+  s+=`<path d="M80 ${yN}H320" stroke="#5f93b8" stroke-width="2"/>`;
+  // bulles quand ça bout
+  if(R.T>=99&&R.phase<=2&&!reduit) for(let i=0;i<9;i++){const y=yN+((tR*60+i*37)%(436-yN)); s+=`<circle cx="${120+((i*53)%160)}" cy="${436-(y-yN)}" r="3" fill="none" stroke="#5f93b8"/>`;}
+  // produit solide : grains du brut (avant dissolution) ou aiguilles (cristaux formés au refroidissement)
+  const nG=Math.round(GRAINS.length*frac);
+  const recristallise=R.phase>=3;
+  const nonD=R.nonDissous/M_ACIDE;                     // part jamais dissoute (reste du brut)
+  const nBrut=R.phase===5?0:recristallise?Math.round(GRAINS.length*nonD):nG;
+  for(let i=0;i<nBrut;i++){const g=GRAINS[i]; s+=`<circle cx="${g[0]}" cy="${g[1]}" r="${g[2]}" fill="#fff" stroke="#9a8f7c" stroke-width="1"/>`;}
+  if(recristallise&&R.phase<5){ const nA=Math.max(0,nG-nBrut);
+    for(let i=0;i<nA;i++){const a=AIG[i], dx=7*Math.cos(a[2]), dy=7*Math.sin(a[2]);
+      s+=`<line x1="${a[0]-dx}" y1="${a[1]-dy}" x2="${a[0]+dx}" y2="${a[1]+dy}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="${a[0]-dx}" y1="${a[1]-dy}" x2="${a[0]+dx}" y2="${a[1]+dy}" stroke="#9a8f7c" stroke-width="1"/>`;} }
+  // impureté : dans les grains du brut au départ, puis dissoute dans l'eau
+  const libre=R.phase>0&&(R.T>40||R.phase>=2);
+  IMPS.forEach((p,i)=>{ let x=p[0], y=p[1];
+    if(libre){const f=FLOT[i]; x=110+f[0]*180; y=yN+12+f[1]*(424-yN-12); if(!reduit){x+=3*Math.sin(tR*1.3+f[2]); y+=3*Math.cos(tR*1.1+f[2]);}
+      x=borne(x,xg(y)+8,xd(y)-8);}
+    s+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--impur)"/>`; });
+  s+=`</g>`;
+  s+=`<path class="verre" d="${corps}"/>`;
+  // graduations approximatives de l'erlenmeyer
+  [10,20,30,40,50].forEach(v=>{const y=niveau(v); s+=`<path d="M${xd(y)-14} ${y}h10" stroke="#5f4e33" stroke-width="1.2"/><text class="leg" x="${xd(y)+4}" y="${y+4}" font-size="11">${v}</text>`;});
+  s+=`<text class="leg" x="200" y="482" text-anchor="middle">plaque chauffante</text>`;
+  // thermomètre
+  const yT=420-borne(R.T/110)*320;
+  s+=`<rect x="350" y="80" width="18" height="350" rx="9" fill="#fff" stroke="#1c1208" stroke-width="2"/><circle cx="359" cy="436" r="14" fill="#c0392b" stroke="#1c1208" stroke-width="2"/>`;
+  s+=`<rect x="354" y="${yT}" width="10" height="${436-yT}" fill="#c0392b"/>`;
+  [0,20,40,60,80,100].forEach(T=>{const y=420-T/110*320; s+=`<path d="M368 ${y}h8" stroke="#1c1208"/><text class="leg" x="380" y="${y+5}">${T} °C</text>`;});
+  s+=`<text x="540" y="120" font-size="30" font-weight="800" fill="#1c1208" text-anchor="middle">${fr(R.T,0)} °C</text>`;
+  // légende
+  s+=`<g transform="translate(462 210)"><circle cx="8" cy="0" r="4" fill="#fff" stroke="#9a8f7c"/><text class="leg" x="20" y="5">produit brut</text>
+      <line x1="2" y1="28" x2="14" y2="22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="2" y1="28" x2="14" y2="22" stroke="#9a8f7c"/><text class="leg" x="20" y="30">cristaux formés</text>
+      <circle cx="8" cy="50" r="4" fill="var(--impur)"/><text class="leg" x="20" y="55">alcool benzylique</text></g>`;
+  // résultat de la filtration
+  if(R.phase===5){
+    s+=`<g transform="translate(470 310)"><ellipse cx="70" cy="30" rx="70" ry="16" fill="#f3ecdc" stroke="#1c1208" stroke-width="1.5"/>`;
+    for(let i=0;i<26;i++){const a=AIG[i]; s+=`<line x1="${20+(i*37)%100}" y1="${24+(i*13)%14}" x2="${30+(i*37)%100}" y2="${20+(i*13)%14}" stroke="#9a8f7c" stroke-width="1.5"/>`;}
+    if(!R.pur) for(let i=0;i<2;i++) s+=`<circle cx="${50+i*35}" cy="30" r="3.5" fill="var(--impur)"/>`;
+    s+=`<text class="leg" x="70" y="70" text-anchor="middle">cristaux secs</text></g><text class="leg" x="200" y="300" text-anchor="middle">filtrat</text>`;
+  }
+  $('svgR').innerHTML=s;
+}
+function texteR(){
+  const voir=$('voirR').checked, V=R.V, sol=solideAcide();
+  $('Vv').textContent=V+' mL';
+  let t='';
+  if(R.phase===0) t='<b>Départ.</b> 1,0 g de produit brut et '+V+' mL d\'eau distillée à 20 °C. Presque tout le solide reste au fond.';
+  else if(R.phase===1) t='<b>Chauffage en cours…</b> Le solide se dissout de plus en plus.';
+  else if(R.phase===2) t=sol>0.005
+      ?'<b>À 100 °C, il reste du solide au fond</b> : l\'eau ne suffit pas à tout dissoudre. Les grains qui ne se dissolvent pas gardent leurs impuretés.'
+      :'<b>À 100 °C, tout le solide est dissous.</b> La solution est limpide.';
+  else if(R.phase===3) t='<b>Refroidissement…</b> Des cristaux apparaissent.';
+  else if(R.phase===4) t='<b>À 0 °C, dans la glace.</b> Des cristaux blancs se sont formés ; les points orange de l\'impureté sont toujours dans la solution.';
+  else t=`<b>Cristaux filtrés, rincés avec ${V_RINCE} mL d'eau glacée et séchés.</b><br>Masse pesée : <b class="gros">${fr(R.masse,2)} g</b> (pour 1,0 g de brut au départ).`
+       +(R.pur?'':'<br>Une partie du brut ne s\'est jamais dissoute : ces cristaux contiennent encore de l\'impureté.');
+  $('mesR').innerHTML=t;
+  const b=v=>`<b class="res">${v}</b>`;
+  $('calcR').innerHTML=
+     `<li>Volume minimal d'eau à 100 °C pour dissoudre 1,0 g : V = m / s = 1,0 / 56 = ${b(fr(1000/S100,1)+' mL')} (Q1)</li>`
+    +`<li>Masse d'acide benzoïque qui peut rester dissoute à 0 °C dans ${V} + ${V_RINCE} = ${V+V_RINCE} mL : m = s × V = 1,7 × ${fr((V+V_RINCE)/1000,3)} = ${b(fr(S0*(V+V_RINCE)/1000,3)+' g')} (Q3)</li>`
+    +`<li>Alcool benzylique : jusqu'à 40 × ${fr(V/1000,3)} = ${b(fr(S_ALC*V/1000,1)+' g')} peuvent rester dissous dans ${V} mL : bien plus que la petite quantité présente (Q2)</li>`;
+  $('carteCalcR').classList.toggle('masque-calc',!voir);
+  $('bChauffe').disabled=R.phase!==0; $('bFroid').disabled=R.phase!==2; $('bFiltre').disabled=R.phase!==4;
+  $('V').disabled=R.phase!==0;
+}
+function etapeR(){
+  if(R.phase===1&&R.T>=100){R.T=100;R.phase=2;R.nonDissous=solideAcide();}
+  if(R.phase===3&&R.T<=0){R.T=0;R.phase=4;}
+}
+$('V').oninput=e=>{R.V=+e.target.value; texteR(); dessinerR();};
+$('bChauffe').onclick=()=>{R.phase=1; texteR();};
+$('bFroid').onclick=()=>{R.phase=3; texteR();};
+$('bFiltre').onclick=()=>{
+  const perte=Math.min(M_ACIDE,S0*(R.V+V_RINCE)/1000);
+  R.masse=M_ACIDE-perte+(R.nonDissous>0.005?M_IMP*R.nonDissous/M_ACIDE:0);
+  R.pur=R.nonDissous<=0.005; R.phase=5; CCM.lotD=R.pur?'pur':'impur'; texteR(); dessinerR(); ecrireC(); dessinerC(); dessinerK();
+};
+$('bRazR').onclick=()=>{R={phase:0,T:20,cible:20,V:+$('V').value,nonDissous:0,masse:null,pur:true}; texteR(); dessinerR();};
+$('voirR').onchange=texteR;
+
+/* =====================================================================
+   2. CHROMATOGRAPHIE SUR COUCHE MINCE
+   Plaque de 8 cm de haut, ligne de dépôt à 1 cm du bas. On attend H ≈ 6 cm (éluant à 1 cm du haut).
+   ===================================================================== */
+const CM=50, PX0=170, PY_BAS=470, HAUT_PL=8;          // 1 cm = 50 px ; bas de la plaque
+const LIGNE=PY_BAS-1*CM;                              // ligne de dépôt
+const RF={A:0.42,B:0.56};                             // rapports frontaux d'exemple (alcool benzylique, acide benzoïque)
+const CCM={phase:0,f:0,t:0,var:{},lotD:'pur',Y:0};
+// phase 0 : dépôts faits ; 1 : élution ; 2 : retirée, front marqué ; 3 : révélée sous UV ; 9 : front arrivé en haut
+function nouvellePlaque(){ CCM.phase=0; CCM.f=0; CCM.t=0;
+  const d=()=>(Math.random()-.5)*0.04;               // petites fluctuations d'une plaque à l'autre
+  const rA=RF.A+d(), rB=RF.B+d();
+  CCM.var={A:[[rA,1]],B:[[rB,1]],C:[[rB+d()*.5,1.15],[rA+d()*.5,0.8]],D:[[rB+d()*.5,1]]};
+  ecrireC(); dessinerC(); }
+function tachesD(){ return CCM.lotD==='pur'?CCM.var.D:[...CCM.var.D,[CCM.var.C[1][0],0.45]]; }
+const xDep=['A','B','C','D'].map((k,i)=>PX0+50+i*66);
+function dessinerC(){
+  const uv=CCM.phase===3, W=4*66+34, yFront=LIGNE-CCM.f*CM;
+  let s='';
+  // cuve
+  if(CCM.phase===1){
+    s+=`<rect x="${PX0-50}" y="40" width="${W+100}" height="${PY_BAS-20}" rx="10" fill="#f6fafd" stroke="#1c1208" stroke-width="2.5"/>`;
+    s+=`<rect x="${PX0-50}" y="${PY_BAS-24}" width="${W+100}" height="34" fill="#e6eff6"/>`;
+    s+=`<rect x="${PX0-60}" y="32" width="${W+120}" height="12" rx="3" fill="#b9a88c" stroke="#1c1208" stroke-width="1.5"/>`;
+    s+=`<text class="leg" x="${PX0+W+60}" y="${PY_BAS-4}">éluant</text>`;
+  }
+  // plaque
+  s+=`<g id="plaque"><rect x="${PX0}" y="${PY_BAS-HAUT_PL*CM}" width="${W}" height="${HAUT_PL*CM}" fill="${uv?'var(--uv)':'#fbfaf6'}" stroke="#1c1208" stroke-width="2"/>`;
+  if(CCM.f>0&&!uv) s+=`<rect x="${PX0+1}" y="${yFront}" width="${W-2}" height="${PY_BAS-yFront-1}" fill="#eef2f4"/>`;
+  s+=`<path d="M${PX0} ${LIGNE}H${PX0+W}" stroke="#8d8b85" stroke-width="1.2"/>`;
+  ['A','B','C','D'].forEach((k,i)=>{s+=`<text x="${xDep[i]}" y="${PY_BAS-12}" text-anchor="middle" font-size="16" font-weight="600" fill="#1c1208">${k}</text>`;
+    if(!uv) s+=`<circle cx="${xDep[i]}" cy="${CCM.phase===0?LIGNE:LIGNE}" r="2.5" fill="#8d8b85"/>`;});
+  if(CCM.phase>=2&&CCM.phase!==9||CCM.phase===3) s+=`<path d="M${PX0} ${yFront}H${PX0+W}" stroke="#1c1208" stroke-width="1.5" stroke-dasharray="6 4"/><text class="leg" x="${PX0+W-6}" y="${yFront-7}" text-anchor="end" font-size="12">front de l'éluant</text>`;
+  if(uv){
+    const T={A:CCM.var.A,B:CCM.var.B,C:CCM.var.C,D:tachesD()};
+    ['A','B','C','D'].forEach((k,i)=>T[k].forEach(([rf,taille])=>{
+      const y=LIGNE-rf*CCM.f*CM; s+=`<ellipse cx="${xDep[i]}" cy="${y}" rx="${10*Math.sqrt(taille)}" ry="${7*Math.sqrt(taille)}" fill="var(--tache)" opacity="${taille<.6?.45:.85}"/>`;}));
+  }
+  s+=`</g>`;
+  if(CCM.phase===9) s+=`<text x="${PX0+W/2}" y="${PY_BAS-HAUT_PL*CM-12}" text-anchor="middle" font-size="15" font-weight="600" fill="#a63020">L'éluant a atteint le haut de la plaque</text>`;
+  // règle et repère
+  if(CCM.phase>=2&&CCM.phase!==9){
+    const xr=PX0-62;
+    s+=`<rect x="${xr}" y="${PY_BAS-HAUT_PL*CM-6}" width="40" height="${HAUT_PL*CM+12}" fill="#fff7dc" stroke="#1c1208" stroke-width="1.5"/>`;
+    for(let mm=0;mm<=(HAUT_PL-1)*10;mm++){const y=LIGNE-mm*CM/10, l=mm%10===0?16:mm%5===0?11:6;
+      s+=`<path d="M${xr+40} ${y}h${-l}" stroke="#1c1208" stroke-width="${mm%10?0.8:1.3}"/>`;
+      if(mm%10===0) s+=`<text x="${xr+6}" y="${y+4}" font-size="11" fill="#1c1208">${mm/10}</text>`;}
+    const yR=LIGNE-CCM.Y*CM;
+    s+=`<path d="M${xr} ${yR}H${PX0+W+4}" stroke="#a63020" stroke-width="1.5"/><path d="M${PX0+W+4} ${yR}l10 -6v12z" fill="#a63020"/>`;
+    s+=`<text x="${PX0+W+18}" y="${yR+5}" font-size="15" font-weight="800" fill="#a63020">${fr(CCM.Y,2)} cm</text>`;
+    s+=`<text class="leg" x="${xr+20}" y="${PY_BAS+22}" text-anchor="middle">cm</text>`;
+  }
+  $('svgC').innerHTML=s;
+}
+function ecrireC(){
+  let t='';
+  if(CCM.phase===0) t='<b>Dépôts faits.</b> Place la plaque dans la cuve : la ligne de dépôt doit rester au-dessus de l\'éluant.';
+  else if(CCM.phase===1) t=`<b>Élution en cours…</b> L'éluant monte par capillarité. Retire la plaque quand il est à 1 cm du haut.`;
+  else if(CCM.phase===2) t='<b>Plaque retirée et front marqué.</b> Les espèces sont incolores : il faut révéler la plaque sous UV.';
+  else if(CCM.phase===9) t='<b>Trop tard :</b> le front de l\'éluant a atteint le haut de la plaque, on ne peut plus mesurer H. Prends une nouvelle plaque.';
+  else t='<b>Plaque révélée.</b> Place le repère rouge sur le front, puis au centre de chaque tache, et lis les hauteurs au-dessus de la ligne de dépôt.';
+  $('mesC').innerHTML=t;
+  $('Yv').textContent=fr(CCM.Y,2)+' cm';
+  $('bCuve').disabled=CCM.phase!==0; $('bSortir').disabled=CCM.phase!==1; $('bUV').disabled=CCM.phase!==2;
+  $('Y').disabled=CCM.phase<2||CCM.phase===9;
+  // tableau (mesures « idéales » au centre des taches, à 0,05 cm près)
+  const ok=CCM.phase===3, H=CCM.f, r05=v=>Math.round(v*20)/20;
+  const T={A:CCM.var.A,B:CCM.var.B,C:CCM.var.C,D:tachesD()};
+  const h=k=>ok?T[k].slice().sort((a,b)=>b[0]-a[0]).map(([rf])=>fr(r05(rf*H),2)).join(' et '):'';
+  const rf=k=>ok?T[k].slice().sort((a,b)=>b[0]-a[0]).map(([x])=>fr(r05(x*H)/r05(H),2)).join(' et '):'';
+  $('tabC').tBodies[0].innerHTML=`<tr><th>H (cm)</th><td colspan="4">${ok?fr(r05(H),2):''}</td></tr>`
+    +`<tr><th>h (cm)</th>${['A','B','C','D'].map(k=>`<td>${h(k)}</td>`).join('')}</tr>`
+    +`<tr><th>R<sub>f</sub></th>${['A','B','C','D'].map(k=>`<td>${rf(k)}</td>`).join('')}</tr>`;
+  $('tabC').classList.toggle('masque-tab',!$('voirC').checked);
+}
+$('bCuve').onclick=()=>{CCM.phase=1; CCM.t=0; ecrireC();};
+$('bSortir').onclick=()=>{CCM.phase=2; CCM.Y=0; $('Y').value=0; ecrireC(); dessinerC();};
+$('bUV').onclick=()=>{CCM.phase=3; ecrireC(); dessinerC();};
+$('bRazC').onclick=nouvellePlaque;
+$('voirC').onchange=ecrireC;
+$('Y').oninput=e=>{CCM.Y=e.target.value/100; ecrireC(); dessinerC();};
+// glisser le repère directement sur la plaque
+(function(){
+  const svg=$('svgC'); let tir=false;
+  const bouger=e=>{ if(CCM.phase<2||CCM.phase===9) return;
+    const r=svg.getBoundingClientRect(), y=(e.clientY-r.top)/r.height*520;
+    CCM.Y=Math.round(borne((LIGNE-y)/CM,0,7)*20)/20; $('Y').value=Math.round(CCM.Y*100); ecrireC(); dessinerC(); };
+  svg.addEventListener('pointerdown',e=>{tir=true; svg.setPointerCapture(e.pointerId); bouger(e);});
+  svg.addEventListener('pointermove',e=>{if(tir) bouger(e);});
+  svg.addEventListener('pointerup',()=>tir=false);
+})();
+
+/* =====================================================================
+   3. BANC KOFLER
+   Plaque graduée de 60 °C à 240 °C. Températures de fusion simulées :
+   acide benzoïque pur 122 °C (document 1) ; produit brut : fusion commencée vers 115 °C, terminée vers 119 °C.
+   ===================================================================== */
+const KT0=60, KT1=240, KX0=40, KX1=960, KY=80;
+const kx=T=>KX0+(T-KT0)/(KT1-KT0)*(KX1-KX0);
+const FUS={brut:[115,119.5],ref:[121.7,122.3],pur:[121.6,122.4],impur:[118.5,121]};
+let KE='brut', KP=0, KI=100;
+const GK=[]; for(let i=0;i<260;i++) GK.push([alea(),alea(),alea()]);
+function fusion(){ return KE==='brut'?FUS.brut:KE==='ref'?FUS.ref:(R.phase===5&&!R.pur?FUS.impur:FUS.pur); }
+function dessinerK(){
+  const [t1,t2]=fusion(), front=KT0+8+KP/1000*(170-KT0-8);   // les cristaux poussés jusqu'à « front »
+  let s='';
+  // plaque avec dégradé de température
+  s+=`<defs><linearGradient id="gk" x1="0" x2="1"><stop offset="0" stop-color="#cfe0ec"/><stop offset=".45" stop-color="#efe2c4"/><stop offset="1" stop-color="#f0b9a6"/></linearGradient></defs>`;
+  s+=`<rect x="${KX0-10}" y="${KY-40}" width="${KX1-KX0+20}" height="80" rx="6" fill="url(#gk)" stroke="#1c1208" stroke-width="2"/>`;
+  s+=`<text class="leg" x="${KX0}" y="${KY-50}">côté froid</text><text class="leg" x="${KX1}" y="${KY-50}" text-anchor="end">côté chaud</text>`;
+  // échelle
+  for(let T=KT0;T<=KT1;T+=2){const x=kx(T), g=T%10===0;
+    s+=`<path d="M${x} ${KY+40}v${g?12:6}" stroke="#1c1208" stroke-width="${g?1.3:.8}"/>`;
+    if(T%20===0) s+=`<text x="${x}" y="${KY+68}" text-anchor="middle" font-size="13" fill="#1c1208">${T}</text>`;}
+  s+=`<text class="leg" x="${KX1}" y="${KY+88}" text-anchor="end">°C</text>`;
+  // cristaux : bande étalée depuis le côté froid jusqu'au front
+  const debut=KT0+8;
+  GK.forEach(([u,v,w])=>{
+    const T=debut+u*(front-debut), x=kx(T), y=KY-10+v*20;
+    const etat=T<t1?0:T>=t2?2:(T-t1)/(t2-t1);
+    if(etat===0) s+=`<rect x="${x-1.6}" y="${y-1.6}" width="3.2" height="3.2" fill="#fff" stroke="#8d8b85" stroke-width=".6" transform="rotate(${w*90} ${x} ${y})"/>`;
+    else if(etat===2) s+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#ffffff" fill-opacity=".35" stroke="#5f93b8" stroke-width=".9"/>`;
+    else s+= w<etat?`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff" fill-opacity=".5" stroke="#5f93b8" stroke-width=".8"/>`:`<rect x="${x-1.4}" y="${y-1.4}" width="2.8" height="2.8" fill="#fff" stroke="#8d8b85" stroke-width=".6"/>`;
+  });
+  // index de lecture
+  const xi=kx(KI);
+  s+=`<path d="M${xi} ${KY-46}V${KY+56}" stroke="#a63020" stroke-width="2"/><path d="M${xi} ${KY-46}l-7 -12h14z" fill="#a63020"/>`;
+  // loupe autour de l'index : ±7 °C, 1 °C = 60 px
+  const LX=500, LY=250, LW=840, E=60;
+  s+=`<rect x="${LX-LW/2}" y="${LY-60}" width="${LW}" height="130" rx="8" fill="#fffdf6" stroke="#1c1208" stroke-width="1.5"/>`;
+  s+=`<text class="leg" x="${LX-LW/2+8}" y="${LY-68}">Loupe autour de l'index</text>`;
+  s+=`<clipPath id="cl"><rect x="${LX-LW/2+2}" y="${LY-58}" width="${LW-4}" height="126"/></clipPath><g clip-path="url(#cl)">`;
+  s+=`<rect x="${LX-LW/2}" y="${LY-40}" width="${LW}" height="56" fill="url(#gk)" opacity=".55"/>`;
+  for(let T=Math.floor(KI-8);T<=KI+8;T+=0.5){const x=LX+(T-KI)*E, g=Number.isInteger(T);
+    s+=`<path d="M${x} ${LY+16}v${g?14:7}" stroke="#1c1208" stroke-width="${g?1.3:.8}"/>`;
+    if(g) s+=`<text x="${x}" y="${LY+48}" text-anchor="middle" font-size="15" font-weight="${T%5===0?800:400}" fill="#1c1208">${T}</text>`;}
+  // cristaux dans la loupe (même règle, plus détaillée)
+  for(let i=0;i<190;i++){const g=GK[i], T=KI-7+g[0]*14; if(T>front) continue;
+    const x=LX+(T-KI)*E, y=LY-30+g[1]*40, etat=T<t1?0:T>=t2?2:(T-t1)/(t2-t1);
+    if(etat===0||(etat<2&&g[2]>=etat)) s+=`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="#fff" stroke="#8d8b85" stroke-width="1" transform="rotate(${g[2]*90} ${x} ${y})"/>`;
+    else s+=`<circle cx="${x}" cy="${y}" r="6" fill="#fff" fill-opacity=".35" stroke="#5f93b8" stroke-width="1.3"/>`;}
+  s+=`</g><path d="M${LX} ${LY-60}V${LY+30}" stroke="#a63020" stroke-width="2"/>`;
+  s+=`<text x="${LX}" y="${LY+92}" text-anchor="middle" font-size="18" font-weight="800" fill="#a63020">index : ${fr(KI,1)} °C</text>`;
+  $('svgK').innerHTML=s;
+  $('Iv').textContent=fr(KI,1)+' °C';
+  const nom={brut:'le produit brut',recri:'les cristaux recristallisés',ref:'l\'acide benzoïque du commerce'}[KE];
+  let t=`Échantillon : <b>${nom}</b>.`;
+  if(KE==='recri'&&R.phase!==5) t+=' <br>Tu n\'as pas encore fait la recristallisation de l\'onglet 1 : ce sont les cristaux préparés par le professeur.';
+  if(front<t1-2) t+=' <br>Pousse les cristaux vers le côté chaud.';
+  else t+=' <br>Place l\'index à la limite entre les cristaux blancs et le liquide, et lis la température dans la loupe.';
+  $('mesK').innerHTML=t;
+}
+document.querySelectorAll('#echK .choix').forEach(b=>b.onclick=()=>{KE=b.dataset.e; KP=0; $('P').value=0;
+  document.querySelectorAll('#echK .choix').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); dessinerK();});
+$('P').oninput=e=>{KP=+e.target.value; dessinerK();};
+$('I').oninput=e=>{KI=e.target.value/10; dessinerK();};
+const poserI=T=>{KI=Math.round(borne(T,KT0,KT1)*10)/10; $('I').value=Math.round(KI*10); dessinerK();};
+$('Im').onclick=()=>poserI(KI-0.5); $('Ip').onclick=()=>poserI(KI+0.5);
+(function(){ // cliquer sur la plaque place l'index ; glisser dans la loupe le déplace finement
+  const svg=$('svgK'); let mode=null, x0=0, k0=0;
+  const pt=e=>{const r=svg.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*395];};
+  svg.addEventListener('pointerdown',e=>{const [x,y]=pt(e); svg.setPointerCapture(e.pointerId);
+    if(y<KY+70){mode='plaque'; poserI(KT0+(x-KX0)/(KX1-KX0)*(KT1-KT0));} else {mode='loupe'; x0=x; k0=KI;}});
+  svg.addEventListener('pointermove',e=>{if(!mode) return; const [x]=pt(e);
+    if(mode==='plaque') poserI(KT0+(x-KX0)/(KX1-KX0)*(KT1-KT0)); else poserI(k0-(x-x0)/60);});
+  svg.addEventListener('pointerup',()=>mode=null);
+})();
+
+/* =====================================================================
+   onglets, animation, départ
+   ===================================================================== */
+function onglet(t){
+  document.querySelectorAll('.onglet').forEach(o=>{const a=o.dataset.t===t; o.classList.toggle('actif',a); o.setAttribute('aria-selected',a);});
+  ['recri','ccm','kofler'].forEach(k=>$('t-'+k).hidden=k!==t);
+}
+document.querySelectorAll('.onglet').forEach(o=>o.onclick=()=>onglet(o.dataset.t));
+let avant=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tR+=dt;
+  if(R.phase===1){R.T=Math.min(100,R.T+dt*16); etapeR(); texteR();}
+  if(R.phase===3){R.T=Math.max(0,R.T-dt*(R.T>20?14:6)); etapeR(); texteR();}
+  if(!$('t-recri').hidden) dessinerR();
+  if(CCM.phase===1){ CCM.t+=dt; CCM.f=7*Math.sqrt(CCM.t/16);              // le front monte de plus en plus lentement
+    if(CCM.f>=7){CCM.f=7; CCM.phase=9; ecrireC();} dessinerC(); }
+  requestAnimationFrame(boucle);
+}
+/* Paramètres d'adresse utiles au professeur :
+   ?onglet=ccm ou ?onglet=kofler ouvre directement l'onglet ;
+   ?etat=revele montre une plaque déjà éluée (H = 6 cm) et révélée ;
+   ?etat=filtre montre une recristallisation terminée avec 25 mL d'eau. */
+const P=new URLSearchParams(location.search);
+nouvellePlaque();
+if(P.get('etat')==='revele'){CCM.f=6; CCM.phase=3; CCM.Y=6; $('Y').value=600;}
+if(P.get('etat')==='filtre'){R.phase=0; R.T=100; R.phase=2; R.nonDissous=0; R.T=0; R.phase=4; $('bFiltre').disabled=false; $('bFiltre').click();}
+if(P.get('k')){KP=+P.get('k'); $('P').value=KP;}
+if(P.get('i')){KI=+P.get('i'); $('I').value=KI*10;}
+onglet(['ccm','kofler'].includes(P.get('onglet'))?P.get('onglet'):'recri');
+texteR(); dessinerR(); ecrireC(); dessinerC(); dessinerK();
+requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

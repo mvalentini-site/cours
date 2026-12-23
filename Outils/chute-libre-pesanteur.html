@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le champ de pesanteur – chute libre et vecteur variation de vitesse</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--brown);--crumb:#e4c79a;--vi:#1c5a9e;--vj:#2a6b42;--dv:#b23a28;--gg:#6b1c4a;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 280px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:76px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;margin-top:8px;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.schema{padding:8px;}
+svg{display:block;width:100%;height:auto;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.tab-wrap{max-height:360px;overflow:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:4px 6px;text-align:center;font-size:14.5px;}
+thead th{background:var(--paper2);font-weight:600;position:sticky;top:0;}
+tr.actif td{background:#fdf3d3;}
+.cache .gi{color:transparent;}
+.modele{font-size:15px;margin:0 8px;min-height:22px;font-variant-numeric:tabular-nums;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+.vec{position:relative;display:inline-block;}
+.vec::before{content:'→';position:absolute;top:-.72em;left:0;right:0;text-align:center;font-size:.8em;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch12-mouvement-d-un-systeme/index.html">Outil · Mouvement d'un système · 1re Spé · Activité 12B</a></div>
+    <h1>Le champ de pesanteur</h1>
+    <div class="meta">Une balle de tennis ou une boule de pétanque tombe, filmée à 25 images par seconde.
+      Observe ses positions successives, construis le vecteur variation de vitesse et retrouve la valeur de g, comme avec ton pointage.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="boutons" role="group" aria-label="Objet qui tombe">
+      <span class="etiq">Vidéo</span>
+      <button class="btn choix" data-o="balle" aria-pressed="true">Chute verticale d'une balle</button>
+      <button class="btn choix" data-o="boule" aria-pressed="false">Chute verticale d'une boule de pétanque</button>
+    </div>
+    <label class="reglage">Point étudié <i>i</i>
+      <input type="range" id="I" min="2" max="11" step="1" value="3"><output id="Iv"></output></label>
+    <button class="btn plein" id="repointer">Refaire le pointage</button>
+  </section>
+
+  <div class="plan">
+    <div>
+      <section class="carte schema">
+        <svg id="svg" viewBox="0 0 680 640" role="img" aria-label="Positions successives de l'objet et construction du vecteur variation de vitesse"></svg>
+        <p class="petit" id="noteSchema"></p>
+      </section>
+      <section class="carte">
+        <h3>Conditions du pointage</h3>
+        <div class="commandes">
+          <label class="reglage">Imprécision du pointage
+            <input type="range" id="S" min="0" max="12" step="1" value="3"><output id="Sv"></output></label>
+          <label class="reglage">Erreur d'étalonnage
+            <input type="range" id="E" min="-20" max="20" step="1" value="0"><output id="Ev"></output></label>
+        </div>
+        <div class="commandes" style="margin-top:10px">
+          <div class="boutons" role="group" aria-label="Fréquence indiquée">
+            <span class="etiq">Fréquence indiquée dans l'outil</span>
+            <button class="btn choix" data-f="25" aria-pressed="true">25 img/s</button>
+            <button class="btn choix" data-f="30" aria-pressed="false">30 img/s</button>
+          </div>
+          <label class="coche" style="margin-top:0"><input type="checkbox" id="frott"> Tenir compte des frottements de l'air</label>
+        </div>
+        <p class="petit">La vidéo est toujours filmée à 25 images par seconde. L'imprécision du pointage est l'écart typique entre le point cliqué et le vrai centre de l'objet.
+          Une erreur d'étalonnage de +10 % signifie que toutes les distances sont comptées 10 % trop grandes.</p>
+      </section>
+    </div>
+
+    <div>
+      <section class="carte">
+        <h3>Tableau de l'outil de pointage (question 3)</h3>
+        <div class="tab-wrap"><table id="tab"></table></div>
+        <label class="coche"><input type="checkbox" id="voirG"><span>Afficher la colonne g<sub>i</sub> = (v<sub>i+1</sub> − v<sub>i</sub>) / (t<sub>i+1</sub> − t<sub>i</sub>) (pour vérifier tes calculs, question 4)</span></label>
+        <p class="petit">Origine O au pied du mètre, axe y vertical vers le haut. Comme dans l'outil, v<sub>i</sub> = M<sub>i−1</sub>M<sub>i+1</sub> / (t<sub>i+1</sub> − t<sub>i−1</sub>) : la vitesse n'est pas calculée au premier et au dernier point.</p>
+      </section>
+      <section class="carte schema">
+        <h3 style="margin:6px 8px 4px">Graphique v = f(t) (question 5)</h3>
+        <svg id="graphe" viewBox="0 0 560 320" role="img" aria-label="Graphique de la valeur de la vitesse en fonction du temps"></svg>
+        <div class="boutons" style="margin:8px">
+          <button class="btn" id="modeliser">Modéliser : y = a·x + b (affine)</button>
+        </div>
+        <p class="modele" id="modele"></p>
+      </section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 2 : passe à 30 img/s ou change l'étalonnage, et regarde ce que deviennent les vitesses et la pente.</li>
+          <li>Questions 3 et 4 : recopie t et v pour 10 points successifs, calcule les g<sub>i</sub>, puis coche la case pour vérifier.</li>
+          <li>Question 5 : modélise v = f(t) et relève le coefficient directeur a.</li>
+          <li>Questions 6 et 8 : passe à la boule de pétanque et compare ; déplace le point i pour voir le vecteur <span class="vec">Δv</span> partout.</li>
+          <li>Question 7 : cherche quels réglages donnent une valeur trop grande, et lesquels une valeur trop petite.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch12-mouvement-d-un-systeme/index.html">← Retour au chapitre 12 : Mouvement d'un système</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 12B ---------- */
+const GREF=9.81, FPS=25;                       // m·s⁻² ; images par seconde de la caméra (doc. 2)
+/* masses : doc. 2 ; diamètres et coefficients de traînée : valeurs usuelles (non données dans l'activité) */
+const OBJ={balle:{nom:'balle de tennis',m:0.058,d:0.067,cd:0.55,coul:'#d8e04a',bord:'#7a7f1a',s:3},
+           boule:{nom:'boule de pétanque',m:0.700,d:0.074,cd:0.47,coul:'#b9b6ae',bord:'#4a4843',s:8}};
+const H0=1.40, TAU=0.03, RHOAIR=1.2;           // hauteur de lâcher (m), lâcher 0,03 s avant la 1re image, kg/m³
+const $=id=>document.getElementById(id);
+const fr=(v,d=2)=>(Math.abs(v)<5*10**(-d-1)?0:v).toFixed(d).replace('.',',');
+const pre=v=>{const a=Math.abs(v); return fr(v,a>=10?1:2);};
+
+let obj='balle', fInd=25, sigma=3, etal=0, frott=false, I=3, graine=12345, modele=false;
+let P=[];   // points : {n,t,y,x,yv (vraie),v,g}
+
+/* générateur pseudo-aléatoire (pour pouvoir refaire le même pointage) */
+function rng(seed){let s=seed%2147483647||1; return ()=>(s=s*16807%2147483647)/2147483647;}
+function gauss(r){return Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(6.2832*r());}
+
+function calculer(){
+  const o=OBJ[obj], k=frott?0.5*RHOAIR*o.cd*Math.PI*o.d*o.d/4/o.m:0;
+  // mouvement vrai, intégré finement depuis le lâcher (t = −TAU)
+  const vrai=[]; let y=H0, v=0, t=-TAU, dt=1e-4, n=0;
+  while(true){
+    if(t>=n/FPS-1e-9){ vrai.push({n,y,v}); n++; }
+    const a=GREF-k*v*v; v+=a*dt; y-=v*dt; t+=dt;
+    if(y<o.d/2) break;
+  }
+  const r=rng(graine), s=sigma/1000, c=1+etal/100;
+  P=vrai.map(p=>{const ex=gauss(r)*s, ey=gauss(r)*s;
+    return {n:p.n+1, t:p.n/fInd, x:+(c*ex).toFixed(3), y:+(c*(p.y+ey)).toFixed(3), yv:p.y, vv:p.v};});
+  P.forEach((p,i)=>{ if(i===0||i===P.length-1){p.v=null;return;}
+    const a=P[i-1], b=P[i+1]; p.v=+(Math.hypot(b.x-a.x,b.y-a.y)/(b.t-a.t)).toFixed(2); });
+  P.forEach((p,i)=>{ const q=P[i+1]; p.g=(p.v!=null&&q&&q.v!=null)?(q.v-p.v)/(q.t-p.t):null; });
+  $('I').max=P.length-3; if(I>P.length-3){I=P.length-3;} $('I').value=I;
+}
+
+/* ---------- schéma : positions successives et construction de Δv ---------- */
+const YSOL=600, PXM=380, XC=150;
+function schema(){
+  const o=OBJ[obj], Y=y=>YSOL-y*PXM, R=o.d/2*PXM;
+  let s=`<path d="M10 ${YSOL}H330" stroke="#1c1208" stroke-width="3"/>`;
+  for(let i=0;i<14;i++) s+=`<path d="M${16+i*22} ${YSOL+2}l-10 12" stroke="#87704c" stroke-width="1.5"/>`;
+  // mètre de référence (étalon)
+  s+=`<rect x="40" y="${Y(1.5)}" width="26" height="${1.5*PXM}" fill="#f3e3b5" stroke="#87704c"/>`;
+  for(let c=0;c<=150;c+=5){const y=Y(c/100), g=c%10===0; s+=`<path d="M66 ${y}h${g?-12:-6}" stroke="#1c1208" stroke-width="${g?1.3:.8}"/>`;
+    if(c%50===0) s+=`<text x="${c===0?72:72}" y="${y}" dominant-baseline="central" font-size="12" fill="#5f4e33">${c===0?'0':fr(c/100,1)+' m'}</text>`;}
+  s+=`<text class="leg" x="53" y="${Y(1.5)-12}" text-anchor="middle">mètre</text>`;
+  // positions successives (vraies) et points cliqués (croix)
+  const c=1+etal/100; let yDer=-99;
+  P.forEach((p,i)=>{
+    const y=Y(p.yv), act=i===I||i===I+1;
+    s+=`<circle cx="${XC}" cy="${y}" r="${R}" fill="${o.coul}" fill-opacity="${act?1:.55}" stroke="${o.bord}" stroke-width="${act?2:1}"/>`;
+    const yc=Y(p.y/c), xc=XC+p.x/c*PXM;
+    s+=`<path d="M${xc-4} ${yc-4}l8 8M${xc-4} ${yc+4}l8 -8" stroke="#1c1208" stroke-width="1.4"/>`;
+    if(i>0&&i!==I&&i!==I+1&&Math.abs(y-yDer)<14) return; yDer=y;
+    s+=`<text x="${XC+R+8}" y="${y}" dominant-baseline="central" font-size="12" fill="${act?'#1c1208':'#87704c'}" font-weight="${act?700:400}">M${sub(p.n)}</text>`;
+  });
+  // construction de Δv au point i
+  const A=P[I], B=P[I+1], EV=55;               // 1 m·s⁻¹ ↔ 55 px
+  const x0=330, yO=110;
+  s+=`<text x="${x0}" y="40" font-size="15" font-weight="600" fill="#1c1208">Au point M${sub(A.n)} (t = ${fr(A.t,2)} s)</text>`;
+  s+=`<text class="leg" x="${x0}" y="62">Échelle des vitesses : 1 cm ↔ 1 m·s⁻¹ (1 cm = ${EV} px ici)</text>`;
+  const fl=(x,y1,y2,col,ep=4)=>{const L=y2-y1; if(Math.abs(L)<2) return `<circle cx="${x}" cy="${y1}" r="3" fill="${col}"/>`;
+    const sg=Math.sign(L), p=Math.min(12,Math.abs(L)*.6);
+    return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2-sg*p}" stroke="${col}" stroke-width="${ep}"/><path d="M${x} ${y2}l-7 ${-sg*p}h14z" fill="${col}"/>`;};
+  const yA=yO+A.v*EV, yB=yO+B.v*EV;
+  s+=`<circle cx="${x0+30}" cy="${yO}" r="4" fill="#1c1208"/><circle cx="${x0+100}" cy="${yO}" r="4" fill="#1c1208"/>`;
+  s+=fl(x0+30,yO,yA,'var(--vi)')+vlab(x0-6,(yO+yA)/2,'v',sub(A.n),'var(--vi)');
+  s+=fl(x0+100,yO,yB,'var(--vj)')+vlab(x0+64,(yO+yB)/2,'v',sub(B.n),'var(--vj)');
+  // Δv = v(i+1) − v(i) : du bout de v_i au bout de v_(i+1)
+  s+=`<path d="M${x0+30} ${yA}H${x0+190}M${x0+100} ${yB}H${x0+190}" stroke="#87704c" stroke-dasharray="3 4"/>`;
+  s+=fl(x0+180,yA,yB,'var(--dv)',4)+vlab(x0+192,(yA+yB)/2+6,'Δv','','var(--dv)');
+  // Δv/Δt comparé à g
+  const EG=11, yG=yO;                           // 1 m·s⁻² ↔ 11 px (1 cm ↔ 5 m·s⁻²)
+  const gi=A.g, xg=x0+270;
+  s+=`<text x="${x0+235}" y="${yG-22}" font-size="13" fill="#5f4e33">1 cm ↔ 5 m·s⁻²</text>`;
+  s+=fl(xg,yG,yG+gi*EG,'var(--dv)',4)+vlab(xg-30,yG+gi*EG+26,'Δv','','var(--dv)','/Δt');
+  s+=fl(xg+60,yG,yG+GREF*EG,'var(--gg)',4)+vlab(xg+55,yG+GREF*EG+26,'g','','var(--gg)');
+  // lecture
+  const voir=$('voirG').checked;
+  const yT=Math.max(yB,yG+GREF*EG)+70;
+  s+=`<text x="${x0}" y="${yT}" font-size="15" fill="#1c1208">v${sub(A.n)} = ${fr(A.v)} m·s⁻¹ ; v${sub(B.n)} = ${fr(B.v)} m·s⁻¹</text>`;
+  s+=`<text x="${x0}" y="${yT+24}" font-size="15" fill="#1c1208">Δt = t${sub(B.n)} − t${sub(A.n)} = ${fr(B.t-A.t,2)} s</text>`;
+  s+=`<text x="${x0}" y="${yT+48}" font-size="15" fill="#1c1208">Δv/Δt = ${voir?pre(gi)+' m·s⁻²':'… (à toi de calculer)'}</text>`;
+  s+=`<text class="leg" x="${x0}" y="${yT+76}">Flèche g : valeur de référence 9,81 m·s⁻²</text>`;
+  $('svg').innerHTML=s;
+  $('noteSchema').innerHTML=`Les ronds pâles sont les positions de la ${o.nom} sur les images successives (toutes les ${fr(1/FPS,2)} s). Les petites croix sont les points cliqués lors du pointage. Les vecteurs vitesse et <span class="vec">Δv</span> sont tracés à côté, à partir de points choisis, pour ne pas cacher la chronophotographie.`;
+}
+/* étiquette de vecteur : lettres, indice, flèche dessinée au-dessus */
+function vlab(x,y,base,ind,col,suite=''){
+  const w=base.length*10+(ind?7*ind.length:0);
+  return `<text x="${x}" y="${y}" font-size="16" font-weight="700" fill="${col}">${base}${ind}${suite}</text>`
+    +`<path d="M${x+1} ${y-17}h${w-2}m-4 -3l4 3l-4 3" stroke="${col}" stroke-width="1.5" fill="none"/>`;}
+const SUB='₀₁₂₃₄₅₆₇₈₉'; const sub=n=>String(n).split('').map(c=>SUB[+c]).join('');
+
+/* ---------- tableau ---------- */
+function tableau(){
+  let s='<thead><tr><th>Point n°</th><th>t (s)</th><th>y (m)</th><th>v (m·s⁻¹)</th><th class="gi">g<sub>i</sub> (m·s⁻²)</th></tr></thead><tbody>';
+  P.forEach((p,i)=>{ s+=`<tr class="${i===I||i===I+1?'actif':''}"><td>${p.n}</td><td>${fr(p.t,2)}</td><td>${fr(p.y,3)}</td><td>${p.v==null?'–':fr(p.v)}</td><td class="gi">${p.g==null?'–':pre(p.g)}</td></tr>`; });
+  $('tab').innerHTML=s+'</tbody>';
+  $('tab').className=$('voirG').checked?'':'cache';
+}
+
+/* ---------- graphique ---------- */
+function graphe(){
+  const pts=P.filter(p=>p.v!=null), tmax=Math.ceil((P[P.length-1].t+0.01)*10)/10, vmax=Math.max(6,Math.ceil(Math.max(...pts.map(p=>p.v))));
+  const G={x0:66,y0:270,w:460,h:240};
+  const X=t=>G.x0+t/tmax*G.w, Y=v=>G.y0-v/vmax*G.h;
+  let s=`<rect x="${G.x0}" y="${G.y0-G.h}" width="${G.w}" height="${G.h}" fill="#fff" stroke="#ccc"/>`;
+  for(let t=0;t<=tmax+1e-9;t+=0.1) s+=`<path d="M${X(t)} ${G.y0}v${-G.h}" stroke="#eee"/><text x="${X(t)}" y="${G.y0+20}" text-anchor="middle" font-size="14" fill="#5f4e33">${fr(t,1)}</text>`;
+  for(let v=0;v<=vmax;v++) s+=`<path d="M${G.x0} ${Y(v)}h${G.w}" stroke="#eee"/><text x="${G.x0-8}" y="${Y(v)}" text-anchor="end" dominant-baseline="central" font-size="14" fill="#5f4e33">${v}</text>`;
+  s+=`<path d="M${G.x0} ${G.y0-G.h}V${G.y0}H${G.x0+G.w}" stroke="#1c1208" stroke-width="1.8" fill="none"/>`;
+  s+=`<text x="${G.x0+G.w}" y="${G.y0+42}" text-anchor="end" font-size="15" fill="#1c1208">t (s)</text><text x="${G.x0-8}" y="${G.y0-G.h-12}" font-size="15" fill="#1c1208">v (m·s⁻¹)</text>`;
+  let txt='';
+  if(modele){
+    const n=pts.length, mx=pts.reduce((a,p)=>a+p.t,0)/n, my=pts.reduce((a,p)=>a+p.v,0)/n;
+    let sxy=0,sxx=0,syy=0; pts.forEach(p=>{sxy+=(p.t-mx)*(p.v-my);sxx+=(p.t-mx)**2;syy+=(p.v-my)**2;});
+    const a=sxy/sxx, b=my-a*mx, r2=sxy*sxy/(sxx*syy);
+    s+=`<line x1="${X(0)}" y1="${Y(b)}" x2="${X(tmax)}" y2="${Y(a*tmax+b)}" stroke="var(--accent)" stroke-width="2"/>`;
+    txt=`Modèle : v = <b>${fr(a,2)}</b> × t + ${fr(b,2)} &nbsp;&nbsp; R² = ${fr(r2,3)} &nbsp;(sur ${n} points)`;
+  }
+  pts.forEach(p=>{const x=X(p.t),y=Y(p.v); s+=`<path d="M${x-5} ${y-5}l10 10M${x-5} ${y+5}l10 -10" stroke="var(--dv)" stroke-width="2.2"/>`;});
+  $('graphe').innerHTML=s; $('modele').innerHTML=txt;
+}
+
+function tout(){
+  $('Iv').textContent='M'+sub(P[I].n); $('Sv').textContent=sigma+' mm';
+  $('Ev').textContent=(etal>0?'+':etal<0?'−':'')+Math.abs(etal)+' %';
+  schema(); tableau(); graphe();
+}
+function refaire(){calculer();tout();}
+
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{obj=b.dataset.o;
+  document.querySelectorAll('[data-o]').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  sigma=OBJ[obj].s; $('S').value=sigma; modele=false; graine=Math.floor(Math.random()*1e9); refaire();});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fInd=+b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===b)); refaire();});
+$('I').oninput=e=>{I=+e.target.value;tout();};
+$('S').oninput=e=>{sigma=+e.target.value;refaire();};
+$('E').oninput=e=>{etal=+e.target.value;refaire();};
+$('frott').onchange=e=>{frott=e.target.checked;refaire();};
+$('repointer').onclick=()=>{graine=Math.floor(Math.random()*1e9);refaire();};
+$('voirG').onchange=tout;
+$('modeliser').onclick=()=>{modele=true;graphe();};
+
+/* ?etat=modele : graphique modélisé et colonne g_i affichée ; ?etat=boule : boule de pétanque */
+const etat=new URLSearchParams(location.search).get('etat')||'';
+if(etat.includes('boule')){obj='boule';sigma=8;$('S').value=8;document.querySelectorAll('[data-o]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.o==='boule'));}
+if(etat.includes('modele')){modele=true;$('voirG').checked=true;}
+refaire();
+</script>
+</body>
+</html>

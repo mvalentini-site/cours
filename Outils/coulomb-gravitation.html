@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qui retient l'électron ? Coulomb contre gravitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--purple);--crumb:#c3b1e6;--pro:#b23a28;--ele:#1c5a9e;--fe:#a63020;--fg:#2a6b42;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:80px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--rule);}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+
+/* schémas */
+.schema{padding:8px;}
+svg{display:block;width:100%;height:auto;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:15px;fill:var(--faded);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+
+/* données et valeurs */
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px 8px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+.donnees{font-size:14.5px;margin-top:8px;line-height:1.6;}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs li:last-child{border-bottom:none;padding-bottom:0;}
+.masque-calc .calculs{display:none;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:60px;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+.vec{position:relative;display:inline-block;}
+.vec::before{content:'→';position:absolute;top:-.72em;left:0;right:0;text-align:center;font-size:.8em;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch10-interactions-et-champs/index.html">Outil · Interactions et champs · 1re Spé · Activité 10.2</a></div>
+    <h1>Qui retient l'électron de l'atome ?</h1>
+    <div class="meta">Dans l'atome d'hydrogène, le proton et l'électron s'attirent de deux façons : par gravitation et par interaction électrostatique.
+      Représente les deux forces à l'échelle, compare leurs valeurs et change la distance.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="boutons" role="group" aria-label="Système étudié">
+      <span class="etiq">Système</span>
+      <button class="btn choix" data-s="H">Atome d'hydrogène</button>
+      <button class="btn choix" data-s="TS">Terre et Soleil</button>
+    </div>
+    <label class="reglage" id="regD">Distance <i>d</i>
+      <input type="range" id="D" min="40" max="212" step="1" value="53"><output id="Dv"></output></label>
+    <div class="boutons" id="btnsD">
+      <button class="btn plein" id="double">Doubler la distance</button>
+      <button class="btn" id="raz">Revenir à 53 pm</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <div>
+      <section class="carte schema">
+        <svg id="svg" viewBox="0 0 760 330" role="img" aria-label="Le proton et l'électron, avec les forces qu'ils exercent l'un sur l'autre"></svg>
+        <p class="petit" id="noteSchema"></p>
+      </section>
+      <section class="carte schema">
+        <h3 style="margin:6px 8px 8px">Les deux forces sur l'échelle des puissances de dix (en newtons)</h3>
+        <svg id="log" viewBox="0 0 760 150" aria-label="Valeurs des deux forces placées sur une échelle des puissances de dix"></svg>
+        <p class="petit">Chaque graduation correspond à une multiplication par 10⁵. Sur cette échelle, un pas vers la droite multiplie la force, il ne l'additionne pas.</p>
+      </section>
+    </div>
+    <div>
+      <section class="carte">
+        <h3 id="titreDonnees">Données (Doc. 3)</h3>
+        <table id="tabD"></table>
+        <div class="donnees" id="cst"></div>
+      </section>
+      <section class="carte masque-calc" id="carteCalc">
+        <label class="coche"><input type="checkbox" id="voir"> Afficher les valeurs des forces (questions 2 à 4)</label>
+        <ul class="calculs" id="calc" style="margin-top:8px"></ul>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Questions 2 à 4 : faire tes calculs, puis cocher « Afficher les valeurs » pour les vérifier.</li>
+          <li>Question 5 : comparer ton schéma aux flèches dessinées à l'échelle 1 cm pour 4 × 10⁻⁸ N.</li>
+          <li>Question 6 : cliquer sur « Doubler la distance » et observer la longueur des flèches.</li>
+          <li>Question 7 : passer au système Terre et Soleil et comparer.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch10-interactions-et-champs/index.html">← Retour au chapitre 10 : Interactions et champs</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 10.2 (Doc. 3) ---------- */
+const K=9.0e9, G=6.67e-11, E=1.60e-19, MP=1.67e-27, ME=9.11e-31, D0=53;      // SI ; d en pm
+/* Terre et Soleil : valeurs usuelles (non données dans l'activité) */
+const MS=1.99e30, MT=5.97e24, DTS=1.50e11;
+const $=id=>document.getElementById(id);
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
+const fr=(v,d=1)=>v.toFixed(d).replace('.',',');
+function sci(v,c=2){ if(v===0) return '0';
+  let e=Math.floor(Math.log10(Math.abs(v))), m=v/10**e; if(+m.toFixed(c-1)>=10){m/=10;e++;}
+  return e===0?fr(m,c-1):`${fr(m,c-1)} × 10${sup(e)}`; }
+
+let sys='H', d=D0;
+const ECH_H=4e-8, ECH_TS=1e22, PXCM=40;   // N par cm ; px par cm sur le schéma
+
+function forces(){
+  if(sys==='H'){const r=d*1e-12; return {fe:K*E*E/(r*r), fg:G*MP*ME/(r*r)};}
+  return {fe:0, fg:G*MS*MT/(DTS*DTS)};
+}
+
+/* ---------- schéma ---------- */
+function fleche(x1,x2,y,col){ // flèche de x1 vers x2
+  const s=Math.sign(x2-x1), L=Math.abs(x2-x1); if(L<1) return '';
+  const p=Math.min(12,L*.6);
+  return `<line x1="${x1}" y1="${y}" x2="${x2-s*p}" y2="${y}" stroke="${col}" stroke-width="4"/>`
+        +`<path d="M${x2} ${y}L${x2-s*p} ${y-7}L${x2-s*p} ${y+7}Z" fill="${col}"/>`;
+}
+function schema(){
+  const {fe,fg}=forces(); let s='';
+  const y=150;
+  if(sys==='H'){
+    const sep=250+2.2*d, xa=380-sep/2, xb=380+sep/2;
+    const L=fe/ECH_H*PXCM, Lg=fg/ECH_H*PXCM;
+    s+=`<line x1="${xa}" x2="${xb}" y1="${y}" y2="${y}" stroke="#87704c" stroke-dasharray="3 5"/>`;
+    s+=fleche(xb,xb-L,y,'var(--fe)')+fleche(xa,xa+L,y,'var(--fe)');
+    s+=`<text x="${xb-L/2}" y="${y-22}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--fe)">F<tspan font-size="12" dy="5">p/e</tspan></text>`
+      +`<text x="${xa+L/2}" y="${y-22}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--fe)">F<tspan font-size="12" dy="5">e/p</tspan></text>`
+      +`<path d="M${xb-L/2-9} ${y-40}h14m-4-3l4 3l-4 3" stroke="var(--fe)" fill="none" stroke-width="1.5"/>`
+      +`<path d="M${xa+L/2-9} ${y-40}h14m-4-3l4 3l-4 3" stroke="var(--fe)" fill="none" stroke-width="1.5"/>`;
+    s+=`<circle cx="${xa}" cy="${y}" r="22" fill="var(--pro)" stroke="#1c1208" stroke-width="2"/><text x="${xa}" y="${y+1}" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="800" fill="#fff">+</text>`
+      +`<circle cx="${xb}" cy="${y}" r="9" fill="var(--ele)" stroke="#1c1208" stroke-width="1.5"/><text x="${xb}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="#fff">−</text>`
+      +`<text class="leg" x="${xa}" y="${y+46}" text-anchor="middle">proton</text><text class="leg" x="${xb}" y="${y+46}" text-anchor="middle">électron</text>`;
+    s+=`<path d="M${xa} ${y+70}v16M${xb} ${y+70}v16M${xa} ${y+78}H${xb}" stroke="#5f4e33" stroke-width="1.5" fill="none"/>`
+      +`<text x="380" y="${y+100}" text-anchor="middle" font-size="16" fill="#1c1208"><tspan font-style="italic">d</tspan> = ${d} pm (distance non à l'échelle)</text>`;
+    // échelle
+    s+=`<path d="M40 40h${PXCM}M40 34v12M${40+PXCM} 34v12" stroke="#1c1208" stroke-width="2"/><text x="${50+PXCM}" y="41" dominant-baseline="central" font-size="15" fill="#1c1208">1 cm pour 4 × 10⁻⁸ N</text>`;
+    $('noteSchema').innerHTML=`Les deux flèches rouges représentent les forces électrostatiques, à l'échelle indiquée. Les forces de gravitation ont la même direction et le même sens. `
+      +`À la même échelle, leur flèche mesurerait ${$('voir').checked?'environ '+sci(Lg/PXCM,1)+' cm':'… (à toi de la calculer)'} : elle n'apparaît pas sur le schéma.`;
+  } else {
+    const xa=170, xb=640, L=fg/ECH_TS*PXCM;
+    s+=`<line x1="${xa}" x2="${xb}" y1="${y}" y2="${y}" stroke="#87704c" stroke-dasharray="3 5"/>`;
+    s+=`<circle cx="${xa}" cy="${y}" r="70" fill="#e8b04a" stroke="#1c1208" stroke-width="2"/>`
+      +`<circle cx="${xb}" cy="${y}" r="13" fill="#5f93b8" stroke="#1c1208" stroke-width="1.5"/>`;
+    s+=fleche(xb,xb-L,y,'var(--fg)')+fleche(xa+70,xa+70+L,y,'var(--fg)');
+    s+=`<text x="${xb-L/2}" y="${y-22}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--fg)">F<tspan font-size="12" dy="5">S/T</tspan></text>`
+      +`<text x="${xa+70+L/2}" y="${y-22}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--fg)">F<tspan font-size="12" dy="5">T/S</tspan></text>`
+      +`<path d="M${xb-L/2-9} ${y-40}h14m-4-3l4 3l-4 3M${xa+70+L/2-9} ${y-40}h14m-4-3l4 3l-4 3" stroke="var(--fg)" fill="none" stroke-width="1.5"/>`;
+    s+=`<text class="leg" x="${xa}" y="${y+96}" text-anchor="middle">Soleil</text><text class="leg" x="${xb}" y="${y+40}" text-anchor="middle">Terre</text>`
+      +`<text x="400" y="${y+110}" text-anchor="middle" font-size="16" fill="#1c1208"><tspan font-style="italic">d</tspan> = 1,50 × 10¹¹ m (distance et tailles non à l'échelle)</text>`;
+    s+=`<path d="M40 40h${PXCM}M40 34v12M${40+PXCM} 34v12" stroke="#1c1208" stroke-width="2"/><text x="${50+PXCM}" y="41" dominant-baseline="central" font-size="15" fill="#1c1208">1 cm pour 1 × 10²² N</text>`;
+    $('noteSchema').innerHTML='Les flèches vertes représentent les forces de gravitation. La Terre et le Soleil sont globalement neutres : leurs charges électriques totales sont quasi nulles, la force électrostatique entre eux aussi.';
+  }
+  $('svg').innerHTML=s;
+}
+
+/* ---------- échelle logarithmique ---------- */
+const LMIN=-50, LMAX=25;
+function echelleLog(){
+  const {fe,fg}=forces(), x0=40, x1=730, X=e=>x0+(x1-x0)*(e-LMIN)/(LMAX-LMIN), y=80, voir=$('voir').checked;
+  let s=`<line x1="${x0}" x2="${x1+14}" y1="${y}" y2="${y}" stroke="#1c1208" stroke-width="2"/><path d="M${x1+14} ${y}l-9-5v10z" fill="#1c1208"/>`;
+  for(let e=LMIN;e<=LMAX;e+=5) s+=`<line x1="${X(e)}" x2="${X(e)}" y1="${y-6}" y2="${y+6}" stroke="#1c1208" stroke-width="1.5"/><text x="${X(e)}" y="${y+24}" text-anchor="middle" font-size="13" fill="#5f4e33">10${sup(e)}</text>`;
+  s+=`<text x="${x1+14}" y="${y+44}" text-anchor="end" font-size="13" fill="#5f4e33">F (N)</text>`;
+  const marque=(v,col,lab,haut)=>{const xe=X(Math.log10(v));
+    return `<circle cx="${xe}" cy="${y}" r="7" fill="${col}" stroke="#1c1208" stroke-width="1.5"/>`
+      +`<text x="${xe}" y="${y-(haut?40:18)}" text-anchor="middle" font-size="15" font-weight="700" fill="${col}">${lab}</text>`;};
+  const nom=i=>`F<tspan font-size="11" dy="4">${i}</tspan><tspan dy="-4">`;
+  if(fg>0) s+=marque(fg,'var(--fg)',nom('g')+(voir?' = '+sci(fg)+' N':'')+'</tspan>',false);
+  if(fe>0) s+=marque(fe,'var(--fe)',nom('e')+(voir?' = '+sci(fe)+' N':'')+'</tspan>',true);
+  else s+=`<text x="${X(-45)}" y="${y-40}" font-size="15" fill="var(--fe)" font-weight="700">${nom('e')} ≈ 0 : impossible à placer (corps neutres)</tspan></text>`;
+  $('log').innerHTML=s;
+}
+
+/* ---------- données, valeurs, bilan ---------- */
+function ecrire(){
+  const {fe,fg}=forces(), voir=$('voir').checked;
+  document.querySelectorAll('.choix').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sys));
+  $('regD').style.display=$('btnsD').style.display=sys==='H'?'':'none';
+  $('Dv').textContent=d+' pm'; $('D').value=d;
+  $('double').disabled=2*d>212;
+  if(sys==='H'){
+    $('titreDonnees').textContent='Données (Doc. 3)';
+    $('tabD').innerHTML='<thead><tr><th></th><th>Proton</th><th>Électron</th></tr></thead><tbody>'
+      +'<tr><th>Charge</th><td>+e</td><td>−e</td></tr><tr><th>Masse</th><td>1,67 × 10⁻²⁷ kg</td><td>9,11 × 10⁻³¹ kg</td></tr></tbody>';
+    $('cst').innerHTML=`<i>d</i> = ${d} pm = ${d} × 10⁻¹² m<br>k = 9,0 × 10⁹ N·m²·C⁻² · G = 6,67 × 10⁻¹¹ N·m²·kg⁻²<br>e = 1,60 × 10⁻¹⁹ C · 1 pm = 10⁻¹² m`;
+    $('calc').innerHTML=
+      `<li>F<sub>e</sub> = k × e × e / d² = 9,0 × 10⁹ × (1,60 × 10⁻¹⁹)² / (${d} × 10⁻¹²)² = <b>${sci(fe)} N</b></li>`
+     +`<li>F<sub>g</sub> = G × m<sub>p</sub> × m<sub>e</sub> / d² = 6,67 × 10⁻¹¹ × 1,67 × 10⁻²⁷ × 9,11 × 10⁻³¹ / (${d} × 10⁻¹²)² = <b>${sci(fg)} N</b></li>`
+     +`<li>F<sub>e</sub> / F<sub>g</sub> = <b>${sci(fe/fg)}</b></li>`
+     +`<li>Longueur de la flèche de F<sub>e</sub> (1 cm pour 4 × 10⁻⁸ N) : <b>${fr(fe/ECH_H,1)} cm</b></li>`;
+  } else {
+    $('titreDonnees').textContent='Données (valeurs usuelles)';
+    $('tabD').innerHTML='<thead><tr><th></th><th>Soleil</th><th>Terre</th></tr></thead><tbody>'
+      +'<tr><th>Charge totale</th><td>≈ 0</td><td>≈ 0</td></tr><tr><th>Masse</th><td>1,99 × 10³⁰ kg</td><td>5,97 × 10²⁴ kg</td></tr></tbody>';
+    $('cst').innerHTML='<i>d</i> = 1,50 × 10¹¹ m (distance moyenne Terre-Soleil)<br>G = 6,67 × 10⁻¹¹ N·m²·kg⁻²';
+    $('calc').innerHTML=`<li>F<sub>g</sub> = G × M<sub>S</sub> × M<sub>T</sub> / d² = <b>${sci(fg)} N</b></li><li>F<sub>e</sub> ≈ <b>0 N</b> : les deux astres sont électriquement neutres.</li>`;
+  }
+  $('carteCalc').className='carte'+(voir?'':' masque-calc');
+  schema(); echelleLog();
+  $('bilan').innerHTML=sys==='H'
+    ?(d===D0?'<b>Atome d\'hydrogène, d = 53 pm.</b> Repère les deux forces sur l\'échelle des puissances de dix : combien de puissances de 10 les séparent ?'
+      :`<b>d = ${d} pm.</b> Compare la longueur des flèches à celle obtenue pour 53 pm. La position relative des deux forces sur l'échelle change-t-elle ?`)
+    :'<b>Terre et Soleil.</b> Les masses sont énormes, les charges totales quasi nulles. Quelle interaction retient la Terre autour du Soleil ?';
+}
+
+$('D').oninput=e=>{d=+e.target.value;ecrire();};
+$('double').onclick=()=>{if(2*d<=212){d*=2;ecrire();}};
+$('raz').onclick=()=>{d=D0;ecrire();};
+document.querySelectorAll('.choix').forEach(b=>b.onclick=()=>{sys=b.dataset.s;ecrire();});
+$('voir').onchange=ecrire;
+/* ?valeurs : valeurs affichées d'emblée ; ?systeme=terre-soleil : second système */
+const Q=new URLSearchParams(location.search);
+if(Q.has('valeurs')) $('voir').checked=true;
+if(Q.get('systeme')==='terre-soleil') sys='TS';
+ecrire();
+</script>
+</body>
+</html>

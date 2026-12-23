@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un nom pour chaque molécule – constructeur de molécules</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;
+  --grp:#b23a28;--num:#2f6f9f;--chaine:#fbe7a6;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.en-onglets .panneau{padding:14px 16px 4px;min-height:0;margin-bottom:12px;}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:98px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:150px;}
+.btn.outil[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600;}
+.lib-outils{font-size:15px;margin-right:4px;}
+.champ select{font:inherit;font-size:15px;color:var(--ink);padding:7px 9px;border:1px solid rgba(28,18,8,.22);background:#fff;border-radius:3px;}
+.champ{display:flex;align-items:center;gap:8px;font-size:15px;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+
+/* dessins */
+.dessin{padding:8px 8px 10px;}
+.zone{background:#fffdf6;border:1px solid var(--rule);margin-bottom:8px;padding:6px;overflow-x:auto;}
+.zone h4{font-size:13px;font-weight:600;color:var(--faded);margin:2px 4px 0;}
+.zone svg{display:block;margin:0 auto;max-width:100%;height:auto;}
+.zone svg text{font-family:var(--font);}
+.at{font-size:21px;fill:var(--ink);text-anchor:middle;dominant-baseline:central;}
+.at tspan.ind{font-size:14px;}
+.lien{stroke:var(--ink);stroke-width:2;stroke-linecap:round;}
+.topo{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none;}
+.cible{fill:transparent;cursor:pointer;}
+.cible:hover{fill:rgba(28,61,110,.12);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 3;}
+.numero{font-size:13px;font-weight:800;fill:var(--num);text-anchor:middle;dominant-baseline:central;}
+.entoure{fill:none;stroke:var(--grp);stroke-width:2;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:4px 6px;}
+.message{font-size:14.5px;min-height:22px;margin:4px 6px 0;color:var(--red);}
+
+/* fiche d'identité */
+.ident{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;align-items:baseline;}
+.ident dt{color:var(--faded);}
+.ident dd{font-weight:600;}
+.ident dd.gros{font-size:19px;font-weight:800;}
+.en-onglets .onglets{overflow:visible;}
+.nom-zone{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.nom-zone input{flex:1 1 220px;min-width:0;font:inherit;font-size:18px;padding:8px 10px;border:1px solid rgba(28,18,8,.3);border-radius:4px;background:#fff;color:var(--ink);}
+.retour-nom{margin-top:10px;font-size:15px;line-height:1.5;border-left:3px solid var(--faded2);padding:4px 10px;min-height:32px;}
+.retour-nom.ok{border-left-color:var(--green);}
+.retour-nom.non{border-left-color:var(--red);}
+.nom-officiel{font-size:20px;font-weight:800;margin-top:8px;min-height:28px;}
+.score{font-size:14px;color:var(--faded);margin-top:8px;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:5px 6px;text-align:center;font-size:14px;}
+thead th{background:var(--paper2);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch07-structure-des-entites-organiques/index.html">Outil · Nomenclature · 1re Spé · Activité 7C</a></div>
+    <h1>Un nom pour chaque molécule</h1>
+    <div class="meta">Lou prépare un exposé : avec un seul atome de carbone, on peut faire du méthane, du méthanal ou du méthanol.
+      Construis des molécules (jusqu'à 6 carbones dans la chaîne), observe leurs formules et leur famille, puis entraîne-toi à les nommer.</div>
+  </aside>
+
+<main>
+  <div class="onglets" role="tablist">
+    <button class="onglet actif" role="tab" aria-selected="true" data-mode="construire" style="--c:var(--blue)">
+      <span class="num">1</span><span class="lib">Construire une molécule</span></button>
+    <button class="onglet" role="tab" aria-selected="false" data-mode="quiz" style="--c:var(--red)">
+      <span class="num">2</span><span class="lib">Nomme-la !</span></button>
+  </div>
+
+  <section class="panneau" id="p-construire" role="tabpanel">
+    <div class="commandes">
+      <label class="reglage">Carbones dans la chaîne dessinée
+        <input type="range" id="L" min="1" max="6" step="1" value="1"><output id="Lv"></output></label>
+      <div class="boutons" id="outils">
+        <span class="lib-outils">Clique sur un carbone pour ajouter :</span>
+        <button class="btn outil" data-outil="CH3" aria-pressed="true">–CH₃ méthyle</button>
+        <button class="btn outil" data-outil="OH" aria-pressed="false">–OH</button>
+        <button class="btn outil" data-outil="O" aria-pressed="false">=O</button>
+        <button class="btn outil" data-outil="COOH" aria-pressed="false">–COOH</button>
+        <button class="btn outil" data-outil="gomme" aria-pressed="false">Gomme</button>
+        <button class="btn" id="vider">Tout effacer</button>
+      </div>
+    </div>
+    <p class="message" id="msg" aria-live="polite"></p>
+  </section>
+
+  <section class="panneau" id="p-quiz" role="tabpanel" hidden>
+    <div class="commandes">
+      <label class="champ">Famille
+        <select id="famQ">
+          <option value="toutes">toutes les familles</option>
+          <option value="alcane">alcanes</option>
+          <option value="alcool">alcools</option>
+          <option value="aldehyde">aldéhydes</option>
+          <option value="cetone">cétones</option>
+          <option value="acide">acides carboxyliques</option>
+        </select></label>
+      <label class="coche"><input type="checkbox" id="pieges" checked> Chaîne principale parfois coudée (comme dans l'annexe)</label>
+      <div class="boutons"><button class="btn plein" id="nouvelle">Nouvelle molécule</button></div>
+    </div>
+    <p class="message"></p>
+  </section>
+
+  <div class="plan">
+    <section class="carte dessin">
+      <div class="zone"><h4>Formule semi-développée</h4><svg id="sd" role="img" aria-label="Formule semi-développée de la molécule"></svg></div>
+      <div class="zone"><h4>Formule topologique</h4><svg id="topo" role="img" aria-label="Formule topologique de la molécule"></svg></div>
+      <label class="coche" style="margin:4px 6px"><input type="checkbox" id="corr"> Montrer la chaîne principale (en jaune) et sa numérotation (en bleu)</label>
+      <p class="petit" id="aide">Le groupe caractéristique est entouré en rouge. Dans la formule topologique, chaque sommet ou extrémité de trait est un atome de carbone ; les atomes d'hydrogène liés aux carbones ne sont pas écrits.</p>
+    </section>
+
+    <div>
+      <section class="carte" id="carteId">
+        <h3>Fiche d'identité</h3>
+        <dl class="ident">
+          <dt>Formule brute</dt><dd class="gros" id="brute"></dd>
+          <dt>Chaîne</dt><dd class="secret" id="chaine"></dd>
+          <dt>Groupe caractéristique</dt><dd class="secret" id="groupe"></dd>
+          <dt>Famille</dt><dd class="secret" id="famille"></dd>
+        </dl>
+      </section>
+      <section class="carte">
+        <h3 id="titreNom">Et son nom ?</h3>
+        <div class="nom-zone">
+          <input id="saisie" type="text" autocomplete="off" spellcheck="false" placeholder="tape le nom, par exemple 2-méthylbutane">
+          <button class="btn plein" id="verifier">Vérifier</button>
+        </div>
+        <div class="boutons" style="margin-top:8px">
+          <span class="lib-outils" style="font-size:14px">Insérer :</span>
+          <button class="btn" data-car="é" style="padding:4px 10px">é</button>
+          <button class="btn" data-car="ï" style="padding:4px 10px">ï</button>
+          <button class="btn" data-car="-" style="padding:4px 10px">-</button>
+          <button class="btn" data-car="," style="padding:4px 10px">,</button>
+          <span style="flex:1"></span>
+          <button class="btn" id="voir">Voir le nom</button>
+        </div>
+        <div class="retour-nom" id="retour" aria-live="polite">Écris le nom en un seul mot, sans espace (sauf après « acide »).</div>
+        <div class="nom-officiel" id="nomOff"></div>
+        <div class="score" id="score"></div>
+      </section>
+      <section class="carte">
+        <h3>Rappel des documents 1 et 2</h3>
+        <table>
+          <thead><tr><th>Nombre de C</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+          <tbody>
+            <tr><th>Alcane linéaire</th><td>méthane</td><td>éthane</td><td>propane</td><td>butane</td><td>pentane</td><td>hexane</td></tr>
+            <tr><th>Groupe alkyle</th><td>méthyl</td><td>éthyl</td><td>propyl</td><td>butyl</td><td>pentyl</td><td>–</td></tr>
+          </tbody>
+        </table>
+        <p class="petit" style="margin:8px 0 0">La chaîne principale est la chaîne carbonée la plus longue ; quand la molécule a un groupe caractéristique, elle doit contenir le carbone qui le porte.</p>
+      </section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Construire le méthane, le méthanal et le méthanol (1 carbone) pour répondre à la question de départ et à « Conclure ».</li>
+          <li>Questions 1 et 2 : reconstruire des molécules de l'annexe, repérer les ramifications et le groupe caractéristique, lire la famille.</li>
+          <li>Question 3 : déplacer le groupe ou un méthyle et observer comment le nom change ; vérifier tes noms de l'annexe.</li>
+          <li>Question 4 : tester ta fiche méthode dans l'onglet « Nomme-la ! », famille par famille.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch07-structure-des-entites-organiques/index.html">← Retour au chapitre 7 : Structure des entités organiques</a></p>
+</main>
+</div>
+
+<script>
+/* =====================================================================
+   Modèle : une molécule est une chaîne dessinée horizontale de n carbones (indices 0..n-1),
+   avec des ramifications alkyles linéaires (longueurs) sur chaque carbone, et au plus un groupe
+   caractéristique : OH (hydroxyle), O (carbonyle =O) ou COOH (carboxyle) sur un carbone de cette chaîne.
+   Le nom est toujours calculé à partir du graphe des carbones, pas à partir du dessin :
+   la chaîne principale peut donc être différente de la chaîne dessinée.
+   ===================================================================== */
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const RAD=['méth','éth','prop','but','pent','hex'];
+const MULT=['','di','tri','tétra'];
+const LIAISONS={OH:1,O:2,COOH:3};                       // liaisons du carbone fonctionnel vers des O
+const FAM={alcane:'alcane',alcool:'alcool',aldehyde:'aldéhyde',cetone:'cétone',acide:'acide carboxylique'};
+const GRP={alcane:'aucun',alcool:'hydroxyle –OH',aldehyde:'carbonyle C=O, en bout de chaîne',cetone:'carbonyle C=O, dans la chaîne',acide:'carboxyle –COOH'};
+
+/* ---------- graphe ---------- */
+function graphe(m){
+  const adj=[]; for(let i=0;i<m.n;i++){adj.push([]); if(i){adj[i].push(i-1);adj[i-1].push(i);}}
+  const pos=[]; for(let i=0;i<m.n;i++) pos.push({i,b:-1,k:0});
+  m.br.forEach((liste,i)=>liste.forEach((len,b)=>{
+    let prec=i; for(let k=1;k<=len;k++){const id=adj.length; adj.push([prec]); adj[prec].push(id); pos.push({i,b,k}); prec=id;}
+  }));
+  return {adj,pos,cf:m.g?m.g.at:-1,gt:m.g?m.g.t:null};
+}
+function chemin(adj,a,b){
+  const par=new Array(adj.length).fill(-2); par[a]=-1; const f=[a];
+  while(f.length){const u=f.shift(); for(const v of adj[u]) if(par[v]===-2){par[v]=u;f.push(v);}}
+  const p=[]; for(let u=b;u!==-1;u=par[u]) p.unshift(u); return p;
+}
+const cmp=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){const x=a[i]??-1e9,y=b[i]??-1e9; if(x!==y) return x-y;} return 0;};
+
+/* ---------- nomenclature (règles de l'activité 7C) ---------- */
+function analyser(m){
+  const G=graphe(m), {adj,cf,gt}=G, N=adj.length;
+  for(let u=0;u<N;u++) if(adj[u].length+(u===cf?LIAISONS[gt]:0)>4) return {err:'valence'};
+  let fam='alcane';
+  if(gt==='OH') fam='alcool';
+  else if(gt==='O') fam=adj[cf].length>=2?'cetone':'aldehyde';
+  else if(gt==='COOH') fam='acide';
+  if(gt==='COOH'&&adj[cf].length>1) return {err:'valence'};
+  const feuilles=[]; for(let u=0;u<N;u++) if(adj[u].length<=1) feuilles.push(u);
+  let best=null;
+  const ends=N===1?[[0,0]]:[];
+  for(const a of feuilles) for(const b of feuilles) if(a!==b) ends.push([a,b]);
+  for(const [a,b] of ends){
+    const p=chemin(adj,a,b);
+    if(cf>=0&&!p.includes(cf)) continue;
+    const dans=new Set(p), locs=[]; let methyles=true;
+    p.forEach((u,k)=>adj[u].forEach(v=>{if(!dans.has(v)){locs.push(k+1); if(adj[v].length>1) methyles=false;}}));
+    locs.sort((x,y)=>x-y);
+    const key=[-p.length,-locs.length,cf>=0?p.indexOf(cf)+1:0,...locs];
+    if(!best||cmp(key,best.key)<0) best={key,p,locs,methyles,loc:cf>=0?p.indexOf(cf)+1:0};
+  }
+  const L=best.p.length;
+  const res={fam,L,p:best.p,locs:best.locs,loc:best.loc,methyles:best.methyles,G,N};
+  if(L>6) res.err='long';
+  else if(!best.methyles) res.err='ramif';
+  if(res.err) return res;
+  // formule brute
+  let H=0; for(let u=0;u<N;u++) H+=4-adj[u].length-(u===cf?LIAISONS[gt]:0);
+  if(gt==='OH'||gt==='COOH') H+=1;
+  res.C=N; res.H=H; res.O=gt==='OH'||gt==='O'?1:gt==='COOH'?2:0;
+  // nom
+  const c=best.locs.length, pref=c?best.locs.join(',')+'-'+MULT[c-1]+'méthyl':'';
+  const r=RAD[L-1], noms=[];
+  if(fam==='alcane') noms.push(pref+r+'ane');
+  if(fam==='aldehyde') noms.push(pref+r+'anal');
+  if(fam==='acide') noms.push('acide '+pref+r+'anoïque');
+  if(fam==='alcool'){ if(L<=2) noms.push(pref+r+'anol'); noms.push(pref+r+'an-'+best.loc+'-ol'); }
+  if(fam==='cetone'){ const avec=pref+r+'an-'+best.loc+'-one', sans=pref+r+'anone';
+    if(L<=4) (c?noms.push(avec,sans):noms.push(sans,avec)); else noms.push(avec); }
+  res.noms=noms; res.nom=noms[0];
+  return res;
+}
+
+/* ---------- vérification d'un nom tapé ---------- */
+const tirets=s=>s.replace(/[‐‑‒–—−_]/g,'-').toLowerCase().trim().replace(/\s*([-,])\s*/g,'$1').replace(/\s+/g,' ');
+const sansAccent=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const SUFF={alcane:'e',aldehyde:'al',alcool:'ol',cetone:'one',acide:'oique'};
+function verifierNom(txt,A){
+  const s=tirets(txt), l=sansAccent(s);
+  if(!s) return [false,'Écris d\'abord un nom.'];
+  if(A.noms.includes(s)) return [true,'Bravo, c\'est le bon nom.'];
+  if(A.noms.some(n=>sansAccent(n)===l)) return [true,'C\'est juste, mais attention aux accents : écris <b>'+A.nom+'</b>.'];
+  const re=/^(acide )?(?:((?:\d+,)*\d+)-)?(di|tri|tetra)?(methyl)?(meth|eth|prop|but|pent|hex)(?:an(e|al|ol|one|oique)|an-(\d+)-(ol|one))$/;
+  const x=l.match(re);
+  if(!x&&/(ethyl|propyl|butyl|pentyl)/.test(l)) return [false,'Dans ces molécules, les ramifications sont toujours des groupes méthyle. Si tu vois un éthyl ou un propyl, c\'est que ta chaîne principale n\'est pas la plus longue : elle peut faire un coude.'];
+  if(!x) return [false,'Le nom n\'a pas la forme attendue : ramifications (numéro + méthyl), puis radical de la chaîne principale, puis terminaison de la famille, en un seul mot. Exemple : 2-méthylbutane.'];
+  const suff=x[6]||x[8], loc=x[7]?+x[7]:0, acide=!!x[1];
+  const fam=suff==='e'?'alcane':suff==='al'?'aldehyde':suff==='ol'?'alcool':suff==='one'?'cetone':'acide';
+  if(fam!==A.fam||(fam==='acide')!==acide){
+    if(A.fam==='acide'&&suff==='oique'&&!acide) return [false,'La terminaison est juste, mais le nom d\'un acide carboxylique commence par le mot « acide ».'];
+    return [false,'La terminaison ne correspond pas à la famille. Regarde le groupe caractéristique et sa place dans la chaîne.'];
+  }
+  if(RAD.map(sansAccent).indexOf(x[5])+1!==A.L)
+    return [false,'La chaîne principale n\'a pas la bonne longueur. Cherche la chaîne carbonée la plus longue'+(A.fam==='alcane'?'':' qui contient le carbone du groupe caractéristique')+', même si elle fait un coude.'];
+  if(A.fam==='alcool'||A.fam==='cetone'){
+    if(!loc&&!(A.fam==='alcool'&&A.L<=2)&&!(A.fam==='cetone'&&A.L<=4)) return [false,'Il manque le numéro du carbone qui porte le groupe caractéristique (par exemple …an-2-ol).'];
+    if(loc&&loc!==A.loc) return [false,'Le numéro du groupe caractéristique n\'est pas le bon : numérote la chaîne principale depuis l\'extrémité qui donne le plus petit numéro au carbone du groupe.'];
+  }
+  const locs=x[2]?x[2].split(',').map(Number):[], c=A.locs.length;
+  if(!x[4]&&c) return [false,'Il manque les ramifications : cherche les groupes méthyle qui n\'appartiennent pas à la chaîne principale.'];
+  if(x[4]&&!c) return [false,'Cette molécule n\'a pas de ramification sur sa chaîne principale.'];
+  if(x[4]){
+    if(!locs.length) return [false,'Indique la position de chaque ramification par un numéro.'];
+    if(locs.length!==c) return [false,'Il y a '+c+' groupe'+(c>1?'s':'')+' méthyle : il faut '+c+' numéro'+(c>1?'s':'')+'.'];
+    if(sansAccent(MULT[c-1])!==(x[3]||'')) return [false,'Avec '+c+' groupes méthyle identiques, il faut le préfixe « '+MULT[c-1]+' » : …'+MULT[c-1]+'méthyl….'];
+    if(cmp(locs,A.locs)!==0) return [false,'Les numéros des ramifications ne sont pas les bons. '+(A.fam==='alcane'?'Numérote depuis l\'extrémité la plus proche d\'une ramification.':'Le carbone du groupe caractéristique doit avoir le plus petit numéro, puis les ramifications.')];
+  }
+  return [false,'Presque… Relis ton nom en suivant ta fiche méthode étape par étape.'];
+}
+
+/* ---------- dessin de la formule semi-développée ---------- */
+const COL=78, LIG=54, X0=0;
+function places(m){
+  // pour chaque carbone de la chaîne dessinée : où vont le groupe et les ramifications (h = haut, b = bas, c = côté)
+  return Array.from({length:m.n},(_,i)=>{
+    const term=m.n===1?'d':i===0?'g':i===m.n-1?'d':null, libres=['h','b'], o={};
+    if(m.g&&m.g.at===i){
+      if(m.g.t==='COOH'){o.O='h';o.OH=term||'b';libres.splice(0,1);}
+      else if(m.g.t==='OH'){ if(term) o.OH=term; else o.OH=libres.shift(); }
+      else o.O=libres.shift();
+    }
+    o.br=m.br[i].map(()=>libres.shift()||'x');           // x : plus de place
+    return o;
+  });
+}
+const DIR={h:[0,-1],b:[0,1],g:[-1,0],d:[1,0]};
+function etiquette(x,y,c,h,cls=''){ // CHₓ
+  return `<text class="at ${cls}" x="${x}" y="${y}">${c}${h?'H'+(h>1?`<tspan class="ind" dy="5">${h}</tspan>`:''):''}</text>`;
+}
+const larg=t=>({C:9,CH:20,CH2:27,CH3:27,O:9,OH:17,HO:17}[t]||16);
+function trait(x1,y1,l1,x2,y2,l2,double){
+  const dx=x2-x1, dy=y2-y1, d=Math.hypot(dx,dy), ux=dx/d, uy=dy/d;
+  const g1=Math.abs(ux)>.5?l1+4:15, g2=Math.abs(ux)>.5?l2+4:15;
+  const a=[x1+ux*g1,y1+uy*g1], b=[x2-ux*g2,y2-uy*g2];
+  if(!double) return `<line class="lien" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+  const px=-uy*3.2, py=ux*3.2;
+  return `<line class="lien" x1="${a[0]+px}" y1="${a[1]+py}" x2="${b[0]+px}" y2="${b[1]+py}"/><line class="lien" x1="${a[0]-px}" y1="${a[1]-py}" x2="${b[0]-px}" y2="${b[1]-py}"/>`;
+}
+function dessinerSD(m,A,montrer,cliquable){
+  const G=graphe(m), adj=G.adj, pl=places(m), out=[], fond=[], num=[], cibles=[];
+  const xy=G.pos.map(p=>{
+    if(p.b<0) return [X0+p.i*COL,0];
+    const d=DIR[pl[p.i].br[p.b]]; return [X0+p.i*COL+d[0]*p.k*COL,d[1]*p.k*LIG];
+  });
+  const nh=u=>4-adj[u].length-(u===G.cf?LIAISONS[G.gt]:0);
+  const lab=u=>'C'+(nh(u)?'H'+(nh(u)>1?nh(u):''):'');
+  const chaine=A&&A.p?new Set(A.p):new Set();
+  // liaisons C–C
+  for(let u=0;u<adj.length;u++) for(const v of adj[u]) if(v>u) out.push(trait(...xy[u],larg(lab(u)),...xy[v],larg(lab(v))));
+  // atomes de carbone
+  adj.forEach((_,u)=>{
+    const [x,y]=xy[u];
+    if(montrer&&chaine.has(u)) fond.push(`<rect x="${x-24}" y="${y-19}" width="48" height="38" rx="8" fill="var(--chaine)"/>`);
+    out.push(etiquette(x,y,'C',nh(u)));
+    if(cliquable&&u<m.n) cibles.push(`<rect class="cible" data-c="${u}" x="${x-27}" y="${y-22}" width="54" height="44" rx="6"><title>Carbone ${u+1} de la chaîne dessinée</title></rect>`);
+  });
+  const obsSD=[]; // points à éviter pour les numéros : atomes et milieux des liaisons
+  for(let u=0;u<adj.length;u++){obsSD.push(xy[u]); for(const v of adj[u]) obsSD.push([(xy[u][0]+xy[v][0])/2,(xy[u][1]+xy[v][1])/2]);}
+  if(m.g){const o=pl[m.g.at],[x,y]=xy[m.g.at]; ['O','OH'].forEach(k=>{if(o[k]){const d=DIR[o[k]]; obsSD.push([x+d[0]*COL*.85,y+d[1]*LIG],[x+d[0]*COL*.42,y+d[1]*LIG*.5]);}});}
+  if(montrer&&A&&A.p) A.p.forEach((u,k)=>{const [x,y]=placer(xy[u],obsSD,[[20,22],[-20,22],[20,-21],[-20,-21]]);
+    num.push(`<text class="numero" x="${x}" y="${y}">${k+1}</text>`);});
+  // groupe caractéristique
+  let boite=null;
+  if(m.g){
+    const i=m.g.at, [x,y]=xy[i], o=pl[i];
+    const pts=[[x,y]];
+    if(o.O){const d=DIR[o.O], X=x+d[0]*COL*.8, Y=y+d[1]*LIG; out.push(trait(x,y,9,X,Y,9,true)+`<text class="at" x="${X}" y="${Y}">O</text>`); pts.push([X,Y]);}
+    if(o.OH){const d=DIR[o.OH], X=x+d[0]*(d[0]?COL*.85:0), Y=y+d[1]*LIG, t=o.OH==='g'?'HO':'OH';
+      out.push(trait(x,y,larg(lab(i)),X,Y,17)+`<text class="at" x="${X}" y="${Y}">${t}</text>`); pts.push([X,Y]);}
+    let x1=Math.min(...pts.map(p=>p[0])), x2=Math.max(...pts.map(p=>p[0])), y1=Math.min(...pts.map(p=>p[1])), y2=Math.max(...pts.map(p=>p[1]));
+    // on entoure le groupe : les O, et le C quand il en fait partie (carbonyle, carboxyle)
+    const avecC=m.g.t!=='OH';
+    if(!avecC){const p=pts[1]; x1=x2=p[0]; y1=y2=p[1];}
+    boite=[x1-26,y1-20,x2-x1+52,y2-y1+40];
+  }
+  // cadre
+  const tous=xy.concat(); if(m.g){const o=pl[m.g.at],[x,y]=xy[m.g.at]; ['O','OH'].forEach(k=>{if(o[k]){const d=DIR[o[k]]; tous.push([x+d[0]*COL*.85,y+d[1]*LIG]);}});}
+  const xs=tous.map(p=>p[0]), ys=tous.map(p=>p[1]);
+  const vb=[Math.min(...xs)-46,Math.min(...ys)-40,Math.max(...xs)-Math.min(...xs)+92,Math.max(...ys)-Math.min(...ys)+80];
+  const svg=$('sd'); svg.setAttribute('viewBox',vb.join(' ')); svg.setAttribute('width',vb[2]); svg.setAttribute('height',vb[3]);
+  svg.innerHTML=fond.join('')+out.join('')+(boite?`<rect class="entoure" x="${boite[0]}" y="${boite[1]}" width="${boite[2]}" height="${boite[3]}" rx="16"/>`:'')+num.join('')+cibles.join('');
+  return xy;
+}
+
+function placer(p,obs,cands){ // position du numéro la plus éloignée des atomes et des liaisons
+  let best=null, dmax=-1;
+  for(const c of cands){const q=[p[0]+c[0],p[1]+c[1]], d=Math.min(...obs.map(o=>Math.hypot(o[0]-q[0],o[1]-q[1]))); if(d>dmax+0.5){dmax=d;best=q;}}
+  return best;
+}
+/* ---------- dessin de la formule topologique ---------- */
+const B=46, DX=B*Math.cos(Math.PI/6);
+function dessinerTopo(m,A,montrer,cache){
+  const svg=$('topo');
+  if(m.n===1&&!m.br[0].length){svg.setAttribute('viewBox','0 0 520 60');svg.setAttribute('width',520);svg.setAttribute('height',60);
+    svg.innerHTML='<text x="260" y="30" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#5f4e33">Avec un seul atome de carbone, on n\'utilise pas de formule topologique.</text>';return;}
+  const G=graphe(m), adj=G.adj, pl=places(m);
+  const haut=i=>i%2===1;                                   // sommets « hauts » de la chaîne en zigzag
+  const P=i=>[i*DX,haut(i)?-B/2:0];
+  const xy=[];
+  for(let i=0;i<m.n;i++) xy[i]=P(i);
+  // directions disponibles pour chaque carbone : vers l'extérieur d'abord
+  const dirs=Array.from({length:m.n},(_,i)=>{
+    const ext=haut(i)?[0,-1]:[0,1], int=[-ext[0],-ext[1]];
+    const lst={ext,int};
+    if(i===0) lst.g=[P(-1)[0]-P(0)[0],P(-1)[1]-P(0)[1]].map(v=>v/B);
+    if(i===m.n-1) lst.d=[P(m.n)[0]-P(m.n-1)[0],P(m.n)[1]-P(m.n-1)[1]].map(v=>v/B);
+    return lst;
+  });
+  // ramifications
+  const attrib=Array.from({length:m.n},(_,i)=>{
+    const o=pl[i], file=['ext','int'], r={};
+    // le groupe garde le côté s'il l'avait, sinon prend l'extérieur
+    if(o.O) r.O=file.shift();
+    if(o.OH) r.OH=(o.OH==='g'||o.OH==='d')?o.OH:file.shift();
+    r.br=o.br.map(()=>file.shift()||'int');
+    return r;
+  });
+  G.pos.forEach((p,u)=>{
+    if(p.b<0) return;
+    const d=dirs[p.i][attrib[p.i].br[p.b]], o=xy[p.i];
+    // premier trait dans la direction d, puis zigzag le long de cette direction
+    const perp=[-d[1],d[0]];
+    let x=o[0]+d[0]*B, y=o[1]+d[1]*B;
+    for(let k=2;k<=p.k;k++){const s=k%2?-1:1; x+=d[0]*B*.866+perp[0]*B*.5*s; y+=d[1]*B*.866+perp[1]*B*.5*s;}
+    xy[u]=[x,y];
+  });
+  const out=[], fond=[], num=[];
+  const chaine=A&&A.p?new Set(A.p):new Set();
+  if(montrer&&A&&A.p) for(let k=1;k<A.p.length;k++){const a=xy[A.p[k-1]],b=xy[A.p[k]];
+    fond.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--chaine)" stroke-width="16" stroke-linecap="round"/>`);}
+  for(let u=0;u<adj.length;u++) for(const v of adj[u]) if(v>u) out.push(`<line class="topo" x1="${xy[u][0]}" y1="${xy[u][1]}" x2="${xy[v][0]}" y2="${xy[v][1]}"/>`);
+  const extra=[]; let boite=null;
+  if(m.g){
+    const i=m.g.at, a=attrib[i], o=xy[i], pts=[];
+    const vers=(cle,t,dbl)=>{const d=dirs[i][cle], X=o[0]+d[0]*B, Y=o[1]+d[1]*B;
+      const g=t.length>1?13:9, ex=X-d[0]*g, ey=Y-d[1]*g;
+      if(dbl){const px=-d[1]*3.5,py=d[0]*3.5; out.push(`<line class="topo" x1="${o[0]+px}" y1="${o[1]+py}" x2="${ex+px}" y2="${ey+py}"/><line class="topo" x1="${o[0]-px}" y1="${o[1]-py}" x2="${ex-px}" y2="${ey-py}"/>`);}
+      else out.push(`<line class="topo" x1="${o[0]}" y1="${o[1]}" x2="${ex}" y2="${ey}"/>`);
+      out.push(`<text class="at" x="${X+(t.length>1?d[0]*7:0)}" y="${Y+(t.length>1?d[1]*4:0)}">${t}</text>`); pts.push([X,Y]);};
+    if(a.O) vers(a.O,'O',true);
+    if(a.OH) vers(a.OH,(a.OH==='g'||(dirs[i][a.OH][0]<-.3))?'HO':'OH',false);
+    let P2=m.g.t==='OH'?pts:[o,...pts];
+    const xs=P2.map(p=>p[0]),ys=P2.map(p=>p[1]);
+    boite=[Math.min(...xs)-22,Math.min(...ys)-19,Math.max(...xs)-Math.min(...xs)+44,Math.max(...ys)-Math.min(...ys)+38];
+    extra.push(...pts);
+  }
+  const obsT=extra.slice();
+  for(let u=0;u<adj.length;u++){obsT.push(xy[u]); for(const v of adj[u]){const a=xy[u],b=xy[v]; obsT.push([(a[0]+b[0])/2,(a[1]+b[1])/2],[(3*a[0]+b[0])/4,(3*a[1]+b[1])/4]);}}
+  if(m.g){const o=xy[m.g.at]; extra.forEach(p=>obsT.push([(o[0]+p[0])/2,(o[1]+p[1])/2],[(3*o[0]+p[0])/4,(3*o[1]+p[1])/4]));}
+  if(montrer&&A&&A.p) A.p.forEach((u,k)=>{const [x,y]=placer(xy[u],obsT,[[0,17],[0,-17],[15,-11],[-15,-11],[15,11],[-15,11]]);
+    num.push(`<text class="numero" x="${x}" y="${y}">${k+1}</text>`);});
+  const tous=xy.concat(extra), xs=tous.map(p=>p[0]), ys=tous.map(p=>p[1]);
+  const vb=[Math.min(...xs)-34,Math.min(...ys)-30,Math.max(...xs)-Math.min(...xs)+68,Math.max(...ys)-Math.min(...ys)+60].map(v=>Math.round(v));
+  svg.setAttribute('viewBox',vb.join(' ')); svg.setAttribute('width',vb[2]); svg.setAttribute('height',vb[3]);
+  svg.innerHTML=fond.join('')+out.join('')+(boite&&!cache?`<rect class="entoure" x="${boite[0]}" y="${boite[1]}" width="${boite[2]}" height="${boite[3]}" rx="14"/>`:'')+num.join('');
+}
+
+/* ---------- état ---------- */
+let mode='construire', outil='CH3';
+let M={n:1,br:[[]],g:null};                 // molécule construite (départ : le méthane de Lou)
+let Q=null, essaiQ=0, reussiQ=0, totalQ=0, trouveQ=false, derniers=[];
+let cacheGroupe=false;
+
+function afficher(){
+  const m=mode==='construire'?M:Q, A=analyser(m), montrer=$('corr').checked;
+  const quiz=mode==='quiz', secret=quiz&&!trouveQ;
+  $('Lv').textContent=M.n+' C';
+  dessinerSD(m,A,montrer,!quiz);
+  if(secret){ const r=$('sd').querySelector('.entoure'); if(r) r.remove(); }
+  dessinerTopo(m,A,montrer,secret);
+  $('brute').innerHTML=brute(A);
+  $('chaine').textContent=`${A.L} carbone${A.L>1?'s':''} dans la chaîne principale, `+(A.locs.length?`${A.locs.length} ramification${A.locs.length>1?'s':''} méthyle`:'sans ramification')+(A.locs.length?' (chaîne ramifiée)':' (chaîne linéaire)');
+  $('groupe').textContent=GRP[A.fam];
+  $('famille').textContent=FAM[A.fam];
+  if(secret) ['chaine','groupe','famille'].forEach(k=>$(k).textContent='? à toi de trouver');
+  $('aide').textContent=secret
+    ?'Repère la chaîne principale et le groupe caractéristique, puis tape le nom. Dans la formule topologique, chaque sommet ou extrémité de trait est un atome de carbone.'
+    :'Le groupe caractéristique est entouré en rouge. Dans la formule topologique, chaque sommet ou extrémité de trait est un atome de carbone ; les atomes d\'hydrogène liés aux carbones ne sont pas écrits.';
+  $('titreNom').textContent=quiz?'Quel est son nom ?':'Et son nom ?';
+  $('voir').style.display=quiz&&!trouveQ?'':(quiz?'none':'');
+  $('score').textContent=quiz&&totalQ?`Molécules nommées du premier coup : ${reussiQ} sur ${totalQ}`:'';
+  return A;
+}
+const brute=A=>`C${A.C>1?'<sub>'+A.C+'</sub>':''}H<sub>${A.H}</sub>${A.O?'O'+(A.O>1?'<sub>'+A.O+'</sub>':''):''}`;
+const copie=m=>({n:m.n,br:m.br.map(l=>l.slice()),g:m.g?{...m.g}:null});
+
+/* ---------- construction ---------- */
+function essayer(nv,raison){
+  const A=analyser(nv);
+  if(A.err==='valence'){ $('msg').textContent=raison||'Impossible : un atome de carbone forme toujours 4 liaisons, pas plus.'; return false; }
+  if(A.err==='long'){ $('msg').textContent='Impossible ici : la chaîne principale dépasserait 6 carbones (hors programme).'; return false; }
+  if(A.err) { $('msg').textContent='Impossible ici.'; return false; }
+  const nbMe=nv.br.reduce((s,l)=>s+l.length,0);
+  if(nbMe>4){ $('msg').textContent='Quatre groupes méthyle au maximum dans cet outil.'; return false; }
+  $('msg').textContent=''; M=nv; nomReset(); afficher(); return true;
+}
+function clicCarbone(i){
+  const nv=copie(M);
+  if(outil==='gomme'){
+    if(nv.br[i].length) nv.br[i].pop(); else if(nv.g&&nv.g.at===i) nv.g=null; else {$('msg').textContent='Rien à effacer sur ce carbone.';return;}
+    essayer(nv); return;
+  }
+  if(outil==='CH3'){ nv.br[i].push(1);
+    if(places(nv)[i].br.includes('x')){$('msg').textContent='Plus de place sur ce carbone.';return;}
+    essayer(nv,'Impossible : ce carbone a déjà ses 4 liaisons.'); return; }
+  if(outil==='COOH'&&nv.n>1&&i>0&&i<nv.n-1){ $('msg').textContent='Le groupe carboxyle –COOH est toujours en bout de chaîne : son carbone ne peut être lié qu\'à un seul autre carbone.'; return; }
+  nv.g={t:outil,at:i};
+  essayer(nv, outil==='COOH'?'Impossible : le carbone du groupe –COOH ne peut être lié qu\'à un seul autre carbone. Enlève d\'abord les méthyles.':'Impossible : ce carbone n\'a plus assez de liaisons libres pour ce groupe.');
+}
+$('sd').addEventListener('click',e=>{const c=e.target.closest('[data-c]'); if(c&&mode==='construire') clicCarbone(+c.dataset.c);});
+document.querySelectorAll('.outil').forEach(b=>b.onclick=()=>{outil=b.dataset.outil;
+  document.querySelectorAll('.outil').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));});
+$('L').oninput=e=>{
+  const n=+e.target.value, nv={n,br:Array.from({length:n},(_,i)=>(M.br[i]||[]).slice()),g:M.g&&M.g.at<n?{...M.g}:null};
+  // un carbone qui n'est plus en bout de chaîne perd ce qui n'y tient plus
+  for(let i=0;i<n;i++){
+    const deg=(i>0)+(i<n-1);
+    while(deg+nv.br[i].length+(nv.g&&nv.g.at===i?LIAISONS[nv.g.t]:0)>4||nv.br[i].length>2){ if(nv.br[i].length) nv.br[i].pop(); else nv.g=null; }
+    if(nv.g&&nv.g.at===i&&nv.g.t==='COOH'&&deg+nv.br[i].length>1) nv.g=null;
+  }
+  if(!essayer(nv)){ e.target.value=M.n; }
+};
+$('vider').onclick=()=>{$('L').value=1; M={n:1,br:[[]],g:null}; $('msg').textContent=''; nomReset(); afficher();};
+
+/* ---------- le nom ---------- */
+function nomReset(){ $('saisie').value=''; $('retour').className='retour-nom';
+  $('retour').innerHTML='Écris le nom en un seul mot, sans espace (sauf après « acide »).'; $('nomOff').textContent=''; }
+function verifier(){
+  const m=mode==='construire'?M:Q, A=analyser(m), [ok,txt]=verifierNom($('saisie').value,A);
+  $('retour').className='retour-nom '+(ok?'ok':'non'); $('retour').innerHTML=txt;
+  if(mode==='quiz'){
+    if(!trouveQ&&$('saisie').value.trim()){ essaiQ++;
+      if(ok){ trouveQ=true; totalQ++; if(essaiQ===1) reussiQ++; $('nomOff').textContent=A.nom; afficher(); } }
+  } else if(ok) $('nomOff').textContent=A.nom;
+}
+$('verifier').onclick=verifier;
+$('saisie').addEventListener('keydown',e=>{if(e.key==='Enter') verifier();});
+document.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>{const s=$('saisie'), p=s.selectionStart??s.value.length;
+  s.value=s.value.slice(0,p)+b.dataset.car+s.value.slice(s.selectionEnd??p); s.focus(); s.selectionStart=s.selectionEnd=p+1;});
+$('voir').onclick=()=>{const m=mode==='construire'?M:Q, A=analyser(m);
+  $('nomOff').textContent=A.nom+(A.noms.length>1?'  (ou '+A.noms.slice(1).join(', ')+')':'');
+  if(mode==='quiz'&&!trouveQ){ trouveQ=true; totalQ++; $('retour').className='retour-nom non'; $('retour').innerHTML='Voici le nom. Compare-le avec le tien et repère l\'étape de ta fiche méthode qui t\'a manqué.'; afficher(); }};
+$('corr').onchange=afficher;
+
+/* ---------- molécules au hasard ---------- */
+const hasard=k=>Math.floor(Math.random()*k);
+function tirer(){
+  const voulu=$('famQ').value, pieges=$('pieges').checked;
+  for(let essai=0;essai<500;essai++){
+    const fam=voulu==='toutes'?['alcane','alcool','aldehyde','cetone','acide'][hasard(5)]:voulu;
+    const L=fam==='cetone'?3+hasard(4):1+hasard(6);
+    const vrai={n:L,br:Array.from({length:L},()=>[]),g:null};
+    if(fam==='alcool') vrai.g={t:'OH',at:hasard(L)};
+    if(fam==='aldehyde') vrai.g={t:'O',at:0};
+    if(fam==='acide') vrai.g={t:'COOH',at:0};
+    if(fam==='cetone') vrai.g={t:'O',at:1+hasard(L-2)};
+    const nb=L<3?0:[0,1,1,2,2,3][hasard(6)];
+    for(let k=0;k<nb;k++){ const i=1+hasard(L-2); vrai.br[i].push(1); }
+    const A=analyser(vrai); if(A.err) continue;
+    if(A.fam!==fam||A.L!==L) continue;
+    // dessin : la chaîne principale droite, ou une autre chaîne de la molécule (chaîne coudée)
+    let m=vrai;
+    if(pieges&&Math.random()<.55){ const d=redessiner(vrai); if(d) m=d; }
+    if(Math.random()<.5) m=retourner(m);
+    const B2=analyser(m); if(B2.err||B2.nom!==A.nom) continue;
+    if(derniers.includes(A.nom)) continue;
+    derniers.push(A.nom); if(derniers.length>6) derniers.shift();
+    return m;
+  }
+  return {n:4,br:[[],[1],[],[]],g:null};
+}
+function retourner(m){ const n=m.n; return {n,br:m.br.slice().reverse().map(l=>l.slice()),g:m.g?{t:m.g.t,at:n-1-m.g.at}:null}; }
+function redessiner(m){
+  // choisit un autre chemin entre deux extrémités comme chaîne dessinée ; les autres carbones forment des ramifications linéaires
+  const G=graphe(m), adj=G.adj, N=adj.length, f=[];
+  for(let u=0;u<N;u++) if(adj[u].length===1) f.push(u);
+  const cand=[];
+  for(const a of f) for(const b of f) if(a<b){
+    const p=chemin(adj,a,b); if(G.cf>=0&&!p.includes(G.cf)) continue;
+    if(p.length===N) continue;
+    const dans=new Set(p), br=p.map(()=>[]); let ok=true;
+    p.forEach((u,k)=>adj[u].forEach(v=>{ if(dans.has(v)) return;
+      let len=1, prec=u, cur=v;
+      while(true){const suite=adj[cur].filter(w=>w!==prec); if(suite.length>1){ok=false;break;} if(!suite.length) break; prec=cur; cur=suite[0]; len++;}
+      br[k].push(len);}));
+    if(!ok) continue;
+    const nv={n:p.length,br,g:G.cf>=0?{t:G.gt,at:p.indexOf(G.cf)}:null};
+    // place disponible sur chaque carbone dessiné
+    if(places(nv).some(o=>o.br.includes('x'))) continue;
+    const A=analyser(nv); if(A.err) continue;
+    // on ne garde que les dessins où la chaîne dessinée n'est pas la chaîne principale
+    if(A.p.length===nv.n&&A.p.every(u=>u<nv.n)) continue;
+    cand.push(nv);
+  }
+  return cand.length?cand[hasard(cand.length)]:null;
+}
+function nouvelle(){ Q=tirer(); essaiQ=0; trouveQ=false; nomReset(); afficher(); $('saisie').focus(); }
+$('nouvelle').onclick=nouvelle;
+$('famQ').onchange=nouvelle;
+$('pieges').onchange=nouvelle;
+
+/* ---------- onglets ---------- */
+function changerMode(md){
+  mode=md;
+  document.querySelectorAll('.onglet').forEach(o=>{const a=o.dataset.mode===md; o.classList.toggle('actif',a); o.setAttribute('aria-selected',a);});
+  $('p-construire').hidden=md!=='construire'; $('p-quiz').hidden=md!=='quiz';
+  $('corr').checked=false;
+  if(md==='quiz'&&!Q) Q=tirer();
+  nomReset(); afficher();
+}
+document.querySelectorAll('.onglet').forEach(o=>o.onclick=()=>changerMode(o.dataset.mode));
+
+/* ---------- départ ----------
+   Paramètres d'adresse utiles au professeur :
+   ?mol=5;0,1,0,0,0;OH3  → chaîne dessinée de 5 C, un méthyle sur le 2e carbone, –OH sur le 3e (positions comptées depuis la gauche)
+   ?mode=quiz           → ouvre directement l'onglet « Nomme-la ! » */
+(function(){
+  const q=new URLSearchParams(location.search), s=q.get('mol');
+  if(s){ const [n,me,g]=s.split(';'); const N=Math.max(1,Math.min(6,+n||1)), nv={n:N,br:Array.from({length:N},()=>[]),g:null};
+    (me||'').split(',').forEach((v,i)=>{for(let k=0;k<(+v||0)&&i<N;k++) nv.br[i].push(1);});
+    const x=(g||'').match(/^(OH|O|COOH)(\d)$/); if(x&&+x[2]>=1&&+x[2]<=N) nv.g={t:x[1],at:+x[2]-1};
+    if(!analyser(nv).err){ M=nv; $('L').value=N; } }
+  if(q.get('corr')) $('corr').checked=true;
+  afficher();
+  if(q.get('mode')==='quiz') changerMode('quiz');
+})();
+</script>
+</body>
+</html>

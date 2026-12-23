@@ -33,9 +33,9 @@ NIVEAUX = {
 
 EXCLUS = re.compile(
     r"^(\.|audios|[a-g]\d\.jpg$|eval|éval|evaluation|évaluation|corrig[ée] [ée]val|consigne de correction|da - |valeurs |"
-    r"r[ée]sul?tats|capture\b|\d[a-z]{1,2}\.pdf$|exercices?[ _]not[ée]|exo[ _]not[ée]|corrig[ée] exercices not[ée]s|chapitre \d+ - exercices not[ée]s|fiche mat[ée]riel|img|archives?\b|ancien\b|claude outputs|"
+    r"r[ée]sul?tats|capture\b|\d[a-z]{1,2}\.pdf$|exercices?[ _]not[ée]|exo[ _]not[ée]|corrig[ée] exercices not[ée]s|rattrapage|bilan[ _](ch|exo|[ée]val)|exo\d+[ _]sujets|tp 📁$|chapitre \d+ - exercices not[ée]s|fiche mat[ée]riel|img|archives?\b|sources?\b|ancien\b|claude outputs|"
     r"plan de travail|plan_de_travail|plan ateliers|pdt|comp[ée]tences|tableaux?[ _]comp|fiche (de )?suivi)"
-    r"|\(1\)\.\w+$|exercices? not[ée]s?|^\d[a-z]{1,2}( 📁)?$|\.(tex|html|md|avi|lab|h5p|sty|log|aux)$", re.I)
+    r"|\(1\)\.\w+$|exercices? not[ée]s?|\(proposition\)|^\d[a-z]{1,2}( 📁)?$|\.(tex|html|md|avi|lab|h5p|sty|log|aux)$", re.I)
 
 FORMATS = {
     ".pdf": "PDF", ".docx": "Word", ".odt": "ODT", ".mp4": "Vidéo", ".py": "Python", ".txt": "Texte",

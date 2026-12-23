@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Où était l'épicentre ? – ondes P et S</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;
+  --P:#2f62a8;--S:#b23a28;--gap:#2a7a46;--mar:#2f62a8;--nic:#7a3a9a;--sta:#b00000;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{text-decoration:none;}
+.kicker a:hover{text-decoration:underline;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 260px;min-width:0;max-width:100%;font-size:15px;margin:4px 0;}
+.reglage input[type=range]{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:80px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:170px;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:8px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+
+/* schémas */
+svg{display:block;width:100%;height:auto;background:#fffdf6;user-select:none;-webkit-user-select:none;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 2px 2px;}
+.lecture{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums;}
+.lecture b{font-weight:800;}
+.curseur{cursor:ew-resize;}
+#carte{cursor:crosshair;max-width:640px;margin:0 auto;}
+
+/* compas */
+.compas{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:15px;margin-top:10px;}
+.compas input[type=range]{width:100%;}
+.compas input[type=number]{font:inherit;font-size:15px;width:78px;padding:3px 5px;border:1px solid var(--rule);border-radius:4px;background:#fff;}
+.compas label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.pastille{display:inline-block;width:14px;height:14px;border-radius:50%;flex-shrink:0;}
+
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;}
+.calculs li{padding:5px 0;border-bottom:1px dashed var(--rule);}
+.calculs li:last-child{border-bottom:none;}
+.cache{display:none;}
+.faire{font-size:15px;line-height:1.5;padding-left:20px;}
+.faire li{margin:3px 0;}
+.retour{margin:6px 2px 30px;font-size:15px;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch15-ondes-mecaniques/index.html">Outil · Ondes mécaniques · 1re Spé · Activité 15.3</a></div>
+    <h1>Où était l'épicentre ?</h1>
+    <div class="meta">Un séisme modéré secoue la Haute-Provence. Trois stations l'enregistrent, à Marseille, à Nice et à Gap.
+      Regarde partir les ondes P et S, lis le sismogramme de Gap, puis trace au compas les trois cercles sur la carte.</div>
+  </aside>
+
+<main>
+  <div class="plan">
+    <div>
+      <section class="carte">
+        <h3>1. Deux ondes en route vers une station</h3>
+        <svg id="film" viewBox="0 0 820 362" role="img" aria-label="Ondes P et S qui se propagent de l'épicentre vers une station, et enregistrement de la station">
+          <g id="voies"></g>
+          <g id="trace"></g>
+        </svg>
+        <div class="commandes" style="margin-top:8px">
+          <label class="reglage">Distance <i>d</i>
+            <input type="range" id="D" min="20" max="150" step="1" value="60"><output id="Dv"></output></label>
+          <div class="boutons">
+            <button class="btn plein" id="go">Déclencher le séisme</button>
+            <button class="btn" id="raz">Remettre à zéro</button>
+          </div>
+        </div>
+        <div class="lecture" id="chrono" aria-live="polite"></div>
+        <p class="petit">Les deux ondes partent ensemble de l'épicentre, à la date 0. Ondes P : v<sub>P</sub> = 6,0 km/s ; ondes S : v<sub>S</sub> = 3,5 km/s (document 1).
+          Le film est accéléré 4 fois ; les déplacements de la roche sont très exagérés.</p>
+      </section>
+
+      <section class="carte">
+        <h3>2. L'enregistrement de la station de Gap (document 2)</h3>
+        <svg id="sismo" viewBox="0 0 820 230" role="img" aria-label="Sismogramme de la station de Gap, avec deux curseurs à déplacer">
+          <g id="sismoFond"></g>
+          <path id="sismoCourbe" fill="none" stroke="#1c3d6e" stroke-width="1.6"/>
+          <g id="curseurs"></g>
+        </svg>
+        <div class="lecture" id="lecSismo"></div>
+        <p class="petit">Origine des dates : 10 h 32 min 00 s. Fais glisser les deux curseurs (ou clique près de l'axe) pour repérer l'arrivée de chaque onde.
+          Les petites graduations sont espacées de 0,2 s.</p>
+      </section>
+    </div>
+
+    <div>
+      <section class="carte">
+        <h3>3. La carte : trace les cercles au compas</h3>
+        <svg id="carte" viewBox="0 0 618 582" role="img" aria-label="Carte de la Provence avec les stations de Gap, Marseille et Nice">
+          <g id="fondCarte"></g>
+          <g id="cercles"></g>
+          <g id="villes"></g>
+          <g id="repere"></g>
+        </svg>
+        <div class="compas" id="compas"></div>
+        <p class="petit">Chaque cercle est centré sur une station ; choisis son rayon en km. Clique sur la carte pour marquer l'épicentre avec une croix.
+          Sur la fiche, l'échelle est de 1 cm pour 20 km.</p>
+        <div class="boutons" style="margin-top:6px"><button class="btn" id="effacer">Effacer les cercles et la croix</button></div>
+      </section>
+
+      <section class="carte">
+        <h3>Document 3 – Les deux autres stations</h3>
+        <table style="border-collapse:collapse;width:100%;font-size:15px;background:#fff">
+          <tr><th style="border:1px solid rgba(28,18,8,.3);padding:6px;text-align:left;font-weight:500">Station</th><th style="border:1px solid rgba(28,18,8,.3);padding:6px">Marseille</th><th style="border:1px solid rgba(28,18,8,.3);padding:6px">Nice</th></tr>
+          <tr><td style="border:1px solid rgba(28,18,8,.3);padding:6px">Décalage Δ<i>t</i> entre P et S</td><td style="border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center">13,4 s</td><td style="border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center">11,2 s</td></tr>
+        </table>
+        <label class="coche"><input type="checkbox" id="voirCalc"> Afficher les calculs de distance</label>
+        <ul class="calculs cache" id="calc"></ul>
+      </section>
+
+      <section class="carte">
+        <h3>Ce que tu peux faire</h3>
+        <ul class="faire">
+          <li>Q1 : observe comment la roche vibre au passage de l'onde P, puis de l'onde S. Laquelle arrive en premier ?</li>
+          <li>Q3 : change la distance <i>d</i> et compare le décalage Δ<i>t</i> lu au chrono avec 8,4 × Δ<i>t</i>.</li>
+          <li>Q2 : place les curseurs sur les arrivées P et S du sismogramme de Gap et lis Δ<i>t</i>.</li>
+          <li>Q4 à Q6 : donne à chaque cercle le rayon que tu as calculé, puis marque l'épicentre d'une croix.</li>
+          <li>Q7 : n'affiche que deux cercles. Combien de points communs ont-ils ?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch15-ondes-mecaniques/index.html">← Retour au chapitre 15 · Ondes mécaniques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 15.3 ---------- */
+const VP=6.0, VS=3.5;                           // km/s
+const TP_GAP=12.0, TS_GAP=18.4;                 // s, lus sur le document 2
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fr=(v,d=1)=>(Math.abs(v)<5e-9?0:v).toFixed(d).replace('.',',');
+const borne=(v,a,b)=>Math.min(b,Math.max(a,v));
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function pt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+
+/* forme d'un train d'ondes qui arrive à la date 0 (u en s) */
+const train=(u,T,tau)=>u<0?0:Math.sin(2*Math.PI*u/T)*Math.exp(-u/tau)*Math.min(1,u/0.15);
+
+/* =====================================================================
+   1. Le film : ondes P (longitudinales) et S (transversales)
+   ===================================================================== */
+const X0=70, X1=760;                            // épicentre et station, en px
+const NCOL=58;
+let D=60, t=0, marche=false;
+const voies=$('voies');
+voies.innerHTML=`
+  <text x="${X0}" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1c1208">Épicentre</text>
+  <text x="${X1}" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#b00000">Station</text>
+  <path d="M${X0} 26V196" stroke="#1c1208" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="${X1-7}" y="26" width="14" height="170" fill="#b00000" opacity=".12"/>
+  <text x="16" y="72" font-size="14" font-weight="800" fill="var(--P)">P</text>
+  <text x="16" y="152" font-size="14" font-weight="800" fill="var(--S)">S</text>
+  <path id="cote" stroke="#5f4e33" stroke-width="1.2" fill="none"/>
+  <text id="coteT" x="${(X0+X1)/2}" y="224" text-anchor="middle" class="leg"></text>
+  <g id="gP"></g><g id="gS"></g>
+  <line id="frontP" y1="40" y2="104" stroke="var(--P)" stroke-width="2" stroke-dasharray="3 3"/>
+  <line id="frontS" y1="118" y2="186" stroke="var(--S)" stroke-width="2" stroke-dasharray="3 3"/>`;
+$('cote').setAttribute('d',`M${X0} 200v8M${X0} 204H${X1}M${X1} 200v8`);
+const dotsP=[], dotsS=[];
+for(let i=0;i<NCOL;i++){
+  const x=X0+12+i*(X1-X0-12)/(NCOL-1);
+  for(let j=0;j<5;j++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',2.6);c.setAttribute('fill','var(--P)');
+    $('gP').appendChild(c);dotsP.push({c,x,y:48+j*12});}
+  for(let j=0;j<3;j++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',2.6);c.setAttribute('fill','var(--S)');
+    $('gS').appendChild(c);dotsS.push({c,x,y:140+j*12});}
+}
+// enregistrement de la station
+const TR={x0:70,x1:800,y:294,h:38};
+function fin(){return D/VS+6;}
+function sStation(tt){return 0.35*train(tt-D/VP,0.55,2.2)+train(tt-D/VS,0.75,2.6);}
+
+function dessinerFilm(){
+  const k=(X1-X0)/D;                            // px par km
+  const tt=t;
+  dotsP.forEach(o=>{const xk=(o.x-X0)/k, u=tt-xk/VP; const dx=7*train(u,0.55,2.2);
+    o.c.setAttribute('cx',(o.x+dx).toFixed(1));o.c.setAttribute('cy',o.y);});
+  dotsS.forEach(o=>{const xk=(o.x-X0)/k, u=tt-xk/VS; const dy=-13*train(u,0.75,2.6);
+    o.c.setAttribute('cx',o.x);o.c.setAttribute('cy',(o.y+dy).toFixed(1));});
+  const fp=X0+VP*tt*k, fs=X0+VS*tt*k;
+  $('frontP').setAttribute('x1',Math.min(fp,X1));$('frontP').setAttribute('x2',Math.min(fp,X1));
+  $('frontS').setAttribute('x1',Math.min(fs,X1));$('frontS').setAttribute('x2',Math.min(fs,X1));
+  $('frontP').style.display=tt>0&&fp<=X1?'':'none';$('frontS').style.display=tt>0&&fs<=X1?'':'none';
+  $('coteT').textContent='d = '+fr(D,0)+' km';
+  // enregistrement
+  const F=fin(), sx=v=>TR.x0+(v/F)*(TR.x1-TR.x0);
+  let g=`<text x="${TR.x0}" y="${TR.y-TR.h-8}" font-size="13" fill="#1c1208" font-weight="600">Enregistrement de la station</text>
+    <path d="M${TR.x0} ${TR.y+TR.h+4}H${TR.x1}" stroke="#1c1208" stroke-width="1"/>`;
+  const pas=F>40?10:5;
+  for(let v=0;v<=F;v+=pas){g+=`<path d="M${sx(v)} ${TR.y+TR.h+4}v5" stroke="#1c1208"/><text x="${sx(v)}" y="${TR.y+TR.h+20}" text-anchor="middle" font-size="12" fill="#5f4e33">${v}</text>`;}
+  g+=`<text x="${TR.x1}" y="${TR.y+TR.h+20}" text-anchor="end" font-size="12" fill="#5f4e33">t (s)</text>`;
+  let d='';const tmax=Math.min(tt,F);
+  for(let v=0;v<=tmax+1e-9;v+=0.04){d+=(d?'L':'M')+sx(v).toFixed(1)+' '+(TR.y-TR.h*sStation(v)).toFixed(1);}
+  if(d) g+=`<path d="${d}" fill="none" stroke="#1c3d6e" stroke-width="1.4"/>`;
+  if(tt>=D/VP) g+=`<text x="${sx(D/VP)}" y="${TR.y-TR.h+6}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--P)">P</text>`;
+  if(tt>=D/VS) g+=`<text x="${sx(D/VS)}" y="${TR.y-TR.h-2}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--S)">S</text>`;
+  $('trace').innerHTML=g;
+  // chrono
+  const aP=tt>=D/VP, aS=tt>=D/VS;
+  $('chrono').innerHTML=`<span>Chrono : <b>t = ${fr(Math.min(tt,F),1)} s</b></span>`
+    +`<span style="color:var(--P)">Arrivée de P : <b>${aP?'t<sub>P</sub> = '+fr(D/VP,1)+' s':'…'}</b></span>`
+    +`<span style="color:var(--S)">Arrivée de S : <b>${aS?'t<sub>S</sub> = '+fr(D/VS,1)+' s':'…'}</b></span>`
+    +`<span>Décalage : <b>${aS?'Δt = '+fr(D/VS-D/VP,1)+' s':'…'}</b></span>`;
+  $('go').textContent=marche?'Pause':tt>=F?'Revoir':tt>0?'Reprendre':'Déclencher le séisme';
+}
+$('D').oninput=e=>{D=+e.target.value;$('Dv').textContent=D+' km';t=0;marche=false;dessinerFilm();};
+$('go').onclick=()=>{if(t>=fin()) t=0; marche=!marche; dessinerFilm();};
+$('raz').onclick=()=>{t=0;marche=false;dessinerFilm();};
+$('Dv').textContent=D+' km';
+let avant=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0);avant=ms;
+  if(marche){t+=dt*(reduit?8:4); if(t>=fin()){t=fin();marche=false;} dessinerFilm();}
+  requestAnimationFrame(boucle);
+}
+
+/* =====================================================================
+   2. Le sismogramme de Gap
+   ===================================================================== */
+const SG={x0:40,x1:790,y:92,h:62,t0:8,t1:26};
+const sxS=v=>SG.x0+(v-SG.t0)/(SG.t1-SG.t0)*(SG.x1-SG.x0);
+const vxS=x=>SG.t0+(x-SG.x0)/(SG.x1-SG.x0)*(SG.t1-SG.t0);
+function sGap(v){
+  return 0.22*train(v-TP_GAP,0.62,6)*(v<TS_GAP?1:Math.exp(-(v-TS_GAP)/0.8))
+        +train(v-TS_GAP,0.74,9)*(1+0.15*Math.sin(v*1.3));
+}
+(function(){
+  let g='', yA=SG.y+SG.h+26;
+  g+=`<path d="M${SG.x0} ${yA}H${SG.x1}" stroke="#1c1208" stroke-width="1.2"/>`;
+  for(let k=0;k<=(SG.t1-SG.t0)*5;k++){const v=SG.t0+k/5, x=sxS(v), grand=k%10===0, moyen=k%5===0;
+    g+=`<path d="M${x.toFixed(2)} ${yA}v${grand?9:moyen?6:4}" stroke="#1c1208" stroke-width="${grand?1.3:.8}"/>`;
+    if(grand) g+=`<text x="${x}" y="${yA+26}" text-anchor="middle" font-size="15" fill="#1c1208">${Math.round(v)}</text>`;}
+  g+=`<text x="${SG.x1}" y="${yA+44}" text-anchor="end" font-size="14" font-style="italic" fill="#1c1208">t (s)</text>`;
+  $('sismoFond').innerHTML=g;
+  let d='';for(let v=SG.t0;v<=SG.t1+1e-9;v+=0.01){d+=(d?'L':'M')+sxS(v).toFixed(2)+' '+(SG.y-SG.h*sGap(v)).toFixed(2);}
+  $('sismoCourbe').setAttribute('d',d);
+})();
+const curs=[{v:10,c:'var(--P)',n:'1'},{v:22,c:'var(--S)',n:'2'}];
+function dessinerCurseurs(){
+  $('curseurs').innerHTML=curs.map((c,i)=>{const x=sxS(c.v);
+    return `<g class="curseur" data-i="${i}"><rect x="${x-9}" y="4" width="18" height="${SG.y+SG.h+30}" fill="transparent"/>
+      <line x1="${x}" x2="${x}" y1="12" y2="${SG.y+SG.h+26}" stroke="${c.c}" stroke-width="2" stroke-dasharray="5 3"/>
+      <rect x="${x-11}" y="0" width="22" height="18" rx="3" fill="${c.c}"/><text x="${x}" y="13.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${c.n}</text></g>`;}).join('');
+  const a=curs[0].v,b=curs[1].v;
+  $('lecSismo').innerHTML=`<span style="color:var(--P)">Curseur 1 : <b>${fr(a,1)} s</b></span><span style="color:var(--S)">Curseur 2 : <b>${fr(b,1)} s</b></span><span>Écart entre les curseurs : <b>${fr(Math.abs(b-a),1)} s</b></span>`;
+}
+(function(){
+  const svg=$('sismo'); let pris=-1;
+  const placer=ev=>{const v=Math.round(borne(vxS(pt(svg,ev).x),SG.t0,SG.t1)*10)/10; curs[pris].v=v; dessinerCurseurs();};
+  svg.addEventListener('pointerdown',ev=>{
+    const x=pt(svg,ev).x; const d=curs.map(c=>Math.abs(sxS(c.v)-x)); pris=d[0]<=d[1]?0:1;
+    svg.setPointerCapture(ev.pointerId); placer(ev);});
+  svg.addEventListener('pointermove',ev=>{if(pris>=0) placer(ev);});
+  svg.addEventListener('pointerup',()=>{pris=-1;});
+  svg.style.touchAction='none';
+})();
+
+/* =====================================================================
+   3. La carte (coordonnées en km, origine Marseille, x vers l'est, y vers le nord)
+   ===================================================================== */
+const KX0=-20, KY1=156, ECH=3;                  // 3 px par km
+const cx=x=>(x-KX0)*ECH, cy=y=>(KY1-y)*ECH;
+const STATIONS=[
+  {id:'gap',nom:'Gap',x:57,y:140,dt:TS_GAP-TP_GAP,c:'var(--gap)',lx:0,ly:-12},
+  {id:'mar',nom:'Marseille',x:0,y:0,dt:13.4,c:'var(--mar)',lx:38,ly:-10},
+  {id:'nic',nom:'Nice',x:153,y:44,dt:11.2,c:'var(--nic)',lx:-6,ly:-12}];
+const VILLES=[['Digne',70,88,8,4,'start'],['Manosque',34,59,-8,4,'end'],['Aix',6,26,-8,4,'end'],
+  ['Draguignan',88,27,0,18,'middle'],['Toulon',45,-20,0,18,'middle']];
+const COTE=[[-20,4],[-16,4],[0,0],[16,-10],[45,-20],[61,-21],[84,-18],[102,-4],[110,14],[132,27],[153,43],[186,54]];
+(function(){
+  const mer='M'+COTE.map(p=>cx(p[0])+' '+cy(p[1])).join('L')+`L${cx(186)} ${cy(-38)}L${cx(-20)} ${cy(-38)}Z`;
+  let g=`<rect x="0" y="0" width="618" height="582" fill="#fffdf6"/>
+    <path d="${mer}" fill="#e6ecf8"/>
+    <path d="M${COTE.map(p=>cx(p[0])+' '+cy(p[1])).join('L')}" fill="none" stroke="#1c3d6e" stroke-width="2"/>
+    <text x="${cx(98)}" y="${cy(-27)}" text-anchor="middle" font-size="16" font-style="italic" fill="#1c3d6e">mer Méditerranée</text>
+    <path d="M${cx(140)} ${cy(146)}h${20*ECH}M${cx(140)} ${cy(146)-5}v10M${cx(160)} ${cy(146)-5}v10" stroke="#1c1208" stroke-width="1.5"/>
+    <text x="${cx(150)}" y="${cy(146)-10}" text-anchor="middle" font-size="14" fill="#1c1208">20 km</text>
+    <path d="M${cx(176)} ${cy(118)}V${cy(136)}" stroke="#1c1208" stroke-width="2"/><path d="M${cx(176)} ${cy(138)}l-5 10h10z" fill="#1c1208"/>
+    <text x="${cx(176)}" y="${cy(141)}" text-anchor="middle" font-size="14" fill="#1c1208">N</text>
+    <rect x="1" y="1" width="616" height="580" fill="none" stroke="#87704c" stroke-width="1.5"/>`;
+  $('fondCarte').innerHTML=g;
+  let v='';
+  VILLES.forEach(([n,x,y,dx,dy,a])=>{v+=`<circle cx="${cx(x)}" cy="${cy(y)}" r="3" fill="#5f4e33"/><text x="${cx(x)+dx}" y="${cy(y)+dy}" text-anchor="${a}" font-size="15" fill="#5f4e33">${n}</text>`;});
+  STATIONS.forEach(s=>{v+=`<rect x="${cx(s.x)-7}" y="${cy(s.y)-7}" width="14" height="14" fill="var(--sta)"/><text x="${cx(s.x)+s.lx}" y="${cy(s.y)+s.ly}" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1208">${s.nom}</text>`;});
+  $('villes').innerHTML=v;
+})();
+const R={gap:0,mar:0,nic:0}, VIS={gap:true,mar:true,nic:true};
+let croix=null;
+$('compas').innerHTML=STATIONS.map(s=>`
+  <label><input type="checkbox" id="vis-${s.id}" checked style="accent-color:${s.c}"><span class="pastille" style="background:${s.c}"></span>${s.nom}</label>
+  <input type="range" id="r-${s.id}" min="0" max="200" step="1" value="0" style="accent-color:${s.c}" aria-label="Rayon du cercle centré sur ${s.nom}">
+  <span><input type="number" id="n-${s.id}" min="0" max="200" step="1" value="0" aria-label="Rayon en km"> km</span>`).join('');
+function dessinerCarte(){
+  $('cercles').innerHTML=STATIONS.filter(s=>R[s.id]>0&&VIS[s.id]).map(s=>
+    `<circle cx="${cx(s.x)}" cy="${cy(s.y)}" r="${R[s.id]*ECH}" fill="none" stroke="${s.c}" stroke-width="2.5"/>
+     <line x1="${cx(s.x)}" y1="${cy(s.y)}" x2="${cx(s.x)+R[s.id]*ECH*Math.cos(-0.5)}" y2="${cy(s.y)-R[s.id]*ECH*Math.sin(-0.5)}" stroke="${s.c}" stroke-width="1.2" stroke-dasharray="4 3"/>`).join('');
+  $('repere').innerHTML=croix?`<path d="M${croix[0]-9} ${croix[1]-9}l18 18M${croix[0]+9} ${croix[1]-9}l-18 18" stroke="#1c1208" stroke-width="3" stroke-linecap="round"/>`:'';
+}
+STATIONS.forEach(s=>{
+  const maj=v=>{R[s.id]=borne(Math.round(+v||0),0,200);$('r-'+s.id).value=R[s.id];$('n-'+s.id).value=R[s.id];dessinerCarte();};
+  $('r-'+s.id).oninput=e=>maj(e.target.value);
+  $('n-'+s.id).onchange=e=>maj(e.target.value);
+  $('n-'+s.id).oninput=e=>{if(e.target.value!=='') maj(e.target.value);};
+  $('vis-'+s.id).onchange=e=>{VIS[s.id]=e.target.checked;dessinerCarte();};
+});
+$('carte').addEventListener('click',ev=>{const p=pt($('carte'),ev);croix=[p.x,p.y];dessinerCarte();});
+$('effacer').onclick=()=>{STATIONS.forEach(s=>{R[s.id]=0;$('r-'+s.id).value=0;$('n-'+s.id).value=0;});croix=null;dessinerCarte();};
+
+/* calculs (cachés par défaut) */
+const K=1/(1/VS-1/VP);                          // 8,4 km/s
+$('calc').innerHTML=
+  `<li>Gap : Δt = t<sub>S</sub> − t<sub>P</sub> = ${fr(TS_GAP)} − ${fr(TP_GAP)} = ${fr(TS_GAP-TP_GAP)} s ; d = 8,4 × ${fr(TS_GAP-TP_GAP)} ≈ <b>${fr(K*(TS_GAP-TP_GAP),0)} km</b></li>`
+ +`<li>Marseille : d = 8,4 × 13,4 ≈ <b>${fr(K*13.4,0)} km</b></li>`
+ +`<li>Nice : d = 8,4 × 11,2 ≈ <b>${fr(K*11.2,0)} km</b></li>`
+ +`<li>D'où vient 8,4 : d/v<sub>S</sub> − d/v<sub>P</sub> = Δt, donc d = Δt / (1/3,5 − 1/6,0) = 8,4 × Δt.</li>`;
+$('voirCalc').onchange=e=>$('calc').classList.toggle('cache',!e.target.checked);
+
+/* ?etat=correction : calculs affichés et cercles tracés (pour le professeur) */
+if(new URLSearchParams(location.search).get('etat')==='correction'){
+  $('voirCalc').checked=true;$('calc').classList.remove('cache');
+  STATIONS.forEach(s=>{R[s.id]=Math.round(K*s.dt);$('r-'+s.id).value=R[s.id];$('n-'+s.id).value=R[s.id];});
+  curs[0].v=TP_GAP;curs[1].v=TS_GAP;
+}
+
+dessinerFilm(); dessinerCurseurs(); dessinerCarte(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

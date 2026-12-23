@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le lancer de boîtes d'allumettes – frottement et énergie cinétique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:120px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:150px;}
+.btn.mat[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:600;}
+.etiq{font-size:15px;margin-right:4px;}
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.options{display:flex;flex-wrap:wrap;gap:4px 24px;margin:6px 8px 2px;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.tab-wrap{overflow-x:auto;max-height:420px;overflow-y:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px 5px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;font-size:14px;white-space:nowrap;position:sticky;top:0;}
+td b{font-size:16px;font-weight:800;}
+tr.actif td{background:#fdf3d3;}
+td.tombe{color:#b23a28;font-weight:600;}
+.calc{display:none;}
+.voir .calc{display:table-cell;}
+#graphe{display:block;width:100%;height:auto;background:#fff;}
+.resultat p{font-size:15px;margin-top:8px;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:60px;}
+.bilan.fini{border-left-color:var(--green);}
+.bilan.rate{border-left-color:#b23a28;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch14-energie-mecanique/index.html">Outil · Énergie mécanique · 1re Spé · Activité 14.3</a></div>
+    <h1>Le lancer de boîtes d'allumettes</h1>
+    <div class="meta">Une boîte d'allumettes de 10 g glisse sur une longue table jusqu'à s'arrêter.
+      Choisis la ligne de lancer et la vitesse v<sub>0</sub> au lâcher : la boîte doit s'arrêter le plus près possible du bord, sans tomber.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="boutons" role="group" aria-label="Ligne de lancer">
+      <span class="etiq">Lancer à</span>
+      <button class="btn mat" type="button" data-l="1">1,00 m</button>
+      <button class="btn mat" type="button" data-l="1.5">1,50 m</button>
+      <button class="btn mat" type="button" data-l="2">2,00 m</button>
+      <button class="btn mat" type="button" data-l="3">3,0 m</button>
+      <span class="etiq" style="margin-left:4px">du bord</span>
+    </div>
+    <label class="reglage">Vitesse visée au lâcher
+      <input type="range" id="V" min="0.5" max="5" step="0.05" value="2"><output id="Vv"></output></label>
+    <div class="boutons">
+      <button class="btn plein" id="go">Lancer</button>
+      <button class="btn" id="vider">Effacer les lancers</button>
+    </div>
+  </section>
+
+  <section class="carte schema">
+    <svg id="svg" viewBox="0 0 1000 250" role="img" aria-label="Table vue de dessus, avec un mètre posé le long du bord, la ligne de lancer et la boîte d'allumettes">
+      <!-- sol et table -->
+      <rect x="0" y="0" width="1000" height="250" fill="#f3efe6"/>
+      <rect x="20" y="40" width="940" height="150" fill="#d9b98a" stroke="#1c1208" stroke-width="2"/>
+      <g id="veines"></g>
+      <rect x="958" y="40" width="4" height="150" fill="#5f4e33"/>
+      <text x="960" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#5f4e33">bord</text>
+      <!-- mètre -->
+      <g id="metre"></g>
+      <!-- ligne de lancer, traces, boîte -->
+      <g id="ligne"></g>
+      <g id="traces"></g>
+      <g id="cote"></g>
+      <g id="boite"><rect x="-7.5" y="-5" width="15" height="10" fill="#e9dcc0" stroke="#1c1208" stroke-width="1.2"/><rect x="-7.5" y="-5" width="15" height="3.2" fill="#b23a28"/></g>
+      <g id="fleche"></g>
+      <text id="msg" x="500" y="232" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1208"></text>
+    </svg>
+    <div class="options">
+      <label class="coche"><input type="checkbox" id="chrono" checked> Positions de la boîte toutes les 0,10 s</label>
+      <label class="coche"><input type="checkbox" id="ralenti"> Ralenti (× 1/4)</label>
+    </div>
+    <p class="petit">Table vue de dessus, longue de 3,60 m. La position de la boîte est repérée par son centre. Ta main n'est pas parfaite :
+      la vitesse réelle au lâcher s'écarte un peu de la vitesse visée. Le tableau donne la vitesse v<sub>0</sub> mesurée juste après le lâcher
+      et la distance d'arrêt d lue sur le mètre. Les valeurs viennent d'un modèle de boîte en carton glissant sur une table en bois.</p>
+  </section>
+
+  <div class="plan">
+    <div>
+      <section class="carte">
+        <h3>Mes lancers</h3>
+        <div class="tab-wrap"><table id="tab">
+          <thead><tr><th>Lancer</th><th>À (m du bord)</th><th>v<sub>0</sub> (m·s⁻¹)</th><th>d (m)</th><th>Reste au bord</th><th class="calc">f (N)</th></tr></thead>
+          <tbody id="lignes"></tbody></table></div>
+        <label class="coche" style="margin-top:10px"><input type="checkbox" id="voir"> <span>Calculer f = m × v<sub>0</sub>² / (2 × d) avec m = 10 g = 0,010 kg</span></label>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+    </div>
+    <div>
+      <section class="carte">
+        <h3>Distance d'arrêt d en fonction de v<sub>0</sub>²</h3>
+        <svg id="graphe" viewBox="0 0 520 320" role="img" aria-label="Graphique de la distance d'arrêt en fonction du carré de la vitesse au lâcher"></svg>
+        <label class="coche" style="margin-top:8px"><input type="checkbox" id="modele"> Modéliser par une droite passant par l'origine</label>
+        <div id="resultat" class="resultat"></div>
+      </section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Questions 4 et 5 : fais quatre lancers qui s'arrêtent sur la table, avec des vitesses différentes, puis calcule f pour chacun.</li>
+          <li>Question 5 : compare les valeurs de f obtenues. Le modèle d'un frottement constant convient-il ?</li>
+          <li>Question 6 : calcule la vitesse à donner pour 3,0 m, puis choisis «&nbsp;3,0 m&nbsp;» et vérifie avec cette vitesse.</li>
+          <li>Question 7 : observe la forme du nuage de points d = f(v<sub>0</sub>²), puis modélise.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch14-energie-mecanique/index.html">← Retour au chapitre 14 : Énergie mécanique</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 14.3 ---------- */
+const M=0.010;                          // masse d'une boîte (kg)
+/* frottement de la table : non donné dans l'activité (il est mesuré) ; modèle f ≈ 0,030 N,
+   soit un coefficient de frottement carton sur bois d'environ 0,3 */
+const F0=0.030, LT=3.60;                // N ; longueur de la table (m)
+const $=id=>document.getElementById(id);
+const fr=(v,d=2)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',');
+const gauss=()=>{let s=0;for(let k=0;k<6;k++)s+=Math.random();return (s-3)/Math.sqrt(.5);};
+
+/* ---------- géométrie : 1 m = 260 px, bord de la table en x = 960 ---------- */
+const PX=260, XB=960, YC=115;
+const xDe=r=>XB-r*PX;                   // r : distance au bord (m)
+
+/* ---------- état ---------- */
+let D=1, vise=2, lance=null, t=0, marche=false, lancers=[];
+
+function dessinerFixe(){
+  let s='';
+  for(let k=0;k<9;k++){const y=48+k*17+((k*37)%7); s+=`<path d="M20 ${y}C300 ${y+4} 620 ${y-5} 960 ${y+2}" fill="none" stroke="#c9a676" stroke-width="1.2"/>`;}
+  $('veines').innerHTML=s;
+  // mètre posé le long de la table, zéro côté joueur
+  s=`<rect x="${xDe(3.5)}" y="172" width="${3.5*PX}" height="16" fill="#f3e3a6" stroke="#1c1208" stroke-width="1"/>`;
+  for(let c=0;c<=350;c+=5){const x=xDe(3.5)+c*PX/100, l=c%50===0?10:c%10===0?6:3;
+    s+=`<path d="M${x.toFixed(1)} 172v${l}" stroke="#1c1208" stroke-width="${c%50===0?1.3:.7}"/>`;
+    if(c%50===0) s+=`<text x="${(x+(c===350?-3:3)).toFixed(1)}" y="186" font-size="10" text-anchor="${c===350?'end':'start'}" fill="#1c1208">${fr(c/100,1)} m</text>`;}
+  $('metre').innerHTML=s;
+}
+function dessinerLigne(){
+  const x=xDe(D);
+  $('ligne').innerHTML=`<path d="M${x} 44V170" stroke="#2f6f9f" stroke-width="2" stroke-dasharray="6 5"/>`
+    +`<text x="${x}" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#2f6f9f">lâcher</text>`
+    +`<path d="M${x} 210H${XB}" stroke="#2f6f9f" stroke-width="1.2"/><path d="M${x} 204v12M${XB} 204v12" stroke="#2f6f9f" stroke-width="1.2"/>`
+    +`<text x="${(x+XB)/2}" y="206" text-anchor="middle" font-size="12" fill="#2f6f9f">${fr(D,D===3?1:2)} m</text>`;
+}
+
+/* ---------- un lancer ---------- */
+function nouveauLancer(){
+  const v0=Math.round(Math.max(.2,vise*(1+0.015*gauss()))*100)/100;     // la main n'est pas parfaite
+  const f=F0*(1+0.02*gauss());                       // petites variations de la table
+  const a=f/M, d=v0*v0/(2*a), tombe=d>D;
+  const tArret=tombe?(v0-Math.sqrt(v0*v0-2*a*D))/a:v0/a;
+  return {D,v0,f,a,d,tombe,tArret,vBord:tombe?Math.sqrt(v0*v0-2*a*D):0};
+}
+const position=(L,tt)=>{const u=Math.min(tt,L.tArret); return L.v0*u-L.a*u*u/2;};
+
+function dessiner(){
+  const L=lance;
+  let tr='', fl='', co='', msg='';
+  if(!L){
+    $('boite').setAttribute('transform',`translate(${xDe(D)} ${YC})`); $('boite').style.opacity=1;
+    fl=fleche(xDe(D),vise,'#b23a28',true);
+  } else {
+    const x=position(L,t);
+    let px=xDe(L.D)+x*PX, op=1, sc=1;
+    if(L.tombe && t>L.tArret){const u=(t-L.tArret); px=XB+L.vBord*u*PX*0.6; sc=Math.max(.35,1-u*1.6); op=Math.max(0,1-u*2.2);}
+    $('boite').setAttribute('transform',`translate(${px.toFixed(1)} ${YC}) scale(${sc.toFixed(2)})`); $('boite').style.opacity=op;
+    if($('chrono').checked){
+      for(let k=1;k*0.1<=Math.min(t,L.tArret)+1e-9;k++){const q=xDe(L.D)+position(L,k*0.1)*PX;
+        tr+=`<rect x="${(q-7.5).toFixed(1)}" y="${YC-5}" width="15" height="10" fill="none" stroke="#1c3d6e" stroke-width="1" opacity=".55"/><circle cx="${q.toFixed(1)}" cy="${YC}" r="1.6" fill="#1c3d6e"/>`;}
+      tr=`<circle cx="${xDe(L.D)}" cy="${YC}" r="2" fill="#1c3d6e"/>`+tr;
+    }
+    fl=fleche(xDe(L.D),L.v0,'#b23a28',t<0.15);
+    if(!marche && !L.tombe){
+      const x1=xDe(L.D), x2=xDe(L.D)+L.d*PX;
+      co=`<path d="M${x1} 152H${x2}" stroke="#1c1208" stroke-width="1.4"/><path d="M${x1} 146v12M${x2} 146v12" stroke="#1c1208" stroke-width="1.4"/>`
+        +`<text x="${(x1+x2)/2}" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1208">distance d'arrêt d</text>`;
+      msg=`Arrêt à ${fr((L.D-L.d)*100,0)} cm du bord`;
+    }
+    if(L.tombe && t>L.tArret) msg='La boîte tombe !';
+  }
+  $('traces').innerHTML=tr; $('fleche').innerHTML=fl; $('cote').innerHTML=co; $('msg').textContent=msg;
+}
+function fleche(x,v,c,vis){
+  if(!vis) return '';
+  const l=18+v*22;
+  return `<path d="M${x} ${YC-18}H${x+l}" stroke="${c}" stroke-width="2.4"/><path d="M${x+l} ${YC-18}l-9 -5v10z" fill="${c}"/>`
+    +`<text x="${x+l/2}" y="${YC-25}" text-anchor="middle" font-size="15" font-style="italic" font-weight="700" fill="${c}">v₀</text>`;
+}
+
+/* ---------- tableau, graphique, bilan ---------- */
+const GX=v2=>55+440*v2/25, GY=d=>285-260*d/3.5;
+function ecrire(){
+  $('Vv').textContent=fr(vise,2)+' m·s⁻¹';
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===D));
+  $('go').textContent=marche?'…':'Lancer';
+  $('tab').className=$('voir').checked?'voir':'';
+  $('lignes').innerHTML=lancers.length?lancers.map((L,k)=>`<tr${k===lancers.length-1?' class="actif"':''}><td>${k+1}</td><td>${fr(L.D,L.D===3?1:2)}</td><td><b>${fr(L.v0,2)}</b></td>`
+      +(L.tombe?`<td class="tombe">—</td><td class="tombe">tombée</td><td class="calc">—</td>`
+               :`<td><b>${fr(L.dm,2)}</b></td><td>${fr((L.D-L.dm)*100,0)} cm</td><td class="calc">${fr(M*L.v0*L.v0/(2*L.dm),3)}</td>`)+'</tr>').join('')
+    :'<tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td class="calc">…</td></tr>';
+  // graphique
+  const pts=lancers.filter(L=>!L.tombe);
+  let s='';
+  for(let v=0;v<=25;v+=5) s+=`<path d="M${GX(v)} 285v5" stroke="#1c1208"/><path d="M${GX(v)} 25V285" stroke="rgba(28,18,8,.07)"/><text class="leg" x="${GX(v)}" y="304" text-anchor="middle" style="font-size:12px">${v}</text>`;
+  for(let d=0;d<=3.5;d+=0.5) s+=`<path d="M55 ${GY(d)}h-5" stroke="#1c1208"/><path d="M55 ${GY(d)}H495" stroke="rgba(28,18,8,.07)"/><text class="leg" x="45" y="${GY(d)+4}" text-anchor="end" style="font-size:12px">${fr(d,1)}</text>`;
+  s+=`<path d="M55 20V285H505" fill="none" stroke="#1c1208" stroke-width="1.5"/><text class="leg" x="505" y="318" text-anchor="end" style="font-size:12px">v₀² (m²·s⁻²)</text><text class="leg" x="8" y="14" style="font-size:12px">d (m)</text>`;
+  let res='';
+  if($('modele').checked){
+    if(pts.length<2) res='<p>Fais au moins deux lancers qui s\'arrêtent sur la table pour modéliser.</p>';
+    else{
+      const k=pts.reduce((a,L)=>a+L.v0*L.v0*L.dm,0)/pts.reduce((a,L)=>a+L.v0**4,0);
+      const vmax=Math.min(25,3.5/k);
+      s+=`<path d="M${GX(0)} ${GY(0)}L${GX(vmax)} ${GY(k*vmax)}" stroke="#2f6f9f" stroke-width="2"/>`;
+      res=`<p>Droite passant par l'origine : <b>d = ${fr(k,3)} × v₀²</b> (d en m, v₀ en m·s⁻¹).</p>`
+         +`<p>Compare le coefficient directeur à ce que prévoit la relation d = m × v₀² / (2 × f).</p>`;
+    }
+  }
+  pts.forEach(L=>{s+=`<path d="M${GX(L.v0*L.v0)-5} ${GY(L.dm)}h10M${GX(L.v0*L.v0)} ${GY(L.dm)-5}v10" stroke="#1c1208" stroke-width="2"/>`;});
+  $('graphe').innerHTML=s; $('resultat').innerHTML=res;
+  // bilan
+  const L=lancers[lancers.length-1];
+  let txt, cl='';
+  if(marche) txt='<b>La boîte glisse…</b>';
+  else if(!L) txt=`<b>Prêt.</b> La boîte est posée sur la ligne de lancer, à ${fr(D,D===3?1:2)} m du bord. Choisis la vitesse et lance.`;
+  else if(L.tombe){txt=`<b>Lancer ${lancers.length} : la boîte tombe</b> (v<sub>0</sub> = ${fr(L.v0,2)} m·s⁻¹). Elle arrive au bord avec encore de la vitesse : il fallait la lancer moins vite. Tu perds un point.`; cl='rate';}
+  else {txt=`<b>Lancer ${lancers.length} :</b> v<sub>0</sub> = ${fr(L.v0,2)} m·s⁻¹ et d = ${fr(L.dm,2)} m. La boîte s'arrête à ${fr((L.D-L.dm)*100,0)} cm du bord.`; cl='fini';}
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  $('bilan').className='carte bilan '+cl;
+}
+
+/* ---------- animation ---------- */
+let avant=0;
+function boucle(ms){
+  const dt=Math.max(0,Math.min(.05,(ms-avant)/1000||0)); avant=ms;
+  if(marche){
+    t+=dt*($('ralenti').checked?.25:1);
+    if(t>=lance.tArret+(lance.tombe?.6:0)){marche=false; t=lance.tArret+(lance.tombe?.6:0); lancers.push(lance); ecrire();}
+  }
+  dessiner(); requestAnimationFrame(boucle);
+}
+function lancer(){
+  if(marche) return;
+  lance=nouveauLancer(); lance.dm=Math.round(lance.d*100)/100; t=0; marche=true; ecrire();
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(marche)return; D=+b.dataset.l; lance=null; dessinerLigne(); ecrire();});
+$('V').oninput=e=>{vise=+e.target.value; if(!marche) lance=null; ecrire();};
+$('go').onclick=lancer;
+$('vider').onclick=()=>{if(marche)return; lancers=[]; lance=null; ecrire();};
+['voir','modele'].forEach(id=>$(id).onchange=ecrire);
+
+/* ?etat=serie : quatre lancers d'exemple (lignes 1,00 m, 1,50 m, 2,00 m et 3,0 m) pour la démonstration */
+dessinerFixe(); dessinerLigne();
+if(new URLSearchParams(location.search).get('etat')==='serie'){
+  [[1,2.3],[1.5,2.9],[2,3.3],[3,4.1]].forEach(([d,v])=>{D=d;vise=v;const L=nouveauLancer();L.dm=Math.round(L.d*100)/100;lancers.push(L);lance=L;t=L.tArret+(L.tombe?.6:0);});
+  dessinerLigne(); $('V').value=vise;
+}
+ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

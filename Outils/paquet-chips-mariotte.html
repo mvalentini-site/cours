@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le paquet de chips au col – loi de Mariotte</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;--air:#dcebf5;--mol:#1c5a9e;--pt:#b23a28;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h2.partie{font-size:19px;font-weight:600;margin:18px 0 10px;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:92px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--rule);}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;margin-top:8px;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.schema{padding:8px;}
+svg{display:block;width:100%;height:auto;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:15px;fill:var(--faded);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px 6px;text-align:center;font-size:15px;min-width:54px;}
+tbody th{text-align:left;font-weight:600;background:var(--paper2);white-space:nowrap;}
+td.vide{color:var(--faded2);}
+.cache td{color:transparent;}
+.modele{font-size:15px;margin-top:6px;min-height:22px;font-variant-numeric:tabular-nums;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:56px;}
+.bilan.alerte{border-left-color:var(--red);}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+.lecture{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px;margin-top:4px;}
+.lecture b{font-size:19px;font-variant-numeric:tabular-nums;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch11-fluides-au-repos/index.html">Outil · Fluides au repos · 1re Spé · Activité 11.2</a></div>
+    <h1>Le paquet de chips au col</h1>
+    <div class="meta">De l'air est enfermé dans une seringue reliée à un capteur de pression.
+      Pousse ou tire le piston, note V et P dans le tableau, puis emporte le paquet de chips de Marseille jusqu'au col.</div>
+  </aside>
+
+<main>
+  <h2 class="partie">1. La seringue et le capteur (questions 1 à 5)</h2>
+  <section class="carte commandes">
+    <label class="reglage">Volume lu sur la seringue <i>V</i>
+      <input type="range" id="V" min="20" max="60" step="1" value="40"><output id="Vv"></output></label>
+    <div class="boutons">
+      <button class="btn plein" id="noter">Noter la mesure</button>
+      <button class="btn" id="effacer">Vider le tableau</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <div>
+      <section class="carte schema">
+        <svg id="svg" viewBox="80 20 900 310" role="img" aria-label="Seringue graduée contenant de l'air, reliée par un tuyau court à un capteur de pression"></svg>
+        <label class="coche" style="margin:6px 8px"><input type="checkbox" id="molec"> Montrer les molécules de l'air (modèle microscopique, question 5)</label>
+        <p class="petit" id="noteMol">Au départ, le piston est sur 40 mL et la seringue est ouverte : l'air enfermé est à la pression atmosphérique, 1&nbsp;013&nbsp;hPa. Le capteur affiche la pression au hPa près.</p>
+      </section>
+      <section class="carte">
+        <h3>Réglages de l'expérience</h3>
+        <div class="commandes">
+          <label class="reglage">Air enfermé au départ
+            <input type="range" id="V0" min="30" max="50" step="1" value="40"><output id="V0v"></output></label>
+          <label class="reglage">Air dans le tuyau (non compté)
+            <input type="range" id="Vt" min="0" max="4" step="0.5" value="1"><output id="Vtv"></output></label>
+        </div>
+        <p class="petit">Changer un réglage vide le tableau : c'est une nouvelle expérience. Le volume d'air du tuyau et du capteur n'est pas lu sur la graduation (question 4).</p>
+      </section>
+    </div>
+
+    <div>
+      <section class="carte">
+        <h3>Tableau de mesures (question 1)</h3>
+        <div class="tab-wrap"><table id="tab"></table></div>
+        <label class="coche"><input type="checkbox" id="voirPV"> Afficher la ligne P × V (pour vérifier ton calcul, question 3)</label>
+      </section>
+      <section class="carte schema">
+        <h3 style="margin:6px 8px 4px">Graphique P en fonction de 1/V (question 3)</h3>
+        <svg id="graphe" viewBox="0 0 560 330" role="img" aria-label="Graphique de la pression en fonction de l'inverse du volume"></svg>
+        <div class="boutons" style="margin:8px">
+          <button class="btn" id="modeliser">Modéliser par une droite passant par l'origine</button>
+        </div>
+        <p class="modele" id="modele" style="margin:0 8px"></p>
+      </section>
+    </div>
+  </div>
+
+  <h2 class="partie">2. Le paquet de chips monte au col (questions 6 et 7)</h2>
+  <section class="carte commandes">
+    <label class="reglage">Altitude
+      <input type="range" id="Z" min="0" max="4800" step="50" value="0"><output id="Zv"></output></label>
+    <div class="boutons">
+      <button class="btn" id="marseille">Marseille (0 m)</button>
+      <button class="btn" id="col">Le col (2 000 m)</button>
+    </div>
+  </section>
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="montagne" viewBox="0 0 760 330" role="img" aria-label="Le randonneur et son paquet de chips, de Marseille au col"></svg>
+      <p class="petit">Doc. 3 : le paquet fermé contient 1,0 L d'air à 1&nbsp;013&nbsp;hPa. Son emballage souple se dilate sans résister jusqu'à environ 1,5 L.
+        On suppose que la température ne change pas. La pression de l'air en fonction de l'altitude suit l'atmosphère type (1&nbsp;013&nbsp;hPa au niveau de la mer).</p>
+    </section>
+    <div>
+      <section class="carte">
+        <h3>L'altimètre du randonneur</h3>
+        <div class="lecture">
+          <span>Altitude : <b id="lz"></b></span>
+          <span>Pression de l'air : <b id="lp"></b></span>
+        </div>
+        <label class="coche"><input type="checkbox" id="voirVol"> Afficher le volume d'air du paquet (pour vérifier ton calcul, question 6)</label>
+        <p class="lecture" id="lv" style="min-height:28px"></p>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Questions 1 et 2 : place le piston sur six volumes de 20 à 60 mL et clique sur « Noter la mesure » à chaque fois.</li>
+          <li>Question 3 : calcule P × V, puis trace P en fonction de 1/V et modélise.</li>
+          <li>Question 4 : augmente l'air du tuyau et refais la série : regarde comment P × V évolue.</li>
+          <li>Question 5 : coche « Montrer les molécules » et compare les chocs sur le piston à 60 mL et à 20 mL.</li>
+          <li>Questions 6 et 7 : monte au col, vérifie ton calcul du volume, puis redescends à Marseille.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch11-fluides-au-repos/index.html">← Retour au chapitre 11 : Fluides au repos</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 11.2 ---------- */
+const PATM=1013;                 // hPa (Marseille)
+const VPAQ=1.0, VMAX=1.5;        // L (doc. 3)
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fr=(v,d=0)=>v.toFixed(d).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
+const frd=(v,d)=>{const s=v.toFixed(d).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')+(d?','+s[1]:'');};
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+let V=40, V0=40, Vt=1, mesures=[], bruit=0, modele=false;
+/* pression vraie (loi de Mariotte pour tout l'air : seringue + tuyau) */
+const Pvraie=v=>PATM*(V0+Vt)/(v+Vt);
+const Plue=()=>Math.round(Pvraie(V)+bruit);
+function nouveauBruit(){bruit=(Math.random()-.5)*2.4;}   // fluctuation de lecture ± 1 hPa environ
+
+/* ---------- schéma de la seringue ---------- */
+const X0=520, XF=900, PXML=(XF-X0)/60, YC=120, R=44;    // corps de la seringue : 0 mL en XF, 60 mL en X0
+const xPiston=v=>XF-v*PXML;
+let parts=[];
+function initParts(){
+  parts=[]; for(let i=0;i<36;i++) parts.push({x:Math.random(),y:Math.random(),a:Math.random()*6.283,flash:0});
+}
+function schema(){
+  const xp=xPiston(V);
+  let s='';
+  // air enfermé
+  s+=`<rect x="${xp}" y="${YC-R}" width="${XF-xp}" height="${2*R}" fill="var(--air)"/>`;
+  // embout, tuyau et capteur
+  s+=`<path d="M${XF} ${YC-12}h22v24h-22" fill="var(--air)" stroke="#1c1208" stroke-width="2"/>`;
+  s+=`<path d="M${XF+22} ${YC}h40v120h-40" fill="none" stroke="#5f4e33" stroke-width="11" stroke-linejoin="round"/>`;
+  s+=`<path d="M${XF+22} ${YC}h40v120h-40" fill="none" stroke="var(--air)" stroke-width="7" stroke-linejoin="round"/>`;
+  s+=`<rect x="${XF-170}" y="${YC+92}" width="150" height="96" rx="8" fill="#ede7d3" stroke="#1c1208" stroke-width="2"/>`;
+  s+=`<rect x="${XF-158}" y="${YC+104}" width="126" height="48" rx="3" fill="#fffdf6" stroke="#1c1208" stroke-width="1.5"/>`;
+  s+=`<text x="${XF-40}" y="${YC+129}" text-anchor="end" font-size="28" font-weight="800" fill="#1c1208" dominant-baseline="central">${fr(Plue())}</text>`;
+  s+=`<text x="${XF-95}" y="${YC+172}" text-anchor="middle" font-size="16" fill="#1c1208">hPa</text>`;
+  s+=`<text class="leg" x="${XF-95}" y="${YC+206}" text-anchor="middle">capteur de pression</text>`;
+  // corps de la seringue
+  s+=`<path d="M${X0-40} ${YC-R}H${XF}V${YC+R}H${X0-40}" fill="none" stroke="#1c1208" stroke-width="2.5"/>`;
+  s+=`<path d="M${X0-40} ${YC-R-18}v${2*R+36}" stroke="#1c1208" stroke-width="5"/>`;
+  // graduations
+  for(let v=0;v<=60;v+=2){const x=xPiston(v), g=v%10===0;
+    s+=`<path d="M${x} ${YC-R}v${g?16:8}" stroke="#1c1208" stroke-width="${g?1.6:1}"/>`;
+    if(g) s+=`<text x="${x}" y="${YC-R-10}" text-anchor="middle" font-size="15" fill="#5f4e33">${v}</text>`;}
+  s+=`<text class="leg" x="${XF}" y="${YC-R-32}" text-anchor="end">mL</text>`;
+  // piston et tige
+  s+=`<rect x="${xp-14}" y="${YC-R+2}" width="14" height="${2*R-4}" fill="#3a3a3a"/>`;
+  s+=`<rect x="${xp-414}" y="${YC-7}" width="400" height="14" fill="#cfcac0" stroke="#1c1208" stroke-width="1.5"/>`;
+  s+=`<rect x="${xp-424}" y="${YC-40}" width="12" height="80" rx="3" fill="#cfcac0" stroke="#1c1208" stroke-width="1.5"/>`;
+  s+=`<path d="M${xp} ${YC+R+16}v12" stroke="var(--pt)" stroke-width="2"/><text x="${xp}" y="${YC+R+44}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--pt)">${V} mL</text>`;
+  s+=`<text class="leg" x="${(xp+XF)/2}" y="${YC+5}" text-anchor="middle" dominant-baseline="central" style="display:${$('molec').checked?'none':''}">air enfermé</text>`;
+  s+=`<g id="mol"></g>`;
+  $('svg').innerHTML=s;
+}
+let tPrec=0;
+function animer(ms){
+  const dt=Math.min(.05,(ms-tPrec)/1000||0); tPrec=ms;
+  if($('molec').checked){
+    const xp=xPiston(V), L=XF-xp, H=2*R-12, vit=reduit?0:260;    // px/s
+    let s='';
+    parts.forEach(p=>{
+      let x=p.x*L, y=p.y*H;
+      x+=Math.cos(p.a)*vit*dt; y+=Math.sin(p.a)*vit*dt;
+      if(x<0){x=-x;p.a=Math.PI-p.a;p.flash=.12;} if(x>L){x=2*L-x;p.a=Math.PI-p.a;}
+      if(y<0){y=-y;p.a=-p.a;} if(y>H){y=2*H-y;p.a=-p.a;}
+      p.x=Math.min(1,Math.max(0,x/L)); p.y=Math.min(1,Math.max(0,y/H)); p.flash=Math.max(0,p.flash-dt);
+      s+=`<circle cx="${(xp+6+p.x*(L-12)).toFixed(1)}" cy="${(YC-R+6+p.y*H).toFixed(1)}" r="4.5" fill="var(--mol)"/>`;
+      if(p.flash>0) s+=`<circle cx="${xp+2}" cy="${(YC-R+6+p.y*H).toFixed(1)}" r="9" fill="none" stroke="var(--pt)" stroke-width="2.5"/>`;
+    });
+    const g=document.getElementById('mol'); if(g) g.innerHTML=s;
+  }
+  requestAnimationFrame(animer);
+}
+
+/* ---------- tableau ---------- */
+function tableau(){
+  const n=Math.max(6,mesures.length);
+  let l1='<tr><th><i>V</i> (mL)</th>', l2='<tr><th><i>P</i> (hPa)</th>', l3=`<tr class="${$('voirPV').checked?'':'cache'}"><th><i>P</i> × <i>V</i> (hPa·mL)</th>`;
+  for(let i=0;i<n;i++){const m=mesures[i];
+    l1+=m?`<td>${m.V}</td>`:'<td class="vide">…</td>';
+    l2+=m?`<td>${fr(m.P)}</td>`:'<td class="vide">…</td>';
+    l3+=m?`<td>${fr(m.P*m.V)}</td>`:'<td class="vide">…</td>';}
+  $('tab').innerHTML=l1+'</tr>'+l2+'</tr>'+l3+'</tr>';
+}
+
+/* ---------- graphique P = f(1/V) ---------- */
+const G={x0:70,y0:280,w:460,h:250,xmax:0.055,ymax:2400};
+function graphe(){
+  const X=u=>G.x0+u/G.xmax*G.w, Y=p=>G.y0-p/G.ymax*G.h;
+  let s=`<rect x="${G.x0}" y="${G.y0-G.h}" width="${G.w}" height="${G.h}" fill="#fff" stroke="#ccc"/>`;
+  for(let u=0;u<=0.0501;u+=0.01){s+=`<path d="M${X(u)} ${G.y0}v${-G.h}" stroke="#eee"/><text x="${X(u)}" y="${G.y0+20}" text-anchor="middle" font-size="14" fill="#5f4e33">${fr(u,2)}</text>`;}
+  for(let p=0;p<=G.ymax;p+=400){s+=`<path d="M${G.x0} ${Y(p)}h${G.w}" stroke="#eee"/><text x="${G.x0-8}" y="${Y(p)}" text-anchor="end" dominant-baseline="central" font-size="14" fill="#5f4e33">${fr(p)}</text>`;}
+  s+=`<path d="M${G.x0} ${G.y0-G.h}V${G.y0}H${G.x0+G.w}" stroke="#1c1208" stroke-width="1.8" fill="none"/>`;
+  s+=`<text x="${G.x0+G.w}" y="${G.y0+42}" text-anchor="end" font-size="15" fill="#1c1208">1/<tspan font-style="italic">V</tspan> (mL⁻¹)</text>`;
+  s+=`<text x="${G.x0-8}" y="${G.y0-G.h-12}" text-anchor="start" font-size="15" fill="#1c1208"><tspan font-style="italic">P</tspan> (hPa)</text>`;
+  let txt='';
+  if(modele && mesures.length>=2){
+    let sxy=0,sxx=0; mesures.forEach(m=>{const u=1/m.V; sxy+=u*m.P; sxx+=u*u;});
+    const k=sxy/sxx;
+    s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(G.xmax)}" y2="${Y(k*G.xmax)}" stroke="var(--accent)" stroke-width="2"/>`;
+    txt=`Modèle : <i>P</i> = <b>${fr(k)}</b> × 1/<i>V</i> &nbsp;(coefficient en hPa·mL, calculé sur ${mesures.length} mesures)`;
+  } else if(modele) txt='Note au moins deux mesures pour modéliser.';
+  mesures.forEach(m=>{const x=X(1/m.V), y=Y(m.P);
+    s+=`<path d="M${x-6} ${y-6}l12 12M${x-6} ${y+6}l12 -12" stroke="var(--pt)" stroke-width="2.4"/>`;});
+  $('graphe').innerHTML=s; $('modele').innerHTML=txt;
+}
+
+/* ---------- le paquet de chips ---------- */
+let Z=0;
+const Pz=z=>PATM*Math.pow(1-2.25577e-5*z,5.25588);   // atmosphère type
+function montagne(){
+  const P=Pz(Z), Vp=VPAQ*PATM/P, eclate=Vp>VMAX;
+  // profil : Marseille à gauche, sommet à droite
+  const xz=z=>40+z/4800*300, yz=z=>300-z/4800*250;
+  let s=`<path d="M0 300 L40 300 C120 290 170 230 ${xz(2000)} ${yz(2000)} C260 170 300 70 ${xz(4800)} ${yz(4800)} C370 110 410 250 470 300Z" fill="#e2dccb" stroke="#87704c" stroke-width="2"/>`;
+  s+=`<rect x="0" y="300" width="40" height="30" fill="#a9cbe6"/><text class="leg" x="8" y="322">mer</text>`;
+  s+=`<text class="leg" x="44" y="292">Marseille</text>`;
+  s+=`<path d="M${xz(2000)} ${yz(2000)}h-10" stroke="#5f4e33" stroke-width="1.5"/><text class="leg" x="${xz(2000)-14}" y="${yz(2000)}" text-anchor="end" dominant-baseline="central">col, 2 000 m</text>`;
+  // randonneur
+  const hx=xz(Z), hy=yz(Z)-4;
+  s+=`<g transform="translate(${hx} ${hy})"><circle cy="-30" r="6" fill="#1c1208"/><path d="M0 -24v14l-6 10M0 -10l6 10M0 -20l-7 7M0 -20l7 6" stroke="#1c1208" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="-11" y="-24" width="8" height="12" rx="2" fill="#a63020"/></g>`;
+  // le paquet (grand, à droite)
+  const cx=590, cy=165, w=170, h=220;
+  const b=eclate?1:Math.max(0,(Vp-VPAQ)/(VMAX-VPAQ));     // gonflement de 0 à 1
+  const bx=8+44*b, by=4+26*b;
+  const g=`M${cx-w/2} ${cy-h/2} Q${cx} ${cy-h/2-by} ${cx+w/2} ${cy-h/2} Q${cx+w/2+bx} ${cy} ${cx+w/2} ${cy+h/2} Q${cx} ${cy+h/2+by} ${cx-w/2} ${cy+h/2} Q${cx-w/2-bx} ${cy} ${cx-w/2} ${cy-h/2}Z`;
+  s+=`<path d="${g}" fill="${eclate?'#f1d9a0':'#e8b04a'}" stroke="#1c1208" stroke-width="2.5" ${eclate?'stroke-dasharray="14 6"':''}/>`;
+  s+=`<path d="M${cx-w/2-4} ${cy-h/2-2}h${w+8}M${cx-w/2-4} ${cy+h/2+2}h${w+8}" stroke="#1c1208" stroke-width="5"/>`;
+  s+=`<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="34" font-weight="800" fill="#a63020">CHIPS</text>`;
+  if(b<.25){ for(let i=0;i<4;i++) s+=`<path d="M${cx-60+i*36} ${cy+40} q8 10 0 22" stroke="#9a6a1a" fill="none" stroke-width="1.5"/>`; }
+  if(eclate) s+=`<path d="M${cx+w/2+20} ${cy-30}l28 -10l-14 18l30 4l-30 10l16 16l-30 -8" fill="none" stroke="#a63020" stroke-width="3"/><text x="${cx}" y="${cy+h/2+40}" text-anchor="middle" font-size="18" font-weight="700" fill="#a63020">L'emballage s'est déchiré !</text>`;
+  $('montagne').innerHTML=s;
+
+  $('Zv').textContent=frd(Z,0)+' m'; $('lz').textContent=frd(Z,0)+' m'; $('lp').textContent=frd(Math.round(P),0)+' hPa';
+  $('lv').innerHTML=$('voirVol').checked?`Volume d'air du paquet : <b>${frd(eclate?VMAX:Vp,2)} L</b>${eclate?' (l\'emballage a lâché)':''}`:'';
+  const bil=$('bilan');
+  bil.classList.toggle('alerte',eclate);
+  bil.innerHTML=Z===0?'<b>À Marseille.</b> Le paquet vient d\'être fermé : il contient 1,0 L d\'air à 1 013 hPa.'
+    :eclate?'<b>Trop haut !</b> L\'air du paquet a dépassé le volume que l\'emballage peut contenir.'
+    :`<b>À ${frd(Z,0)} m.</b> La pression de l'air extérieur est plus faible qu'à Marseille. Que devient le volume de l'air enfermé dans le paquet ?`;
+}
+
+/* ---------- mise à jour ---------- */
+function partie1(){ $('Vv').textContent=V+' mL'; $('V0v').textContent=V0+' mL'; $('Vtv').textContent=frd(Vt,1)+' mL'; schema(); tableau(); graphe(); }
+$('V').oninput=e=>{V=+e.target.value; nouveauBruit(); partie1();};
+$('noter').onclick=()=>{
+  const P=Plue(); const i=mesures.findIndex(m=>m.V===V);
+  if(i>=0) mesures[i]={V,P}; else mesures.push({V,P});
+  mesures.sort((a,b)=>a.V-b.V); partie1();
+};
+const nouvelle=()=>{mesures=[];modele=false;V=V0;$('V').value=V;bruit=0;partie1();};
+$('effacer').onclick=nouvelle;
+$('V0').oninput=e=>{V0=+e.target.value;nouvelle();};
+$('Vt').oninput=e=>{Vt=+e.target.value;nouvelle();};
+$('voirPV').onchange=tableau;
+$('modeliser').onclick=()=>{modele=true;graphe();};
+$('molec').onchange=()=>{initParts();schema();};
+$('Z').oninput=e=>{Z=+e.target.value;montagne();};
+$('marseille').onclick=()=>{Z=0;$('Z').value=0;montagne();};
+$('col').onclick=()=>{Z=2000;$('Z').value=2000;montagne();};
+$('voirVol').onchange=montagne;
+
+/* ?etat=mesures : remplit le tableau avec six mesures (pour le professeur) ; ?etat=col : paquet au col */
+const etat=new URLSearchParams(location.search).get('etat')||'';
+if(etat.includes('mesures')){ [20,28,36,44,52,60].forEach(v=>{V=v;nouveauBruit();mesures.push({V:v,P:Plue()});}); V=40; modele=true; $('voirPV').checked=true; $('molec').checked=true; }
+if(etat.includes('col')){ Z=2000; $('Z').value=2000; $('voirVol').checked=true; }
+initParts(); partie1(); montagne(); requestAnimationFrame(animer);
+</script>
+</body>
+</html>

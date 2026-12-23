@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le profondimètre du plongeur – pression et profondeur</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;--eau:#cfe3f0;--mer:#9cc3de;--pt:#b23a28;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h2.partie{font-size:19px;font-weight:600;margin:18px 0 10px;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:92px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;margin-top:8px;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.schema{padding:8px;}
+svg{display:block;width:100%;height:auto;background:#fffdf6;}
+#svg{max-width:560px;margin:0 auto;}
+svg text{font-family:var(--font);}
+.leg{font-size:15px;fill:var(--faded);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px 6px;text-align:center;font-size:15px;min-width:54px;}
+tbody th{text-align:left;font-weight:600;background:var(--paper2);white-space:nowrap;}
+td.vide{color:var(--faded2);}
+.cache td{color:transparent;}
+.modele{font-size:15px;margin:0 8px;min-height:22px;font-variant-numeric:tabular-nums;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:56px;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+.lecture{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15px;margin-top:4px;}
+.lecture b{font-size:19px;font-variant-numeric:tabular-nums;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch11-fluides-au-repos/index.html">Outil · Fluides au repos · 1re Spé · Activité 11.3</a></div>
+    <h1>Le profondimètre du plongeur</h1>
+    <div class="meta">Enfonce l'extrémité du tuyau dans l'éprouvette d'eau, relève la pression pour plusieurs profondeurs h et trace ΔP en fonction de h.
+      Puis plonge avec l'apnéiste dans les calanques.</div>
+  </aside>
+
+<main>
+  <h2 class="partie">1. Le tuyau dans l'éprouvette (questions 1 à 4)</h2>
+  <section class="carte commandes">
+    <label class="reglage">Profondeur <i>h</i> de l'extrémité du tuyau
+      <input type="range" id="H" min="0" max="0.30" step="0.01" value="0"><output id="Hv"></output></label>
+    <div class="boutons">
+      <button class="btn plein" id="noter">Noter la mesure</button>
+      <button class="btn" id="effacer">Vider le tableau</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <div>
+      <section class="carte schema">
+        <svg id="svg" viewBox="0 0 520 585" role="img" aria-label="Tuyau relié à un capteur de pression, plongé dans une grande éprouvette d'eau"></svg>
+        <div class="boutons" role="group" aria-label="Liquide" style="margin:8px">
+          <span class="etiq">Liquide dans l'éprouvette</span>
+          <button class="btn choix" data-l="douce" aria-pressed="true">Eau douce</button>
+          <button class="btn choix" data-l="mer" aria-pressed="false">Eau de mer</button>
+        </div>
+        <p class="petit">Le tuyau est rempli d'air ; on suppose qu'il est fin et que l'eau n'y remonte presque pas. Le capteur affiche la pression au dixième de hPa près ; la dernière décimale fluctue un peu, comme au labo.</p>
+      </section>
+    </div>
+    <div>
+      <section class="carte">
+        <h3>Tableau de mesures (question 2)</h3>
+        <p class="lecture" style="margin-bottom:8px"><span>Pression lue à la surface : <i>P</i><sub>0</sub> = <b id="p0"></b></span></p>
+        <div class="tab-wrap"><table id="tab"></table></div>
+        <label class="coche"><input type="checkbox" id="voirDP"> Afficher la ligne ΔP (pour vérifier ton calcul ; attention, 1 hPa = 100 Pa)</label>
+      </section>
+      <section class="carte schema">
+        <h3 style="margin:6px 8px 4px">Graphique ΔP en fonction de h (question 4)</h3>
+        <svg id="graphe" viewBox="0 0 560 320" role="img" aria-label="Graphique de la variation de pression en fonction de la profondeur"></svg>
+        <div class="boutons" style="margin:8px">
+          <button class="btn" id="modeliser">Modéliser par une droite passant par l'origine</button>
+        </div>
+        <p class="modele" id="modele"></p>
+      </section>
+    </div>
+  </div>
+
+  <h2 class="partie">2. À 20 mètres sous la mer (questions 5 à 7)</h2>
+  <section class="carte commandes">
+    <label class="reglage">Profondeur de l'apnéiste
+      <input type="range" id="D" min="0" max="40" step="0.5" value="0"><output id="Dv"></output></label>
+    <div class="boutons">
+      <button class="btn" id="surface">Surface</button>
+      <button class="btn" id="vingt">20 m</button>
+    </div>
+  </section>
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="mer" viewBox="0 0 560 470" role="img" aria-label="Un apnéiste plonge le long d'une falaise de calanque"></svg>
+    </section>
+    <div>
+      <section class="carte">
+        <h3>Ce que mesure l'ordinateur de plongée</h3>
+        <svg id="ordi" viewBox="0 0 560 172" role="img" aria-label="Écran de l'ordinateur de plongée et poumons de l'apnéiste"></svg>
+        <label class="coche"><input type="checkbox" id="voirP"> Afficher la pression mesurée et le volume des poumons (pour vérifier tes calculs, questions 5 et 6)</label>
+        <p class="petit">Doc. 3 : à la surface de la mer, la pression de l'air vaut 1,013 × 10⁵ Pa. L'apnéiste quitte la surface avec 6,0 L d'air dans les poumons ; on suppose la température constante. Eau de mer : ρ = 1 025 kg/m³ ; g = 9,81 N/kg.</p>
+      </section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 1 : écris ton protocole, puis suis-le ici : <i>P</i><sub>0</sub> à la surface, puis six profondeurs.</li>
+          <li>Question 2 : place le tuyau à six profondeurs et clique sur « Noter la mesure » à chaque fois.</li>
+          <li>Question 4 : trace ΔP en fonction de h, modélise et compare le coefficient à ρ × g. Essaie aussi l'eau de mer.</li>
+          <li>Questions 5 et 6 : descends à 20 m, puis coche la case pour vérifier tes deux calculs.</li>
+          <li>Question 7 : compare la pression et la profondeur affichées à plusieurs profondeurs.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch11-fluides-au-repos/index.html">← Retour au chapitre 11 : Fluides au repos</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 11.3 ---------- */
+const G9=9.81, RHO={douce:1000, mer:1025};       // N/kg ; kg/m³ (doc. 2)
+const PATM_LABO=1013.0;                           // hPa, pression de l'air dans la salle (valeur standard)
+const PSURF=1.013e5, VPOUMONS=6.0;                // Pa ; L (doc. 3)
+const $=id=>document.getElementById(id);
+const sep=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const fr=(v,d=0)=>{const s=v.toFixed(d).split('.');return sep(s[0])+(d?','+s[1]:'');};
+
+let h=0, liquide='douce', mesures=[], bruit=0, modele=false;
+const bruitage=()=>(Math.random()-.5)*0.3;       // ± 0,15 hPa
+const P0lu=+(PATM_LABO+bruitage()).toFixed(1);
+const Plue=()=>+(PATM_LABO+RHO[liquide]*G9*h/100+bruit).toFixed(1);
+
+/* ---------- schéma de l'éprouvette ---------- */
+const XE=160, WE=150, YS=150, PXM=1100, YF=YS+0.34*PXM;   // surface de l'eau en YS ; 1 m = 1100 px
+function schema(){
+  const yh=YS+h*PXM, xt=XE+WE/2+10;
+  let s='';
+  // eau
+  s+=`<rect x="${XE}" y="${YS}" width="${WE}" height="${YF-YS}" fill="${liquide==='mer'?'var(--mer)':'var(--eau)'}"/>`;
+  s+=`<path d="M${XE} ${YS}h${WE}" stroke="#5f93b8" stroke-width="2"/>`;
+  // éprouvette
+  s+=`<path d="M${XE} ${YS-70}V${YF}H${XE+WE}V${YS-70}" fill="none" stroke="#1c1208" stroke-width="2.5"/>`;
+  s+=`<path d="M${XE-30} ${YF+16}H${XE+WE+30}" stroke="#1c1208" stroke-width="5"/><path d="M${XE} ${YF}v16M${XE+WE} ${YF}v16" stroke="#1c1208" stroke-width="2.5"/>`;
+  // règle, zéro à la surface
+  const xr=XE-70;
+  s+=`<rect x="${xr}" y="${YS-14}" width="40" height="${0.32*PXM+28}" fill="#f3e3b5" stroke="#87704c"/>`;
+  for(let c=0;c<=32;c++){const y=YS+c/100*PXM, g=c%5===0;
+    s+=`<path d="M${xr+40} ${y}h${g?-14:-7}" stroke="#1c1208" stroke-width="${g?1.4:.8}"/>`;
+    if(g) s+=`<text x="${xr+20}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f4e33">${c}</text>`;}
+  s+=`<text class="leg" x="${xr+20}" y="${YS-26}" text-anchor="middle">cm</text>`;
+  // tuyau et capteur
+  s+=`<path d="M${xt} ${yh}V60H420V120" fill="none" stroke="#5f4e33" stroke-width="9" stroke-linejoin="round"/>`;
+  s+=`<path d="M${xt} ${yh}V60H420V120" fill="none" stroke="#fffdf6" stroke-width="5" stroke-linejoin="round"/>`;
+  s+=`<circle cx="${xt}" cy="${yh}" r="3" fill="#fffdf6" stroke="#5f4e33" stroke-width="1.5"/>`;
+  s+=`<rect x="355" y="120" width="140" height="96" rx="8" fill="#ede7d3" stroke="#1c1208" stroke-width="2"/>`;
+  s+=`<rect x="365" y="132" width="120" height="46" rx="3" fill="#fffdf6" stroke="#1c1208" stroke-width="1.5"/>`;
+  s+=`<text x="477" y="156" text-anchor="end" dominant-baseline="central" font-size="25" font-weight="800" fill="#1c1208">${fr(Plue(),1)}</text>`;
+  s+=`<text x="425" y="200" text-anchor="middle" font-size="16" fill="#1c1208">hPa</text>`;
+  s+=`<text class="leg" x="425" y="236" text-anchor="middle">capteur de pression</text>`;
+  // cote h
+  if(h>0){ const xc=XE+WE+22;
+    s+=`<path d="M${xt+6} ${yh}H${xc+6}M${xc} ${YS}V${yh}M${xc-5} ${YS}h10M${xc-5} ${yh}h10" stroke="var(--pt)" stroke-width="1.8" fill="none" stroke-dasharray="0"/>`;
+    s+=`<text x="${xc+10}" y="${(YS+yh)/2}" dominant-baseline="central" font-size="17" font-style="italic" font-weight="700" fill="var(--pt)">h</text>`; }
+  s+=`<text class="leg" x="${XE+WE/2}" y="${YF+44}" text-anchor="middle">${liquide==='mer'?'eau de mer':'eau douce'}</text>`;
+  $('svg').innerHTML=s;
+}
+
+/* ---------- tableau ---------- */
+function tableau(){
+  const n=Math.max(6,mesures.length);
+  let l1='<tr><th><i>h</i> (m)</th>', l2='<tr><th><i>P</i> (hPa)</th>', l3=`<tr class="${$('voirDP').checked?'':'cache'}"><th>Δ<i>P</i> (Pa)</th>`;
+  for(let i=0;i<n;i++){const m=mesures[i];
+    l1+=m?`<td>${fr(m.h,2)}</td>`:'<td class="vide">…</td>';
+    l2+=m?`<td>${fr(m.P,1)}</td>`:'<td class="vide">…</td>';
+    l3+=m?`<td>${fr(Math.round((m.P-P0lu)*100))}</td>`:'<td class="vide">…</td>';}
+  $('tab').innerHTML=l1+'</tr>'+l2+'</tr>'+l3+'</tr>';
+}
+
+/* ---------- graphique ΔP = f(h) ---------- */
+const GR={x0:76,y0:270,w:450,h:240,xmax:0.30,ymax:3500};
+function graphe(){
+  const X=u=>GR.x0+u/GR.xmax*GR.w, Y=p=>GR.y0-p/GR.ymax*GR.h;
+  let s=`<rect x="${GR.x0}" y="${GR.y0-GR.h}" width="${GR.w}" height="${GR.h}" fill="#fff" stroke="#ccc"/>`;
+  for(let i=0;i<=6;i++){const u=i*0.05; s+=`<path d="M${X(u)} ${GR.y0}v${-GR.h}" stroke="#eee"/><text x="${X(u)}" y="${GR.y0+20}" text-anchor="middle" font-size="14" fill="#5f4e33">${fr(u,2)}</text>`;}
+  for(let p=0;p<=GR.ymax;p+=500){s+=`<path d="M${GR.x0} ${Y(p)}h${GR.w}" stroke="#eee"/><text x="${GR.x0-8}" y="${Y(p)}" text-anchor="end" dominant-baseline="central" font-size="14" fill="#5f4e33">${fr(p)}</text>`;}
+  s+=`<path d="M${GR.x0} ${GR.y0-GR.h}V${GR.y0}H${GR.x0+GR.w}" stroke="#1c1208" stroke-width="1.8" fill="none"/>`;
+  s+=`<text x="${GR.x0+GR.w}" y="${GR.y0+42}" text-anchor="end" font-size="15" fill="#1c1208"><tspan font-style="italic">h</tspan> (m)</text>`;
+  s+=`<text x="${GR.x0-8}" y="${GR.y0-GR.h-12}" font-size="15" fill="#1c1208">Δ<tspan font-style="italic">P</tspan> (Pa)</text>`;
+  let txt='';
+  const pts=mesures.map(m=>({h:m.h,dp:Math.round((m.P-P0lu)*100)}));
+  const utiles=pts.filter(p=>p.h>0);
+  if(modele && utiles.length>=2){
+    let sxy=0,sxx=0; pts.forEach(p=>{sxy+=p.h*p.dp; sxx+=p.h*p.h;});
+    const k=sxy/sxx;
+    s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(GR.xmax)}" y2="${Y(k*GR.xmax)}" stroke="var(--accent)" stroke-width="2"/>`;
+    txt=`Modèle : Δ<i>P</i> = <b>${fr(k)}</b> × <i>h</i> &nbsp;(coefficient en Pa·m⁻¹, calculé sur ${pts.length} mesures)`;
+  } else if(modele) txt='Note au moins deux mesures sous la surface pour modéliser.';
+  pts.forEach(p=>{const x=X(p.h), y=Y(p.dp);
+    s+=`<path d="M${x-6} ${y-6}l12 12M${x-6} ${y+6}l12 -12" stroke="var(--pt)" stroke-width="2.4"/>`;});
+  $('graphe').innerHTML=s; $('modele').innerHTML=txt;
+}
+
+/* ---------- la plongée ---------- */
+let D=0;
+function mer(){
+  const P=PSURF+RHO.mer*G9*D, V=VPOUMONS*PSURF/P;
+  const YM=60, PX=9;                         // surface en YM ; 1 m = 9 px
+  let s=`<rect x="0" y="0" width="560" height="${YM}" fill="#eef5fa"/>`;
+  s+=`<rect x="0" y="${YM}" width="560" height="${470-YM}" fill="var(--mer)"/>`;
+  s+=`<path d="M560 0V470H440C450 400 420 330 445 260C470 190 430 120 455 70C462 40 480 20 500 0Z" fill="#d8cdb4" stroke="#87704c" stroke-width="2"/>`;
+  s+=`<path d="M0 ${YM}H${450}" stroke="#4d7fa6" stroke-width="2"/>`;
+  // graduations de profondeur
+  for(let z=0;z<=40;z+=5){const y=YM+z*PX; s+=`<path d="M30 ${y}h12" stroke="#1c3d6e" stroke-width="1.5"/><text x="48" y="${y}" dominant-baseline="central" font-size="13" fill="#1c3d6e">${z} m</text>`;}
+  // apnéiste (tête vers le bas pendant la descente)
+  const y=YM+D*PX, x=230;
+  s+=`<g transform="translate(${x} ${Math.max(YM-6,y)})">`
+    +`<path d="M0 0 L-6 -46 M0 0 L6 -46" stroke="#1c1208" stroke-width="5" stroke-linecap="round"/>`
+    +`<path d="M-6 -46l-8 -18h10zM6 -46l8 -18h-10z" fill="#1c3d6e"/>`
+    +`<ellipse cx="0" cy="8" rx="11" ry="20" fill="#1c1208"/>`
+    +`<circle cx="0" cy="36" r="9" fill="#1c1208"/>`
+    +`<path d="M-10 6l-14 30M10 6l14 30" stroke="#1c1208" stroke-width="4" stroke-linecap="round"/>`
+    +`<rect x="15" y="20" width="9" height="7" rx="1.5" fill="#e8b04a" stroke="#1c1208"/></g>`;
+  s+=`<path d="M${x+40} ${y}H${x+70}" stroke="var(--pt)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  s+=`<text x="${x+76}" y="${y}" dominant-baseline="central" font-size="15" fill="var(--pt)" font-weight="700">${fr(D,1)} m</text>`;
+  s+=`<text class="leg" x="20" y="34">air : 1,013 × 10⁵ Pa</text>`;
+  $('mer').innerHTML=s;
+
+  // écran de l'ordinateur et poumons
+  const voir=$('voirP').checked;
+  let o=`<rect x="10" y="10" width="250" height="130" rx="20" fill="#2d200a"/><rect x="26" y="26" width="218" height="98" rx="8" fill="#e9f2e4"/>`;
+  o+=`<text x="40" y="50" font-size="14" fill="#2a5c3a">PROFONDEUR</text><text x="230" y="98" text-anchor="end" font-size="40" font-weight="800" fill="#1c1208">${fr(D,1)} m</text>`;
+  o+=`<text x="40" y="118" font-size="12.5" fill="#2a5c3a">capteur : ${voir?fr(P/1e5,3)+' × 10⁵ Pa':'pression mesurée'}</text>`;
+  const r=Math.sqrt(V/VPOUMONS);
+  o+=`<g transform="translate(410 70)"><path d="M0 -58v30M0 -28l-14 14M0 -28l14 14" stroke="#87704c" stroke-width="5" fill="none" stroke-linecap="round"/>`
+    +`<ellipse cx="${-30*r-6}" cy="${-14+46*r}" rx="${28*r}" ry="${46*r}" fill="#e8a4a0" stroke="#a63020" stroke-width="2"/>`
+    +`<ellipse cx="${30*r+6}" cy="${-14+46*r}" rx="${28*r}" ry="${46*r}" fill="#e8a4a0" stroke="#a63020" stroke-width="2"/></g>`;
+  o+=`<text x="410" y="167" text-anchor="middle" font-size="13" fill="#5f4e33">poumons : ${voir?fr(V,1)+' L':'… L'}</text>`;
+  $('ordi').innerHTML=o;
+  $('Dv').textContent=fr(D,1)+' m';
+}
+
+/* ---------- mise à jour ---------- */
+function partie1(){ $('Hv').textContent=fr(h,2)+' m'; $('p0').textContent=fr(P0lu,1)+' hPa'; schema(); tableau(); graphe(); }
+$('H').oninput=e=>{h=+e.target.value; bruit=h===0?P0lu-PATM_LABO:bruitage(); partie1();};
+$('noter').onclick=()=>{const P=Plue(); const i=mesures.findIndex(m=>Math.abs(m.h-h)<1e-9);
+  if(i>=0) mesures[i]={h,P}; else mesures.push({h,P}); mesures.sort((a,b)=>a.h-b.h); partie1();};
+$('effacer').onclick=()=>{mesures=[];modele=false;partie1();};
+$('voirDP').onchange=tableau;
+$('modeliser').onclick=()=>{modele=true;graphe();};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{liquide=b.dataset.l;
+  document.querySelectorAll('[data-l]').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  mesures=[];modele=false;partie1();});
+$('D').oninput=e=>{D=+e.target.value;mer();};
+$('surface').onclick=()=>{D=0;$('D').value=0;mer();};
+$('vingt').onclick=()=>{D=20;$('D').value=20;mer();};
+$('voirP').onchange=mer;
+
+/* ?etat=mesures : six mesures notées et modélisées ; ?etat=vingt : apnéiste à 20 m, valeurs affichées */
+const etat=new URLSearchParams(location.search).get('etat')||'';
+bruit=P0lu-PATM_LABO;
+if(etat.includes('mesures')){ [0.05,0.10,0.15,0.20,0.25,0.30].forEach(v=>{h=v;bruit=bruitage();mesures.push({h:v,P:Plue()});}); h=0.20; bruit=bruitage(); modele=true; $('voirDP').checked=true; $('H').value=h; }
+if(etat.includes('vingt')){ D=20; $('D').value=20; $('voirP').checked=true; }
+partie1(); mer();
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le bleu du Fun Blue – dissolution d'un solide ionique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;
+  --ca:#d9822b;--a:#2b6cb0;--o:#c8473a;--hy:#c9ced6;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;}
+.kicker a:hover{text-decoration:underline;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* commandes */
+.commandes{display:flex;flex-direction:column;gap:12px;}
+.rang{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;}
+.rang .titre{font-size:15px;font-weight:600;min-width:95px;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover:not(:disabled),.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.4;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.etapes{display:flex;flex-wrap:wrap;gap:6px;}
+.etapes .btn{min-width:0;}
+.etapes .fait{background:#e6eedf;border-color:#9cb88c;color:var(--ink);font-weight:500;}
+
+/* schémas */
+.schema{padding:8px;}
+svg{display:block;width:100%;height:auto;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.verre{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.ion text{font-size:12px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;}
+.eau text{font-size:7.5px;font-weight:800;text-anchor:middle;dominant-baseline:central;}
+.legende{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;list-style:none;margin:10px 8px 4px;}
+.legende li{display:flex;gap:8px;align-items:center;}
+.pastille{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:10.5px;font-weight:800;color:#fff;flex-shrink:0;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin:8px 8px 0;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs li:last-child{border-bottom:none;padding-bottom:0;}
+.cache{display:none;}
+.info{border-left:3px solid var(--faded2);font-size:15px;min-height:60px;}
+.aide ul{margin:4px 0 0 20px;font-size:15px;line-height:1.55;}
+.retour{margin:18px 0 8px;font-size:15px;}
+.retour a{color:var(--accent);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch06-cohesion-de-la-matiere/index.html">Outil · Cohésion de la matière · 1re Spé · Activité 6.2</a></div>
+    <h1>Le bleu du Fun Blue</h1>
+    <div class="meta">Pèse la poudre de bleu patenté CaA₂ (M = 1 160,5 g·mol⁻¹), dissous-la dans une fiole jaugée de 250,0 mL,
+      puis compare la teinte de ta solution à celle du sirop. À droite, regarde ce qui se passe à l'échelle des ions.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="rang"><span class="titre">1. Peser</span>
+      <button class="btn" id="tarer">Tarer</button>
+      <button class="btn" id="spat">+ une spatule</button>
+      <button class="btn" id="pointe">+ une pointe</button>
+      <button class="btn" id="grains">+ quelques grains</button>
+      <button class="btn" id="retirer">− retirer un peu</button>
+    </div>
+    <div class="rang"><span class="titre">2. Préparer</span>
+      <div class="etapes">
+        <button class="btn" id="e1">Verser dans la fiole</button>
+        <button class="btn" id="e2">Remplir aux trois quarts et agiter</button>
+        <button class="btn" id="e3">Compléter au trait de jauge</button>
+        <button class="btn" id="e4">Comparer au sirop</button>
+      </div>
+      <button class="btn" id="raz">Recommencer</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="paillasse" viewBox="0 0 640 470" role="img" aria-label="Balance avec coupelle, fiole jaugée de 250 mL et deux tubes à essais">
+        <defs>
+          <clipPath id="clipFiole"><path id="intFiole" d="M316 70V246C258 256 232 300 232 352C232 410 270 440 330 440C390 440 428 410 428 352C428 300 402 256 344 246V70Z"/></clipPath>
+          <clipPath id="clipT1"><path d="M496 200V400A18 18 0 0 0 532 400V200Z"/></clipPath>
+          <clipPath id="clipT2"><path d="M570 200V400A18 18 0 0 0 606 400V200Z"/></clipPath>
+        </defs>
+        <!-- balance -->
+        <rect x="20" y="360" width="190" height="80" rx="8" fill="#e5e0d4" stroke="#8d8370" stroke-width="1.5"/>
+        <rect x="40" y="400" width="150" height="30" rx="3" fill="#2b3a2e"/>
+        <text id="affBal" x="180" y="416" text-anchor="end" font-size="20" font-weight="700" fill="#b8f0b0" dominant-baseline="central" style="font-variant-numeric:tabular-nums"></text>
+        <rect x="40" y="348" width="150" height="10" rx="3" fill="#b8b2a4" stroke="#8d8370"/>
+        <path d="M60 348L70 330H160L170 348Z" fill="#f4f1ea" stroke="#5f4e33" stroke-width="1.5"/>
+        <path id="tas" fill="#1f4f9c"/>
+        <text class="leg" x="115" y="462" text-anchor="middle">Balance au milligramme</text>
+        <!-- fiole jaugée -->
+        <g clip-path="url(#clipFiole)">
+          <rect id="eauFiole" x="220" width="220" height="0" fill="#cfe3f0"/>
+          <path id="poudreFiole" fill="#1f4f9c"/>
+        </g>
+        <path class="verre" d="M316 44V246C258 256 232 300 232 352C232 410 270 440 330 440C390 440 428 410 428 352C428 300 402 256 344 246V44"/>
+        <rect x="312" y="34" width="36" height="14" rx="3" fill="#b9a88c" stroke="#5f4e33" stroke-width="1.5" id="bouchon"/>
+        <path d="M316 120H344" stroke="#1c1208" stroke-width="2"/>
+        <text class="leg" x="352" y="124">trait de jauge</text>
+        <text class="leg" x="330" y="462" text-anchor="middle">Fiole jaugée de 250,0 mL</text>
+        <!-- tubes -->
+        <g clip-path="url(#clipT1)"><rect id="liqT1" x="490" y="250" width="50" height="180"/></g>
+        <g clip-path="url(#clipT2)"><rect id="liqT2" x="565" y="250" width="50" height="180"/></g>
+        <path class="verre" d="M496 196V400A18 18 0 0 0 532 400V196M570 196V400A18 18 0 0 0 606 400V196"/>
+        <rect x="484" y="300" width="134" height="12" fill="#b0a690"/>
+        <text class="leg" x="514" y="444" text-anchor="middle">sirop</text>
+        <text class="leg" x="588" y="444" text-anchor="middle">ta solution</text>
+        <g id="dessus" style="display:none">
+          <circle id="d1" cx="514" cy="150" r="22" stroke="#1c1208" stroke-width="2"/>
+          <circle id="d2" cx="588" cy="150" r="22" stroke="#1c1208" stroke-width="2"/>
+          <text class="leg" x="551" y="112" text-anchor="middle">vus de dessus</text>
+        </g>
+      </svg>
+      <label class="coche"><input type="checkbox" id="vueDessus"> Regarder aussi les tubes par le dessus (plus grande épaisseur de liquide)</label>
+      <p class="petit">Les deux tubes à essais sont identiques et remplis à la même hauteur.</p>
+    </section>
+
+    <div>
+      <section class="carte schema">
+        <svg id="micro" viewBox="0 0 600 445" role="img" aria-label="Vue à l'échelle des ions : le solide CaA2 et les molécules d'eau"></svg>
+        <ul class="legende">
+          <li><span class="pastille" style="background:var(--ca)">Ca²⁺</span> ion calcium</li>
+          <li><span class="pastille" style="background:var(--a);width:36px;height:36px">A⁻</span> ion bleu patenté</li>
+          <li><svg width="34" height="26" viewBox="-17 -13 34 26" style="background:none;width:34px;display:inline"><g transform="rotate(180)"><circle cx="-7" cy="5" r="5" fill="var(--hy)"/><circle cx="7" cy="5" r="5" fill="var(--hy)"/><circle r="8" fill="var(--o)"/></g></svg> molécule d'eau (O rouge, H gris)</li>
+        </ul>
+        <label class="coche"><input type="checkbox" id="delta"> Afficher les charges partielles δ⁺ et δ⁻ des molécules d'eau</label>
+        <p class="petit">Modèle très agrandi, non à l'échelle. Les molécules d'eau sont bien plus nombreuses en réalité ; on n'en dessine que quelques-unes.</p>
+      </section>
+      <section class="carte">
+        <label class="coche" style="margin:0"><input type="checkbox" id="voirCalc"> Afficher les calculs pour la masse que tu as pesée</label>
+        <ul class="calculs cache" id="calc"></ul>
+      </section>
+      <section class="carte info" id="info" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <section class="carte aide">
+    <h3>Ce que tu peux faire</h3>
+    <ul>
+      <li>Regarde comment les ions sont rangés dans le solide : compte les Ca²⁺ et les A⁻ (question 1).</li>
+      <li>Pendant la dissolution, observe comment les molécules d'eau se placent autour de chaque ion (question 2).</li>
+      <li>Pèse la masse que tu as calculée aux questions 5 et 6, à quelques milligrammes près.</li>
+      <li>Prépare la solution et compare sa teinte à celle du sirop dans les deux tubes (question 7). Essaie aussi une masse trop faible ou trop forte.</li>
+    </ul>
+  </section>
+  <p class="retour"><a href="../1ere-spe/ch06-cohesion-de-la-matiere/index.html">← Retour au chapitre 6 : Cohésion de la matière</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 6.2 ---------- */
+const M=1160.5, VF=0.2500, CSIROP=3.0e-3;      // g/mol, L, mol/L
+const COUPELLE=1.874;                           // g, masse de la coupelle vide
+const KVIS=250;                                 // absorbance « visuelle » par mol/L dans un tube (modèle de teinte)
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fr=(v,d=2)=>(Math.abs(v)<5e-12?0:v).toFixed(d).replace('.',',');
+const sci=(v,d=1)=>{if(!v) return '0'; const e=Math.floor(Math.log10(Math.abs(v))+1e-9), m=v/10**e;
+  return `${m.toFixed(d).replace('.',',')} × 10<sup>${e<0?'−'+(-e):e}</sup>`;};
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const doux=u=>u*u*(3-2*u);
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=new URLSearchParams(location.search);
+
+/* ---------- état ---------- */
+let m=0, tare=0, etape=0, p=0, t=0;                // m : masse de poudre (g) ; etape 0 à 4 ; p : avancement de la dissolution (0 à 1)
+const aleaU=(a,b)=>a+(b-a)*Math.random();
+
+/* ---------- teinte ---------- */
+function teinte(c,ep=1){                          // c en mol/L, ep : épaisseur relative
+  const A=KVIS*c*ep, k=a=>Math.round(250*Math.pow(10,-Math.min(a,4)));
+  return `rgb(${k(A)},${k(.27*A)},${k(.045*A)})`;  // le bleu patenté absorbe surtout le rouge (vers 640 nm)
+}
+
+/* ---------- paillasse ---------- */
+const YJ=120;                                     // trait de jauge
+function niveauFiole(){ return etape>=3?YJ:etape>=2?262:441; }
+function dessinerPaillasse(){
+  const brut=(etape===0?m:0)+COUPELLE-tare;
+  $('affBal').textContent=fr(brut,3)+' g';
+  // tas de poudre sur la coupelle
+  const h=etape===0?Math.min(16,4+Math.sqrt(m)*14):0, l=etape===0?Math.min(36,10+Math.sqrt(m)*40):0;
+  $('tas').setAttribute('d',m>0&&etape===0?`M${115-l} 331Q115 ${331-2*h} ${115+l} 331Z`:'');
+  // fiole
+  const y=niveauFiole(), c=etape>=2?(2*m/M)/(etape>=3?VF:0.19):0;
+  const dissous=p;
+  $('eauFiole').setAttribute('y',y); $('eauFiole').setAttribute('height',Math.max(0,445-y));
+  $('eauFiole').setAttribute('fill',etape>=2?teinte(c*dissous,2):'#cfe3f0');
+  const hp=etape>=1?Math.min(14,3+Math.sqrt(m)*12)*(1-p):0;
+  $('poudreFiole').setAttribute('d',hp>0.3?`M${330-hp*2.4} 440Q330 ${440-2*hp} ${330+hp*2.4} 440Z`:'');
+  $('bouchon').style.display=etape===2&&p<1||etape>=3?'':'none';
+  // tubes
+  const cSol=etape>=4?2*m/M/VF:0;
+  $('liqT1').setAttribute('fill',teinte(CSIROP)); $('liqT2').setAttribute('fill',etape>=4?teinte(cSol):'none');
+  $('dessus').style.display=$('vueDessus').checked?'':'none';
+  $('d1').setAttribute('fill',teinte(CSIROP,4)); $('d2').setAttribute('fill',etape>=4?teinte(cSol,4):'#fffdf6');
+}
+
+/* ---------- vue microscopique ---------- */
+const svgM=$('micro');
+const COLS=4, ROWS=3, PAS=46, CX=300, CY=215, S=1.25;   // S : agrandissement des molécules d'eau
+const ions=[];
+// réseau : sur chaque ligne, motif A Ca A | A Ca A (2 A⁻ pour 1 Ca²⁺)
+for(let j=0;j<ROWS;j++) for(let i=0;i<COLS;i++){
+  const ca=((i+j)%3)===1;
+  ions.push({ca, x0:CX+(i-(COLS-1)/2)*PAS, y0:CY+(j-(ROWS-1)/2)*PAS});
+}
+// ordre de départ : les ions des bords et du haut partent d'abord
+ions.forEach(o=>{o.ordre=Math.min(o.x0-(CX-PAS*1.5), CX+PAS*1.5-o.x0, o.y0-(CY-PAS))+Math.random()*12;});
+ions.sort((a,b)=>a.ordre-b.ordre);
+// places finales dans la solution
+let gr=11; const alea=()=>(gr=(gr*16807)%2147483647)/2147483647;
+const places=[]; for(let j=0;j<3;j++) for(let i=0;i<4;i++) places.push([85+i*143+(j%2?30:-10)+(alea()-.5)*20, 70+j*128+(alea()-.5)*16]);
+for(let i=places.length-1;i>0;i--){const k=Math.floor(alea()*(i+1));[places[i],places[k]]=[places[k],places[i]];}
+ions.forEach((o,k)=>{o.xf=places[k][0]; o.yf=places[k][1]; o.ph=Math.random()*6.3;});
+
+function eauSVG(){
+  const g=document.createElementNS(NS,'g'); g.setAttribute('class','eau');
+  // O à l'origine, les deux H vers le bas (angle HOH ≈ 104,5°), pivot autour de O
+  const a=52.25*Math.PI/180, d=11;
+  const hx=d*Math.sin(a), hy=d*Math.cos(a);
+  g.innerHTML=`<circle cx="${-hx}" cy="${hy}" r="5" fill="var(--hy)"/><circle cx="${hx}" cy="${hy}" r="5" fill="var(--hy)"/><circle r="7.5" fill="var(--o)"/>`
+   +`<g class="delta"><text x="0" y="-14" fill="#a63020" data-x="0" data-y="-14">2δ⁻</text><text x="${-hx-6}" y="${hy+10}" data-x="${-hx-6}" data-y="${hy+10}" fill="#1c3d6e">δ⁺</text><text x="${hx+6}" y="${hy+10}" data-x="${hx+6}" data-y="${hy+10}" fill="#1c3d6e">δ⁺</text></g>`;
+  svgM.appendChild(g); return g;
+}
+// eau d'hydratation : 4 molécules par ion
+const R_CA=15, R_A=20;
+ions.forEach(o=>{
+  o.eaux=[0,1,2,3].map(k=>({g:eauSVG(), ang:k*Math.PI/2+Math.PI/4, x:aleaU(20,580), y:aleaU(20,400)}));
+});
+// eau libre
+const libres=[...Array(16)].map(()=>({g:eauSVG(), x:aleaU(20,580), y:aleaU(20,400), ang:aleaU(0,6.3), ph:aleaU(0,6.3)}));
+ions.forEach(o=>{
+  o.g=document.createElementNS(NS,'g'); o.g.setAttribute('class','ion');
+  o.g.innerHTML=o.ca?`<circle r="${R_CA}" fill="var(--ca)"/><text>Ca²⁺</text>`:`<circle r="${R_A}" fill="var(--a)"/><text>A⁻</text>`;
+  svgM.appendChild(o.g);
+});
+const etiquette=document.createElementNS(NS,'text'); etiquette.setAttribute('class','leg'); etiquette.setAttribute('x',300); etiquette.setAttribute("y",434); etiquette.setAttribute('text-anchor','middle');
+svgM.appendChild(etiquette);
+
+function placer(g,x,y,rot,eau){
+  g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`+(eau?` scale(${S})`:''));
+  if(eau&&g.dl) g.querySelectorAll('.delta text').forEach(e=>e.setAttribute('transform',`rotate(${(-rot).toFixed(1)} ${e.dataset.x} ${e.dataset.y})`));
+}
+function dessinerMicro(){
+  const eau=etape>=2, dl=$('delta').checked;
+  svgM.querySelectorAll('.delta').forEach(e=>e.style.display=dl?'':'none');
+  const N=ions.length, DU=.3;
+  ions.forEach((o,k)=>{
+    const u=eau?borne((p-(k/N)*(1-DU))/DU):0, b=doux(u);
+    let x=o.x0+(o.xf-o.x0)*b, y=o.y0+(o.yf-o.y0)*b;
+    if(!reduit){ const ag=eau?(u>0?3:0.6):0; x+=ag*Math.sin(t*1.6+o.ph); y+=ag*Math.cos(t*1.2+o.ph*2); }
+    placer(o.g,x,y,0);
+    // molécules d'eau autour de l'ion
+    o.eaux.forEach((w,i)=>{
+      w.g.style.display=eau?'':'none'; if(!eau) return;
+      const ang=w.ang+(o.ca?0:Math.PI/4)+(reduit?0:.15*Math.sin(t+o.ph+i));
+      const ux=Math.cos(ang), uy=Math.sin(ang);
+      let tx,ty,rot;
+      if(o.ca){ const R=R_CA+7.5*S+1; tx=x+ux*R; ty=y+uy*R; rot=Math.atan2(uy,ux)*180/Math.PI-90; }   // O vers l'ion, H vers l'extérieur
+      else{ const R=R_A+5*S+1+11*S; tx=x+ux*R; ty=y+uy*R;                                          // un H pointe vers l'ion
+        rot=Math.atan2(-uy,-ux)*180/Math.PI-90-52.25; }
+      // avant de rejoindre l'ion, la molécule vient d'ailleurs
+      const s=doux(borne(u*1.6));
+      const wx=w.x+(reduit?0:6*Math.sin(t*.9+i+o.ph)), wy=w.y+(reduit?0:6*Math.cos(t*.7+i));
+      w.g.dl=dl; placer(w.g, wx+(tx-wx)*s, wy+(ty-wy)*s, (w.ang*57.3)*(1-s)+rot*s, true);
+      w.g.style.opacity=u>0?1:.85;
+    });
+  });
+  libres.forEach((w,i)=>{
+    w.g.style.display=eau?'':'none';
+    w.g.dl=dl; if(eau) placer(w.g, w.x+(reduit?0:10*Math.sin(t*.8+w.ph)), w.y+(reduit?0:8*Math.cos(t*.6+w.ph*1.3)), w.ang*57.3+(reduit?0:20*Math.sin(t*.5+w.ph)), true);
+  });
+  etiquette.textContent=!eau?'Le solide CaA₂ : des ions empilés, sans eau':p>=1?'Tous les ions sont dispersés dans l\'eau':'Les molécules d\'eau arrachent les ions du solide';
+}
+
+/* ---------- textes ---------- */
+function ecrire(){
+  ['tarer','spat','pointe','grains','retirer'].forEach(id=>$(id).disabled=etape>0);
+  $('retirer').disabled=etape>0||m<=0;
+  $('e1').disabled=etape!==0||m<=0; $('e2').disabled=etape!==1; $('e3').disabled=etape!==2||p<1; $('e4').disabled=etape!==3;
+  ['e1','e2','e3','e4'].forEach((id,i)=>$(id).classList.toggle('fait',etape>i));
+  const n0=m/M, cA=2*n0/VF, cCa=n0/VF;
+  $('calc').innerHTML=
+     `<li>Masse de poudre pesée : m = <b>${fr(m,3)} g</b></li>`
+    +`<li>n₀ = m / M = ${fr(m,3)} / 1 160,5 = <b>${sci(n0,2)} mol</b></li>`
+    +`<li>[A⁻] = 2 n₀ / V = 2 × ${sci(n0,2)} / 0,2500 = <b>${sci(cA,2)} mol·L⁻¹</b></li>`
+    +`<li>[Ca²⁺] = n₀ / V = ${sci(n0,2)} / 0,2500 = <b>${sci(cCa,2)} mol·L⁻¹</b></li>`;
+  $('calc').classList.toggle('cache',!$('voirCalc').checked);
+  let txt;
+  if(etape===0) txt=tare===0?'<b>Pesée.</b> La coupelle vide est sur la balance. Tare la balance avant d\'ajouter la poudre.'
+     :m===0?'<b>Pesée.</b> La balance affiche zéro : ajoute la poudre avec la spatule, en finissant par quelques grains.'
+     :'<b>Pesée.</b> Ajuste la masse, puis verse la poudre dans la fiole.';
+  else if(etape===1) txt='<b>La poudre est dans la fiole.</b> La coupelle et l\'entonnoir ont été rincés à l\'eau distillée au-dessus de la fiole : toute la poudre pesée y est.';
+  else if(etape===2) txt=p<1?'<b>Dissolution en cours.</b> On agite la fiole bouchée…':'<b>La poudre est entièrement dissoute.</b> Complète maintenant avec de l\'eau distillée jusqu\'au trait de jauge.';
+  else if(etape===3) txt='<b>La solution est prête :</b> 250,0 mL, homogénéisée. Verse-la dans le second tube pour comparer.';
+  else txt='<b>Compare les deux tubes</b>, côte à côte, devant un fond blanc.';
+  if(etape===0&&tare===0&&m>0) txt+=' Attention : la balance n\'a pas été tarée, la coupelle est comptée dans la masse affichée.';
+  if($('info').innerHTML!==txt) $('info').innerHTML=txt;
+}
+
+/* ---------- commandes ---------- */
+const ajouter=(a,b)=>{m=Math.max(0,Math.round((m+aleaU(a,b))*1000)/1000); ecrire();};
+$('tarer').onclick=()=>{tare=COUPELLE+m; m=0; ecrire();};
+$('spat').onclick=()=>ajouter(.08,.12);
+$('pointe').onclick=()=>ajouter(.008,.014);
+$('grains').onclick=()=>ajouter(.001,.003);
+$('retirer').onclick=()=>ajouter(-.012,-.005);
+$('e1').onclick=()=>{etape=1;ecrire();};
+$('e2').onclick=()=>{etape=2;p=0;ecrire();};
+$('e3').onclick=()=>{etape=3;ecrire();};
+$('e4').onclick=()=>{etape=4;ecrire();};
+$('raz').onclick=()=>{etape=0;m=0;tare=0;p=0;ecrire();};
+['vueDessus','delta','voirCalc'].forEach(id=>$(id).onchange=ecrire);
+
+/* ---------- animation ---------- */
+let prec=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-prec)/1000||0); prec=ms; t+=dt;
+  if(etape===2&&p<1){ p=Math.min(1,p+dt/(reduit?1:9)); if(p>=1) ecrire(); }
+  dessinerPaillasse(); dessinerMicro(); requestAnimationFrame(boucle);
+}
+/* état de départ pour le professeur : ?m=0.435&etape=4 (etape 0 à 4) */
+const pm=parseFloat((P.get('m')||'').replace(',','.')), pe=parseInt(P.get('etape')||'',10);
+if(pm>0&&pm<5){m=pm;tare=COUPELLE;}
+if(pe>=0&&pe<=4&&(m>0||pe===0)){etape=pe; p=pe>=2?1:0; if(P.get('p')) p=borne(parseFloat(P.get('p')));}
+if(P.get('delta')) $('delta').checked=true;
+ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

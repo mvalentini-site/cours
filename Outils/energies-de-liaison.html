@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Énergie molaire de combustion et énergies de liaison</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--red);--crumb:#e7b1a6;--cC:#4a4744;--cO:#b23a28;--rompu:#a63020;--forme:#2a6b42;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--rule);}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:250px;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.coef{display:flex;align-items:center;gap:4px;font-size:16px;}
+.coef .btn{padding:4px 11px;font-weight:800;}
+.coef output{font-weight:800;font-size:20px;min-width:22px;text-align:center;font-variant-numeric:tabular-nums;}
+.coef span{margin:0 6px 0 2px;}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+
+/* scène */
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;background:#fffdf6;}
+#svg text{font-family:var(--font);}
+.atome text{font-size:13px;font-weight:800;text-anchor:middle;dominant-baseline:central;fill:#fff;}
+.atome.h text{fill:var(--ink);font-size:11px;}
+.leg{font-size:15px;fill:var(--faded);}
+.equation{font-size:19px;text-align:center;margin:8px 0 2px;font-variant-numeric:tabular-nums;}
+.atomes{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;font-size:14.5px;margin:6px 0 4px;}
+.atomes .ok{color:var(--green);font-weight:600;}
+.atomes .non{color:var(--red);font-weight:600;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+
+/* tableau */
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px 6px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;white-space:nowrap;}
+thead th.r{border-bottom:4px solid var(--rompu);} thead th.f{border-bottom:4px solid var(--forme);}
+tbody th{font-weight:600;background:var(--paper);}
+td b{font-size:17px;font-weight:800;}
+td.vide{color:var(--faded2);}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs li:last-child{border-bottom:none;padding-bottom:0;}
+.masque-calc .calculs{display:none;}
+#diag{display:block;width:100%;height:auto;background:#fff;}
+#diag text{font-family:var(--font);font-size:13px;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:60px;}
+.bilan.fini{border-left-color:var(--green);}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch09-combustions/index.html">Outil · Combustions · 1re Spé · Activité 9B</a></div>
+    <h1>Énergies de liaison et combustion</h1>
+    <div class="meta">Ajuste l'équation de combustion du méthane ou du butan-1-ol, puis applique le modèle en deux étapes du Doc. 3 :
+      on rompt toutes les liaisons des réactifs, puis on forme celles des produits. Compte les liaisons et construis le diagramme énergétique.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="boutons" role="group" aria-label="Combustible">
+      <span class="etiq">Combustible</span>
+      <button class="btn choix" data-c="ch4">Méthane CH₄</button>
+      <button class="btn choix" data-c="but">Butan-1-ol C₄H₁₀O</button>
+    </div>
+    <div class="boutons" aria-label="Coefficients stœchiométriques">
+      <span class="etiq">Coefficients</span>
+      <span class="coef"><button class="btn" data-k="o2" data-d="-1" aria-label="moins de O₂">−</button><output id="k-o2"></output><button class="btn" data-k="o2" data-d="1" aria-label="plus de O₂">+</button><span>O₂</span></span>
+      <span class="coef"><button class="btn" data-k="co2" data-d="-1" aria-label="moins de CO₂">−</button><output id="k-co2"></output><button class="btn" data-k="co2" data-d="1" aria-label="plus de CO₂">+</button><span>CO₂</span></span>
+      <span class="coef"><button class="btn" data-k="h2o" data-d="-1" aria-label="moins de H₂O">−</button><output id="k-h2o"></output><button class="btn" data-k="h2o" data-d="1" aria-label="plus de H₂O">+</button><span>H₂O</span></span>
+    </div>
+    <div class="boutons">
+      <button class="btn plein" id="go"></button>
+      <button class="btn" id="raz">Recommencer</button>
+    </div>
+  </section>
+
+  <section class="carte schema">
+    <svg id="svg" viewBox="0 0 1000 300" role="img" aria-label="Molécules des réactifs et des produits, avec leurs liaisons"></svg>
+    <div class="equation" id="eq"></div>
+    <div class="atomes" id="atomes"></div>
+    <p class="petit">Formules développées : chaque trait est une liaison covalente (un trait double, une liaison double). Les doublets non liants ne sont pas dessinés.
+      Toutes les espèces sont à l'état gazeux. Coefficient 1 devant le combustible.</p>
+  </section>
+
+  <div class="plan">
+    <div>
+      <section class="carte">
+        <h3>Liaisons rompues et formées (pour une mole de combustible)</h3>
+        <div class="tab-wrap"><table>
+          <thead><tr><th>Liaison</th><th>E<sub>ℓ</sub> (kJ·mol⁻¹)</th><th class="r">Rompues</th><th class="f">Formées</th></tr></thead>
+          <tbody id="tab"></tbody></table></div>
+      </section>
+      <section class="carte masque-calc" id="carteCalc">
+        <label class="coche"><input type="checkbox" id="voir"> Afficher les calculs (questions 4 à 8)</label>
+        <ul class="calculs" id="calc" style="margin-top:8px"></ul>
+      </section>
+    </div>
+    <div>
+      <section class="carte">
+        <h3>Diagramme énergétique (modèle en deux étapes)</h3>
+        <svg id="diag" viewBox="0 0 560 330" aria-label="Diagramme énergétique : réactifs, atomes séparés, produits"></svg>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Questions 1 et 5 : ajuster les coefficients jusqu'à ce que chaque élément soit conservé.</li>
+          <li>Question 3 : lancer les deux étapes et compter les liaisons rompues et formées.</li>
+          <li>Questions 4 et 6 : calculer ΣE<sub>ℓ</sub>, puis E<sub>r,mol</sub>, et vérifier avec le diagramme.</li>
+          <li>Question 9 : comparer les deux combustibles et repérer l'atome d'oxygène du butan-1-ol.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch09-combustions/index.html">← Retour au chapitre 9 : Combustions</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 9B (Doc. 2 et Doc. 4) ---------- */
+const EL={'C–H':415,'C–C':345,'C–O':358,'O–H':463,'H–H':436,'O=O':498,'C=O':804};
+const COMB={
+  ch4:{nom:'méthane',f:'CH₄',M:16.0,mes:-802,at:{C:1,H:4,O:0}},
+  but:{nom:'butan-1-ol',f:'C₄H₁₀O',M:74.0,mes:-2508,at:{C:4,H:10,O:1}}
+};
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fr=(v,d=0)=>{let [e,f]=Math.abs(v).toFixed(d).split('.');if(e.length>=4)e=e.replace(/\B(?=(\d{3})+$)/g,' ');return (v<0&&+Math.abs(v).toFixed(d)?'−':'')+e+(f?','+f:'');};
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- état ---------- */
+let comb='ch4', k={o2:1,co2:1,h2o:1}, phase=0, prog=0, marche=false;
+// phase 0 : avant ; 1 : rupture en cours ; 2 : atomes séparés ; 3 : formation en cours ; 4 : fini
+let rompre=[], former=[];
+
+/* ---------- molécules : atomes [symbole,x,y] et liaisons [i,j,ordre] ---------- */
+const L=34;
+const MOL={
+  ch4:{a:[['C',0,0],['H',-L,0],['H',L,0],['H',0,-L],['H',0,L]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+  but:{a:[['C',0,0],['C',38,0],['C',76,0],['C',114,0],['O',152,0],['H',184,0],
+          ['H',-L,0],['H',0,-L],['H',0,L],['H',38,-L],['H',38,L],['H',76,-L],['H',76,L],['H',114,-L],['H',114,L]],
+       b:[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[0,6,1],[0,7,1],[0,8,1],[1,9,1],[1,10,1],[2,11,1],[2,12,1],[3,13,1],[3,14,1]]},
+  o2:{a:[['O',-19,0],['O',19,0]],b:[[0,1,2]]},
+  co2:{a:[['O',-40,0],['C',0,0],['O',40,0]],b:[[0,1,2],[1,2,2]]},
+  h2o:{a:[['O',0,-8],['H',-27,14],['H',27,14]],b:[[0,1,1],[0,2,1]]}
+};
+const typeL=(s1,s2,o)=>{const p=[s1,s2].sort((x,y)=>'COH'.indexOf(x)-'COH'.indexOf(y));return p[0]+(o===2?'=':'–')+p[1];};
+
+function grille(n,cols,x0,dx,yc,dy){const r=Math.ceil(n/cols),out=[];
+  for(let i=0;i<n;i++){const row=Math.floor(i/cols), nr=Math.min(cols,n-row*cols), col=i%cols;
+    out.push([x0+(col-(nr-1)/2)*dx, yc+(row-(r-1)/2)*dy]);} return out;}
+
+function construire(){
+  const svg=$('svg'); svg.innerHTML=''; rompre=[]; former=[];
+  const gB=document.createElementNS(NS,'g'), gA=document.createElementNS(NS,'g'), gT=document.createElementNS(NS,'g');
+  svg.append(gB,gA,gT);
+  const poser=(nom,ox,oy,liste,cote)=>{
+    const m=MOL[nom], pos=m.a.map(([s,x,y])=>[s,ox+x,oy+y]);
+    m.b.forEach(([i,j,o])=>{
+      const g=document.createElementNS(NS,'g'); const [,x1,y1]=pos[i],[,x2,y2]=pos[j];
+      const nx=-(y2-y1)/Math.hypot(x2-x1,y2-y1), ny=(x2-x1)/Math.hypot(x2-x1,y2-y1);
+      const offs=o===2?[-3.6,3.6]:[0];
+      g.innerHTML=offs.map(e=>`<line x1="${x1+nx*e}" y1="${y1+ny*e}" x2="${x2+nx*e}" y2="${y2+ny*e}"/>`).join('')
+        +`<circle cx="${(x1+x2)/2}" cy="${(y1+y2)/2}" r="0" fill="none" stroke-width="3"/>`;
+      g.setAttribute('stroke-width','3'); g.setAttribute('stroke-linecap','round');
+      gB.appendChild(g); liste.push({g,t:typeL(pos[i][0],pos[j][0],o),cote});
+    });
+    pos.forEach(([s,x,y])=>{
+      const g=document.createElementNS(NS,'g'); g.setAttribute('class','atome'+(s==='H'?' h':''));
+      const r=s==='H'?9:12.5, f=s==='C'?'var(--cC)':s==='O'?'var(--cO)':'#fff';
+      g.innerHTML=`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#1c1208" stroke-width="1.5"/><text x="${x}" y="${y+.5}">${s}</text>`;
+      g.dataset.cote=cote; gA.appendChild(g);
+    });
+  };
+  const yc=135;
+  // réactifs
+  if(comb==='ch4') poser('ch4',110,yc,rompre,'r'); else poser('but',52,yc,rompre,'r');
+  grille(k.o2,2,372,80,yc,46).forEach(([x,y])=>poser('o2',x,y,rompre,'r'));
+  // produits
+  grille(k.co2,2,640,118,yc,46).forEach(([x,y])=>poser('co2',x,y,former,'p'));
+  grille(k.h2o,2,890,80,yc,50).forEach(([x,y])=>poser('h2o',x,y,former,'p'));
+  gT.innerHTML=`<text x="${comb==='ch4'?212:282}" y="${yc}" font-size="30" text-anchor="middle" dominant-baseline="central" fill="#5f4e33">+</text>`
+   +`<path d="M462 ${yc}h56m-12 -8l12 8l-12 8" fill="none" stroke="#1c1208" stroke-width="2.5"/>`
+   +`<text x="770" y="${yc}" font-size="30" text-anchor="middle" dominant-baseline="central" fill="#5f4e33">+</text>`
+   +`<text class="leg" x="235" y="290" text-anchor="middle">Réactifs</text><text class="leg" x="765" y="290" text-anchor="middle">Produits</text>`;
+}
+
+/* ---------- état des liaisons selon la phase ---------- */
+function etatLiaisons(){
+  const nr=phase===0?0:phase===1?Math.floor(prog*rompre.length+1e-9):rompre.length;
+  const nf=phase<3?0:phase===3?Math.floor(prog*former.length+1e-9):former.length;
+  rompre.forEach((b,i)=>{const fait=i<nr;
+    b.g.setAttribute('stroke',fait?'var(--rompu)':'#1c1208');
+    b.g.setAttribute('stroke-dasharray',fait?'3 5':'');
+    b.g.setAttribute('opacity',fait?.55:1);
+    const c=b.g.querySelector('circle'); c.setAttribute('r',phase===1&&i===nr-1?13:0); c.setAttribute('stroke','var(--rompu)');});
+  former.forEach((b,i)=>{const fait=i<nf;
+    b.g.setAttribute('stroke',fait?(phase===3&&i===nf-1?'var(--forme)':'#1c1208'):'#87704c');
+    b.g.setAttribute('stroke-dasharray',fait?'':'2 5');
+    b.g.setAttribute('opacity',fait?1:.45);
+    const c=b.g.querySelector('circle'); c.setAttribute('r',phase===3&&i===nf-1?13:0); c.setAttribute('stroke','var(--forme)');});
+  document.querySelectorAll('#svg .atome').forEach(g=>{
+    g.setAttribute('opacity',g.dataset.cote==='p'?(phase>=3?1:.4):(phase>=3?.4:1));});
+  return [nr,nf];
+}
+
+/* ---------- comptes, tableau, diagramme, calculs ---------- */
+function compter(liste,n){const c={};liste.slice(0,n).forEach(b=>c[b.t]=(c[b.t]||0)+1);return c;}
+const somme=c=>Object.entries(c).reduce((s,[t,n])=>s+n*EL[t],0);
+const detail=c=>Object.keys(EL).filter(t=>c[t]).map(t=>[t,c[t]]).map(([t,n])=>`${n} × ${EL[t]}`).join(' + ');
+function equilibre(){
+  const a=COMB[comb].at;
+  const R={C:a.C,H:a.H,O:a.O+2*k.o2}, P={C:k.co2,H:2*k.h2o,O:2*k.co2+k.h2o};
+  return {R,P,ok:R.C===P.C&&R.H===P.H&&R.O===P.O};
+}
+const coefTxt=(n,f)=>(n===1?'':n+' ')+f;
+
+function ecrire(){
+  const [nr,nf]=etatLiaisons(), cr=compter(rompre,nr), cf=compter(former,nf);
+  const E=equilibre(), c=COMB[comb];
+  ['o2','co2','h2o'].forEach(x=>$('k-'+x).textContent=k[x]);
+  document.querySelectorAll('.coef .btn').forEach(b=>b.disabled=phase>0||(b.dataset.d<0&&k[b.dataset.k]<=1)||(b.dataset.d>0&&k[b.dataset.k]>=9));
+  document.querySelectorAll('.choix').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.c===comb);b.disabled=phase===1||phase===3;});
+  $('eq').innerHTML=`${c.f} + ${coefTxt(k.o2,'O₂')} → ${coefTxt(k.co2,'CO₂')} + ${coefTxt(k.h2o,'H₂O')}`;
+  $('atomes').innerHTML=['C','H','O'].map(s=>{const ok=E.R[s]===E.P[s];
+    return `<span>${s} : ${E.R[s]} à gauche, ${E.P[s]} à droite <span class="${ok?'ok':'non'}">${ok?'✓':'✗'}</span></span>`;}).join('');
+  // tableau
+  $('tab').innerHTML=Object.keys(EL).map(t=>{const r=cr[t]||0,f=cf[t]||0;
+    return `<tr><th>${t}</th><td>${EL[t]}</td><td class="${r?'':'vide'}">${r?'<b>'+r+'</b>':(phase>=2?'0':'')}</td><td class="${f?'':'vide'}">${f?'<b>'+f+'</b>':(phase>=4?'0':'')}</td></tr>`;}).join('');
+  // bouton
+  $('go').textContent=!E.ok?'Ajuste d\'abord l\'équation':phase===0?'Étape 1 : rompre les liaisons':phase===1?'Rupture en cours…'
+    :phase===2?'Étape 2 : former les liaisons':phase===3?'Formation en cours…':'Les deux étapes sont faites';
+  $('go').disabled=!E.ok||phase===1||phase===3||phase===4;
+  // calculs
+  const voir=$('voir').checked; $('carteCalc').className='carte'+(voir?'':' masque-calc');
+  const SR=somme(cr), SF=somme(cf), Er=SR-SF;
+  let h='';
+  if(phase>=2) h+=`<li>ΣE<sub>ℓ</sub>(rompues) = ${detail(cr)} = <b>${fr(SR)} kJ·mol⁻¹</b></li>`;
+  if(phase>=4){
+    h+=`<li>ΣE<sub>ℓ</sub>(formées) = ${detail(cf)} = <b>${fr(SF)} kJ·mol⁻¹</b></li>`
+      +`<li>E<sub>r,mol</sub> = ${fr(SR)} − ${fr(SF)} = <b>${fr(Er)} kJ·mol⁻¹</b> (négative)</li>`
+      +`<li>Écart relatif avec la valeur mesurée (${fr(c.mes)} kJ·mol⁻¹) : |${fr(Er)} − (${fr(c.mes)})| / ${fr(-c.mes)} = <b>${fr(100*Math.abs(Er-c.mes)/Math.abs(c.mes),1)} %</b></li>`
+      +`<li>PC = −E<sub>r,mol</sub> / M = ${fr(-Er)} / ${fr(c.M,1)} = <b>${fr(-Er/c.M,1)} MJ·kg⁻¹</b> (avec la valeur mesurée : ${fr(-c.mes/c.M,1)} MJ·kg⁻¹)</li>`;
+  }
+  if(!h) h='<li>Les calculs s\'affichent au fur et à mesure des deux étapes.</li>';
+  $('calc').innerHTML=h;
+  diagramme(phase>=2?SR:SR, phase>=4?SF:SF, voir, nr, nf);
+  const fini=phase===4;
+  $('bilan').classList.toggle('fini',fini);
+  const txt=!E.ok?'<b>Équation non ajustée.</b> Ajuste les coefficients de O₂, CO₂ et H₂O : chaque élément doit être présent en même nombre de chaque côté.'
+    :phase===0?`<b>Équation ajustée.</b> Lance l'étape 1 : toutes les liaisons des réactifs sont rompues. Le système reçoit de l'énergie.`
+    :phase<=2?`<b>Étape 1.</b> Les liaisons des réactifs se rompent une à une : le système reçoit E<sub>ℓ</sub> pour chaque mole de liaisons rompues. ${phase===2?'Les atomes sont maintenant séparés.':''}`
+    :phase===3?'<b>Étape 2.</b> Les atomes s\'associent pour former les liaisons des produits : le système cède de l\'énergie.'
+    :'<b>Les deux étapes sont faites.</b> Compare la hauteur des deux flèches du diagramme : laquelle est la plus grande ?';
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+}
+
+function diagramme(SR,SF,voir,nr,nf){
+  const W=560,H=330, y0=40, y1=290, emax=COMB[comb].at.C===1?3600:11200, emin=COMB[comb].at.C===1?-900:-2700;
+  const Y=e=>y0+(y1-y0)*(emax-e)/(emax-emin);
+  let s=`<line x1="40" x2="40" y1="${y0-20}" y2="${y1+12}" stroke="#1c1208" stroke-width="1.5"/><path d="M34 ${y0-12}l6-10l6 10" fill="none" stroke="#1c1208" stroke-width="1.5"/>`
+    +`<text x="48" y="${y0-16}" fill="#5f4e33">Énergie du système</text>`;
+  const niveau=(x,e,lab,col)=>`<line x1="${x}" x2="${x+130}" y1="${Y(e)}" y2="${Y(e)}" stroke="${col}" stroke-width="4"/><text x="${x+65}" y="${Y(e)+(e>0?-10:20)}" text-anchor="middle" fill="#1c1208" font-weight="600">${lab}</text>`;
+  const fleche=(x,e1,e2,col,lab,gauche)=>{if(Math.abs(Y(e2)-Y(e1))<2) return '';const d=e2>e1?-1:1;
+    return `<line x1="${x}" x2="${x}" y1="${Y(e1)}" y2="${Y(e2)+d*-9}" stroke="${col}" stroke-width="3"/><path d="M${x-7} ${Y(e2)-d*12}L${x} ${Y(e2)}L${x+7} ${Y(e2)-d*12}Z" fill="${col}"/>`
+      +`<text x="${gauche?x-10:x+10}" y="${(Y(e1)+Y(e2))/2}" fill="${col}" dominant-baseline="central" text-anchor="${gauche?'end':'start'}">${lab}</text>`;};
+  s+=niveau(56,0,'réactifs','#1c1208');
+  if(phase>=1){ s+=fleche(120,0,SR,'var(--rompu)',voir&&phase>=2?`+${fr(SR)} kJ·mol⁻¹`:'ruptures');
+    if(phase>=2) s+=niveau(200,SR,'atomes séparés','#5f4e33'); }
+  if(phase>=3){ s+=fleche(300,SR,SR-SF,'var(--forme)',voir&&phase>=4?`−${fr(SF)} kJ·mol⁻¹`:'formations');
+    if(phase>=4){ s+=niveau(380,SR-SF,'produits','#1c1208');
+      s+=`<line x1="186" x2="540" y1="${Y(0)}" y2="${Y(0)}" stroke="#87704c" stroke-dasharray="4 4"/>`;
+      s+=fleche(530,0,SR-SF,'var(--blue)',voir?`E<tspan font-size="10" dy="3">r,mol</tspan><tspan dy="-3"> = ${fr(SR-SF)} kJ·mol⁻¹</tspan>`:'E<tspan font-size="10" dy="3">r,mol</tspan>',true);}
+  }
+  $('diag').innerHTML=s;
+}
+
+/* ---------- animation ---------- */
+let avant=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms;
+  if(phase===1||phase===3){
+    const n=phase===1?rompre.length:former.length;
+    prog=Math.min(1,prog+dt/(reduit?.02:0.32)/n);
+    if(prog>=1){phase++;prog=0;}
+    ecrire();
+  }
+  requestAnimationFrame(boucle);
+}
+function zero(){phase=0;prog=0;}
+$('go').onclick=()=>{if(phase===0||phase===2){phase++;prog=0;ecrire();}};
+$('raz').onclick=()=>{zero();ecrire();};
+document.querySelectorAll('.choix').forEach(b=>b.onclick=()=>{comb=b.dataset.c;k={o2:1,co2:1,h2o:1};zero();construire();ecrire();});
+document.querySelectorAll('.coef .btn').forEach(b=>b.onclick=()=>{k[b.dataset.k]=Math.max(1,Math.min(9,k[b.dataset.k]+ +b.dataset.d));construire();ecrire();});
+$('voir').onchange=ecrire;
+
+/* ?etat=methane ou ?etat=butanol (avec &calculs) : équation ajustée et deux étapes déjà faites */
+const q=new URLSearchParams(location.search);
+if(q.get('etat')==='methane'){k={o2:2,co2:1,h2o:2};phase=4;}
+if(q.get('etat')==='butanol'){comb='but';k={o2:6,co2:4,h2o:5};phase=4;}
+if(q.has('calculs')) $('voir').checked=true;
+construire(); ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

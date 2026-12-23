@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La cuve percée – métaux et acide chlorhydrique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;--acide:#e3eef6;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{text-decoration:none;}
+.kicker a:hover{text-decoration:underline;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;}
+.choix{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:15px;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--rule);}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.tube[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:600;}
+
+/* schéma */
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:76vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:16px;fill:var(--faded);}
+.verre{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.col{cursor:pointer;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+
+/* carnet */
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:7px 8px;font-size:14.5px;text-align:left;vertical-align:top;}
+thead th{background:var(--paper2);font-weight:600;font-size:14px;}
+tbody th{font-weight:600;background:var(--paper);white-space:nowrap;}
+tr.actif th,tr.actif td{background:#fdf3d3;}
+td:empty::after{content:'…';color:var(--faded2);}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:76px;}
+.bilan.vu{border-left-color:var(--green);}
+.donnees{list-style:none;font-size:14.5px;line-height:1.55;}
+.donnees li{padding:3px 0;}
+.puce{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid rgba(28,18,8,.45);vertical-align:-1px;margin:0 3px;}
+.faire{font-size:15px;line-height:1.5;padding-left:20px;}
+.faire li{margin:3px 0;}
+.retour{margin:6px 2px 30px;font-size:15px;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch02-oxydoreduction/index.html">Outil · Oxydoréduction · 1re Spé · Activité 2.2</a></div>
+    <h1>La cuve percée</h1>
+    <div class="meta">Trois tubes à essais contiennent du fer, du zinc et du cuivre. Verse l'acide chlorhydrique,
+      observe, puis fais les tests du document 2 : la flamme pour le gaz, la soude pour les ions formés.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="choix">Tube :
+      <button class="btn tube" data-i="0" aria-pressed="true">1 · Fer</button>
+      <button class="btn tube" data-i="1" aria-pressed="false">2 · Zinc</button>
+      <button class="btn tube" data-i="2" aria-pressed="false">3 · Cuivre</button>
+    </div>
+    <div class="boutons">
+      <button class="btn plein" id="bAcide">Verser l'acide</button>
+      <button class="btn" id="bBouchon">Boucher le tube</button>
+      <button class="btn" id="bFlamme">Approcher une allumette</button>
+      <button class="btn" id="bSoude">Test à la soude</button>
+      <button class="btn" id="raz">Tout recommencer</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 900 432" role="img" aria-label="Trois tubes à essais contenant du fer, du zinc et du cuivre, chacun avec un petit tube pour le test à la soude">
+        <g id="cols"></g>
+      </svg>
+      <p class="petit">Sécurité : blouse fermée, lunettes et gants. On ne prépare le gaz que dans un tube à essais, et la flamme
+        ne s'approche que de l'ouverture du tube. Le test à la soude se fait sur un peu de solution versée dans un tube propre.
+        Les ions chlorure Cl⁻ sont présents dans tous les tubes qui contiennent de l'acide.</p>
+    </section>
+
+    <div>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+      <section class="carte">
+        <h3>Ce que tu as observé</h3>
+        <div class="tab-wrap"><table>
+          <thead><tr><th>Métal</th><th>Dans le tube</th><th>Test à la flamme</th><th>Test à la soude sur la solution</th></tr></thead>
+          <tbody id="carnet"></tbody>
+        </table></div>
+      </section>
+      <section class="carte">
+        <h3>Document 2 – Tests de reconnaissance</h3>
+        <ul class="donnees">
+          <li>Dihydrogène H₂(g) : flamme à l'ouverture du tube → détonation brève</li>
+          <li>Ion fer(II) Fe²⁺(aq) : quelques gouttes de soude → précipité vert <span class="puce" style="background:#7d9a5a"></span></li>
+          <li>Ion zinc Zn²⁺(aq) : quelques gouttes de soude → précipité blanc <span class="puce" style="background:#fff"></span></li>
+          <li>Ion cuivre(II) Cu²⁺(aq) : quelques gouttes de soude → précipité bleu <span class="puce" style="background:#3f7fc4"></span></li>
+        </ul>
+      </section>
+      <section class="carte">
+        <h3>Ce que tu peux faire</h3>
+        <ul class="faire">
+          <li>Question 1 : teste le protocole que tu as écrit, dans l'ordre que tu as prévu.</li>
+          <li>Question 2 : remplis le tableau de ta fiche avec tes observations, tube par tube.</li>
+          <li>Question 3 : compare tes résultats de tests au document 2 pour nommer le gaz et les ions formés.</li>
+          <li>Question 7 : demande-toi quel métal se comporte comme la cuve, et lequel aurait résisté.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch02-oxydoreduction/index.html">← Retour au chapitre 2 · Oxydoréduction</a></p>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- les trois métaux ----------
+   vit : bulles par seconde (le zinc réagit plus vite que le fer, le cuivre pas du tout)
+   tau : durée (s) pour que l'ion formé soit assez abondant pour un précipité bien net
+   recueil : durée (s) de bouchage pour recueillir assez de gaz pour une détonation nette */
+const M=[
+  {nom:'Fer',  vit:3,  tau:40, recueil:8, sol:[208,233,200], prec:'#7d9a5a', precNom:'vert'},
+  {nom:'Zinc', vit:11, tau:18, recueil:3, sol:[220,235,245], prec:'#fbfbf6', precNom:'blanc'},
+  {nom:'Cuivre',vit:0, tau:1,  recueil:1, sol:[220,235,245], prec:null}
+];
+const CX=[150,450,750];
+const T=M.map(()=>({acide:false,t:0,bouchon:false,gaz:0,bulles:[],flamme:-1,pop:false,soude:-1,ext:0,obs:['','','']}));
+let sel=0, t=0;
+
+/* ---------- dessin statique de chaque colonne ---------- */
+function metal(i,x){
+  if(i===0) return `<path d="M${x-6} 322 L${x+4} 252 L${x+10} 252 L${x+2} 324Z" fill="#7b7d80" stroke="#3d3e40" stroke-width="1.5"/>
+     <path d="M${x-2} 250h20v5h-20z" fill="#6b6d70" stroke="#3d3e40" stroke-width="1.5" transform="rotate(8 ${x+8} 252)"/>`;
+  if(i===1) return [[-12,318],[2,322],[14,316],[-5,308],[8,306]].map(([dx,dy])=>`<ellipse cx="${x+dx}" cy="${dy}" rx="8" ry="6" fill="#a9b3bd" stroke="#5b636b" stroke-width="1.5"/>`).join('');
+  return `<path d="M${x-14} 322 q6 -14 12 -2 t12 -4 t-6 -16 t-14 -8 t10 -14" fill="none" stroke="#b5652e" stroke-width="5" stroke-linecap="round"/>`;
+}
+$('cols').innerHTML=M.map((m,i)=>{
+  const x=CX[i]-45, xs=CX[i]+75;
+  return `<g class="col" data-i="${i}">
+    <rect x="${CX[i]-145}" y="8" width="290" height="420" fill="transparent"/>
+    <rect id="cadre${i}" x="${CX[i]-142}" y="10" width="284" height="414" rx="8" fill="none" stroke="#1c3d6e" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>
+    <path id="liq${i}" d="M${x-24} 200H${x+24}V318A24 24 0 0 1 ${x-24} 318Z" fill="var(--acide)" opacity="0"/>
+    ${metal(i,x)}
+    <g id="bul${i}"></g>
+    <path class="verre" d="M${x-26} 62V318A26 26 0 0 0 ${x+26} 318V62"/>
+    <path d="M${x-30} 62h8M${x+22} 62h8" stroke="#1c1208" stroke-width="2.5" stroke-linecap="round"/>
+    <path id="bouch${i}" d="M${x-22} 40H${x+22}L${x+19} 74H${x-19}Z" fill="#b9a88c" stroke="#1c1208" stroke-width="2" style="display:none"/>
+    <g id="flam${i}" style="display:none">
+      <line x1="${x+70}" y1="10" x2="${x+12}" y2="48" stroke="#c9a26b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M${x+12} 48 q-9 -10 -2 -24 q4 10 11 13 q2 8 -9 11z" fill="#f0a030" stroke="#c0601a" stroke-width="1.2"/>
+    </g>
+    <g id="pop${i}" style="display:none">
+      <path d="M${x} 26l7 14 15-6-8 13 15 6-16 3 4 15-13-9-9 12-2-15-15 2 10-11-12-9 15-2-3-15z" fill="#ffe28a" stroke="#d07a1a" stroke-width="1.5"/>
+      <text x="${x+40}" y="30" font-size="18" font-weight="800" fill="#a63020">pop !</text>
+    </g>
+    <!-- tube de test à la soude -->
+    <path id="sliq${i}" d="M${xs-15} 262H${xs+15}V330A15 15 0 0 1 ${xs-15} 330Z" fill="var(--acide)" opacity="0"/>
+    <path id="prec${i}" d="M${xs-15} 312H${xs+15}V330A15 15 0 0 1 ${xs-15} 330Z" stroke-width="1.5" stroke-dasharray="3 2" opacity="0"/>
+    <g id="gout${i}"></g>
+    <path class="verre" d="M${xs-16} 214V330A16 16 0 0 0 ${xs+16} 330V214"/>
+    <text x="${xs}" y="372" text-anchor="middle" class="leg">test à la soude</text>
+    <text x="${x}" y="384" text-anchor="middle" font-size="19" font-weight="800" fill="#1c1208">${i+1} · ${m.nom}</text>
+    <text id="chrono${i}" x="${x}" y="408" text-anchor="middle" class="leg"></text>
+  </g>`;
+}).join('');
+document.querySelectorAll('.col').forEach(g=>g.onclick=()=>choisir(+g.dataset.i));
+document.querySelectorAll('.btn.tube').forEach(b=>b.onclick=()=>choisir(+b.dataset.i));
+
+/* ---------- actions ---------- */
+let dernier='';
+function dire(txt){dernier=txt;ecrire();}
+function choisir(i){sel=i; dernier=''; ecrire();}
+$('bAcide').onclick=()=>{const s=T[sel]; if(s.acide) return; s.acide=true; s.t=0;
+  dire(`<b>Tube ${sel+1} (${M[sel].nom}).</b> Tu verses quelques millilitres d'acide chlorhydrique. Observe le métal pendant quelques secondes.`);};
+$('bBouchon').onclick=()=>{const s=T[sel]; s.bouchon=!s.bouchon; if(!s.bouchon) s.gaz=0;
+  dire(s.bouchon?`<b>Tube ${sel+1} bouché.</b> Le gaz éventuellement formé ne peut plus s'échapper : il s'accumule dans le haut du tube.`
+               :`<b>Tube ${sel+1} débouché.</b> Le gaz qu'il contenait s'échappe.`);};
+$('bFlamme').onclick=()=>{const s=T[sel], m=M[sel]; if(s.flamme>=0) return;
+  const plein=s.bouchon && s.gaz>=m.recueil;
+  s.bouchon=false; s.flamme=0; s.pop=plein; s.gaz=0;
+  let o;
+  if(!s.acide) o='Rien de particulier : l\'allumette brûle normalement.';
+  else if(plein) o='Détonation brève à l\'ouverture du tube.';
+  else if(m.vit>0) o='Rien de net : le gaz s\'est échappé du tube ouvert, ou il y en a trop peu. Bouche le tube quelques secondes, puis recommence.';
+  else o='Rien de particulier : l\'allumette brûle normalement.';
+  if(s.acide && (plein||m.vit===0)) s.obs[1]=plein?'détonation brève':'rien de particulier';
+  dire(`<b>Test à la flamme, tube ${sel+1}.</b> On débouche le tube et on approche l'allumette de l'ouverture. ${o}`);};
+$('bSoude').onclick=()=>{const s=T[sel], m=M[sel];
+  if(!s.acide){dire(`<b>Tube ${sel+1}.</b> Il n'y a pas encore de solution dans ce tube : verse d'abord l'acide.`);return;}
+  s.soude=0; s.ext=m.vit?borne(s.t/m.tau):0;
+  let o;
+  if(!m.prec) o='Aucun précipité : la solution reste limpide et incolore.';
+  else if(s.ext<.35) o=`Un très léger trouble ${m.precNom}, à peine visible. Laisse la réaction avancer plus longtemps, puis refais le test.`;
+  else o=`Un précipité ${m.precNom} apparaît dans le tube.`;
+  if(!m.prec||s.ext>=.35) s.obs[2]=m.prec?'précipité '+m.precNom:'aucun précipité';
+  dire(`<b>Test à la soude, tube ${sel+1}.</b> Tu verses un peu de la solution dans un tube propre, puis quelques gouttes de soude. ${o}`);};
+$('raz').onclick=()=>{T.forEach(s=>Object.assign(s,{acide:false,t:0,bouchon:false,gaz:0,bulles:[],flamme:-1,pop:false,soude:-1,ext:0,obs:['','','']})); dire('');};
+
+/* observation « dans le tube », mise à jour avec le temps */
+function obsTube(i){
+  const s=T[i], m=M[i];
+  if(!s.acide) return '';
+  if(s.t<1.5) return '';
+  if(m.vit===0) return s.t>5?'aucune bulle, aucun changement':'';
+  if(i===0) return 'petites bulles qui se forment lentement sur le fer'+(s.t>20?' ; la solution prend une teinte vert très pâle':'');
+  return 'nombreuses bulles de gaz sur le zinc ; la solution reste incolore';
+}
+
+/* ---------- affichage ---------- */
+function ecrire(){
+  document.querySelectorAll('.btn.tube').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
+  const s=T[sel];
+  $('bAcide').disabled=s.acide;
+  $('bBouchon').textContent=s.bouchon?'Déboucher le tube':'Boucher le tube';
+  $('carnet').innerHTML=M.map((m,i)=>{const o=T[i].obs; o[0]=obsTube(i)||o[0];
+    return `<tr class="${i===sel?'actif':''}"><th>${m.nom}</th><td>${o[0]}</td><td>${o[1]}</td><td>${o[2]}</td></tr>`;}).join('');
+  let txt=dernier;
+  if(!txt){ txt=s.acide?`<b>Tube ${sel+1} (${M[sel].nom}).</b> L'acide est versé depuis ${Math.floor(s.t)} s. ${s.bouchon?'Le tube est bouché.':'Le tube est ouvert.'}`
+                     :`<b>Tube ${sel+1} (${M[sel].nom}).</b> Le métal est au fond du tube, sans acide. Choisis une action.`; }
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  $('bilan').classList.toggle('vu',!!dernier);
+}
+function couleur(i){
+  const s=T[i], m=M[i], k=borne((s.t-8)/40), b=[220,235,245];
+  const c=[0,1,2].map(j=>Math.round(b[j]+(m.sol[j]-b[j])*k));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+let seconde=0;
+function dessiner(dt){
+  T.forEach((s,i)=>{
+    const m=M[i], x=CX[i]-45, xs=CX[i]+75;
+    $('cadre'+i).setAttribute('opacity',i===sel?1:0);
+    $('liq'+i).setAttribute('opacity',s.acide?1:0);
+    $('liq'+i).setAttribute('fill',couleur(i));
+    $('bouch'+i).style.display=s.bouchon?'':'none';
+    $('chrono'+i).textContent=s.acide?`acide versé depuis ${Math.floor(s.t)} s`:'sans acide';
+    // bulles
+    if(s.acide && m.vit>0 && !reduit){
+      if(Math.random()<m.vit*dt) s.bulles.push({x:x+(Math.random()-.5)*30,y:305,r:1.6+Math.random()*2.4,v:50+Math.random()*50});
+    }
+    s.bulles=s.bulles.filter(b=>{b.y-=b.v*dt; b.x+=Math.sin((b.y+b.v)/9)*.25; return b.y>204;});
+    $('bul'+i).innerHTML=s.bulles.map(b=>`<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="#fff" stroke="#6d8aa3" stroke-width="1"/>`).join('');
+    // flamme
+    if(s.flamme>=0){ s.flamme+=dt; $('flam'+i).style.display=''; $('pop'+i).style.display=s.pop&&s.flamme>.35&&s.flamme<1.3?'':'none';
+      if(s.flamme>1.8){s.flamme=-1; $('flam'+i).style.display='none'; $('pop'+i).style.display='none';} }
+    // test à la soude
+    $('sliq'+i).setAttribute('opacity',s.soude>=0?1:0);
+    $('sliq'+i).setAttribute('fill',couleur(i));
+    let g='';
+    if(s.soude>=0){
+      s.soude+=dt;
+      if(s.soude<1.6 && !reduit){ for(let k=0;k<3;k++){const u=(s.soude-k*.4)/.6; if(u>0&&u<1) g+=`<ellipse cx="${xs}" cy="${(180+u*80).toFixed(1)}" rx="3" ry="4" fill="#cfd6dc" stroke="#7a8590"/>`;} }
+      g+=`<path d="M${xs-5} 150h10v26l-5 6l-5-6z" fill="#e8e3d6" stroke="#1c1208" stroke-width="1.5"/><ellipse cx="${xs}" cy="146" rx="9" ry="7" fill="#6b4d3a"/>`;
+      const a=m.prec?borne((s.soude-.6)/1.2)*(.25+.75*borne((s.ext-.1)/.6)):0;
+      $('prec'+i).setAttribute('opacity',a.toFixed(2));
+      $('prec'+i).setAttribute('fill',m.prec||'none');
+      $('prec'+i).setAttribute('stroke',m.prec==='#fbfbf6'?'#8f99a1':'none');
+    } else $('prec'+i).setAttribute('opacity',0);
+    $('gout'+i).innerHTML=g;
+    if(s.acide){ s.t+=dt; if(s.bouchon) s.gaz+=m.vit>0?dt:0; }
+  });
+  seconde+=dt; if(seconde>.5){seconde=0; ecrire();}
+}
+
+let avant=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; t+=dt;
+  dessiner(dt); requestAnimationFrame(boucle);
+}
+/* ?etat=fini : les trois tubes ont réagi 60 s, tests faits (pour le professeur) */
+if(new URLSearchParams(location.search).get('etat')==='fini'){
+  T.forEach((s,i)=>{s.acide=true; s.t=60; s.ext=M[i].vit?1:0; s.soude=2;
+    s.obs[1]=M[i].vit?'détonation brève':'rien de particulier'; s.obs[2]=M[i].prec?'précipité '+M[i].precNom:'aucun précipité';});
+}
+ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pixel à la loupe – synthèse additive</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:52px;font-variant-numeric:tabular-nums;text-align:right;}
+.reglage .nom{min-width:92px;}
+.reglage.r input{accent-color:#c0392b;} .reglage.v input{accent-color:#2e8b3e;} .reglage.b input{accent-color:#2457b8;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.btn .puce{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid rgba(28,18,8,.5);margin-right:7px;vertical-align:-1px;}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.schema{padding:8px;}
+canvas,svg.fig{display:block;width:100%;height:auto;background:#fffdf6;}
+canvas{max-height:72vh;object-fit:contain;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.pile>.reglage{margin-bottom:10px;}
+.loin{display:flex;align-items:center;gap:16px;}
+.patch{width:110px;height:110px;border:1px solid rgba(28,18,8,.4);flex-shrink:0;}
+.code{font-size:17px;font-variant-numeric:tabular-nums;line-height:1.6;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+[hidden]{display:none!important;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch17-couleurs/index.html">Outil · Couleurs · 1re Spé · Activité 17.1</a></div>
+    <h1>Un pixel à la loupe</h1>
+    <div class="meta">Chaque pixel d'un écran contient trois sous-pixels : rouge (R), vert (V) et bleu (B), réglés chacun de 0 à 255.
+      Observe-les à la loupe, recule pour voir la couleur perçue, puis superpose des lumières colorées et des filtres.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="boutons" role="group" aria-label="Expérience">
+      <span class="etiq">Expérience :</span>
+      <button class="btn choix" data-onglet="pixel" aria-pressed="true">Le pixel (questions 1 et 3)</button>
+      <button class="btn choix" data-onglet="lumieres" aria-pressed="false">Lumières superposées (question 2)</button>
+      <button class="btn choix" data-onglet="filtres" aria-pressed="false">Filtres (questions 4 et 5)</button>
+    </div>
+  </section>
+
+  <!-- ===== 1. le pixel ===== -->
+  <div class="plan" id="o-pixel">
+    <section class="carte schema">
+      <canvas id="loupe" width="760" height="470" aria-label="Pixels de l'écran vus à la loupe ou de loin"></canvas>
+      <div class="commandes" style="margin:10px 8px 2px">
+        <label class="reglage">À la loupe
+          <input type="range" id="Z" min="0" max="100" step="1" value="0" aria-label="Distance d'observation">
+          <span>De loin</span></label>
+      </div>
+      <p class="petit">Fais glisser le curseur vers « De loin » : les sous-pixels deviennent trop petits pour que ton œil les sépare.</p>
+    </section>
+    <div>
+      <section class="carte">
+        <h3>La mire de couleurs</h3>
+        <div class="boutons" id="mire"></div>
+        <p class="petit" style="margin:8px 0 0">Clique sur une couleur de la mire, puis regarde ses sous-pixels à la loupe.</p>
+      </section>
+      <section class="carte pile">
+        <h3>Régler le pixel</h3>
+        <label class="reglage r"><span class="nom">Sous-pixel R</span><input type="range" id="R" min="0" max="255" step="1" value="255"><output id="Rv"></output></label>
+        <label class="reglage v"><span class="nom">Sous-pixel V</span><input type="range" id="V" min="0" max="255" step="1" value="255"><output id="Vv"></output></label>
+        <label class="reglage b"><span class="nom">Sous-pixel B</span><input type="range" id="B" min="0" max="255" step="1" value="0"><output id="Bv"></output></label>
+        <div class="boutons"><button class="btn" id="q3">Réglage de la question 3</button></div>
+      </section>
+      <section class="carte loin">
+        <div class="patch" id="patch"></div>
+        <div class="code"><b>Vu de loin</b><br><span id="code"></span></div>
+      </section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 1 : clique sur chaque couleur de la mire et note les sous-pixels allumés.</li>
+          <li>Question 3 : règle R = 255, V = 255, B = 0, recule, puis passe B à 255.</li>
+          <li>Essaie d'autres réglages : un seul curseur à 128, deux curseurs inégaux…</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== 2. lumières superposées ===== -->
+  <div class="plan" id="o-lumieres" hidden>
+    <section class="carte schema">
+      <canvas id="ecran" width="760" height="470" aria-label="Trois projecteurs de lumière colorée éclairent un écran blanc dans une salle obscurcie"></canvas>
+      <p class="petit">Salle obscurcie : là où aucune lumière n'arrive, l'écran blanc paraît sombre.</p>
+    </section>
+    <div>
+      <section class="carte">
+        <h3>Allumer les sources de lumière colorée</h3>
+        <div class="boutons" id="sources"></div>
+        <label class="coche" style="margin-top:12px"><input type="checkbox" id="separe" checked> Faisceaux légèrement décalés (sinon, superposés exactement)</label>
+      </section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 2 : écris d'abord ta prévision, puis allume rouge + verte, rouge + bleue, verte + bleue, et enfin les trois.</li>
+          <li>Décoche « faisceaux décalés » pour superposer exactement les lumières.</li>
+          <li>Compare avec les sous-pixels du pixel : que fait l'écran du téléphone ?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== 3. filtres ===== -->
+  <div class="plan" id="o-filtres" hidden>
+    <section class="carte schema">
+      <svg class="fig" id="banc" viewBox="0 100 760 310" role="img" aria-label="Une source éclaire un écran blanc à travers des filtres colorés"></svg>
+      <p class="petit">Les filtres sont placés l'un derrière l'autre, dans l'ordre cyan, magenta, jaune.</p>
+    </section>
+    <div>
+      <section class="carte">
+        <h3>La source</h3>
+        <div class="boutons" id="srcF"></div>
+      </section>
+      <section class="carte">
+        <h3>Les filtres placés devant la source</h3>
+        <div class="boutons" id="filtres"></div>
+        <label class="coche" style="margin-top:12px"><input type="checkbox" id="trajet"> Montrer le trajet des lumières rouge, verte et bleue</label>
+      </section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 4 : avec la source blanche, place cyan + jaune, magenta + jaune, cyan + magenta, puis les trois filtres.</li>
+          <li>Question 5 : choisis la source rouge et place le seul filtre cyan.</li>
+          <li>Coche « Montrer le trajet » pour vérifier ton raisonnement avec le document 3.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch17-couleurs/index.html">← Retour au chapitre 17 : Couleurs</a></p>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const rgb=(r,g,b)=>`rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
+
+/* ---------- onglets ---------- */
+let onglet='pixel';
+document.querySelectorAll('[data-onglet]').forEach(b=>b.onclick=()=>{
+  onglet=b.dataset.onglet;
+  document.querySelectorAll('[data-onglet]').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  ['pixel','lumieres','filtres'].forEach(o=>$('o-'+o).hidden=o!==onglet);
+  tout();
+});
+
+/* ---------- 1. le pixel ---------- */
+let R=255,V=255,B=0;
+const MIRE=[['rouge',255,0,0],['jaune',255,255,0],['cyan',0,255,255],['magenta',255,0,255],['blanc',255,255,255],['noir',0,0,0]];
+MIRE.forEach(([n,r,v,b])=>{const e=document.createElement('button');e.className='btn';
+  e.innerHTML=`<span class="puce" style="background:${rgb(r,v,b)}"></span>${n}`;
+  e.onclick=()=>regler(r,v,b); $('mire').appendChild(e);});
+function regler(r,v,b){R=r;V=v;B=b;$('R').value=r;$('V').value=v;$('B').value=b;dessinerPixel();}
+['R','V','B'].forEach(k=>$(k).oninput=()=>{R=+$('R').value;V=+$('V').value;B=+$('B').value;dessinerPixel();});
+$('Z').oninput=dessinerPixel;
+$('q3').onclick=()=>{regler(255,255,0);};
+
+const OFF=[52,46,40];                                  // sous-pixel éteint (gris très sombre)
+const sous=(k,v)=>{const c=OFF.map(x=>x*(1-v/255)); c[k]+= (255-0)*v/255; return rgb(...c.map(x=>Math.min(255,x)));};
+function dessinerPixel(){
+  $('Rv').textContent=R; $('Vv').textContent=V; $('Bv').textContent=B;
+  $('patch').style.background=rgb(R,V,B);
+  $('code').innerHTML=`R = ${R}<br>V = ${V}<br>B = ${B}`;
+  const cv=$('loupe'), x=cv.getContext('2d'), W=cv.width, H=cv.height;
+  const z=$('Z').value/100, P=96*Math.pow(3/96,z);    // taille d'un pixel à l'écran (px)
+  x.fillStyle='#1f1b17'; x.fillRect(0,0,W,H);          // grille noire entre les sous-pixels
+  const cols=['#c0392b','#2e8b3e','#2457b8'], vals=[R,V,B];
+  const nx=Math.ceil(W/P)+1, ny=Math.ceil(H/P)+1, x0=W/2-P*Math.ceil(nx/2), y0=H/2-P*Math.ceil(ny/2);
+  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++) for(let k=0;k<3;k++){
+    x.fillStyle=sous(k,vals[k]);
+    const w=P/3*.72, sx=x0+i*P+k*P/3+(P/3-w)/2, sy=y0+j*P+P*.08;
+    x.fillRect(sx,sy,w,P*.84);
+  }
+  // vu de plus en plus loin : l'œil ne sépare plus les sous-pixels
+  const a=borne((14-P)/11);
+  if(a>0){x.globalAlpha=a;x.fillStyle=rgb(R,V,B);x.fillRect(0,0,W,H);x.globalAlpha=1;}
+  if(P>40){                                            // repères R V B sous le pixel central
+    x.font='600 15px "Bricolage Grotesque",system-ui'; x.textAlign='center';
+    const i=Math.ceil(nx/2), j=Math.ceil(ny/2)-1;
+    x.fillStyle='#fffdf6'; x.fillRect(x0+i*P,y0+j*P+P*.94,P,20);
+    x.fillStyle='#1c1208';
+    ['R','V','B'].forEach((l,k)=>x.fillText(l,x0+i*P+k*P/3+P/6,y0+j*P+P*.94+15));
+    x.strokeStyle='#e8b04a'; x.lineWidth=3; x.strokeRect(x0+i*P-1.5,y0+j*P-1.5,P+3,P+3);
+  }
+  x.fillStyle='rgba(255,253,246,.92)'; x.fillRect(10,10,200,30);
+  x.fillStyle='#1c1208'; x.font='600 16px "Bricolage Grotesque",system-ui'; x.textAlign='left';
+  x.fillText(z<.02?'À la loupe binoculaire':a>=1?'À l\'œil nu, de loin':'On s\'éloigne…',20,31);
+}
+
+/* ---------- 2. lumières superposées ---------- */
+const SRC=[['rouge',0,'#c0392b'],['verte',1,'#2e8b3e'],['bleue',2,'#2457b8']];
+let allume=[true,true,false];
+SRC.forEach(([n,k,c])=>{const e=document.createElement('button');e.className='btn choix';e.dataset.k=k;
+  e.innerHTML=`<span class="puce" style="background:${c}"></span>Lumière ${n}`;
+  e.onclick=()=>{allume[k]=!allume[k];dessinerEcran();};$('sources').appendChild(e);});
+$('separe').onchange=dessinerEcran;
+function dessinerEcran(){
+  document.querySelectorAll('#sources .btn').forEach(e=>e.setAttribute('aria-pressed',allume[e.dataset.k]));
+  const cv=$('ecran'), x=cv.getContext('2d'), W=cv.width, H=cv.height;
+  x.fillStyle='#fffdf6'; x.fillRect(0,0,W,H);
+  // écran blanc dans la salle obscurcie
+  const ex=150, ey=30, ew=460, eh=330;
+  const sep=$('separe').checked?62:0, cx=ex+ew/2, cy=ey+eh/2+10, r=110;
+  const centres=[[cx,cy-sep*0.9],[cx-sep,cy+sep*0.65],[cx+sep,cy+sep*0.65]];
+  const img=x.createImageData(ew,eh), d=img.data, FOND=[74,68,61];
+  for(let j=0;j<eh;j++) for(let i=0;i<ew;i++){
+    const px=ex+i, py=ey+j; let c=[0,0,0], recu=false;
+    for(let k=0;k<3;k++){ if(!allume[k]) continue;
+      const [qx,qy]=centres[k]; if((px-qx)**2+(py-qy)**2<=r*r){c[k]=255;recu=true;} }
+    const o=4*(j*ew+i); const v=recu?c:FOND;
+    d[o]=v[0];d[o+1]=v[1];d[o+2]=v[2];d[o+3]=255;
+  }
+  x.putImageData(img,ex,ey);
+  x.strokeStyle='#1c1208'; x.lineWidth=2; x.strokeRect(ex,ey,ew,eh);
+  x.fillStyle='#5f4e33'; x.font='14px "Bricolage Grotesque",system-ui'; x.textAlign='center';
+  x.fillText('Écran blanc',cx,ey+eh+22);
+  // les trois sources, en bas
+  const pos=[[cx-230,445],[cx,445],[cx+230,445]];
+  SRC.forEach(([n,k,c],i)=>{const [px,py]=pos[i];
+    x.fillStyle=allume[k]?c:'#cfc6b3'; x.strokeStyle='#1c1208'; x.lineWidth=1.5;
+    x.beginPath(); x.roundRect(px-34,py-18,68,30,5); x.fill(); x.stroke();
+    x.fillStyle=allume[k]?'#fff':'#5f4e33'; x.font='600 13px "Bricolage Grotesque",system-ui';
+    x.fillText(n,px,py+2);
+  });
+}
+
+/* ---------- 3. filtres ---------- */
+const SOURCES={blanche:[1,1,1],rouge:[1,0,0],verte:[0,1,0],bleue:[0,0,1]};
+const FILTRES=[['cyan',0,'#3cc6d8'],['magenta',1,'#d23ca0'],['jaune',2,'#f2d22e']];   // absorbe R, V ou B
+let src='blanche', poses=[false,false,false];
+Object.keys(SOURCES).forEach(n=>{const e=document.createElement('button');e.className='btn choix';e.dataset.s=n;
+  const c=SOURCES[n]; e.innerHTML=`<span class="puce" style="background:${n==='blanche'?'#fff':rgb(c[0]*220,c[1]*170,c[2]*220)}"></span>${n}`;
+  e.onclick=()=>{src=n;dessinerBanc();};$('srcF').appendChild(e);});
+FILTRES.forEach(([n,k,c])=>{const e=document.createElement('button');e.className='btn choix';e.dataset.k=k;
+  e.innerHTML=`<span class="puce" style="background:${c}"></span>Filtre ${n}`;
+  e.onclick=()=>{poses[k]=!poses[k];dessinerBanc();};$('filtres').appendChild(e);});
+$('trajet').onchange=dessinerBanc;
+function dessinerBanc(){
+  document.querySelectorAll('#srcF .btn').forEach(e=>e.setAttribute('aria-pressed',e.dataset.s===src));
+  document.querySelectorAll('#filtres .btn').forEach(e=>e.setAttribute('aria-pressed',poses[e.dataset.k]));
+  const voir=$('trajet').checked, s=SOURCES[src];
+  const XF=[300,390,480], XE=640, Y=200;
+  const traits=['#c0392b','#2e8b3e','#2457b8'];
+  let h=`<text class="leg" x="85" y="292" text-anchor="middle">Source ${src}</text>`;
+  h+=`<rect x="40" y="150" width="90" height="100" rx="8" fill="#e9e2d0" stroke="#1c1208" stroke-width="2"/>`;
+  h+=`<circle cx="130" cy="200" r="22" fill="${src==='blanche'?'#fff':rgb(s[0]*230,s[1]*190,s[2]*230)}" stroke="#1c1208" stroke-width="2"/>`;
+  // faisceau
+  const fin=[0,1,2].map(k=>s[k]?(poses[k]?XF[k]:XE):152);   // le filtre n° k absorbe la lumière n° k
+  if(voir){
+    for(let k=0;k<3;k++){ if(!s[k]) continue; const y=Y-26+k*26;
+      h+=`<line x1="152" y1="${y}" x2="${fin[k]-(fin[k]<XE?9:4)}" y2="${y}" stroke="${traits[k]}" stroke-width="5"/>`;
+      if(fin[k]<XE) h+=`<path d="M${fin[k]-31} ${y-9}l18 18M${fin[k]-31} ${y+9}l18 -18" stroke="#1c1208" stroke-width="2.5"/>`;
+      else h+=`<path d="M${XE-16} ${y-8}L${XE-2} ${y}L${XE-16} ${y+8}Z" fill="${traits[k]}"/>`;
+    }
+  } else {
+    // faisceau dessiné par tronçons : sa couleur change après chaque filtre
+    let c=[...s], xa=152;
+    [...XF.filter((_,f)=>poses[f]),XE].forEach((xb,i,arr)=>{
+      if(c.some(v=>v)) h+=`<rect x="${xa}" y="172" width="${xb-xa-(xb<XE?9:0)}" height="56" fill="${rgb(c[0]*255,c[1]*255,c[2]*255)}" fill-opacity=".45"/>`;
+      const f=XF.indexOf(xb); if(f>=0){c[f]=0; xa=xb+9;}
+    });
+  }
+  FILTRES.forEach(([n,k,c])=>{ if(!poses[k]) return;
+    h+=`<rect x="${XF[k]-9}" y="120" width="18" height="160" fill="${c}" fill-opacity=".85" stroke="#1c1208" stroke-width="1.5"/>`;
+    h+=`<text class="leg" x="${XF[k]}" y="305" text-anchor="middle">${n}</text>`;});
+  // écran et tache lumineuse
+  const t=[0,1,2].map(k=>s[k]&&!poses[k]?1:0), lum=t.some(v=>v);
+  h+=`<rect x="${XE}" y="70" width="24" height="270" fill="#fbfaf6" stroke="#1c1208" stroke-width="2"/>`;
+  h+=`<ellipse cx="${XE+12}" cy="${Y}" rx="9" ry="38" fill="${lum?rgb(t[0]*255,t[1]*255,t[2]*255):'#4a443d'}"/>`;
+  h+=`<text class="leg" x="${XE+12}" y="362" text-anchor="middle">Écran blanc</text>`;
+  // vue de face de l'écran
+  h+=`<text x="120" y="370" font-size="15" fill="#1c1208">Ce que tu vois sur l'écran :</text>`;
+  h+=`<rect x="320" y="345" width="110" height="46" fill="#4a443d" stroke="#1c1208" stroke-width="1.5"/>`;
+  h+=`<circle cx="375" cy="368" r="19" fill="${lum?rgb(t[0]*255,t[1]*255,t[2]*255):'#4a443d'}"/>`;
+  $('banc').innerHTML=h;
+}
+
+function tout(){dessinerPixel();dessinerEcran();dessinerBanc();}
+// ?onglet=lumieres ou ?onglet=filtres ouvre directement une expérience
+const q=new URLSearchParams(location.search).get('onglet');
+const bq=document.querySelector(`[data-onglet="${q}"]`); if(bq) bq.click(); else tout();
+</script>
+</body>
+</html>

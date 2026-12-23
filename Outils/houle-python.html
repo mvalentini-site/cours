@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simuler la houle – double périodicité</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;--onde:#1f5fa8;--bouee:#c8541c;--c1:#2a7a46;--c2:#7a3a9a;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{text-decoration:none;}
+.kicker a:hover{text-decoration:underline;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+.reglage{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;font-size:15px;margin:6px 0;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;}
+.reglage .nom{min-width:120px;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.btn{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:150px;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:8px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+
+svg{display:block;width:100%;height:auto;background:#fff;user-select:none;-webkit-user-select:none;touch-action:none;}
+svg text{font-family:var(--font);}
+.fenetre{border:1px solid #b9b2a2;background:#fff;}
+.fenetre .barre{font-size:13px;color:var(--faded);background:var(--paper2);padding:3px 10px;border-bottom:1px solid #b9b2a2;}
+.lecture{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums;}
+.lecture b{font-weight:800;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 2px 2px;}
+
+/* code */
+pre.code{font-family:ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;line-height:1.5;background:#fbf8ee;border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;white-space:pre;}
+.code .cm{color:#7a6a4a;font-style:italic;}
+.code .nb{color:#a63020;font-weight:700;}
+.code .kw{color:#1c3d6e;font-weight:700;}
+.code .vu{background:#fdf0c8;}
+.ligne{display:flex;align-items:center;gap:6px;font-family:ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-size:14px;margin-top:6px;flex-wrap:wrap;}
+.ligne input{flex:1;min-width:220px;font:inherit;padding:5px 7px;border:1px solid var(--rule);border-radius:4px;background:#fff;}
+.ligne input.faux{border-color:#a63020;background:#fff4f0;}
+.msg{font-size:14px;min-height:20px;margin-top:4px;}
+.msg.err{color:#a63020;}
+.faire{font-size:15px;line-height:1.5;padding-left:20px;}
+.faire li{margin:3px 0;}
+.retour{margin:6px 2px 30px;font-size:15px;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch15-ondes-mecaniques/index.html">Outil · Ondes mécaniques · 1re Spé · Activité 15.5</a></div>
+    <h1>Simuler la houle avec Python</h1>
+    <div class="meta">Le programme « houle.py » fabrique une houle parfaitement régulière, comme celle de l'activité 15.4.
+      Change ses paramètres A, T et v, relance-le, et regarde la houle à une date donnée, puis la bouée au cours du temps.</div>
+  </aside>
+
+<main>
+  <div class="plan">
+    <div>
+      <section class="carte">
+        <h3>Figure 1 – L'élévation s le long de la direction de propagation, à la date t</h3>
+        <div class="fenetre"><div class="barre">Figure 1 · houle.py</div>
+          <svg id="figX" viewBox="0 0 860 380" role="img" aria-label="Courbe s en fonction de x, animée"></svg></div>
+        <div class="boutons">
+          <button class="btn plein" id="go">Lancer</button>
+          <button class="btn" id="pas">Image suivante (+ 0,1 s)</button>
+          <button class="btn" id="raz">Relancer à t = 0</button>
+        </div>
+        <div class="lecture" id="lecX"></div>
+        <p class="petit">Fais glisser les deux curseurs pour mesurer une distance sur l'écran. Le rond orange est la bouée, fixe en x = 0.</p>
+      </section>
+
+      <section class="carte">
+        <h3>Figure 2 – Ce que voit la bouée : s en fonction de t (document 3)</h3>
+        <div class="ligne"><span>s_bouee =</span><input id="expr" spellcheck="false" autocomplete="off" placeholder="écris ici l'expression Python, puis appuie sur Entrée"><button class="btn" id="exec">Exécuter</button></div>
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <div class="fenetre"><div class="barre">Figure 2 · plt.plot(t, s_bouee)</div>
+          <svg id="figT" viewBox="0 0 860 330" role="img" aria-label="Courbe s en fonction de t pour la bouée"></svg></div>
+        <div class="lecture" id="lecT"></div>
+        <label class="coche"><input type="checkbox" id="voirSol"> Afficher une ligne qui convient</label>
+        <p class="petit" id="sol" hidden>s_bouee = A * np.sin(2 * np.pi * t / T)</p>
+      </section>
+    </div>
+
+    <div>
+      <section class="carte">
+        <h3>Les paramètres de la houle</h3>
+        <label class="reglage"><span class="nom">Amplitude A</span><input type="range" id="A" min="0.1" max="2" step="0.1" value="0.8"><output id="Av"></output></label>
+        <label class="reglage"><span class="nom">Période T</span><input type="range" id="T" min="1" max="12" step="0.5" value="6"><output id="Tv"></output></label>
+        <label class="reglage"><span class="nom">Célérité v</span><input type="range" id="v" min="1" max="20" step="0.1" value="9.3"><output id="vv"></output></label>
+        <div class="boutons"><button class="btn" id="defaut">Valeurs de l'activité</button></div>
+        <p class="petit">Comme dans le document 2 : change une seule valeur à la fois. Chaque changement relance le programme à t = 0.</p>
+      </section>
+
+      <section class="carte">
+        <h3>Le programme (document 1)</h3>
+        <pre class="code" id="code"></pre>
+        <label class="coche"><input type="checkbox" id="voirLam"> Afficher la valeur de lam calculée par le programme</label>
+      </section>
+
+      <section class="carte">
+        <h3>Ce que tu peux faire</h3>
+        <ul class="faire">
+          <li>Q1 et Q2 : repère dans le programme A, T, v et la ligne qui calcule lam.</li>
+          <li>Q3 : mets l'animation en pause, mesure la distance entre deux crêtes avec les curseurs, compare à lam.</li>
+          <li>Q4 et Q5 : passe A à 1,5 m, puis remets 0,8 m et passe T à 3,0 s. Observe crêtes et longueur d'onde.</li>
+          <li>Q6 : écris la ligne s_bouee et compte les périodes sur 30 s.</li>
+          <li>Q7 : quels réglages modifient la distance entre deux crêtes ?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch15-ondes-mecaniques/index.html">← Retour au chapitre 15 · Ondes mécaniques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- valeurs du programme de l'activité 15.5 ---------- */
+const DEF={A:0.8,T:6.0,v:9.3};
+let A=DEF.A, T=DEF.T, v=DEF.v, t=0, marche=false;
+const lam=()=>v*T;
+const $=id=>document.getElementById(id);
+const fr=(x,d=1)=>(Math.abs(x)<5e-9?0:x).toFixed(d).replace('.',',');
+const py=x=>(Math.round(x*100)/100).toString().includes('.')?String(Math.round(x*100)/100):(Math.round(x*100)/100).toFixed(1);
+const borne=(x,a,b)=>Math.min(b,Math.max(a,x));
+function pt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+
+/* ---------- repère commun ---------- */
+function repere(cfg){
+  const {x0,x1,y0,y1,u0,u1,pasU,lab,uLab}=cfg;        // pixels et unités
+  const X=u=>x0+(u-u0)/(u1-u0)*(x1-x0), Y=s=>y0+(2-s)/4*(y1-y0);
+  let g=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#fff" stroke="#1c1208" stroke-width="1.2"/>`;
+  for(let u=u0;u<=u1+1e-9;u+=pasU){g+=`<path d="M${X(u)} ${y0}V${y1}" stroke="#e3ded2"/><path d="M${X(u)} ${y1}v6" stroke="#1c1208"/><text x="${X(u)}" y="${y1+22}" text-anchor="middle" font-size="14" fill="#1c1208">${Math.round(u)}</text>`;}
+  for(let s=-2;s<=2;s+=0.5){g+=`<path d="M${x0} ${Y(s)}H${x1}" stroke="${s===0?'#b9b2a2':'#e3ded2'}"/><path d="M${x0} ${Y(s)}h-6" stroke="#1c1208"/>`
+    +(`<text x="${x0-10}" y="${Y(s)+5}" text-anchor="end" font-size="13" fill="#1c1208">${fr(s,1).replace(',0','')}</text>`);}
+  g+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="none" stroke="#1c1208" stroke-width="1.2"/>`;
+  g+=`<text x="${(x0+x1)/2}" y="${y1+44}" text-anchor="middle" font-size="15" fill="#1c1208">${lab}</text>`;
+  g+=`<text transform="translate(${x0-48} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle" font-size="15" fill="#1c1208">s (m)</text>`;
+  return {g,X,Y};
+}
+
+/* ---------- curseurs déplaçables ---------- */
+function curseurs(svg,cfg,etat,maj){
+  let pris=-1;
+  const u=ev=>{const x=pt(svg,ev).x;return borne(cfg.u0+(x-cfg.x0)/(cfg.x1-cfg.x0)*(cfg.u1-cfg.u0),cfg.u0,cfg.u1);};
+  svg.addEventListener('pointerdown',ev=>{const val=u(ev);const d=etat.map(c=>Math.abs(c-val));pris=d[0]<=d[1]?0:1;
+    svg.setPointerCapture(ev.pointerId);etat[pris]=Math.round(val/cfg.arr)*cfg.arr;maj();});
+  svg.addEventListener('pointermove',ev=>{if(pris<0)return;etat[pris]=Math.round(u(ev)/cfg.arr)*cfg.arr;maj();});
+  svg.addEventListener('pointerup',()=>{pris=-1;});
+}
+function dessinCurseurs(R,cfg,etat,unite){
+  return etat.map((c,i)=>{const x=R.X(c),col=i?'var(--c2)':'var(--c1)';
+    return `<line x1="${x}" x2="${x}" y1="${cfg.y0-4}" y2="${cfg.y1}" stroke="${col}" stroke-width="2" stroke-dasharray="6 4" style="cursor:ew-resize"/>
+      <rect x="${x-11}" y="${cfg.y0-24}" width="22" height="18" rx="3" fill="${col}"/><text x="${x}" y="${cfg.y0-10.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${i+1}</text>`;}).join('');
+}
+
+/* ---------- figure 1 : s(x) à la date t ---------- */
+const CX={x0:70,x1:840,y0:42,y1:300,u0:0,u1:200,pasU:25,lab:'x (m)',arr:0.5};
+const RX=repere(CX);
+const curX=[20,90];
+function dessinerX(){
+  const L=lam(); let d='';
+  for(let i=0;i<500;i++){const x=200*i/499, s=A*Math.sin(2*Math.PI*(t/T-x/L));
+    d+=(i?'L':'M')+RX.X(x).toFixed(1)+' '+RX.Y(s).toFixed(1);}
+  const sb=A*Math.sin(2*Math.PI*t/T);
+  $('figX').innerHTML=RX.g
+    +`<text x="${(CX.x0+CX.x1)/2}" y="26" text-anchor="middle" font-size="16" fill="#1c1208">t = ${fr(t,1)} s</text>`
+    +`<path d="${d}" fill="none" stroke="var(--onde)" stroke-width="2.6"/>`
+    +`<circle cx="${RX.X(0)}" cy="${RX.Y(sb)}" r="7" fill="var(--bouee)" stroke="#fff" stroke-width="1.5"/>`
+    +dessinCurseurs(RX,CX,curX);
+  $('lecX').innerHTML=`<span style="color:var(--c1)">Curseur 1 : <b>x = ${fr(curX[0],1)} m</b></span><span style="color:var(--c2)">Curseur 2 : <b>x = ${fr(curX[1],1)} m</b></span><span>Écart : <b>${fr(Math.abs(curX[1]-curX[0]),1)} m</b></span><span>Bouée : <b>s = ${fr(sb,2)} m</b></span>`;
+  $('go').textContent=marche?'Pause':t>0?'Reprendre':'Lancer';
+}
+curseurs($('figX'),CX,curX,dessinerX);
+
+/* ---------- figure 2 : s_bouee(t), ligne écrite par l'élève ---------- */
+const CT={x0:70,x1:840,y0:30,y1:250,u0:0,u1:30,pasU:2,lab:'t (s)',arr:0.1};
+const RT=repere(CT);
+const curT=[3,10];
+let fonc=null;
+// traduction prudente d'une expression Python simple en JavaScript
+function compiler(src){
+  const jetons=src.match(/\s+|\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+|np\.(?:sin|cos|pi)|\*\*|[A-Za-z_]\w*|[()+\-*\/,]|./g)||[];
+  const ok=new Set(['A','T','t','v','lam','np.sin','np.cos','np.pi']);
+  let js='';
+  for(const j of jetons){
+    if(/^\s+$/.test(j)){js+=j;continue;}
+    if(/^(\d|\.\d)/.test(j)){js+=j;continue;}
+    if(['(',')','+','-','*','/','**'].includes(j)){js+=j;continue;}
+    if(ok.has(j)){js+={'np.sin':'Math.sin','np.cos':'Math.cos','np.pi':'Math.PI'}[j]||j;continue;}
+    throw new Error(/^[A-Za-z_]/.test(j)?`NameError : « ${j} » n'est pas défini dans le programme.`:`SyntaxError : caractère « ${j} » inattendu.`);
+  }
+  const f=new Function('A','T','t','v','lam','return ('+js+');');
+  const essai=f(1,1,0.3,1,1); if(typeof essai!=='number'||Number.isNaN(essai)) throw new Error('SyntaxError : expression incomplète.');
+  return f;
+}
+function executer(){
+  const src=$('expr').value.trim();
+  if(!src){fonc=null;$('msg').textContent='';$('msg').className='msg';$('expr').classList.remove('faux');dessinerT();return;}
+  try{fonc=compiler(src);$('msg').textContent='Programme exécuté : la courbe est tracée.';$('msg').className='msg';$('expr').classList.remove('faux');}
+  catch(e){fonc=null;$('msg').textContent=e.message.startsWith('Name')||e.message.startsWith('Syntax')?e.message:'SyntaxError : la ligne ne peut pas être lue.';$('msg').className='msg err';$('expr').classList.add('faux');}
+  dessinerT();
+}
+function dessinerT(){
+  let courbe='';
+  if(fonc){let d='',horsCadre=false;
+    for(let i=0;i<300;i++){const tt=30*i/299;let s=fonc(A,T,tt,v,lam());
+      if(!isFinite(s)){s=0;} if(Math.abs(s)>2) horsCadre=true; s=borne(s,-2.3,2.3);
+      d+=(i?'L':'M')+RT.X(tt).toFixed(1)+' '+RT.Y(s).toFixed(1);}
+    courbe=`<clipPath id="clipT"><rect x="${CT.x0}" y="${CT.y0}" width="${CT.x1-CT.x0}" height="${CT.y1-CT.y0}"/></clipPath><path d="${d}" clip-path="url(#clipT)" fill="none" stroke="var(--bouee)" stroke-width="2.6"/>`;
+    if(horsCadre) $('msg').textContent='Attention : la courbe sort du cadre (|s| > 2 m).';
+  }else{
+    courbe=`<text x="${(CT.x0+CT.x1)/2}" y="${(CT.y0+CT.y1)/2}" text-anchor="middle" font-size="16" fill="#87704c">Écris la ligne s_bouee au-dessus, puis exécute.</text>`;
+  }
+  $('figT').innerHTML=RT.g+courbe+dessinCurseurs(RT,CT,curT);
+  $('lecT').innerHTML=`<span style="color:var(--c1)">Curseur 1 : <b>t = ${fr(curT[0],1)} s</b></span><span style="color:var(--c2)">Curseur 2 : <b>t = ${fr(curT[1],1)} s</b></span><span>Écart : <b>${fr(Math.abs(curT[1]-curT[0]),1)} s</b></span>`;
+}
+curseurs($('figT'),CT,curT,dessinerT);
+$('exec').onclick=executer;
+$('expr').addEventListener('keydown',e=>{if(e.key==='Enter') executer();});
+$('voirSol').onchange=e=>{$('sol').hidden=!e.target.checked;};
+
+/* ---------- le programme affiché ---------- */
+function ecrireCode(){
+  const n=x=>`<span class="nb">${x}</span>`, c=x=>`<span class="cm">${x}</span>`;
+  const vu=$('voirLam').checked;
+  $('code').innerHTML=
+`<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">from</span> matplotlib.animation <span class="kw">import</span> FuncAnimation
+
+A = ${n(py(A))}          ${c('# amplitude (m)')}
+T = ${n(py(T))}          ${c('# période (s)')}
+v = ${n(py(v))}          ${c('# célérité (m/s)')}
+lam = v * T      ${c('# longueur d\'onde (m)')}${vu?'   '+c('# lam = '+py(v*T)):''}
+x = np.linspace(${n(0)}, ${n(200)}, ${n(500)})   ${c('# positions de 0 à 200 m')}
+...
+<span class="kw">def</span> image(i):
+    t = i * ${n('0.1')}      ${c('# une image toutes les 0,1 s')}
+    s = A * np.sin(${n(2)} * np.pi * (t / T - x / lam))
+    courbe.set_ydata(s)
+    ...
+anim = FuncAnimation(fig, image, frames=${n(600)}, interval=${n(100)})`;
+}
+
+/* ---------- réglages ---------- */
+function ecrireReglages(){
+  $('Av').textContent=fr(A,1)+' m'; $('Tv').textContent=fr(T,1)+' s'; $('vv').textContent=fr(v,1)+' m/s';
+  $('A').value=A;$('T').value=T;$('v').value=v;
+}
+function relancer(){t=0;marche=false;ecrireReglages();ecrireCode();dessinerX();dessinerT();}
+$('A').oninput=e=>{A=+e.target.value;relancer();};
+$('T').oninput=e=>{T=+e.target.value;relancer();};
+$('v').oninput=e=>{v=+e.target.value;relancer();};
+$('defaut').onclick=()=>{A=DEF.A;T=DEF.T;v=DEF.v;relancer();};
+$('voirLam').onchange=ecrireCode;
+$('go').onclick=()=>{if(t>=60-1e-9) t=0;marche=!marche;dessinerX();};
+$('pas').onclick=()=>{marche=false;t=Math.min(60,Math.round(t*10+1)/10);dessinerX();};
+$('raz').onclick=()=>{t=0;marche=false;dessinerX();};
+
+/* animation : une image toutes les 0,1 s, 600 images, comme FuncAnimation(interval=100) */
+let acc=0,avant=0;
+function boucle(ms){
+  const dt=Math.min(.2,(ms-avant)/1000||0);avant=ms;
+  if(marche){acc+=dt;while(acc>=0.1){acc-=0.1;t=Math.round(t*10+1)/10;if(t>=60){t=60;marche=false;break;}}dessinerX();}
+  requestAnimationFrame(boucle);
+}
+
+/* ?etat=solution : ligne s_bouee écrite et exécutée (pour le professeur) */
+if(new URLSearchParams(location.search).get('etat')==='solution'){
+  $('expr').value='A * np.sin(2 * np.pi * t / T)'; $('voirLam').checked=true; t=2.0;
+}
+relancer(); if($('expr').value) executer(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

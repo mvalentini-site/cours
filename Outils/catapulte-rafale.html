@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catapulter un avion de chasse – deuxième loi de Newton</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--brown);--crumb:#e4c79a;--fp:#2a6b42;--fr:#1c5a9e;--ff:#b23a28;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h2.partie{font-size:19px;font-weight:600;margin:18px 0 10px;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 280px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:86px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:150px;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;margin-top:8px;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.schema{padding:8px;}
+svg{display:block;width:100%;height:auto;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.tab-wrap{max-height:330px;overflow:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:4px 6px;text-align:center;font-size:14.5px;}
+thead th{background:var(--paper2);font-weight:600;position:sticky;top:0;}
+tr.actif td{background:#fdf3d3;}
+.modele{font-size:15px;margin:0 8px;min-height:22px;font-variant-numeric:tabular-nums;}
+.lecture{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15px;margin-top:4px;}
+.lecture b{font-size:19px;font-variant-numeric:tabular-nums;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:56px;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+.vec{position:relative;display:inline-block;}
+.vec::before{content:'→';position:absolute;top:-.72em;left:0;right:0;text-align:center;font-size:.8em;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch12-mouvement-d-un-systeme/index.html">Outil · Mouvement d'un système · 1re Spé · Activité 12C</a></div>
+    <h1>Catapulter un avion de chasse</h1>
+    <div class="meta">Au labo, une voiture miniature de 631 g est tractée par un fil avec une force de 0,2 N ou de 0,4 N.
+      Mesure sa variation de vitesse, teste la relation entre force et Δv/Δt, puis catapulte le Rafale sur le porte-avions.</div>
+  </aside>
+
+<main>
+  <h2 class="partie">1. La maquette au labo (questions 3 à 10)</h2>
+  <section class="carte commandes">
+    <div class="boutons" role="group" aria-label="Vidéo">
+      <span class="etiq">Vidéo</span>
+      <button class="btn choix" data-v="1" aria-pressed="true">Vidéo 1 : F = 0,2 N</button>
+      <button class="btn choix" data-v="2" aria-pressed="false">Vidéo 2 : F = 0,4 N</button>
+    </div>
+    <label class="reglage">Image n°
+      <input type="range" id="IMG" min="1" max="45" step="1" value="1"><output id="IMGv"></output></label>
+    <div class="boutons">
+      <button class="btn plein" id="lire">Lire la vidéo</button>
+      <button class="btn" id="repointer">Refaire le pointage</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <div>
+      <section class="carte schema">
+        <svg id="svg" viewBox="0 0 900 290" role="img" aria-label="Voiture miniature tractée par un fil sur une table, axe Ox horizontal"></svg>
+        <label class="coche" style="margin:6px 8px"><input type="checkbox" id="forces"><span>Afficher les forces au point M (pour vérifier ton schéma, question 3)</span></label>
+        <p class="petit">Masse du mobile : m = 631 g. Les marques sous l'axe sont les positions pointées, une par image (25 images par seconde, soit 0,04 s entre deux images). Le tuyau d'aspiration n'est pas à l'échelle.</p>
+      </section>
+      <section class="carte">
+        <h3>Conditions de l'expérience</h3>
+        <div class="commandes">
+          <label class="reglage">Frottements résiduels
+            <input type="range" id="FR" min="0" max="0.05" step="0.005" value="0.02"><output id="FRv"></output></label>
+          <label class="reglage">Imprécision du pointage
+            <input type="range" id="S" min="0" max="10" step="1" value="5"><output id="Sv"></output></label>
+        </div>
+        <p class="petit">Dans les vidéos, les frottements de la table et de l'air sont faibles, mais pas tout à fait nuls : mets-les à 0 pour voir le cas idéal de la question 2.
+          L'imprécision du pointage est l'écart typique entre le point cliqué et la vraie position (vidéo de faible résolution).</p>
+      </section>
+    </div>
+    <div>
+      <section class="carte">
+        <h3>Tableau de l'outil de pointage (questions 6 et 8)</h3>
+        <div class="tab-wrap" id="tabWrap"><table id="tab"></table></div>
+        <p class="petit">Origine O : position du point M sur la première image pointée ; axe (Ox) horizontal, dans le sens du mouvement. vₓ est calculée par dérivée centrée : vₓ = (x<sub>i+1</sub> − x<sub>i−1</sub>) / (t<sub>i+1</sub> − t<sub>i−1</sub>).</p>
+      </section>
+      <section class="carte schema">
+        <h3 style="margin:6px 8px 4px">Graphique vₓ = f(t) (questions 7 et 9)</h3>
+        <svg id="graphe" viewBox="0 0 560 300" role="img" aria-label="Graphique de la vitesse vx en fonction du temps"></svg>
+        <div class="boutons" style="margin:8px">
+          <button class="btn" id="modeliser">Modéliser : y = a·x + b (affine)</button>
+        </div>
+        <p class="modele" id="modele"></p>
+      </section>
+    </div>
+  </div>
+
+  <h2 class="partie">2. Le Rafale sur le porte-avions (question 11)</h2>
+  <section class="carte commandes">
+    <label class="reglage">Force de traction F (supposée constante)
+      <input type="range" id="F" min="60" max="1000" step="10" value="150"><output id="Fv"></output></label>
+    <div class="boutons">
+      <button class="btn plein" id="catapulter">Catapulter</button>
+      <button class="btn" id="razR">Ramener l'avion</button>
+    </div>
+  </section>
+  <div class="plan">
+    <div>
+      <section class="carte schema">
+        <svg id="pont" viewBox="0 0 900 250" role="img" aria-label="Pont du porte-avions avec la piste de catapultage de 75 m et le Rafale"></svg>
+        <p class="petit">Doc. 1 : Rafale de 25 tonnes environ ; piste de 75 m ; il doit atteindre 250 km·h⁻¹ par rapport au porte-avions. Il part à l'arrêt.
+          Le modèle ne garde que la force F, horizontale et constante, et néglige les frottements.</p>
+      </section>
+      <section class="carte">
+        <h3>Mesures pendant le catapultage</h3>
+        <div class="lecture">
+          <span>t = <b id="rt"></b></span><span>distance = <b id="rd"></b></span><span>v = <b id="rv"></b></span>
+        </div>
+        <p class="lecture" id="rfin" style="min-height:26px"></p>
+      </section>
+    </div>
+    <div>
+      <section class="carte schema">
+        <h3 style="margin:6px 8px 4px">Vitesse de l'avion au cours du temps</h3>
+        <svg id="grapheR" viewBox="0 0 560 300" role="img" aria-label="Graphique de la vitesse du Rafale en fonction du temps"></svg>
+      </section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 3 : fais ton schéma des forces, puis coche la case pour le comparer.</li>
+          <li>Questions 6 à 8 : lis la vidéo 1, repère t et vₓ dans le tableau, trace vₓ = f(t) et calcule Δvₓ/Δt sur environ 1 s.</li>
+          <li>Questions 9 et 10 : passe à la vidéo 2 et compare m × Δvₓ/Δt à F dans les deux cas.</li>
+          <li>Question 11 : calcule F pour le Rafale, entre ta valeur et catapulte. Compare la vitesse et la durée obtenues au doc. 1.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch12-mouvement-d-un-systeme/index.html">← Retour au chapitre 12 : Mouvement d'un système</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 12C ---------- */
+const M=0.631, FPS=25, G=9.81;                 // kg (doc. 3) ; images/s ; N/kg
+const XBORD=0.60, V0=0.09;                     // m : course jusqu'au bord de la table ; m·s⁻¹ au premier point pointé
+const MR=25000, PISTE=75, VDEC=250;            // kg, m, km·h⁻¹ (doc. 1)
+const $=id=>document.getElementById(id);
+const fr=(v,d=2)=>{const s=(Math.abs(v)<5*10**(-d-1)?0:v).toFixed(d).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(d?','+s[1]:'');};
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- partie 1 : la maquette ---------- */
+let video=1, frot=0.02, sigma=5, graine=2024, img=1, lecture=false, modele=false, P=[];
+function rng(seed){let s=seed%2147483647||1; return ()=>(s=s*16807%2147483647)/2147483647;}
+function gauss(r){return Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(6.2832*r());}
+const Ftr=()=>video===1?0.2:0.4;
+function calculer(){
+  const a=(Ftr()-frot)/M, r=rng(graine+video*7);
+  P=[]; for(let n=0;;n++){const t=n/FPS, x=V0*t+a*t*t/2; if(x>XBORD) break;
+    P.push({n:n+1,t,xv:x,x:+(x+gauss(r)*sigma/1000).toFixed(3)});}
+  P[0].x=0;                                    // l'origine est le premier point pointé
+  P.forEach((p,i)=>{p.v=(i===0||i===P.length-1)?null:+((P[i+1].x-P[i-1].x)/(P[i+1].t-P[i-1].t)).toFixed(2);});
+  $('IMG').max=P.length; img=Math.min(img,P.length); $('IMG').value=img;
+}
+const X0=90, PXM=850, YT=150;                  // origine sur le schéma ; px par m ; dessus de la table
+function schema(){
+  const p=P[img-1], xm=X0+p.xv*PXM;
+  let s=`<rect x="30" y="${YT}" width="${X0+XBORD*PXM+70-30}" height="12" fill="#5f4e33"/>`;
+  // axe Ox
+  s+=`<path d="M${X0} 235H${X0+XBORD*PXM+90}" stroke="#1c1208" stroke-width="1.6"/><path d="M${X0+XBORD*PXM+90} 235l-10 -5v10z" fill="#1c1208"/>`;
+  s+=`<path d="M${X0} 228v14" stroke="#1c1208" stroke-width="2"/><text x="${X0}" y="262" text-anchor="middle" font-size="16" fill="#1c1208">O</text><text x="${X0+XBORD*PXM+90}" y="262" text-anchor="end" font-size="16" font-style="italic" fill="#1c1208">x</text>`;
+  for(let c=10;c<=60;c+=10){const x=X0+c/100*PXM; s+=`<path d="M${x} 231v8" stroke="#1c1208"/><text x="${x}" y="258" text-anchor="middle" font-size="12" fill="#5f4e33">${fr(c/100,1)} m</text>`;}
+  // positions pointées
+  for(let i=0;i<img;i++){const x=X0+P[i].x*PXM; s+=`<path d="M${x} 222v10" stroke="var(--ff)" stroke-width="1.6"/>`;}
+  // tuyau d'aspiration
+  const xt=X0+XBORD*PXM+90, xp=xt+20+(p.xv/XBORD)*80;
+  s+=`<path d="M${xt} ${YT-62}H${xt+150}M${xt} ${YT-34}H${xt+150}" stroke="#1c1208" stroke-width="2"/>`;
+  s+=`<path d="M${xt+150} ${YT-62}q20 0 20 20v30M${xt+150} ${YT-34}q0 0 0 22" stroke="#1c1208" stroke-width="2" fill="none"/>`;
+  s+=`<text class="leg" x="${xt+150}" y="${YT+10}" text-anchor="middle">aspiration ↓</text>`;
+  // voiture
+  const L=76;
+  s+=`<path d="M${xm+L/2} ${YT-48}H${xp}" stroke="#1c1208" stroke-width="1.5"/><rect x="${xp}" y="${YT-55}" width="10" height="14" fill="#1c1208"/>`;
+  s+=`<rect x="${xm-L/2}" y="${YT-62}" width="${L}" height="34" rx="7" fill="#cfcac0" stroke="#1c1208" stroke-width="2"/>`;
+  s+=`<circle cx="${xm-22}" cy="${YT-14}" r="12" fill="#66645f" stroke="#1c1208" stroke-width="1.5"/><circle cx="${xm+22}" cy="${YT-14}" r="12" fill="#66645f" stroke="#1c1208" stroke-width="1.5"/>`;
+  s+=`<circle cx="${xm}" cy="${YT-45}" r="4" fill="#1c1208"/><text x="${xm-20}" y="${YT-40}" font-size="15" font-weight="700" fill="#1c1208">M</text>`;
+  s+=`<path d="M${xm} ${YT-40}V235" stroke="#87704c" stroke-dasharray="3 4"/>`;
+  if($('forces').checked){
+    const y=YT-45, fl=(x1,y1,x2,y2,col,nom,lx,ly)=>{const L=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/L, uy=(y2-y1)/L;
+      return `<line x1="${x1}" y1="${y1}" x2="${x2-ux*11}" y2="${y2-uy*11}" stroke="${col}" stroke-width="3.5"/><path d="M${x2} ${y2}L${x2-ux*12-uy*6} ${y2-uy*12+ux*6}L${x2-ux*12+uy*6} ${y2-uy*12-ux*6}Z" fill="${col}"/>`
+        +`<text x="${lx}" y="${ly}" font-size="16" font-weight="700" fill="${col}">${nom}</text>`
+        +`<path d="M${lx} ${ly-15}h11m-3 -3l3 3l-3 3" stroke="${col}" fill="none" stroke-width="1.4"/>`;};
+    s+=fl(xm,y,xm,y+80,'var(--fp)','P',xm+10,y+78)+fl(xm,y,xm,y-80,'var(--fr)','R',xm+10,y-62)+fl(xm,y,xm+Ftr()*200,y,'var(--ff)','F',xm+Ftr()*200-14,y-24);
+  }
+  $('svg').innerHTML=s;
+  $('IMG').value=img; $('IMGv').textContent=img+' ('+fr(P[img-1].t,2)+' s)';
+}
+function tableau(){
+  let s='<thead><tr><th>Point</th><th>t (s)</th><th>x (m)</th><th>vₓ (m·s⁻¹)</th></tr></thead><tbody>';
+  P.forEach((p,i)=>{ if(i>=img) return; s+=`<tr class="${i===img-1?'actif':''}"><td>${p.n}</td><td>${fr(p.t,2)}</td><td>${fr(p.x,3)}</td><td>${p.v==null||i===img-1?'–':fr(p.v)}</td></tr>`;});
+  $('tab').innerHTML=s+'</tbody>';
+  const w=$('tabWrap'); w.scrollTop=w.scrollHeight;
+}
+function graphe(){
+  const pts=P.filter((p,i)=>p.v!=null&&i<img-1), G={x0:60,y0:250,w:470,h:220,tmax:2,vmax:1};
+  const X=t=>G.x0+t/G.tmax*G.w, Y=v=>G.y0-v/G.vmax*G.h;
+  let s=`<rect x="${G.x0}" y="${G.y0-G.h}" width="${G.w}" height="${G.h}" fill="#fff" stroke="#ccc"/>`;
+  for(let t=0;t<=2.001;t+=0.25) s+=`<path d="M${X(t)} ${G.y0}v${-G.h}" stroke="#eee"/>`+(Math.abs(t*2-Math.round(t*2))<1e-6?`<text x="${X(t)}" y="${G.y0+20}" text-anchor="middle" font-size="14" fill="#5f4e33">${fr(t,1)}</text>`:'');
+  for(let v=0;v<=1.001;v+=0.2) s+=`<path d="M${G.x0} ${Y(v)}h${G.w}" stroke="#eee"/><text x="${G.x0-8}" y="${Y(v)}" text-anchor="end" dominant-baseline="central" font-size="14" fill="#5f4e33">${fr(v,1)}</text>`;
+  s+=`<path d="M${G.x0} ${G.y0-G.h}V${G.y0}H${G.x0+G.w}" stroke="#1c1208" stroke-width="1.8" fill="none"/>`;
+  s+=`<text x="${G.x0+G.w}" y="${G.y0+40}" text-anchor="end" font-size="15" fill="#1c1208">t (s)</text><text x="${G.x0-6}" y="${G.y0-G.h-10}" font-size="15" fill="#1c1208">vₓ (m·s⁻¹)</text>`;
+  let txt='';
+  if(modele && pts.length>=3){
+    const n=pts.length, mx=pts.reduce((a,p)=>a+p.t,0)/n, my=pts.reduce((a,p)=>a+p.v,0)/n;
+    let sxy=0,sxx=0,syy=0; pts.forEach(p=>{sxy+=(p.t-mx)*(p.v-my);sxx+=(p.t-mx)**2;syy+=(p.v-my)**2;});
+    const a=sxy/sxx, b=my-a*mx, r2=syy?sxy*sxy/(sxx*syy):1, tf=P[P.length-1].t;
+    s+=`<line x1="${X(0)}" y1="${Y(b)}" x2="${X(tf)}" y2="${Y(a*tf+b)}" stroke="var(--accent)" stroke-width="2"/>`;
+    txt=`Modèle : vₓ = <b>${fr(a,2)}</b> × t + ${fr(b,2)} &nbsp;&nbsp; R² = ${fr(r2,3)} &nbsp;(sur ${n} points)`;
+  } else if(modele) txt='Avance la vidéo pour avoir assez de points.';
+  pts.forEach(p=>{const x=X(p.t),y=Y(p.v); s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#1c1208"/>`;});
+  $('graphe').innerHTML=s; $('modele').innerHTML=txt;
+}
+function partie1(){ $('FRv').textContent=fr(frot,3)+' N'; $('Sv').textContent=sigma+' mm'; schema(); tableau(); graphe(); $('lire').textContent=lecture?'Pause':img>=P.length?'Revoir la vidéo':'Lire la vidéo'; }
+function refaire(){calculer();partie1();}
+
+/* ---------- partie 2 : le Rafale ---------- */
+let F=150, tR=0, vol=false;
+const aR=()=>F*1000/MR;
+const tFin=()=>Math.sqrt(2*PISTE/aR());
+function pont(){
+  const a=aR(), t=Math.min(tR,tFin()), d=a*t*t/2, v=a*t;
+  const XA=80, K=9;                           // départ de la piste ; px par m
+  let s=`<rect x="0" y="190" width="900" height="60" fill="#9cc3de"/>`;
+  s+=`<path d="M40 150H${XA+PISTE*K+40}L${XA+PISTE*K+80} 150L${XA+PISTE*K+30} 215H60Z" fill="#87806f" stroke="#1c1208" stroke-width="2"/>`;
+  s+=`<path d="M${XA} 146H${XA+PISTE*K}" stroke="#e8b04a" stroke-width="4" stroke-dasharray="14 8"/>`;
+  s+=`<path d="M${XA} 104v56M${XA+PISTE*K} 104v56" stroke="#1c1208" stroke-width="1.5"/>`;
+  s+=`<text x="${XA+PISTE*K/2}" y="178" text-anchor="middle" font-size="15" fill="#fffdf6">piste de catapultage : 75 m</text>`;
+  for(let m=0;m<=75;m+=25) s+=`<text x="${XA+m*K}" y="98" text-anchor="middle" font-size="12" fill="#5f4e33">${m} m</text>`;
+  // avion (vue de profil simplifiée)
+  const x=XA+d*K;
+  s+=`<g transform="translate(${x} 134)"><path d="M-30 4H40l16 -4l-16 -6H0l-14 -18h-8l4 18H-30z" fill="#66645f" stroke="#1c1208" stroke-width="1.5"/>`
+    +`<path d="M-6 4l-12 10h22l10 -10z" fill="#4a4843" stroke="#1c1208" stroke-width="1.2"/><circle cx="-14" cy="9" r="3" fill="#1c1208"/><circle cx="28" cy="9" r="3" fill="#1c1208"/></g>`;
+  if(F && tR>0 && tR<tFin()) s+=`<path d="M${x+60} 134h${Math.min(120,F/8)}" stroke="var(--ff)" stroke-width="4"/><path d="M${x+60+Math.min(120,F/8)+12} 134l-12 -6v12z" fill="var(--ff)"/>`;
+  $('pont').innerHTML=s;
+  $('rt').textContent=fr(t,2)+' s'; $('rd').textContent=fr(d,1)+' m'; $('rv').textContent=fr(v*3.6,0)+' km·h⁻¹ ('+fr(v,1)+' m·s⁻¹)';
+  $('rfin').innerHTML=tR>=tFin()?`<span>Au bout des 75 m : t = <b>${fr(tFin(),2)} s</b> et v = <b>${fr(a*tFin()*3.6,0)} km·h⁻¹</b></span>`:'';
+  $('Fv').textContent=fr(F,0)+' kN';
+  grapheR();
+}
+function grapheR(){
+  const G={x0:60,y0:250,w:470,h:220,tmax:8,vmax:300}, a=aR();
+  const X=t=>G.x0+t/G.tmax*G.w, Y=v=>G.y0-v/G.vmax*G.h;
+  let s=`<rect x="${G.x0}" y="${G.y0-G.h}" width="${G.w}" height="${G.h}" fill="#fff" stroke="#ccc"/>`;
+  for(let t=0;t<=8;t++) s+=`<path d="M${X(t)} ${G.y0}v${-G.h}" stroke="#eee"/><text x="${X(t)}" y="${G.y0+20}" text-anchor="middle" font-size="14" fill="#5f4e33">${t}</text>`;
+  for(let v=0;v<=300;v+=50) s+=`<path d="M${G.x0} ${Y(v)}h${G.w}" stroke="#eee"/><text x="${G.x0-8}" y="${Y(v)}" text-anchor="end" dominant-baseline="central" font-size="14" fill="#5f4e33">${v}</text>`;
+  s+=`<path d="M${G.x0} ${G.y0-G.h}V${G.y0}H${G.x0+G.w}" stroke="#1c1208" stroke-width="1.8" fill="none"/>`;
+  s+=`<path d="M${G.x0} ${Y(VDEC)}h${G.w}" stroke="var(--fp)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${G.x0+G.w-4}" y="${Y(VDEC)-6}" text-anchor="end" font-size="13" fill="var(--fp)">250 km·h⁻¹</text>`;
+  s+=`<path d="M${X(5)} ${G.y0}v${-G.h}" stroke="var(--fp)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${X(5)+4}" y="${G.y0-G.h+14}" font-size="13" fill="var(--fp)">5 s</text>`;
+  s+=`<text x="${G.x0+G.w}" y="${G.y0+40}" text-anchor="end" font-size="15" fill="#1c1208">t (s)</text><text x="${G.x0-6}" y="${G.y0-G.h-10}" font-size="15" fill="#1c1208">v (km·h⁻¹)</text>`;
+  const t=Math.min(tR,tFin());
+  if(t>0) s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(t)}" y2="${Y(a*t*3.6)}" stroke="var(--ff)" stroke-width="2.5"/><circle cx="${X(t)}" cy="${Y(a*t*3.6)}" r="4" fill="var(--ff)"/>`;
+  $('grapheR').innerHTML=s;
+}
+
+/* ---------- animation ---------- */
+let avant=0, accu=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms;
+  if(lecture){ accu+=dt; const n=Math.floor(accu*FPS); if(n>0){accu-=n/FPS; img=Math.min(P.length,img+n); if(img>=P.length) lecture=false; partie1();} }
+  if(vol){ tR+=reduit?tFin():dt; if(tR>=tFin()){tR=tFin();vol=false;} pont(); }
+  requestAnimationFrame(boucle);
+}
+
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{video=+b.dataset.v;
+  document.querySelectorAll('[data-v]').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  img=1; lecture=false; modele=false; refaire();});
+$('IMG').oninput=e=>{img=+e.target.value; lecture=false; partie1();};
+$('lire').onclick=()=>{ if(img>=P.length) img=1; lecture=!lecture; accu=0; partie1(); };
+$('repointer').onclick=()=>{graine=Math.floor(Math.random()*1e9); refaire();};
+$('FR').oninput=e=>{frot=+e.target.value; refaire();};
+$('S').oninput=e=>{sigma=+e.target.value; refaire();};
+$('forces').onchange=schema;
+$('modeliser').onclick=()=>{modele=true; graphe();};
+$('F').oninput=e=>{F=+e.target.value; tR=0; vol=false; pont();};
+$('catapulter').onclick=()=>{ if(tR>=tFin()) tR=0; vol=true; };
+$('razR').onclick=()=>{tR=0; vol=false; pont();};
+
+/* ?etat=fin : vidéo 1 entièrement pointée et modélisée, forces affichées, avion au bout de la piste */
+const etat=new URLSearchParams(location.search).get('etat')||'';
+calculer();
+if(etat.includes('fin')){ img=P.length; modele=true; $('forces').checked=true; tR=1e9; }
+partie1(); pont(); if(tR>tFin()) {tR=tFin(); pont();} requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

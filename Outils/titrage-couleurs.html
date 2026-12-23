@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les couleurs d'un titrage – permanganate et fer(II)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--purple);--crumb:#cbb8e8;
+  --mn:#8e2c8a;--fe2:#7aa36a;--fe3:#d9a531;--mn2:#b9b3a6;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;}
+.kicker a:hover{text-decoration:underline;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start;}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:1100px){th,td{font-size:13.5px;padding:6px 4px;} td b{font-size:15px;} .barres{grid-template-columns:130px 1fr 60px;}}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:98px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:185px;}
+
+/* schéma */
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:76vh;background:#fffdf6;}
+#svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.verre{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+
+/* tableau */
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:7px 6px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;line-height:1.25;}
+thead th small{display:block;font-weight:400;font-size:12.5px;color:var(--faded);}
+thead th.mn{border-bottom:4px solid var(--mn);} thead th.fe2{border-bottom:4px solid var(--fe2);}
+thead th.fe3{border-bottom:4px solid var(--fe3);}
+td b{font-size:17px;font-weight:800;}
+tr.actif td{background:#fdf3d3;}
+.masque td .val{visibility:hidden;}
+.coul{display:inline-flex;align-items:center;gap:7px;font-size:14px;}
+.coul i{display:inline-block;width:22px;height:22px;border:1px solid rgba(28,18,8,.35);border-radius:3px;flex-shrink:0;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:10px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.ligne-btn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;}
+
+/* barres */
+.barres{display:grid;grid-template-columns:170px 1fr 74px;gap:8px 10px;align-items:center;font-size:15px;}
+.barres .piste{height:20px;background:var(--paper);border:1px solid var(--rule);position:relative;}
+.barres .piste span{position:absolute;left:0;top:0;bottom:0;transition:width .12s linear;}
+.barres output{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;}
+.masque-b .barres output{visibility:hidden;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:72px;margin-bottom:0;}
+.bilan.rose{border-left-color:var(--mn);}
+.aide ul{margin:4px 0 0 20px;font-size:15px;line-height:1.55;}
+.retour{margin:18px 0 8px;font-size:15px;}
+.retour a{color:var(--accent);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch04-titrages/index.html">Outil · Titrages · 1re Spé · Activité 4.1</a></div>
+    <h1>Les couleurs d'un titrage</h1>
+    <div class="meta">L'erlenmeyer contient un échantillon d'anti-chlorose acidifié avec n₁ = 1,00 mmol d'ions Fe²⁺.
+      Verse goutte à goutte la solution de permanganate de potassium (c₂ = 1,0 × 10⁻² mol·L⁻¹) et observe la couleur
+      et le contenu de l'erlenmeyer.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Volume versé <i>V</i>
+      <input type="range" id="V" min="0" max="500" step="1" value="0"><output id="Vv"></output></label>
+    <div class="boutons">
+      <button class="btn" id="goutte">+ 1 goutte</button>
+      <button class="btn" id="ml">+ 1 mL</button>
+      <button class="btn plein" id="go"></button>
+      <button class="btn" id="raz">Recommencer</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 520 680" role="img" aria-label="Burette graduée contenant le permanganate, au-dessus d'un erlenmeyer posé sur un agitateur magnétique">
+        <defs>
+          <clipPath id="clipErlen"><path d="M232 520V548L160 630Q156 640 168 640H352Q364 640 360 630L288 548V520Z"/></clipPath>
+          <clipPath id="clipBur"><rect x="244" y="30" width="32" height="432"/></clipPath>
+          <radialGradient id="gTache"><stop offset="0" stop-color="#7a1f78" stop-opacity=".95"/><stop offset=".6" stop-color="#9a3596" stop-opacity=".55"/><stop offset="1" stop-color="#b04aa8" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- potence -->
+        <rect x="60" y="20" width="12" height="640" fill="#c9bfae"/>
+        <rect x="30" y="652" width="150" height="16" fill="#c9bfae"/>
+        <rect x="66" y="250" width="180" height="10" fill="#b0a690"/>
+        <rect x="236" y="242" width="48" height="26" rx="4" fill="none" stroke="#8d8370" stroke-width="4"/>
+        <!-- burette -->
+        <g clip-path="url(#clipBur)"><rect id="liqBur" x="244" width="32" fill="#8e2c8a"/></g>
+        <path id="liqPointe" d="M246 462L256 486H264L274 462Z" fill="#8e2c8a"/>
+        <rect x="258" y="486" width="4" height="26" fill="#8e2c8a"/>
+        <path class="verre" d="M244 26V462L256 486V512M276 26V462L264 486V512"/>
+        <g id="gradB"></g>
+        <rect x="246" y="478" width="28" height="9" rx="2" fill="#5a4a33"/>
+        <rect x="276" y="474" width="26" height="6" rx="2" fill="#5a4a33" id="robinet"/>
+        <text class="leg" x="296" y="40">Burette graduée</text>
+        <text class="leg" x="296" y="58">(25 mL)</text>
+        <!-- goutte -->
+        <ellipse id="drop" cx="260" rx="4" ry="6" fill="#8e2c8a" style="display:none"/>
+        <rect id="filet" x="258.5" y="512" width="3" fill="#8e2c8a" style="display:none"/>
+        <!-- erlenmeyer -->
+        <g clip-path="url(#clipErlen)">
+          <rect id="liqErl" x="150" width="220" height="200" fill="#fbfaf2"/>
+          <ellipse id="tache" cx="260" rx="0" ry="0" fill="url(#gTache)"/>
+          <path id="surf" stroke="rgba(28,18,8,.25)" stroke-width="1.5" fill="none"/>
+        </g>
+        <path class="verre" d="M232 518V548L160 630Q156 640 168 640H352Q364 640 360 630L288 548V518"/>
+        <rect id="barreau" x="246" y="632" width="28" height="6" rx="3" fill="#f2f0ea" stroke="#5f4e33" stroke-width="1"/>
+        <!-- agitateur -->
+        <rect x="140" y="641" width="240" height="26" rx="5" fill="#d9d3c4" stroke="#8d8370" stroke-width="1.5"/>
+        <circle cx="356" cy="654" r="7" fill="#8d8370"/>
+        <text class="leg" x="392" y="605">Erlenmeyer</text>
+        <text class="leg" x="392" y="623">(solution titrée)</text>
+        <text class="leg" x="392" y="660">Agitateur</text>
+        <text id="vlu" x="296" y="96" font-size="19" font-weight="800" fill="#1c1208"></text>
+      </svg>
+      <p class="petit">Le zéro de la burette est en haut : le volume versé <i>V</i> se lit au bas du ménisque.
+        Une goutte vaut 0,05 mL. Le mélange est agité en permanence.</p>
+    </section>
+
+    <div>
+      <section class="carte">
+        <h3>Ce que contient l'erlenmeyer une fois la réaction terminée</h3>
+        <div class="tab-wrap"><table id="tab">
+          <thead><tr><th><i>V</i> versé<small>(mL)</small></th><th>MnO₄⁻ versés<small>(mmol)</small></th>
+            <th class="fe2">Fe²⁺ restants<small>(mmol)</small></th><th class="mn">MnO₄⁻ restants<small>(mmol)</small></th>
+            <th class="fe3">Fe³⁺ formés<small>(mmol)</small></th><th>Couleur du mélange</th></tr></thead>
+          <tbody id="corps"></tbody></table></div>
+        <div class="ligne-btn">
+          <button class="btn" id="noter">Noter cette ligne</button>
+          <button class="btn" id="effacer">Effacer les lignes notées</button>
+        </div>
+        <label class="coche"><input type="checkbox" id="masque"> Masquer les quantités pour compléter le tableau toi-même</label>
+      </section>
+      <section class="carte" id="carteB">
+        <h3>Les espèces dans l'erlenmeyer (en mmol)</h3>
+        <div class="barres" id="barres"></div>
+        <p class="petit" style="margin-left:0">Les ions Mn²⁺ sont formés en même temps que les ions Fe³⁺ (1 pour 5).
+          Les ions H⁺, en large excès, et les ions spectateurs (K⁺, SO₄²⁻) ne sont pas représentés.</p>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <section class="carte aide">
+    <h3>Ce que tu peux faire</h3>
+    <ul>
+      <li>Verse une seule goutte au début et regarde ce qu'elle devient (question 1).</li>
+      <li>Règle <i>V</i> sur 0 ; 5,0 ; 10,0 ; 20,0 et 25,0 mL et note chaque ligne pour remplir le tableau (question 2). Coche « Masquer » pour faire les calculs toi-même.</li>
+      <li>Cherche le volume pour lequel il ne reste ni Fe²⁺ ni MnO₄⁻ (question 3).</li>
+      <li>Compare ce qui reste dans l'erlenmeyer avant et après ce volume (question 4), puis verse goutte à goutte autour de ce volume pour voir le changement de couleur (question 5).</li>
+    </ul>
+  </section>
+  <p class="retour"><a href="../1ere-spe/ch04-titrages/index.html">← Retour au chapitre 4 : Titrages</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 4.1 ---------- */
+const C2=1.0e-2, N1=1.00, GOUTTE=0.05, VMAX=25, V0=23;   // mol/L, mmol, mL, mL, mL (20 mL d'échantillon + acide)
+const VE=N1/(5*C2);                                     // mL (C2 en mmol/mL)
+const DEBIT=0.6;                                        // mL/s en continu
+const $=id=>document.getElementById(id);
+const fr=(v,d=2)=>(Math.abs(v)<5e-7?0:v).toFixed(d).replace('.',',');
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- état ---------- */
+let V=0, marche=false, t=0, gouttes=[], tache=0, tacheTau=.3, notes=[];
+
+/* ---------- chimie : réaction totale, une goutte réagit aussitôt ---------- */
+function etat(v){
+  const nMn=C2*v;                                       // mmol versées
+  const x=Math.min(nMn, N1/5);                          // avancement
+  return {nMn, fe2:N1-5*x, mnR:nMn-x, fe3:5*x, mn2:x, vtot:V0+v};
+}
+/* couleur perçue : absorbances par canal (MnO₄⁻ absorbe surtout le vert) */
+function couleur(e){
+  const l=4, cMn=e.mnR/e.vtot, cFe3=e.fe3/e.vtot, cFe2=e.fe2/e.vtot; // mol/L (mmol/mL)
+  const A=2400*l*cMn;                                    // ε(MnO₄⁻) ≈ 2,4 × 10³ L·mol⁻¹·cm⁻¹ vers 525 nm
+  const aR=.13*A+.25*cFe2, aG=A+.05*cFe3+.12*cFe2, aB=.22*A+1.6*cFe3;
+  const c=a=>Math.round(251*Math.pow(10,-Math.min(a,3)));
+  return {rgb:`rgb(${c(aR)},${c(aG)},${c(aB)})`, A};
+}
+function nomCouleur(e){
+  const A=couleur(e).A;
+  if(A<0.03) return 'presque incolore';
+  if(A<0.6) return 'rose pâle';
+  if(A<2.5) return 'rose';
+  return 'violet';
+}
+
+/* ---------- dessin ---------- */
+const Y0=60, PXML=15.6, YBAS=462;                       // burette : 0 mL en y=60
+function dessiner(){
+  const yNiv=Y0+V*PXML;
+  $('liqBur').setAttribute('y',yNiv); $('liqBur').setAttribute('height',YBAS-yNiv);
+  $('vlu').textContent='';
+  const e=etat(V), co=couleur(e);
+  const yL=600-(e.vtot-V0)*1.2;                          // le niveau monte un peu
+  $('liqErl').setAttribute('y',yL); $('liqErl').setAttribute('fill',co.rgb);
+  $('surf').setAttribute('d',`M150 ${yL}H370`);
+  // tache violette à l'arrivée des gouttes (avant l'équivalence)
+  const r=tache>0.01?16+40*(1-tache):0;
+  $('tache').setAttribute('cx',260+(reduit?0:10*Math.sin(t*3)));
+  $('tache').setAttribute('cy',yL+14+8*(1-tache)); $('tache').setAttribute('rx',r); $('tache').setAttribute('ry',r*.55);
+  $('tache').setAttribute('opacity',borne(tache));
+  // goutte(s) qui tombent
+  const g=gouttes.length?gouttes[0]:null;
+  if(marche){ $('filet').style.display=''; $('filet').setAttribute('height',Math.max(0,yL-512)); $('drop').style.display='none'; }
+  else{ $('filet').style.display='none';
+    if(g){ $('drop').style.display=''; $('drop').setAttribute('cy',514+(yL-514)*g.u*g.u); }
+    else $('drop').style.display='none'; }
+  $('robinet').setAttribute('transform',marche?'rotate(90 289 477)':'');
+  $('barreau').setAttribute('transform',reduit?'':`translate(260 0) scale(${Math.cos(t*14).toFixed(3)} 1) translate(-260 0)`);
+}
+
+/* ---------- tableau, barres, bilan ---------- */
+function ligne(v,actif){
+  const e=etat(v), co=couleur(e), s=x=>`<td><span class="val"><b>${x}</b></span></td>`;
+  return `<tr${actif?' class="actif"':''}><td><b>${fr(v,2)}</b></td>${s(fr(e.nMn,3))}${s(fr(e.fe2,2))}${s(fr(e.mnR,3))}${s(fr(e.fe3,2))}`
+    +`<td><span class="coul"><i style="background:${co.rgb}"></i>${nomCouleur(e)}</span></td></tr>`;
+}
+const BARRES=[['fe2','Fe²⁺','--fe2'],['fe3','Fe³⁺','--fe3'],['mnR','MnO₄⁻ (restants)','--mn'],['mn2','Mn²⁺','--mn2']];
+$('barres').innerHTML=BARRES.map(([k,n,c])=>`<span>${n}</span><span class="piste"><span id="b_${k}" style="background:var(${c})"></span></span><output id="o_${k}"></output>`).join('');
+function ecrire(){
+  const e=etat(V), m=$('masque').checked;
+  $('Vv').textContent=fr(V,2)+' mL'; $('V').value=Math.round(V/GOUTTE);
+  $('corps').innerHTML=notes.map(v=>ligne(v,false)).join('')+ligne(V,true);
+  $('tab').className=m?'masque':''; $('carteB').className='carte'+(m?' masque-b':'');
+  BARRES.forEach(([k])=>{ $('b_'+k).style.width=(100*borne(e[k]/N1))+'%'; $('o_'+k).textContent=fr(e[k],k==='mnR'||k==='mn2'?3:2); });
+  const nom=nomCouleur(e), apres=e.mnR>1e-9;
+  let txt;
+  if(V===0) txt='<b>Rien n\'est encore versé.</b> Le mélange est presque incolore : les ions Fe²⁺ donnent seulement une teinte vert très pâle.';
+  else if(!apres) txt=`<b>Le mélange est ${nom}.</b> Chaque goutte violette qui tombe se décolore presque aussitôt dans l'erlenmeyer.`;
+  else txt=`<b>Le mélange est ${nom}.</b> La couleur des dernières gouttes ne disparaît plus, même en agitant.`;
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  $('bilan').classList.toggle('rose',apres);
+  $('go').textContent=marche?'Fermer le robinet':'Ouvrir le robinet';
+  $('goutte').disabled=$('ml').disabled=V>=VMAX-1e-9;
+}
+
+/* ---------- ajout de volume ---------- */
+function verser(dv){
+  const avant=etat(V); V=Math.min(VMAX,Math.round((V+dv)/GOUTTE)*GOUTTE);
+  const apres=etat(V);
+  if(apres.fe2>1e-9){                                     // la goutte réagit : tache qui s'efface
+    tache=1; const q=borne(V/VE); tacheTau=.25+2.2*Math.pow(q,12);   // plus lente près de l'équivalence
+  } else if(avant.fe2>1e-9) { tache=1; tacheTau=.35; }
+  ecrire();
+}
+function goutte(){ if(V>=VMAX) return; gouttes.push({u:0}); }
+
+/* ---------- animation ---------- */
+let prec=0, reste=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-prec)/1000||0); prec=ms; t+=dt;
+  if(marche){ reste+=DEBIT*dt; while(reste>=GOUTTE){reste-=GOUTTE; verser(GOUTTE);} if(V>=VMAX){marche=false;ecrire();} }
+  if(gouttes.length){ const g=gouttes[0]; g.u+=dt/(reduit?.05:.35); if(g.u>=1){gouttes.shift(); verser(GOUTTE);} }
+  if(tache>0) tache=Math.max(0,tache-dt/tacheTau);
+  dessiner(); requestAnimationFrame(boucle);
+}
+
+/* ---------- commandes ---------- */
+$('goutte').onclick=()=>{marche=false;goutte();ecrire();};
+$('ml').onclick=()=>{marche=false;gouttes=[];verser(1);};
+$('go').onclick=()=>{marche=!marche;reste=0;gouttes=[];ecrire();};
+$('raz').onclick=()=>{marche=false;gouttes=[];V=0;tache=0;notes=[];ecrire();};
+$('V').oninput=e=>{marche=false;gouttes=[];V=e.target.value*GOUTTE;tache=0;ecrire();};
+$('masque').onchange=ecrire;
+$('noter').onclick=()=>{if(!notes.some(v=>Math.abs(v-V)<1e-9)) notes.push(V); notes.sort((a,b)=>a-b); ecrire();};
+$('effacer').onclick=()=>{notes=[];ecrire();};
+
+/* graduations de la burette */
+let gr=''; for(let v=0;v<=25;v+=0.5){const y=Y0+v*PXML, ent=Math.abs(v-Math.round(v))<1e-9, cinq=ent&&v%5===0;
+  gr+=`<path d="M244 ${y}h${cinq?14:ent?9:5}" stroke="#1c1208" stroke-width="${cinq?1.6:1}"/>`
+    +(ent&&(v%5===0)?`<text x="236" y="${y}" text-anchor="end" font-size="12" fill="#5f4e33" dominant-baseline="central">${v}</text>`:'');}
+$('gradB').innerHTML=gr;
+
+/* état initial éventuel : ?V=20 */
+const pV=parseFloat((new URLSearchParams(location.search).get('V')||'').replace(',','.'));
+if(pV>=0&&pV<=VMAX) V=Math.round(pV/GOUTTE)*GOUTTE;
+ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

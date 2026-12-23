@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protéger les arbres fruitiers – dissolution et dilution</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;--cu:#2f7fd0;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{text-decoration:none;}
+.kicker a:hover{text-decoration:underline;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* modes */
+.modes{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--rule);}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.mode[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:600;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.reglage{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;font-size:15px;margin:6px 0;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:17px;min-width:120px;font-variant-numeric:tabular-nums;}
+select{font:inherit;font-size:15px;padding:5px 6px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:8px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.etapes-l{list-style:none;counter-reset:e;}
+.etapes-l li{counter-increment:e;display:flex;align-items:center;gap:8px;margin:5px 0;}
+.etapes-l li::before{content:counter(e);display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+  background:var(--paper2);color:var(--ink);font-size:13px;font-weight:800;flex-shrink:0;}
+.etapes-l li.fait::before{content:'✓';background:var(--green);color:var(--paper);}
+.etapes-l .btn{flex:1;text-align:left;}
+.sous{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px 32px;}
+.sous .btn{flex:0 0 auto;font-size:14px;padding:5px 10px;}
+
+/* schéma */
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:78vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:16px;fill:var(--faded);}
+.verre{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.res{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;}
+.res li{padding:4px 0;border-bottom:1px dashed var(--rule);}
+.res li:last-child{border-bottom:none;}
+.masque .val{visibility:hidden;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:72px;}
+.bilan.ok{border-left-color:var(--green);}
+.bilan.err{border-left-color:var(--red);}
+.faire{font-size:15px;line-height:1.5;padding-left:20px;}
+.faire li{margin:3px 0;}
+.retour{margin:6px 2px 30px;font-size:15px;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch01-la-mole/index.html">Outil · La mole · 1re Spé · Activité 1D</a></div>
+    <h1>Protéger les arbres fruitiers</h1>
+    <div class="meta">Le jardinier prépare d'abord, par dissolution, 250 mL d'une solution S de sulfate de cuivre pentahydraté
+      pour les pommiers (9,6 × 10⁻³ mol·L⁻¹). Il en tire ensuite, par dilution, 50 mL d'une solution S' pour les pieds de melon
+      (4,8 × 10⁻³ mol·L⁻¹). Réalise les deux préparations.</div>
+  </aside>
+
+<main>
+  <section class="carte modes">
+    <button class="btn mode" data-m="dis" aria-pressed="true">Dissolution : solution S (pommiers)</button>
+    <button class="btn mode" data-m="dil" aria-pressed="false">Dilution : solution S' (pieds de melon)</button>
+    <button class="btn" id="raz" style="margin-left:auto">Recommencer cette préparation</button>
+  </section>
+
+  <div class="plan">
+    <div>
+      <section class="carte schema">
+        <svg id="svg" viewBox="0 0 900 500" role="img" aria-label="Paillasse : balance ou bécher et pipette, fiole jaugée, et loupe sur le trait de jauge">
+          <defs>
+            <clipPath id="clipZ"><rect x="660" y="70" width="210" height="300"/></clipPath>
+            <clipPath id="clipF"><path id="clipFp"/></clipPath>
+          </defs>
+          <!-- partie gauche : balance (dissolution) -->
+          <g id="gBal">
+            <g id="cristaux"></g>
+            <path d="M60 366 Q130 384 200 366" fill="none" stroke="#1c1208" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="62" y="370" width="136" height="7" rx="2" fill="#9d9789" stroke="#1c1208" stroke-width="1.5"/>
+            <rect x="24" y="377" width="222" height="70" rx="8" fill="#e9e5da" stroke="#1c1208" stroke-width="2"/>
+            <rect x="104" y="391" width="128" height="40" rx="3" fill="#d9e8c9" stroke="#1c1208" stroke-width="1.5"/>
+            <text id="affBal" x="222" y="419" text-anchor="end" font-size="22" font-weight="800" fill="#1c1208" style="font-variant-numeric:tabular-nums"></text>
+            <rect x="38" y="391" width="50" height="17" rx="3" fill="#cfd8e6" stroke="#1c1208"/><text x="63" y="403" text-anchor="middle" font-size="10" fill="#1c1208">ON</text>
+            <rect x="38" y="414" width="50" height="17" rx="3" fill="#cfd8e6" stroke="#1c1208"/><text x="63" y="426" text-anchor="middle" font-size="10" fill="#1c1208">TARE</text>
+            <text x="135" y="474" text-anchor="middle" class="leg">Balance et coupelle</text>
+          </g>
+          <!-- partie gauche : flacon de S, bécher, pipette (dilution) -->
+          <g id="gDil" style="display:none">
+            <rect x="30" y="250" width="70" height="196" rx="6" fill="#fff" stroke="#1c1208" stroke-width="2"/>
+            <rect id="flaconLiq" x="33" y="290" width="64" height="153" fill="var(--cu)"/>
+            <rect x="46" y="226" width="38" height="26" fill="#8a7a62" stroke="#1c1208" stroke-width="2"/>
+            <rect x="40" y="330" width="50" height="34" fill="#fff" stroke="#1c1208" stroke-width="1.2"/>
+            <text x="65" y="352" text-anchor="middle" font-size="15" font-weight="800" fill="#1c1208">S</text>
+            <text x="65" y="474" text-anchor="middle" class="leg">Flacon de S</text>
+            <path id="becherLiq" d="M131 410H209V444H131Z" fill="var(--cu)" style="display:none"/>
+            <path class="verre" d="M126 360V446H214V360M121 360h10"/>
+            <text x="170" y="474" text-anchor="middle" class="leg">Bécher</text>
+            <g id="pipette">
+              <path id="pipLiq" fill="var(--cu)"/>
+              <path class="verre" id="pipVerre" stroke-width="2"/>
+              <ellipse id="poire" rx="13" ry="17" fill="#c8403a" stroke="#1c1208" stroke-width="1.5"/>
+              <text id="pipLeg" text-anchor="middle" class="leg"></text>
+            </g>
+          </g>
+          <!-- fiole jaugée -->
+          <g id="gFiole">
+            <path id="entonnoir" d="M378 84H462L428 128V156H412V128Z" fill="#fff" fill-opacity=".6" stroke="#1c1208" stroke-width="2" style="display:none"/>
+            <g clip-path="url(#clipF)"><rect id="liqF" x="250" width="340" fill="var(--cu)"/><g id="solide"></g></g>
+            <path id="fiole" class="verre"/>
+            <line id="trait" stroke="#1c1208" stroke-width="2"/>
+            <rect id="bouchon" fill="#d6cfbf" stroke="#1c1208" stroke-width="2" style="display:none"/>
+            <g id="etiq" style="display:none"><rect id="etiqR" width="58" height="30" fill="#fff" stroke="#1c1208" stroke-width="1.2"/><text id="etiqT" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1208"></text></g>
+            <text id="legF" x="420" y="474" text-anchor="middle" class="leg"></text>
+          </g>
+          <!-- loupe sur le trait de jauge -->
+          <g id="gZoom">
+            <rect x="660" y="70" width="210" height="300" fill="#fbfaf6"/>
+            <g clip-path="url(#clipZ)">
+              <path id="zLiq" fill="var(--cu)"/>
+              <line x1="660" x2="870" y1="220" y2="220" stroke="#1c1208" stroke-width="2.5"/>
+              <path d="M720 70V370M810 70V370" stroke="#1c1208" stroke-width="3"/>
+            </g>
+            <rect x="660" y="70" width="210" height="300" fill="none" stroke="#1c3d6e" stroke-width="2"/>
+            <g transform="translate(846 220)"><path d="M-16 0Q0 -12 16 0Q0 12 -16 0Z" fill="#fff" stroke="#1c1208" stroke-width="1.5"/><circle r="5" fill="#1c1208"/></g>
+            <path d="M826 220H700" stroke="#1c1208" stroke-dasharray="4 4" opacity=".5"/>
+            <text x="765" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#1c3d6e">Loupe : le trait de jauge</text>
+            <text x="672" y="214" class="leg" font-size="12">trait</text>
+            <text id="zLeg" x="765" y="396" text-anchor="middle" class="leg"></text>
+          </g>
+        </svg>
+        <p class="petit" id="noteSchema"></p>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+    </div>
+
+    <div>
+      <!-- dissolution -->
+      <section class="carte" id="panDis">
+        <h3>Préparer la solution S par dissolution</h3>
+        <label class="reglage">Fiole jaugée
+          <select id="fioleDis"><option value="50">50 mL</option><option value="100">100 mL</option><option value="250" selected>250 mL</option><option value="500">500 mL</option></select></label>
+        <ol class="etapes-l">
+          <li id="eD1"><button class="btn" data-a="peser">Peser le sulfate de cuivre pentahydraté</button></li>
+          <div class="sous" id="sousPeser">
+            <button class="btn" data-a="tare">Tarer</button>
+            <button class="btn" data-a="spat">+ une spatulée</button>
+            <button class="btn" data-a="pte">+ une pointe</button>
+            <button class="btn" data-a="mpte">− une pointe</button>
+          </div>
+          <li id="eD2"><button class="btn" data-a="introduire">Introduire le solide dans la fiole avec l'entonnoir</button></li>
+          <div class="sous"><button class="btn" data-a="rincer">Rincer la coupelle et l'entonnoir à l'eau distillée</button></div>
+          <li id="eD3"><button class="btn" data-a="deuxTiers">Ajouter de l'eau distillée jusqu'aux deux tiers</button></li>
+          <li id="eD4"><button class="btn" data-a="agiter">Boucher et agiter jusqu'à dissolution</button></li>
+          <li id="eD5"><button class="btn" data-a="completer">Compléter jusqu'au trait de jauge</button></li>
+          <li id="eD6"><button class="btn" data-a="homog">Boucher et homogénéiser</button></li>
+        </ol>
+      </section>
+      <!-- dilution -->
+      <section class="carte" id="panDil" hidden>
+        <h3>Préparer la solution S' par dilution de S</h3>
+        <label class="reglage">Prélèvement
+          <select id="instr"><option value="">— choisis —</option>
+            <option value="p5">pipette jaugée de 5 mL</option><option value="p10">pipette jaugée de 10 mL</option>
+            <option value="p20">pipette jaugée de 20 mL</option><option value="p25">pipette jaugée de 25 mL</option>
+            <option value="e25">éprouvette graduée de 25 mL</option></select></label>
+        <label class="reglage">Fiole jaugée
+          <select id="fioleDil"><option value="50" selected>50 mL</option><option value="100">100 mL</option><option value="250">250 mL</option></select></label>
+        <ol class="etapes-l">
+          <li id="eL1"><button class="btn" data-a="becher">Verser un peu de solution S dans un bécher</button></li>
+          <li id="eL2"><button class="btn" data-a="prelever">Prélever la solution S</button></li>
+          <li id="eL3"><button class="btn" data-a="verser">Verser le prélèvement dans la fiole jaugée</button></li>
+          <li id="eL4"><button class="btn" data-a="deuxTiersAg">Ajouter de l'eau aux deux tiers, boucher et agiter</button></li>
+          <li id="eL5"><button class="btn" data-a="completer">Compléter jusqu'au trait de jauge</button></li>
+          <li id="eL6"><button class="btn" data-a="homog">Boucher et homogénéiser</button></li>
+        </ol>
+      </section>
+      <!-- réglage du niveau -->
+      <section class="carte" id="panNiveau" hidden>
+        <h3>Ajuster le niveau à la pissette</h3>
+        <label class="reglage">Eau ajoutée
+          <input type="range" id="niv" min="0" max="200" step="1" value="0"><output id="nivV"></output></label>
+        <p class="petit" style="margin:4px 0 0">Regarde la loupe : l'œil est à la hauteur du trait. Attention, on ne peut pas retirer d'eau.</p>
+      </section>
+      <section class="carte" id="carteRes">
+        <h3>La solution préparée</h3>
+        <ul class="res" id="res"></ul>
+        <label class="coche"><input type="checkbox" id="voir"> Afficher la concentration obtenue</label>
+      </section>
+      <section class="carte">
+        <h3>Ce que tu peux faire</h3>
+        <ul class="faire">
+          <li>Calcule la masse à peser pour 250 mL de S (9,6 × 10⁻³ mol·L⁻¹, M = 250 g·mol⁻¹), puis pèse-la.</li>
+          <li>Doc 2 : suis les 5 étapes de la dissolution et note le matériel utilisé pour ton protocole.</li>
+          <li>Calcule le facteur de dilution F et le volume de S à prélever, puis choisis la bonne verrerie.</li>
+          <li>Doc 3 : réalise la dilution et compare la teinte de S' à celle de S.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch01-la-mole/index.html">← Retour au chapitre 1 · La mole</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 1D ---------- */
+const M=63.5+32.1+4*16+5*(2*1+16);       // 249,6 g/mol (valeur arrondie de l'activité : 250 g/mol)
+const C_POM=9.6e-3, C_MEL=4.8e-3;        // mol/L
+const COUPELLE=3.12;                     // g
+const COL_D={50:0.9,100:1.1,250:1.4,500:1.7};   // diamètre intérieur du col de la fiole (cm)
+const $=id=>document.getElementById(id);
+const fr=(v,d=2)=>(Math.abs(v)<5*10**(-d-1)?0:v).toFixed(d).replace('.',',');
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sci(v,d=2){ if(v===0) return '0'; let e=Math.floor(Math.log10(Math.abs(v))), m=v/10**e;
+  if(+m.toFixed(d)>=10){m/=10;e++;} return fr(m,d)+' × 10'+String(e).split('').map(c=>SUP[c]).join(''); }
+const alea=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- état ---------- */
+let mode='dis';
+const D={}, L={};
+function razD(){ Object.assign(D,{poudre:0,tare:0,pese:0,nFiole:0,mFiole:0,residu:0,entonnoir:false,rince:false,eau:0,dissous:0,agite:false,
+  complet:false,niveau:0,homog:false,bouche:false,fait:[],erreurs:[]}); }
+function razL(){ Object.assign(L,{becher:false,vPrel:0,dansPipette:false,flacon:false,nFiole:0,eau:0,complet:false,niveau:0,homog:false,bouche:false,fait:[],erreurs:[],vVerse:0}); }
+razD(); razL();
+let msg='', cls='';
+
+/* concentration de la solution mère S : celle préparée si elle existe, sinon 9,6 × 10⁻³ mol/L */
+function cMere(){ return D.homog&&!D.depasse?D.C:C_POM; }
+function vFiole(){ return +(mode==='dis'?$('fioleDis').value:$('fioleDil').value); }
+const S=()=>mode==='dis'?D:L;
+/* volume réel au trait : niveau en mm au-dessus (+) ou au-dessous (−) du trait */
+function vReel(st,V){ const d=COL_D[V]; return V+Math.PI*(d/2)**2*(st.niveau/10); }
+function concD(){ const V=+$('fioleDis').value; return (D.mFiole/M)/(vReel(D,V)/1000); }
+
+/* ---------- actions ---------- */
+function dire(t,c=''){msg=t;cls=c;}
+function act(a){
+  const st=S(), V=vFiole();
+  if(st.homog && a!=='tare'){ dire('La solution est prête. Pour recommencer, clique sur « Recommencer cette préparation ».'); return ecrire(); }
+  switch(a){
+  case 'peser': dire('Pose la coupelle sur la balance, tare, puis ajoute le solide à la spatule jusqu\'à la masse que tu as calculée.'); break;
+  case 'tare': D.tare=COUPELLE+D.poudre; dire('La balance est tarée.'); break;
+  case 'spat': D.poudre+=alea(.15,.25); msg=''; break;
+  case 'pte': D.poudre+=alea(.01,.03); msg=''; break;
+  case 'mpte': D.poudre=Math.max(0,D.poudre-alea(.01,.03)); msg=''; break;
+  case 'introduire':
+    if(D.poudre<=0){dire('La coupelle est vide : pèse d\'abord le solide.','err');break;}
+    if(D.eau>0) D.erreurs.push('eau avant solide');
+    D.pese+=COUPELLE+D.poudre-D.tare; D.mFiole+=D.poudre*0.96; D.residu+=D.poudre*0.04; D.poudre=0; D.entonnoir=true; D.rince=false;
+    D.fait[2]=true;
+    dire(`Tu introduis le solide dans la fiole avec l'entonnoir. Quelques cristaux restent collés à la coupelle et à l'entonnoir.`); break;
+  case 'rincer':
+    if(!D.entonnoir&&D.residu===0){dire('Il n\'y a rien à rincer pour l\'instant.');break;}
+    D.mFiole+=D.residu; D.residu=0; D.eau+=8; D.rince=true; D.entonnoir=false;
+    dire('Tu rinces la coupelle et l\'entonnoir à l\'eau distillée au-dessus de la fiole : tous les cristaux sont entraînés dans la fiole.'); break;
+  case 'deuxTiers':
+    if(D.mFiole<=0) D.erreurs.push('eau avant solide');
+    D.entonnoir=false; D.eau=Math.max(D.eau,V*2/3); D.fait[3]=true;
+    dire(D.mFiole>0?'La fiole est remplie aux deux tiers environ. Le solide est au fond, pas encore dissous.':'Il n\'y a pas encore de solide dans la fiole : le soluté s\'introduit en premier.', D.mFiole>0?'':'err'); break;
+  case 'agiter':
+    if(D.eau<=0){dire('Il n\'y a pas d\'eau dans la fiole : le solide ne peut pas se dissoudre.','err');break;}
+    D.bouche=true; D.agite=true; D.fait[4]=true; animDissolution=1;
+    dire('Tu bouches et tu agites : les cristaux se dissolvent, la solution devient bleue et limpide.'); break;
+  case 'completer':
+    if(st.eau<=0 && !(mode==='dil'&&st.nFiole>0)){dire('Il n\'y a encore rien dans la fiole.','err');break;}
+    if(mode==='dis'&&D.dissous<1) D.erreurs.push('complété avant dissolution');
+    st.bouche=false; st.entonnoir=false; st.complet=true; st.fait[5]=true; st.niveau=Math.min(st.niveau,-14);
+    $('niv').value=0;
+    dire('Ajoute l\'eau distillée à la pissette, goutte à goutte à la fin, jusqu\'à ce que le bas du ménisque soit sur le trait de jauge.'); break;
+  case 'homog':
+    if(!st.complet){dire('Complète d\'abord jusqu\'au trait de jauge.','err');break;}
+    st.bouche=true; st.homog=true; st.fait[6]=true;
+    if(mode==='dis'){ if(D.dissous<1){D.dissous=1;} }
+    finir(); break;
+  /* dilution */
+  case 'becher': L.becher=true; L.fait[1]=true; dire('Tu verses un peu de solution S dans un bécher propre et sec.'); break;
+  case 'prelever': {
+    const ins=$('instr').value;
+    if(!ins){dire('Choisis d\'abord la verrerie de prélèvement.','err');break;}
+    if(!L.becher){L.flacon=true; L.erreurs.push('flacon');}
+    const v=+ins.slice(1), pip=ins[0]==='p';
+    L.vPrel=v+(pip?alea(-.03,.03):alea(-.5,.5)); L.dansPipette=true; L.instr=ins; L.fait[2]=true;
+    dire((L.becher?'':'Tu prélèves directement dans le flacon de solution mère : on risque de le polluer. ')
+      +(pip?`Tu prélèves la solution S avec la pipette jaugée de ${v} mL munie d'une poire, jusqu'au trait.`
+           :`Tu mesures environ ${v} mL de solution S à l'éprouvette graduée.`), L.becher?'':'err'); break; }
+  case 'verser':
+    if(!L.dansPipette){dire('Prélève d\'abord la solution S.','err');break;}
+    L.nFiole+=cMere()*L.vPrel/1000; L.vVerse+=L.vPrel; L.dansPipette=false; L.fait[3]=true;
+    if(L.vVerse>V){dire('Le prélèvement déborde du trait de jauge de la fiole : choisis une fiole plus grande ou un plus petit prélèvement.','err'); L.erreurs.push('trop');}
+    else dire(`Tu verses le prélèvement dans la fiole jaugée de ${V} mL.`); break;
+  case 'deuxTiersAg':
+    if(L.nFiole<=0){dire('Verse d\'abord le prélèvement de S dans la fiole.','err');break;}
+    L.eau=Math.max(L.eau,V*2/3-L.vVerse); L.fait[4]=true;
+    dire('Tu ajoutes de l\'eau distillée jusqu\'aux deux tiers, tu bouches et tu agites.'); break;
+  }
+  ecrire();
+}
+function finir(){
+  const st=S(), V=vFiole();
+  st.depasse=st.niveau>0.6;
+  const C=mode==='dis'?concD():L.nFiole/(vReel(L,V)/1000);
+  st.C=C;
+  let t='<b>Solution prête.</b> ';
+  if(st.depasse) t+='Le bas du ménisque est au-dessus du trait de jauge : le volume de solution est trop grand. On ne peut pas retirer d\'eau, il faudrait recommencer.';
+  else if(st.niveau<-0.6) t+='Le bas du ménisque est sous le trait de jauge : la fiole n\'est pas complétée jusqu\'au trait.';
+  else t+='Le bas du ménisque est sur le trait de jauge.';
+  if(mode==='dis'&&!D.rince&&D.residu>0) t+=' Des cristaux sont restés sur la coupelle et l\'entonnoir : ils ne sont pas dans la solution.';
+  if(mode==='dis'&&D.erreurs.includes('complété avant dissolution')) t+=' Le solide n\'était pas dissous avant de compléter : il a fallu agiter longtemps la fiole pleine.';
+  if(mode==='dil'&&L.flacon) t+=' Le prélèvement a été fait directement dans le flacon de solution mère.';
+  if(mode==='dil'&&L.instr==='e25') t+=' Une éprouvette graduée est moins précise qu\'une pipette jaugée.';
+  t+=' Coche « Afficher la concentration obtenue » pour la comparer à la valeur attendue.';
+  dire(t, st.depasse?'err':'ok');
+}
+
+/* ---------- réglage du niveau à la pissette ---------- */
+$('niv').oninput=e=>{ const st=S(); if(!st.complet||st.homog) return;
+  const n=-14+(+e.target.value)/10;                 // de −14 mm à 0 mm puis au-delà
+  st.niveau=Math.max(st.niveau,n); e.target.value=Math.round((st.niveau+14)*10); ecrire(); };
+
+/* ---------- dessin ---------- */
+let animDissolution=0;
+function geomFiole(V){
+  const R=44*Math.cbrt(V/100), cx=420, yb=446, cy=yb-R*0.92, yCol=cy-R*0.97, w=(COL_D[V]||1.2)*9;
+  return {R,cx,yb,cy,yCol,w,yT:150,yH:96};
+}
+function couleur(C){ return `rgba(47,127,208,${borne(C/0.02,0,0.85).toFixed(3)})`; }
+function dessiner(){
+  const st=S(), V=vFiole(), g=geomFiole(V);
+  $('gBal').style.display=mode==='dis'?'':'none';
+  $('gDil').style.display=mode==='dil'?'':'none';
+  // fiole : col de yH à yCol, panse de rayon R
+  const a=Math.asin(borne(g.w/2/g.R,0,1)), ys=g.cy-g.R*Math.cos(a);
+  const p=`M${g.cx-g.w/2} ${g.yH}V${ys.toFixed(1)}A${g.R} ${g.R} 0 0 0 ${(g.cx-g.R*0.62).toFixed(1)} ${g.yb}H${(g.cx+g.R*0.62).toFixed(1)}A${g.R} ${g.R} 0 0 0 ${g.cx+g.w/2} ${ys.toFixed(1)}V${g.yH}`;
+  $('fiole').setAttribute('d',p);
+  $('clipFp').setAttribute('d',p+'Z');
+  $('trait').setAttribute('x1',g.cx-g.w/2-5); $('trait').setAttribute('x2',g.cx+g.w/2+5);
+  $('trait').setAttribute('y1',g.yT); $('trait').setAttribute('y2',g.yT);
+  $('legF').textContent=`Fiole jaugée de ${V} mL`;
+  // niveau du liquide
+  let vol=0, C=0;
+  if(mode==='dis'){ vol=D.complet?V:D.eau; C=D.dissous>0?(D.mFiole/M)/(Math.max(vol,1)/1000)*D.dissous:0; }
+  else { vol=L.complet?V:L.vVerse+L.eau; C=L.nFiole/(Math.max(vol,1)/1000); }
+  let yLiq;
+  const f=vol/V;
+  if(f<=0) yLiq=g.yb+2;
+  else if(f<0.97) yLiq=g.yb-(g.yb-ys)*Math.pow(f/0.97,0.8);
+  else yLiq=ys-(ys-g.yT)*(f-0.97)/0.03;
+  const st2=S();
+  if(st2.complet){ yLiq=g.yT-st2.niveau*0.9; }      // échelle du col : 0,9 px par mm sur le schéma
+  $('liqF').setAttribute('y',yLiq.toFixed(1)); $('liqF').setAttribute('height',Math.max(0,g.yb+4-yLiq).toFixed(1));
+  $('liqF').setAttribute('fill',vol>0?couleur(C)||'#dcebf5':'none');
+  if(vol>0 && C<0.0005) $('liqF').setAttribute('fill','rgba(200,225,240,.6)');
+  // cristaux dans la fiole (non dissous)
+  let sol='';
+  if(mode==='dis' && D.mFiole>0 && D.dissous<1){
+    const n=Math.round(10+40*(1-D.dissous)*Math.min(1,D.mFiole/0.6));
+    for(let k=0;k<n;k++){ const x=g.cx+((k*37)%60-30)*(g.R/50), y=g.yb-4-((k*13)%9); sol+=`<rect x="${x.toFixed(1)}" y="${y}" width="5" height="4" fill="#1f63b8" transform="rotate(${(k*29)%60} ${x} ${y})"/>`; }
+  }
+  $('solide').innerHTML=sol;
+  $('entonnoir').style.display=mode==='dis'&&D.entonnoir?'':'none';
+  $('entonnoir').setAttribute('transform',`translate(0 ${g.yH-150})`);
+  $('bouchon').style.display=st.bouche?'':'none';
+  $('bouchon').setAttribute('x',g.cx-g.w/2-4); $('bouchon').setAttribute('y',g.yH-20);
+  $('bouchon').setAttribute('width',g.w+8); $('bouchon').setAttribute('height',26);
+  $('etiq').style.display=st.homog?'':'none';
+  $('etiqR').setAttribute('x',g.cx-29); $('etiqR').setAttribute('y',g.cy-15);
+  $('etiqT').setAttribute('x',g.cx); $('etiqT').setAttribute('y',g.cy+6); $('etiqT').textContent=mode==='dis'?'S':"S'";
+  // loupe : 1 mm du col = 9 px ; trait à y = 220
+  const zY=220-st.niveau*9, haut=st.complet||f>0.97;
+  const zc=haut?Math.min(370,Math.max(70,zY)):400;
+  $('zLiq').setAttribute('d',`M720 ${(zc-10).toFixed(1)}Q765 ${(zc+10).toFixed(1)} 810 ${(zc-10).toFixed(1)}V380H720Z`);
+  $('zLiq').setAttribute('fill',vol>0?couleur(C):'none');
+  if(vol>0 && C<0.0005) $('zLiq').setAttribute('fill','rgba(200,225,240,.6)');
+  $('zLeg').textContent=st.complet?(Math.abs(st.niveau)<0.6?'bas du ménisque sur le trait':st.niveau>0?`ménisque ${fr(st.niveau,1)} mm au-dessus du trait`:`ménisque ${fr(-st.niveau,1)} mm sous le trait`):'col de la fiole';
+  // balance
+  if(mode==='dis'){
+    $('affBal').textContent=fr(COUPELLE+D.poudre-D.tare)+' g';
+    let c=''; const n=Math.min(70,Math.round(D.poudre*90));
+    for(let k=0;k<n;k++){ const x=130+((k*41)%80-40)*(0.4+0.6*Math.min(1,D.poudre/0.6)), y=366-((k*17)%(4+Math.round(10*Math.min(1,D.poudre/0.6)))); c+=`<rect x="${x.toFixed(1)}" y="${y}" width="5" height="4" fill="#1f63b8" transform="rotate(${(k*23)%60} ${x} ${y})"/>`; }
+    $('cristaux').innerHTML=c;
+  } else {
+    $('flaconLiq').setAttribute('fill',couleur(cMere()));
+    $('becherLiq').style.display=L.becher?'':'none'; $('becherLiq').setAttribute('fill',couleur(cMere()));
+    // pipette ou éprouvette, posée au-dessus du bécher ou de la fiole
+    const ins=$('instr').value, pip=!ins||ins[0]==='p', v=ins?+ins.slice(1):25;
+    const x=L.dansPipette?170:250, yb=L.dansPipette?400:440;
+    if(pip){
+      const h=70+v*4;
+      $('pipVerre').setAttribute('d',`M${x-2} ${yb}V${yb-40}L${x-9} ${yb-55}V${yb-55-h*.45}L${x-2} ${yb-70-h*.45}V${yb-110-h*.55}M${x+2} ${yb-110-h*.55}V${yb-70-h*.45}L${x+9} ${yb-55-h*.45}V${yb-55}L${x+2} ${yb-40}V${yb}`);
+      $('pipLiq').setAttribute('d',L.dansPipette?`M${x-2} ${yb}V${yb-40}L${x-9} ${yb-55}V${yb-55-h*.45}L${x-2} ${yb-70-h*.45}V${yb-90-h*.55}H${x+2}V${yb-70-h*.45}L${x+9} ${yb-55-h*.45}V${yb-55}L${x+2} ${yb-40}V${yb}Z`:'');
+      $('poire').setAttribute('cx',x); $('poire').setAttribute('cy',yb-125-h*.55);
+      $('poire').style.display='';
+      $('pipLeg').setAttribute('x',x); $('pipLeg').setAttribute('y',yb-150-h*.55); $('pipLeg').textContent=ins?`pipette jaugée ${v} mL`:'';
+    } else {
+      $('pipVerre').setAttribute('d',`M${x-10} ${yb}V${yb-200}M${x+10} ${yb-200}V${yb}H${x-10}`);
+      $('pipLiq').setAttribute('d',L.dansPipette?`M${x-9} ${yb-1}V${yb-180*L.vPrel/25}H${x+9}V${yb-1}Z`:'');
+      $('poire').style.display='none';
+      $('pipLeg').setAttribute('x',x); $('pipLeg').setAttribute('y',yb-210); $('pipLeg').textContent='éprouvette 25 mL';
+    }
+    $('pipLiq').setAttribute('fill',couleur(cMere()));
+    $('pipette').style.display=ins?'':'none';
+  }
+}
+
+/* ---------- textes ---------- */
+function ecrire(){
+  document.querySelectorAll('.btn.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  $('panDis').hidden=mode!=='dis'; $('panDil').hidden=mode!=='dil';
+  const st=S(), V=vFiole();
+  $('panNiveau').hidden=!(st.complet&&!st.homog);
+  $('nivV').textContent=st.complet?(Math.abs(st.niveau)<0.05?'au trait':st.niveau>0?`+${fr(st.niveau,1)} mm`:`−${fr(-st.niveau,1)} mm`):'';
+  if(mode==='dis'){ D.fait[1]=D.pese>0||D.poudre>0; [1,2,3,4,5,6].forEach(k=>$('eD'+k).classList.toggle('fait',!!D.fait[k])); }
+  else [1,2,3,4,5,6].forEach(k=>$('eL'+k).classList.toggle('fait',!!L.fait[k]));
+  $('fioleDis').disabled=D.eau>0||D.complet; $('fioleDil').disabled=L.nFiole>0; $('instr').disabled=L.dansPipette||L.nFiole>0;
+  const voir=$('voir').checked;
+  let r='';
+  if(mode==='dis'){
+    r+=`<li>Masse pesée : <b>${fr(D.pese+(D.poudre>0?0:0))} g</b>${D.poudre>0?` (sur la balance : ${fr(COUPELLE+D.poudre-D.tare)} g)`:''}</li>`;
+    r+=`<li>Volume de la fiole jaugée : <b>${V} mL</b></li>`;
+    r+=`<li>Concentration obtenue : <b class="val">${D.homog?sci(D.C)+' mol·L⁻¹':'solution pas encore prête'}</b></li>`;
+    r+=`<li>Concentration attendue pour les pommiers : 9,6 × 10⁻³ mol·L⁻¹</li>`;
+  } else {
+    r+=`<li>Solution mère S : <b>${D.homog&&!D.depasse?'celle que tu as préparée':'solution à 9,6 × 10⁻³ mol·L⁻¹'}</b></li>`;
+    r+=`<li>Volume prélevé : <b>${L.vVerse>0||L.dansPipette?($('instr').value[0]==='p'?fr(L.vVerse||L.vPrel,2):'environ '+fr(L.vVerse||L.vPrel,1))+' mL':'—'}</b></li>`;
+    r+=`<li>Volume de la fiole jaugée : <b>${V} mL</b></li>`;
+    r+=`<li>Concentration obtenue : <b class="val">${L.homog?sci(L.C)+' mol·L⁻¹':'solution pas encore prête'}</b></li>`;
+    r+=`<li>Concentration attendue pour les pieds de melon : 4,8 × 10⁻³ mol·L⁻¹</li>`;
+  }
+  $('res').innerHTML=r; $('carteRes').className='carte'+(voir?'':' masque');
+  $('noteSchema').textContent=mode==='dis'
+    ?'Sulfate de cuivre pentahydraté CuSO₄, 5 H₂O : cristaux bleus. Une spatulée vaut environ 0,2 g, une pointe environ 0,02 g. La balance affiche la masse au centième de gramme.'
+    :'La teinte bleue est d\'autant plus foncée que la solution est concentrée. Une pipette jaugée délivre son volume à quelques centièmes de millilitre près ; une éprouvette graduée à environ 0,5 mL près.';
+  const t=msg||(mode==='dis'?'<b>Dissolution.</b> Commence par peser le solide (étape 1).':'<b>Dilution.</b> Choisis la verrerie, puis commence par l\'étape 1.');
+  if($('bilan').innerHTML!==t) $('bilan').innerHTML=t;
+  $('bilan').className='carte bilan '+cls;
+  dessiner();
+}
+
+/* ---------- liaisons ---------- */
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+document.querySelectorAll('.btn.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.m; msg=''; cls=''; ecrire();});
+$('raz').onclick=()=>{ if(mode==='dis') razD(); else razL(); msg=''; cls=''; $('niv').value=0; ecrire(); };
+$('voir').onchange=ecrire;
+['fioleDis','fioleDil','instr'].forEach(id=>$(id).onchange=()=>{msg='';ecrire();});
+
+let avant=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms;
+  if(animDissolution && D.dissous<1){ D.dissous=Math.min(1,D.dissous+dt/1.8); dessiner(); if(D.dissous>=1){animDissolution=0;} }
+  requestAnimationFrame(boucle);
+}
+
+/* ?etat=S : solution S préparée avec 0,60 g ; ?etat=dil : en plus, dilution en cours (pipette de 25 mL) */
+const q=new URLSearchParams(location.search).get('etat');
+if(q==='S'||q==='dil'){
+  D.poudre=0.60; D.tare=COUPELLE; act('introduire'); act('rincer'); act('deuxTiers'); D.dissous=1; act('agiter'); act('completer'); D.niveau=0; act('homog');
+  if(q==='dil'){ mode='dil'; $('instr').value='p25'; act('becher'); act('prelever'); act('verser'); act('deuxTiersAg'); act('completer'); L.niveau=-0.3; act('homog'); $('voir').checked=true; }
+}
+ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

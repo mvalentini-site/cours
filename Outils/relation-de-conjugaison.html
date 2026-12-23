@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relation de conjugaison – banc d'optique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;--obj:#2a7a46;--img:#b23a28;--ray:#d08a1c;--verre:#7fb2d9;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{text-decoration:none;}
+.kicker a:hover{text-decoration:underline;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px;align-items:start;}
+@media(max-width:1180px){.deux{grid-template-columns:minmax(0,1fr);}}
+
+.reglage{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;font-size:15px;margin:6px 0;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:96px;font-variant-numeric:tabular-nums;}
+.reglage .nom{min-width:150px;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.btn{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn.mini{padding:4px 9px;font-size:14px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:8px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+
+svg{display:block;width:100%;height:auto;background:#fffdf6;user-select:none;-webkit-user-select:none;}
+svg text{font-family:var(--font);}
+.prise{cursor:ew-resize;}
+#banc{touch-action:none;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 2px 2px;}
+.lecture{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums;}
+.lecture b{font-weight:800;}
+.ecranVue{max-width:300px;margin:0 auto;background:#3a332a;padding:10px;border-radius:4px;}
+.ecranVue svg{background:#3a332a;}
+
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:5px 6px;text-align:center;font-size:14.5px;}
+thead th{background:var(--paper2);font-weight:600;font-size:14px;}
+.sans-xy .xy{display:none;}
+.ov{text-decoration:overline;}
+.formule{font-size:15.5px;margin:4px 0;}
+.valeurs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;margin-top:6px;}
+.valeurs li{padding:3px 0;border-bottom:1px dashed var(--rule);}
+.valeurs li:last-child{border-bottom:none;}
+.faire{font-size:15px;line-height:1.5;padding-left:20px;}
+.faire li{margin:3px 0;}
+.retour{margin:6px 2px 30px;font-size:15px;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch16-lentilles-minces/index.html">Outil · Lentilles minces · 1re Spé · Activité 16A</a></div>
+    <h1>Relation de conjugaison</h1>
+    <div class="meta">Sur le banc d'optique, une lettre éclairée sert d'objet AB devant une lentille convergente de distance focale 10 cm.
+      Place l'objet, déplace l'écran jusqu'à obtenir une image nette, relève la mesure, puis trace y = f(x).</div>
+  </aside>
+
+<main>
+  <div class="plan">
+    <div>
+      <section class="carte">
+        <h3>Le banc d'optique</h3>
+        <svg id="banc" viewBox="25 40 975 240" role="img" aria-label="Banc d'optique gradué avec la lampe et l'objet, la lentille et l'écran"></svg>
+        <div class="lecture" id="lecBanc"></div>
+        <div class="deux" style="margin-top:8px">
+          <div>
+            <label class="reglage"><span class="nom">Distance objet–lentille</span><input type="range" id="dObj" min="5" max="80" step="1" value="80"><output id="dObjV"></output></label>
+            <label class="reglage"><span class="nom">Position de l'écran</span><input type="range" id="xE" min="81" max="200" step="0.1" value="100"><output id="xEV"></output></label>
+            <div class="boutons">
+              <button class="btn mini" data-de="-1">− 1 cm</button><button class="btn mini" data-de="-0.1">− 1 mm</button>
+              <button class="btn mini" data-de="0.1">+ 1 mm</button><button class="btn mini" data-de="1">+ 1 cm</button>
+              <button class="btn plein" id="relever">Relever la mesure</button>
+            </div>
+            <label class="reglage" style="margin-top:10px"><span class="nom">Hauteur de l'objet AB</span><input type="range" id="AB" min="1" max="6" step="0.5" value="6"><output id="ABV"></output></label>
+            <p class="petit">Tu peux aussi faire glisser l'objet ou l'écran sur le banc. La lentille est fixée sur la graduation 80,0 cm ; son diamètre est de 4 cm.</p>
+          </div>
+          <div>
+            <div class="ecranVue"><svg id="vue" viewBox="0 0 280 280" role="img" aria-label="Ce que l'on voit sur l'écran"></svg></div>
+            <p class="petit" style="text-align:center">Ce que tu vois sur l'écran (carré de 12 cm de côté)</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="carte">
+        <h3>Le modèle : schéma de la lentille (document 1)</h3>
+        <svg id="schema" viewBox="0 0 1000 340" role="img" aria-label="Schéma optique avec O, F, F', l'objet AB, l'image A'B' et trois rayons"></svg>
+        <label class="coche"><input type="checkbox" id="voirRay" checked> Tracer les trois rayons particuliers issus de B</label>
+        <label class="coche"><input type="checkbox" id="voirVal"> Afficher les valeurs algébriques et le grandissement</label>
+        <ul class="valeurs" id="valeurs" hidden></ul>
+        <p class="petit" id="noteEch"></p>
+      </section>
+    </div>
+
+    <div>
+      <section class="carte">
+        <h3>Document 3 – Les relations</h3>
+        <p class="formule">Relation de conjugaison : 1/<span class="ov">OA′</span> − 1/<span class="ov">OA</span> = 1/<span class="ov">OF′</span></p>
+        <p class="formule">Grandissement : γ = <span class="ov">OA′</span>/<span class="ov">OA</span> = <span class="ov">A′B′</span>/<span class="ov">AB</span></p>
+        <p class="petit">Axe optique orienté dans le sens de la lumière (vers la droite) ; axe vertical orienté vers le haut.</p>
+      </section>
+
+      <section class="carte">
+        <h3>Tableau de mesures</h3>
+        <div id="tabWrap" class="sans-xy"><table>
+          <thead><tr><th><span class="ov">OA</span> (cm)</th><th><span class="ov">OA′</span> (cm)</th><th class="xy">x = 1/<span class="ov">OA</span> (cm⁻¹)</th><th class="xy">y = 1/<span class="ov">OA′</span> (cm⁻¹)</th></tr></thead>
+          <tbody id="tab"></tbody></table></div>
+        <label class="coche"><input type="checkbox" id="voirXY"> Calculer x et y (comme le tableur)</label>
+        <div class="boutons"><button class="btn" id="effacer">Effacer le tableau</button><button class="btn" id="annuler">Retirer la dernière ligne</button></div>
+      </section>
+
+      <section class="carte">
+        <h3>Représentation graphique y = f(x)</h3>
+        <svg id="graphe" viewBox="0 0 520 360" role="img" aria-label="Graphique de y en fonction de x"></svg>
+        <label class="coche"><input type="checkbox" id="voirTend"> Courbe de tendance linéaire (tableur)</label>
+        <div class="lecture" id="eq"></div>
+      </section>
+
+      <section class="carte">
+        <h3>Ce que tu peux faire</h3>
+        <ul class="faire">
+          <li>Q1 : observe le schéma : place O, F, F′ et l'objet AB.</li>
+          <li>Q2 : place l'objet à 80, 70, 60, 50, 40 et 30 cm de la lentille, puis à une distance de ton choix. Cherche l'image nette et relève chaque mesure.</li>
+          <li>Q3 et Q4 : calcule x et y, trace y = f(x), relève a et b et déduis <span class="ov">OF′</span>.</li>
+          <li>Q5 : règle <span class="ov">OA</span> = −35,0 cm et AB = 6,0 cm, calcule, puis vérifie sur le banc et sur le schéma.</li>
+          <li>Essaie une distance inférieure à 10 cm : trouves-tu une image sur l'écran ?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch16-lentilles-minces/index.html">← Retour au chapitre 16 · Lentilles minces</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 16A ---------- */
+const F=10;                     // cm, distance focale de la lentille (OF')
+const XL=80;                    // graduation de la lentille sur le banc (cm)
+const DIAM=4;                   // cm, diamètre de la lentille
+let dObj=80, xE=100, AB=6;      // objet à 80 cm de la lentille (première distance de l'activité)
+const mesures=[];
+const $=id=>document.getElementById(id);
+const fr=(v,d=1)=>(Math.abs(v)<5e-12?0:v).toFixed(d).replace('.',',').replace(/^-/,'−');
+const borne=(v,a,b)=>Math.min(b,Math.max(a,v));
+function pt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+// OA' par la relation de conjugaison (Infinity si l'objet est dans le plan focal objet)
+function conj(OA,f){const inv=1/f+1/OA;return Math.abs(inv)<1e-12?Infinity:1/inv;}
+
+/* ---------- banc d'optique ---------- */
+const PX=c=>100+c*4.25, CM=p=>(p-100)/4.25, YA=150;  // YA : axe optique
+function dessinerBanc(){
+  const xO=XL-dObj, OA=-dObj, OAp=conj(OA,F);
+  let g=`<rect x="60" y="232" width="920" height="16" fill="#d9d2c1" stroke="#87704c"/>`;
+  for(let c=0;c<=200;c++){const x=PX(c), l=c%10===0?14:c%5===0?9:5;
+    g+=`<path d="M${x} 232v${l}" stroke="#1c1208" stroke-width="${c%10===0?1.2:.6}"/>`;
+    if(c%10===0) g+=`<text x="${x}" y="266" text-anchor="middle" font-size="13" fill="#1c1208">${c}</text>`;}
+  g+=`<text x="${PX(200)+16}" y="266" font-size="13" fill="#5f4e33">cm</text>`;
+  // faisceau (enveloppe des rayons issus de A qui passent par les bords de la lentille)
+  const h=46, xa=PX(xO), xl=PX(XL), xe=PX(xE);
+  let lum=`M${xa} ${YA}L${xl} ${YA-h}L${xl} ${YA+h}Z`;
+  // après la lentille : rayons qui vont vers A' (ou semblent en venir)
+  const hE=isFinite(OAp)?h*(1-(xE-XL)/OAp):h*(1);           // demi-largeur du faisceau sur l'écran
+  if(isFinite(OAp)&&OAp>0&&OAp<xE-XL){const xi=PX(XL+OAp);
+    lum+=`M${xl} ${YA-h}L${xi} ${YA}L${xl} ${YA+h}ZM${xi} ${YA}L${xe} ${YA-Math.abs(hE)}L${xe} ${YA+Math.abs(hE)}Z`;}
+  else lum+=`M${xl} ${YA-h}L${xe} ${YA-hE}L${xe} ${YA+hE}L${xl} ${YA+h}Z`;
+  g+=`<path d="${lum}" fill="#f7d26a" opacity=".35"/>`;
+  g+=`<path d="M60 ${YA}H980" stroke="#87704c" stroke-dasharray="6 5"/>`;
+  // lampe + objet
+  g+=`<g class="prise" id="pObj"><rect x="${xa-58}" y="${YA-34}" width="46" height="68" rx="6" fill="#55504a" stroke="#1c1208"/>
+    <circle cx="${xa-28}" cy="${YA}" r="13" fill="#fbe7a0"/>
+    <rect x="${xa-3}" y="${YA-50}" width="6" height="100" fill="#e9e3d3" stroke="#1c1208"/>
+    <path d="M${xa} ${YA}V${YA-AB*7}" stroke="var(--obj)" stroke-width="3.5"/><path d="M${xa-6} ${YA-AB*7+9}L${xa} ${YA-AB*7}L${xa+6} ${YA-AB*7+9}" fill="none" stroke="var(--obj)" stroke-width="3"/>
+    <path d="M${xa-4} ${YA+50}h8V232h-8z" fill="#87704c"/>
+    <text x="${xa+8}" y="${YA+16}" font-size="16" font-weight="700" fill="var(--obj)">A</text><text x="${xa+8}" y="${YA-AB*7+4}" font-size="16" font-weight="700" fill="var(--obj)">B</text>
+    <text x="${xa-28}" y="${YA+52}" text-anchor="middle" font-size="14" fill="#5f4e33">lampe</text>
+    <rect x="${xa-62}" y="${YA-60}" width="74" height="172" fill="transparent"/></g>`;
+  // lentille
+  g+=`<path d="M${xl} ${YA-56}Q${xl+12} ${YA} ${xl} ${YA+56}Q${xl-12} ${YA} ${xl} ${YA-56}Z" fill="var(--verre)" fill-opacity=".55" stroke="#1c3d6e" stroke-width="1.5"/>
+    <path d="M${xl-4} ${YA+56}h8V232h-8z" fill="#87704c"/>
+    <text x="${xl}" y="${YA-64}" text-anchor="middle" font-size="15" fill="#1c3d6e">lentille, f′ = 10 cm</text>`;
+  // écran
+  g+=`<g class="prise" id="pEcr"><rect x="${xe-4}" y="${YA-70}" width="8" height="140" fill="#fff" stroke="#1c1208"/>
+    <path d="M${xe-4} ${YA+70}h8V232h-8z" fill="#87704c"/>
+    <text x="${xe}" y="${YA-78}" text-anchor="middle" font-size="15" fill="#5f4e33">écran</text>
+    <rect x="${xe-22}" y="${YA-90}" width="44" height="200" fill="transparent"/></g>`;
+  // repères de lecture
+  [[xa,'var(--obj)'],[xl,'#1c3d6e'],[xe,'#1c1208']].forEach(([x,c])=>{g+=`<path d="M${x-6} 226l6 6l6-6z" fill="${c}"/>`;});
+  $('banc').innerHTML=g;
+  $('lecBanc').innerHTML=`<span>Lecture sur le banc : objet <b>${fr(xO,1)} cm</b></span><span>lentille <b>${fr(XL,1)} cm</b></span><span>écran <b>${fr(xE,1)} cm</b></span>`;
+}
+(function(){
+  const svg=$('banc'); let quoi=null;
+  svg.addEventListener('pointerdown',ev=>{const c=CM(pt(svg,ev).x);
+    const dO=Math.abs(c-(XL-dObj)), dE=Math.abs(c-xE); if(Math.min(dO,dE)>12) return;
+    quoi=dO<dE?'obj':'ecr'; svg.setPointerCapture(ev.pointerId);});
+  svg.addEventListener('pointermove',ev=>{if(!quoi)return;const c=CM(pt(svg,ev).x);
+    if(quoi==='obj') dObj=borne(Math.round(XL-c),5,80); else xE=borne(Math.round(c*10)/10,81,200);
+    tout();});
+  svg.addEventListener('pointerup',()=>{quoi=null;});
+})();
+
+/* ---------- ce que l'on voit sur l'écran ---------- */
+const VS=280/12;                                   // px par cm (écran de 12 cm)
+function dessinerVue(){
+  const OA=-dObj, OAp=conj(OA,F), OE=xE-XL;
+  let flou, gam;                                    // diamètre de la tache de flou (cm), grandissement
+  if(!isFinite(OAp)){flou=DIAM;gam=null;}
+  else{flou=DIAM*Math.abs(OE-OAp)/Math.abs(OAp);gam=OAp/OA;}
+  // la lettre projetée : le rayon passant par O fixe le centre de chaque tache de flou (image renversée)
+  const haut=AB*OE/dObj, renv=-1;
+  const s=borne(flou*VS/2.2,0,60);
+  const lum=borne(0.95*Math.pow(6/Math.max(6,haut+flou),1.2),0.18,0.95);
+  const hpx=haut*VS, kx=hpx/100;
+  $('vue').innerHTML=`<defs><filter id="fl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${s.toFixed(2)}"/></filter></defs>
+    <rect x="0" y="0" width="280" height="280" fill="#f4f1ea"/>
+    <g filter="url(#fl)" opacity="${lum.toFixed(2)}">
+      <g transform="translate(140 140) scale(${(renv*kx).toFixed(4)} ${(renv*kx).toFixed(4)})">
+        <path d="M-22 50V-50H14C40 -50 40 0 14 0H-22" fill="none" stroke="#1c1208" stroke-width="14" stroke-linejoin="round"/>
+      </g>
+      ${(OAp<0||!isFinite(OAp))?`<circle cx="140" cy="140" r="${borne(flou*VS/2,20,200)}" fill="#fff6d0" opacity=".6"/>`:''}
+    </g>
+    <rect x="0.5" y="0.5" width="279" height="279" fill="none" stroke="#1c1208"/>`;
+}
+
+/* ---------- schéma du modèle ---------- */
+function dessinerSchema(){
+  const OA=-dObj, OAp=conj(OA,F), gam=isFinite(OAp)?OAp/OA:null, ApBp=gam!==null?gam*AB:null;
+  // échelle horizontale : tout doit tenir (A, F, F', A' si raisonnable)
+  const lim=[OA,-F,F,-F*1.4,F*1.4]; if(isFinite(OAp)&&Math.abs(OAp)<160) lim.push(OAp);
+  const umin=Math.min(...lim)-4, umax=Math.max(...lim)+4;
+  const x0=40,x1=960, kx=(x1-x0)/(umax-umin), X=u=>x0+(u-umin)*kx;
+  const hmax=Math.max(AB,ApBp!==null&&Math.abs(OAp)<160?Math.abs(ApBp):0);
+  const ky=Math.min(kx,135/hmax), yA=170, Y=v=>yA-v*ky;
+  let g=`<defs><marker id="fle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
+  g+=`<path d="M${x0-20} ${yA}H${x1+25}" stroke="#1c1208" stroke-width="1.3" marker-end="url(#fle)"/>`;
+  g+=`<text x="${x1+20}" y="${yA-12}" text-anchor="end" font-size="13" fill="#5f4e33">sens de la lumière →</text>`;
+  // lentille convergente
+  g+=`<path d="M${X(0)} ${yA+150}V${yA-150}" stroke="#1c3d6e" stroke-width="2.5" marker-end="url(#fle)" marker-start="url(#fle)"/>`;
+  [[0,'O',14],[-F,'F',0],[F,'F′',0]].forEach(([u,n])=>{g+=`<path d="M${X(u)} ${yA-5}v10" stroke="#1c1208" stroke-width="2"/><text x="${X(u)+(u===0?8:0)}" y="${yA+22}" text-anchor="${u===0?'start':'middle'}" font-size="16" font-weight="700" fill="#1c1208">${n}</text>`;});
+  // rayons
+  const clipR=`<clipPath id="cl"><rect x="${x0-20}" y="8" width="${x1-x0+40}" height="324"/></clipPath>`;
+  g+=clipR;
+  let r='';
+  if($('voirRay').checked){
+    const xB=X(OA), yB=Y(AB), xO=X(0);
+    const ray=(pts,col,dash)=>`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${col}" stroke-width="1.8" ${dash?'stroke-dasharray="6 5"':''}/>`;
+    const fin=x1+20;
+    // 1 : parallèle à l'axe puis par F'
+    const pente1=(Y(0)-yB)/(X(F)-xO);
+    r+=ray([[xB,yB],[xO,yB],[fin,yB+pente1*(fin-xO)]],'var(--ray)');
+    // 2 : par O sans déviation
+    const pente2=(Y(0)-yB)/(xO-xB);
+    r+=ray([[xB,yB],[fin,yB+pente2*(fin-xB)]],'#c0662a');
+    // 3 : par F puis parallèle (si B n'est pas dans le plan de F)
+    if(Math.abs(OA+F)>0.3){const pente3=(Y(0)-yB)/(X(-F)-xB), yL=yB+pente3*(xO-xB);
+      r+=ray([[xB,yB],[xO,yL],[fin,yL]],'#a8743a');
+      if(isFinite(OAp)&&OAp<0){ // prolongements (image virtuelle)
+        const xi=X(OAp); r+=ray([[xO,yB],[xi,Y(ApBp)]],'#87704c',1)+ray([[xO,yL],[xi,yL]],'#87704c',1)+ray([[xO,Y(0)+(xO-xO)],[xi,Y(ApBp)]],'#87704c',1);
+      }
+    }
+  }
+  g+=`<g clip-path="url(#cl)">${r}</g>`;
+  // objet
+  g+=`<path d="M${X(OA)} ${yA}V${Y(AB)}" stroke="var(--obj)" stroke-width="3.5" marker-end="url(#fle)"/>
+    <text x="${X(OA)}" y="${yA+22}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--obj)">A</text>
+    <text x="${X(OA)-12}" y="${Y(AB)+4}" text-anchor="end" font-size="16" font-weight="700" fill="var(--obj)">B</text>`;
+  // image
+  if(isFinite(OAp)&&Math.abs(OAp)<160){
+    const virt=OAp<0;
+    g+=`<path d="M${X(OAp)} ${yA}V${Y(ApBp)}" stroke="var(--img)" stroke-width="3.5" ${virt?'stroke-dasharray="7 4"':''} marker-end="url(#fle)"/>
+      <text x="${X(OAp)}" y="${ApBp<0?yA-10:yA+22}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--img)">A′</text>
+      <text x="${X(OAp)+12}" y="${Y(ApBp)+(ApBp<0?14:4)}" font-size="16" font-weight="700" fill="var(--img)">B′</text>`;
+  }else{
+    g+=`<text x="${x1-10}" y="30" text-anchor="end" font-size="15" fill="var(--img)">${isFinite(OAp)?'Image très loin, hors du schéma':'Les rayons émergents sont parallèles : image à l\'infini'}</text>`;
+  }
+  $('schema').innerHTML=g;
+  const memeEch=Math.abs(ky-kx)/kx<0.02;
+  $('noteEch').textContent=memeEch?'Schéma à l\'échelle.':'Schéma à l\'échelle horizontalement ; les hauteurs sont agrandies pour la lisibilité.';
+  $('valeurs').innerHTML=`<li><span class="ov">OA</span> = <b>${fr(OA,1)} cm</b> ; <span class="ov">OF′</span> = <b>+10,0 cm</b> ; <span class="ov">AB</span> = <b>${fr(AB,1)} cm</b></li>`
+    +(isFinite(OAp)?`<li><span class="ov">OA′</span> = <b>${OAp>0?'+':''}${fr(OAp,1)} cm</b></li><li>γ = <b>${gam>0?'+':''}${fr(gam,2)}</b> ; <span class="ov">A′B′</span> = <b>${ApBp>0?'+':''}${fr(ApBp,1)} cm</b></li>`
+      :`<li>Objet dans le plan focal objet : pas d'image à distance finie.</li>`);
+}
+
+/* ---------- tableau et graphique ---------- */
+const f4=v=>fr(v,4);
+function ecrireTableau(){
+  $('tab').innerHTML=mesures.length?mesures.map(m=>`<tr><td>${fr(m.OA,0)}</td><td>${m.OAp>0?'':''}${fr(m.OAp,1)}</td><td class="xy">${f4(1/m.OA)}</td><td class="xy">${f4(1/m.OAp)}</td></tr>`).join('')
+    :`<tr><td colspan="4" style="color:var(--faded)">Aucune mesure : clique sur « Relever la mesure ».</td></tr>`;
+  $('tabWrap').className=$('voirXY').checked?'':'sans-xy';
+}
+function dessinerGraphe(){
+  const pts=mesures.filter(m=>m.OAp!==0).map(m=>[1/m.OA,1/m.OAp]);
+  const gx0=74,gx1=500,gy0=20,gy1=300;
+  const xmin=Math.min(-0.06,...pts.map(p=>p[0]))*1.1, xmax=0;
+  const ymin=Math.min(0,...pts.map(p=>p[1])), ymax=Math.max(0.1,...pts.map(p=>p[1]))*1.12;
+  const X=u=>gx0+(u-xmin)/(xmax-xmin)*(gx1-gx0), Y=v=>gy1-(v-ymin)/(ymax-ymin)*(gy1-gy0);
+  let g=`<rect x="${gx0}" y="${gy0}" width="${gx1-gx0}" height="${gy1-gy0}" fill="#fff" stroke="#1c1208"/>`;
+  const pas=(xmax-xmin)>0.15?0.05:0.01;
+  for(let u=0;u>=xmin-1e-9;u-=pas){const x=X(u);g+=`<path d="M${x} ${gy0}V${gy1}" stroke="#ece6d8"/><path d="M${x} ${gy1}v5" stroke="#1c1208"/>`;
+    if(Math.round(u/pas)%(pas===0.01?2:1)===0) g+=`<text x="${x}" y="${gy1+19}" text-anchor="middle" font-size="12" fill="#1c1208">${fr(u,2)}</text>`;}
+  const pasy=ymax-ymin>0.25?0.05:0.02;
+  for(let v=Math.ceil(ymin/pasy)*pasy;v<=ymax+1e-9;v+=pasy){const y=Y(v);g+=`<path d="M${gx0} ${y}H${gx1}" stroke="#ece6d8"/><path d="M${gx0} ${y}h-5" stroke="#1c1208"/><text x="${gx0-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#1c1208">${fr(v,2)}</text>`;}
+  g+=`<rect x="${gx0}" y="${gy0}" width="${gx1-gx0}" height="${gy1-gy0}" fill="none" stroke="#1c1208"/>`;
+  g+=`<text x="${(gx0+gx1)/2}" y="${gy1+44}" text-anchor="middle" font-size="14" fill="#1c1208">x = 1/OA (cm⁻¹)</text>
+      <text transform="translate(18 ${(gy0+gy1)/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="#1c1208">y = 1/OA′ (cm⁻¹)</text>`;
+  if(!$('voirXY').checked||!pts.length){
+    g+=`<text x="${(gx0+gx1)/2}" y="${(gy0+gy1)/2}" text-anchor="middle" font-size="14" fill="#87704c">${pts.length?'Coche « Calculer x et y » pour placer les points.':'Relève d\'abord des mesures.'}</text>`;
+    $('eq').innerHTML='';
+  }else{
+    pts.forEach(p=>{g+=`<path d="M${X(p[0])-5} ${Y(p[1])-5}l10 10M${X(p[0])+5} ${Y(p[1])-5}l-10 10" stroke="var(--img)" stroke-width="2.2"/>`;});
+    if($('voirTend').checked&&pts.length>=2){
+      const n=pts.length, mx=pts.reduce((s,p)=>s+p[0],0)/n, my=pts.reduce((s,p)=>s+p[1],0)/n;
+      const sxx=pts.reduce((s,p)=>s+(p[0]-mx)**2,0), sxy=pts.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0);
+      if(sxx>1e-12){const a=sxy/sxx, b=my-a*mx;
+        g+=`<path d="M${X(xmin)} ${Y(a*xmin+b)}L${X(xmax)} ${Y(b)}" stroke="#1c3d6e" stroke-width="1.6"/>`;
+        $('eq').innerHTML=`<span>Courbe de tendance : <b>y = ${fr(a,3)} x ${b<0?'−':'+'} ${fr(Math.abs(b),4)}</b></span>`;}
+      else $('eq').innerHTML='<span>Il faut au moins deux valeurs de x différentes.</span>';
+    }else $('eq').innerHTML='';
+  }
+  $('graphe').innerHTML=g;
+}
+
+/* ---------- commandes ---------- */
+function tout(){
+  $('dObj').value=dObj; $('xE').value=xE; $('AB').value=AB;
+  $('dObjV').textContent=fr(dObj,0)+' cm'; $('xEV').textContent=fr(xE,1)+' cm'; $('ABV').textContent=fr(AB,1)+' cm';
+  dessinerBanc(); dessinerVue(); dessinerSchema();
+}
+$('dObj').oninput=e=>{dObj=+e.target.value;tout();};
+$('xE').oninput=e=>{xE=+e.target.value;tout();};
+$('AB').oninput=e=>{AB=+e.target.value;tout();};
+document.querySelectorAll('[data-de]').forEach(b=>b.onclick=()=>{xE=borne(Math.round((xE+ +b.dataset.de)*10)/10,81,200);tout();});
+$('relever').onclick=()=>{mesures.push({OA:-dObj,OAp:Math.round((xE-XL)*10)/10});ecrireTableau();dessinerGraphe();};
+$('effacer').onclick=()=>{mesures.length=0;ecrireTableau();dessinerGraphe();};
+$('annuler').onclick=()=>{mesures.pop();ecrireTableau();dessinerGraphe();};
+$('voirXY').onchange=()=>{ecrireTableau();dessinerGraphe();};
+$('voirTend').onchange=dessinerGraphe;
+$('voirRay').onchange=dessinerSchema;
+$('voirVal').onchange=e=>{$('valeurs').hidden=!e.target.checked;};
+
+/* ?etat=mesures : tableau rempli avec des mesures nettes (−80 à −20 cm), pour le professeur */
+if(new URLSearchParams(location.search).get('etat')==='mesures'){
+  [80,70,60,50,40,30,20].forEach(d=>mesures.push({OA:-d,OAp:Math.round(conj(-d,F)*10)/10}));
+  $('voirXY').checked=true; $('voirTend').checked=true; dObj=35; xE=XL+14; $('voirVal').checked=true; $('valeurs').hidden=false;
+}
+tout(); ecrireTableau(); dessinerGraphe();
+</script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Séparer avant de recycler – extraction liquide-liquide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--green);--crumb:#b7dcc0;
+  --cu:#2f7fc1;--so4:#8a8478;--i2:#7b2d8e;--o:#c8473a;--hy:#c9ced6;--c6:#9a8a5a;--eth:#4d8a6a;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;}
+.kicker a:hover{text-decoration:underline;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* commandes */
+.commandes{display:flex;flex-direction:column;gap:10px;}
+.rang{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:15px;}
+.rang .nom{font-weight:600;min-width:95px;}
+.rang select{font:inherit;font-size:15px;padding:7px 8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:4px;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover:not(:disabled),.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.4;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+
+/* schémas */
+.schema{padding:8px;}
+svg{display:block;width:100%;height:auto;background:#fffdf6;}
+#svg{max-height:78vh;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.verre{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.loupes{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.loupes figure{margin:0;text-align:center;}
+.loupes figcaption{font-size:14.5px;font-weight:600;margin-top:4px;}
+.loupes figcaption small{display:block;font-weight:400;color:var(--faded);font-size:13px;}
+.legende{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;list-style:none;margin:10px 4px 4px;}
+.legende li{display:flex;gap:6px;align-items:center;}
+.legende svg{width:30px;height:22px;background:none;display:inline;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.info{border-left:3px solid var(--faded2);font-size:15px;min-height:60px;}
+.info.alerte{border-left-color:var(--red);}
+.aide ul{margin:4px 0 0 20px;font-size:15px;line-height:1.55;}
+.retour{margin:18px 0 8px;font-size:15px;}
+.retour a{color:var(--accent);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch06-cohesion-de-la-matiere/index.html">Outil · Cohésion de la matière · 1re Spé · Activité 6.3</a></div>
+    <h1>Séparer avant de recycler</h1>
+    <div class="meta">La solution aqueuse S contient du sulfate de cuivre et du diiode. Choisis un solvant, verse 20 mL de S et 10 mL de solvant
+      dans l'ampoule à décanter, agite en dégazant, laisse reposer, puis recueille chaque phase dans un bécher.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="rang"><span class="nom">Solvant</span>
+      <select id="solv">
+        <option value="">— choisis un solvant —</option>
+        <option value="eth">Éthanol</option>
+        <option value="cyc">Cyclohexane</option>
+      </select>
+      <button class="btn" id="versS">Verser 20 mL de S</button>
+      <button class="btn" id="versO">Verser 10 mL de solvant</button>
+    </div>
+    <div class="rang"><span class="nom">Manipuler</span>
+      <button class="btn" id="agiter">Boucher et agiter</button>
+      <button class="btn" id="degazer">Dégazer</button>
+      <button class="btn" id="repos">Laisser reposer</button>
+      <button class="btn plein" id="robinet">Ouvrir le robinet</button>
+      <button class="btn" id="haut">Verser le reste par le haut</button>
+      <button class="btn" id="raz">Recommencer</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 560 640" role="img" aria-label="Ampoule à décanter sur son support, avec deux béchers">
+        <defs>
+          <clipPath id="clipA"><path id="intA"/></clipPath>
+          <clipPath id="clipB1"><rect x="166" y="470" width="128" height="140"/></clipPath>
+          <clipPath id="clipB2"><rect x="386" y="470" width="128" height="140"/></clipPath>
+        </defs>
+        <!-- support -->
+        <rect x="40" y="20" width="12" height="600" fill="#c9bfae"/>
+        <rect x="14" y="612" width="530" height="14" fill="#c9bfae"/>
+        <rect x="46" y="226" width="130" height="8" fill="#b0a690"/>
+        <ellipse cx="230" cy="230" rx="60" ry="9" fill="none" stroke="#8d8370" stroke-width="5"/>
+        <!-- liquide dans l'ampoule -->
+        <g clip-path="url(#clipA)">
+          <g id="couches"></g>
+          <g id="emul"></g>
+        </g>
+        <rect id="tige" x="227" y="312" width="6" height="0" fill="none"/>
+        <path id="verreA" class="verre"/>
+        <rect x="216" y="356" width="28" height="12" rx="3" fill="#5a4a33"/>
+        <rect id="clef" x="244" y="359" width="22" height="6" rx="2" fill="#5a4a33"/>
+        <rect id="bouchon" x="219" y="28" width="22" height="22" rx="3" fill="#b9a88c" stroke="#5f4e33" stroke-width="1.5"/>
+        <rect id="filet" x="228.5" y="432" width="3" fill="none" style="display:none"/>
+        <text class="leg" x="310" y="120">Ampoule à décanter</text>
+        <text id="txtP" x="310" y="60" font-size="14" font-weight="700" fill="#a63020"></text>
+        <!-- béchers -->
+        <g clip-path="url(#clipB1)"><g id="b1"></g></g>
+        <g clip-path="url(#clipB2)"><g id="b2"></g></g>
+        <path class="verre" d="M162 470V600Q162 608 170 608H290Q298 608 298 600V470M382 470V600Q382 608 390 608H510Q518 608 518 600V470"/>
+        <text class="leg" x="230" y="463" text-anchor="middle">bécher 1</text>
+        <text class="leg" x="450" y="463" text-anchor="middle">bécher 2</text>
+        <g id="cotes"></g>
+      </svg>
+    </section>
+
+    <div>
+      <section class="carte">
+        <h3>À la loupe : les entités dans chaque phase de l'ampoule</h3>
+        <div class="loupes">
+          <figure><svg id="L1" viewBox="0 0 220 220"></svg><figcaption id="c1"></figcaption></figure>
+          <figure><svg id="L2" viewBox="0 0 220 220"></svg><figcaption id="c2"></figcaption></figure>
+        </div>
+        <ul class="legende" id="legende"></ul>
+        <p class="petit">Modèle très agrandi. Les nombres d'entités dessinées donnent seulement une idée des proportions.</p>
+      </section>
+      <section class="carte info" id="info" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <section class="carte aide">
+    <h3>Ce que tu peux faire</h3>
+    <ul>
+      <li>Essaie les deux solvants : observe s'il se forme une ou deux phases (question 2).</li>
+      <li>Après agitation et repos, repère la position et la couleur de chaque phase, et regarde à la loupe ce qu'elle contient (questions 1 et 3).</li>
+      <li>Fais toute la manipulation : agite en dégazant, laisse reposer, recueille la phase du bas par le robinet, puis celle du haut (question 4).</li>
+      <li>Ferme le robinet au bon moment : si tu le fermes trop tard, les deux phases se mélangent dans le bécher 1.</li>
+    </ul>
+  </section>
+  <p class="retour"><a href="../1ere-spe/ch06-cohesion-de-la-matiere/index.html">← Retour au chapitre 6 : Cohésion de la matière</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 6.3 ---------- */
+const VS=20, VO=10;                 // mL de solution S et de solvant
+const KD=50;                        // rapport des concentrations du diiode cyclohexane / eau à l'équilibre (ordre de grandeur)
+const DEBIT=3;                      // mL/s par le robinet
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fr=(v,d=1)=>(Math.abs(v)<5e-7?0:v).toFixed(d).replace('.',',');
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- état ----------
+   Une phase : {t:'aq'|'org'|'mix', v (mL), eau, solv (mL), cu, i2}
+   cu et i2 sont comptés en « mL de solution S » : 20 = tout ce qu'apporte S. */
+let solv='', phases=[], b1=[], b2=[], pression=0, emul=0, repos=false, ouvert=false, secousses=0, t=0, bouchon=false;
+let agit=0;                                     // animation d'une secousse
+
+/* ---------- couleurs (absorbances par canal R, V, B) ---------- */
+function couleur(ph){
+  if(ph.v<=1e-6) return 'none';
+  const cu=ph.cu/ph.v, i2=ph.i2/ph.v;             // concentrations relatives à celles de S
+  const fEau=ph.eau/ph.v, fSolv=ph.solv/ph.v;
+  let a=[.30*cu,.06*cu,0];                        // Cu²⁺ : bleu pâle
+  const mil=solv==='cyc'?(ph.t==='org'?'cyc':'eau'):(fSolv>.02?'eth':'eau');
+  const I= mil==='cyc'?[.12,.55,.18]               // violet dans le cyclohexane
+         : mil==='eth'?[.10,.45,.90]               // brun dans l'éthanol
+         : [.02,.22,.60];                          // jaune orangé dans l'eau
+  a=a.map((x,k)=>x+I[k]*i2);
+  const c=x=>Math.round(251*Math.pow(10,-Math.min(x,3)));
+  return `rgb(${c(a[0])},${c(a[1])},${c(a[2])})`;
+}
+const melanger=(p,q)=>({t:p.t,v:p.v+q.v,eau:p.eau+q.eau,solv:p.solv+q.solv,cu:p.cu+q.cu,i2:p.i2+q.i2});
+const partie=(p,dv)=>{const f=p.v>0?dv/p.v:0; return {t:p.t,v:dv,eau:p.eau*f,solv:p.solv*f,cu:p.cu*f,i2:p.i2*f};};
+const retirer=(p,dv)=>{const f=p.v>0?1-dv/p.v:0; ['v','eau','solv','cu','i2'].forEach(k=>p[k]*=f);};
+
+/* ---------- géométrie de l'ampoule (profil de révolution) ---------- */
+const CXA=230;
+const NOEUDS=[[50,9],[72,9],[86,26],[106,47],[132,62],[160,68],[190,64],[224,50],[262,30],[294,12],[312,4]];
+const larg=y=>{ if(y<=NOEUDS[0][0]) return NOEUDS[0][1];
+  for(let i=1;i<NOEUDS.length;i++){const [y1,w1]=NOEUDS[i-1],[y2,w2]=NOEUDS[i];
+    if(y<=y2){const u=(y-y1)/(y2-y1), s=(1-Math.cos(Math.PI*u))/2; return w1+(w2-w1)*s;}} return 4; };
+// volume cumulé depuis le bas (y=312), normalisé : ampoule de 100 mL jusqu'à y=78
+const VOLY=[]; { let s=0; for(let y=312;y>=50;y-=.5){ s+=larg(y)**2*.5; VOLY.push([y,s]); }
+  const ref=VOLY.find(q=>q[0]<=78)[1]; VOLY.forEach(q=>q[1]*=100/ref); }
+const yPourV=v=>{ if(v<=0) return 312; for(const [y,s] of VOLY) if(s>=v) return y; return 50; };
+(function(){ let g='',d='';
+  for(let y=50;y<=312;y+=2) g+=`${g?'L':'M'}${CXA-larg(y)} ${y}`;
+  for(let y=312;y>=50;y-=2) g+=`L${CXA+larg(y)} ${y}`;
+  $('intA').setAttribute('d',g+'Z');
+  for(let y=46;y<=312;y+=2) d+=`${d?'L':'M'}${CXA-larg(y)-1} ${y}`;
+  d+=`L${CXA-3} 316V432M${CXA+3} 432V316`;
+  for(let y=312;y>=46;y-=2) d+=`L${CXA+larg(y)+1} ${y}`;
+  $('verreA').setAttribute('d',d);
+})();
+
+/* ---------- dessin ---------- */
+function rectsCouches(){
+  let v=0, h='';
+  phases.forEach(ph=>{ const y0=yPourV(v), y1=yPourV(v+ph.v); v+=ph.v;
+    h+=`<rect x="140" y="${y1}" width="180" height="${y0-y1+.6}" fill="${couleur(ph)}"/>`
+      +`<path d="M140 ${y1}H320" stroke="rgba(28,18,8,.35)" stroke-width="1.2"/>`; });
+  return h;
+}
+function dessinBecher(liste,x0){
+  let v=0,h=''; const K=1.15;                     // px par mL
+  liste.forEach(ph=>{ if(ph.v<=1e-6) return; const y1=606-(v+ph.v)*K, y0=606-v*K; v+=ph.v;
+    h+=`<rect x="${x0}" y="${y1}" width="132" height="${y0-y1+.6}" fill="${couleur(ph)}"/><path d="M${x0} ${y1}h132" stroke="rgba(28,18,8,.35)"/>`; });
+  return h;
+}
+let cacheC='';
+function dessiner(){
+  const vtot=phases.reduce((s,p)=>s+p.v,0);
+  const h=rectsCouches();
+  // secousse : l'ampoule bouge un peu
+  const dx=agit>0&&!reduit?6*Math.sin(t*40)*agit:0;
+  const tr=`translate(${dx.toFixed(1)} 0)`;
+  ['verreA','bouchon','tige'].forEach(id=>$(id).setAttribute('transform',tr));
+  $('couches').setAttribute('transform',tr); $('emul').setAttribute('transform',tr);
+  if(h!==cacheC){ $('couches').innerHTML=h; cacheC=h; }
+  // émulsion : gouttelettes de solvant dispersées
+  let e='';
+  if(emul>0.01&&solv==='cyc'&&phases.length===2){
+    const yb=yPourV(0), yh=yPourV(vtot), org=phases[1], aq=phases[0];
+    const rgb=q=>q.match(/\d+/g).map(Number), ca=rgb(couleur(aq)), co=rgb(couleur(org)), f=org.v/(aq.v+org.v);
+    const moy=`rgb(${ca.map((x,k)=>Math.round(x*(1-f)+co[k]*f)).join(',')})`;
+    e+=`<rect x="140" y="${yh}" width="180" height="${yb-yh}" fill="${moy}" opacity="${(.9*emul).toFixed(2)}"/>`;
+    for(let k=0;k<40;k++){ const yy=yh+((k*37)%97)/97*(yb-yh), xx=CXA+(((k*53)%89)/89-.5)*2*larg(yy)*.9;
+      e+=`<circle cx="${xx.toFixed(1)}" cy="${(yy-(1-emul)*10*(k%3)).toFixed(1)}" r="${2+(k%3)}" fill="${couleur(org)}" opacity="${emul.toFixed(2)}"/>`; }
+  }
+  $('emul').innerHTML=e;
+  $('bouchon').style.display=bouchon?'':'none';
+  $('clef').setAttribute('transform',tr+(ouvert?' rotate(90 255 362)':''));
+  // filet
+  if(ouvert&&phases.length){ const bas=phases[0]; $('filet').style.display=''; $('filet').setAttribute('fill',couleur(bas));
+    const niv=606-b1.reduce((s,p)=>s+p.v,0)*1.15; $('filet').setAttribute('height',Math.max(0,niv-432)); }
+  else $('filet').style.display='none';
+  $('tige').setAttribute('height',phases.length?120:0); $('tige').setAttribute('fill',phases.length?couleur(phases[0]):'none');
+  $('b1').innerHTML=dessinBecher(b1,164); $('b2').innerHTML=dessinBecher(b2,384);
+  $('txtP').textContent=pression>.85?'Surpression : dégaze !':pression>.45?'La pression monte…':'';
+  // cotes de volume des phases
+  let c='', v=0;
+  phases.forEach(ph=>{ const y0=yPourV(v), y1=yPourV(v+ph.v); v+=ph.v; if(y0-y1<4) return;
+    const x=CXA+Math.max(larg(y0),larg(y1))+12;
+    c+=`<path d="M${x} ${y1+1}V${y0-1}M${x-4} ${y1+1}h8M${x-4} ${y0-1}h8" stroke="#5f4e33" stroke-width="1.3"/><text x="${x+8}" y="${(y0+y1)/2}" font-size="13" fill="#5f4e33" dominant-baseline="central">${fr(ph.v,0)} mL</text>`; });
+  $('cotes').innerHTML=emul>0.3?'':c;
+  dessinerLoupes();
+}
+
+/* ---------- loupes ---------- */
+function eau(x,y,r){return `<g transform="translate(${x} ${y}) rotate(${r})"><circle cx="-5" cy="4" r="3.4" fill="var(--hy)"/><circle cx="5" cy="4" r="3.4" fill="var(--hy)"/><circle r="5" fill="var(--o)"/></g>`;}
+function cyclo(x,y,r){let d='';for(let k=0;k<6;k++){const a=k*Math.PI/3;d+=`${k?'L':'M'}${(8*Math.cos(a)).toFixed(1)} ${(8*Math.sin(a)).toFixed(1)}`;}
+  return `<path transform="translate(${x} ${y}) rotate(${r})" d="${d}Z" fill="#efe6c8" stroke="var(--c6)" stroke-width="2.4"/>`;}
+function etha(x,y,r){return `<g transform="translate(${x} ${y}) rotate(${r})"><circle cx="-9" r="4.6" fill="#6b6b6b"/><circle cx="-1" r="4.6" fill="#6b6b6b"/><circle cx="7" r="4.4" fill="var(--o)"/><circle cx="11" cy="5" r="2.8" fill="var(--hy)"/></g>`;}
+function i2(x,y,r){return `<g transform="translate(${x} ${y}) rotate(${r})"><circle cx="-5" r="6" fill="var(--i2)"/><circle cx="5" r="6" fill="var(--i2)"/></g>`;}
+const cu=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="8" fill="var(--cu)"/><text font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central">Cu²⁺</text></g>`;
+const so4=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="9" fill="var(--so4)"/><text font-size="6.5" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central">SO₄²⁻</text></g>`;
+let gl=5; const alea=()=>(gl=(gl*16807)%2147483647)/2147483647;
+const POS=[]; for(let j=0;j<9;j++) for(let i=0;i<9;i++){ const x=22+i*22+(j%2?11:0), y=22+j*22; if((x-110)**2+(y-110)**2<92**2) POS.push([x,y]); }
+const ORDRE=POS.map((_,k)=>k); for(let i=ORDRE.length-1;i>0;i--){const k=Math.floor(alea()*(i+1));[ORDRE[i],ORDRE[k]]=[ORDRE[k],ORDRE[i]];}
+const ROT=POS.map(()=>alea()*360);
+function loupe(ph){
+  if(!ph||ph.v<=1e-6) return '<circle cx="110" cy="110" r="104" fill="#f7f4ec" stroke="#1c1208" stroke-width="3"/><text x="110" y="110" text-anchor="middle" class="leg">vide</text>';
+  const fond=couleur(ph);
+  const ent=[];
+  const nCu=Math.round(4*ph.cu/ph.v*(ph.eau/ph.v>0?1:0));
+  for(let k=0;k<nCu;k++){ent.push('cu');ent.push('so4');}
+  for(let k=0;k<Math.min(9,Math.max(ph.i2/ph.v>0.02?1:0,Math.round(4*ph.i2/ph.v)));k++) ent.push('i2');
+  const fS=ph.solv/ph.v, nPlaces=POS.length;
+  while(ent.length<nPlaces) ent.push(alea2(ent.length,fS));
+  let h=`<circle cx="110" cy="110" r="104" fill="${fond}" opacity=".35"/><circle cx="110" cy="110" r="104" fill="#fffdf6" opacity=".55"/>`;
+  ent.forEach((e,k)=>{ const [x,y]=POS[ORDRE[k]], r=ROT[k]+(reduit?0:8*Math.sin(t*1.5+k)), jx=reduit?0:1.5*Math.sin(t*2+k*1.7), jy=reduit?0:1.5*Math.cos(t*1.7+k);
+    const X=(x+jx).toFixed(1), Y=(y+jy).toFixed(1);
+    h+= e==='cu'?cu(X,Y): e==='so4'?so4(X,Y): e==='i2'?i2(X,Y,r): e==='c6'?cyclo(X,Y,r): e==='eth'?etha(X,Y,r): eau(X,Y,r); });
+  return h+'<circle cx="110" cy="110" r="104" fill="none" stroke="#1c1208" stroke-width="3"/>';
+}
+function alea2(k,fS){ // solvant : proportion en volume
+  const s=((k*7919)%100)/100<fS; return s?(solv==='cyc'?'c6':'eth'):'h2o'; }
+function dessinerLoupes(){
+  let haut=null,bas=null;
+  if(phases.length===1){ bas=phases[0]; }
+  else if(phases.length===2){ bas=phases[0]; haut=phases[1]; }
+  const sepa=emul<0.05;
+  $('L1').innerHTML=phases.length===2&&sepa?loupe(haut):phases.length?(sepa?'<circle cx="110" cy="110" r="104" fill="#f7f4ec" stroke="#1c1208" stroke-width="3"/><text x="110" y="104" text-anchor="middle" class="leg">pas de seconde</text><text x="110" y="124" text-anchor="middle" class="leg">phase</text>':'<circle cx="110" cy="110" r="104" fill="#f7f4ec" stroke="#1c1208" stroke-width="3"/><text x="110" y="104" text-anchor="middle" class="leg">mélange agité :</text><text x="110" y="124" text-anchor="middle" class="leg">laisse reposer</text>'):loupe(null);
+  $('L2').innerHTML=phases.length&&sepa?loupe(bas):phases.length?'<circle cx="110" cy="110" r="104" fill="#f7f4ec" stroke="#1c1208" stroke-width="3"/><text x="110" y="104" text-anchor="middle" class="leg">mélange agité :</text><text x="110" y="124" text-anchor="middle" class="leg">laisse reposer</text>':loupe(null);
+  const n=phases.length;
+  $('c1').innerHTML='Phase du haut';
+  $('c2').innerHTML=n===1?'Phase unique':'Phase du bas';
+}
+
+/* ---------- textes et boutons ---------- */
+let msg='';
+function ecrire(){
+  const vtot=phases.reduce((s,p)=>s+p.v,0);
+  $('versS').disabled=!solv||dejaS; $('versO').disabled=!solv||dejaO||!dejaS;
+  $('solv').disabled=dejaS||dejaO;
+  $('agiter').disabled=!(dejaS&&dejaO)||vtot<1e-6||ouvert||b1.length>0;
+  $('degazer').disabled=!bouchon||ouvert;
+  $('repos').disabled=emul<0.01||repos;
+  $('robinet').disabled=vtot<1e-6||emul>0.01;
+  $('robinet').textContent=ouvert?'Fermer le robinet':'Ouvrir le robinet';
+  $('haut').disabled=vtot<1e-6||ouvert||emul>0.01||!b1.length;
+  let leg=[['eau','H₂O',eau(15,10,0)],['cu','Cu²⁺',cu(15,11)],['so4','SO₄²⁻',so4(15,11)],['i2','I₂',i2(15,11,0)]];
+  if(solv==='cyc') leg.push(['c6','C₆H₁₂',cyclo(15,11,0)]); if(solv==='eth') leg.push(['eth','éthanol',etha(17,10,0)]);
+  const lh=leg.map(([k,n,s])=>`<li><svg viewBox="0 0 30 22">${s}</svg>${n}</li>`).join('');
+  if($('legende').innerHTML!==lh) $('legende').innerHTML=lh;
+  let txt;
+  if(!solv) txt='<b>Choisis d\'abord le solvant</b> que tu vas utiliser pour extraire le diiode.';
+  else if(!dejaS) txt='<b>Sous la hotte.</b> Robinet fermé, verse la solution S dans l\'ampoule.';
+  else if(!dejaO) txt='<b>L\'ampoule contient 20 mL de solution S.</b> Ajoute maintenant 10 mL de solvant.';
+  else if(msg) txt=msg;
+  else txt='';
+  const al=pression>.85;
+  if(al) txt='<b>Attention :</b> la pression monte dans l\'ampoule. Retourne-la, robinet vers le haut, et dégaze avant d\'agiter à nouveau.';
+  if($('info').innerHTML!==txt) $('info').innerHTML=txt;
+  $('info').classList.toggle('alerte',al);
+}
+let dejaS=false, dejaO=false;
+
+/* ---------- actions ---------- */
+function verserS(){ phases.unshift({t:'aq',v:VS,eau:VS,solv:0,cu:VS,i2:VS}); dejaS=true; msg=''; trier(); ecrire(); }
+function verserO(){
+  if(solv==='cyc'){ phases.push({t:'org',v:VO,eau:0,solv:VO,cu:0,i2:0});
+    msg='<b>Deux liquides dans l\'ampoule.</b> Bouche, puis agite en dégazant régulièrement.'; }
+  else { phases.push({t:'org',v:VO,eau:0,solv:VO,cu:0,i2:0});
+    msg='<b>Le solvant est versé.</b> Bouche, puis agite en dégazant régulièrement.'; }
+  dejaO=true; ecrire();
+}
+function trier(){ /* la phase la plus dense en bas : S (1,02) sous le cyclohexane (0,79) */ }
+function agiter(){
+  bouchon=true; agit=1; secousses++;
+  pression+=solv==='cyc'?.2:.12;
+  if(solv==='eth'){ // miscibles : une seule phase
+    if(phases.length===2) phases=[melanger(phases[0],phases[1])];
+    phases[0].t='mix'; emul=Math.max(emul,.6);
+  } else if(phases.length===2){
+    const aq=phases[0], org=phases[1], I=aq.i2+org.i2;
+    const eq=I*KD*org.v/(KD*org.v+aq.v), nv=org.i2+(eq-org.i2)*.4;
+    aq.i2=I-nv; org.i2=nv; emul=1;
+  }
+  repos=false; msg=solv==='eth'?'<b>Tu agites…</b> Pense à dégazer régulièrement.':'<b>Tu agites…</b> Les deux liquides sont mélangés en fines gouttelettes. Pense à dégazer régulièrement.';
+  ecrire();
+}
+function degazer(){ pression=0; msg='<b>Dégazage :</b> ampoule retournée, robinet vers le haut, on l\'ouvre un instant puis on le referme.'; ecrire(); }
+function lancerRepos(){ repos=true; msg='<b>Repos…</b> L\'ampoule est posée sur son support.'; ecrire(); }
+function basculerRobinet(){
+  if(!ouvert){ bouchon=false; ouvert=true; msg='<b>Robinet ouvert</b> (bouchon retiré pour laisser entrer l\'air). Ferme-le au bon moment.'; }
+  else { ouvert=false; msg='<b>Robinet fermé.</b>'; }
+  ecrire();
+}
+function versHaut(){ phases.forEach(p=>ajouterB(b2,p)); phases=[]; cacheC=''; msg='<b>Le reste de l\'ampoule est versé par le haut dans le bécher 2.</b>'; ecrire(); }
+function ajouterB(b,p){
+  // dans un bécher, les liquides non miscibles se superposent, les autres se mélangent
+  const typ=solv==='cyc'?p.t:'mix';
+  const q={...p,t:typ}; const ex=b.find(x=>x.t===typ);
+  if(ex) Object.assign(ex,melanger(ex,q)); else { b.push(q); b.sort((a,c)=>(a.t==='org')-(c.t==='org')); }
+}
+function raz(){ phases=[];b1=[];b2=[];pression=0;emul=0;repos=false;ouvert=false;secousses=0;bouchon=false;dejaS=false;dejaO=false;msg='';cacheC=''; ecrire(); }
+
+$('solv').onchange=e=>{solv=e.target.value; raz();};
+$('versS').onclick=verserS; $('versO').onclick=verserO; $('agiter').onclick=agiter; $('degazer').onclick=degazer;
+$('repos').onclick=lancerRepos; $('robinet').onclick=basculerRobinet; $('haut').onclick=versHaut; $('raz').onclick=()=>{raz();};
+
+/* ---------- animation ---------- */
+let prec=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-prec)/1000||0); prec=ms; t+=dt;
+  if(agit>0) agit=Math.max(0,agit-dt/.6);
+  if(repos&&emul>0){ emul=Math.max(0,emul-dt/(reduit?.5:4)); if(emul<=0){ repos=false;
+      msg=phases.length===1?'<b>Après repos :</b> le mélange reste homogène.':'<b>Après repos :</b> deux phases bien séparées.'; ecrire(); } }
+  if(ouvert){
+    let dv=DEBIT*dt;
+    while(dv>1e-9&&phases.length){ const p=phases[0], pris=Math.min(dv,p.v);
+      ajouterB(b1,partie(p,pris)); retirer(p,pris); dv-=pris; if(p.v<1e-6) phases.shift(); }
+    cacheC='';
+    if(!phases.length){ ouvert=false; msg='<b>L\'ampoule est vide.</b>'; ecrire(); }
+  }
+  dessiner(); requestAnimationFrame(boucle);
+}
+/* état de départ pour le professeur : ?solvant=cyc&etat=repos (etat : verse, agite, repos) */
+const P=new URLSearchParams(location.search), ps=P.get('solvant');
+if(ps==='cyc'||ps==='eth'){ solv=ps; $('solv').value=ps; const et=P.get('etat')||'';
+  if(et){ verserS(); verserO(); }
+  if(et==='agite'||et==='repos'){ for(let k=0;k<8;k++) agiter(); pression=0; }
+  if(et==='repos'){ emul=0; msg=phases.length===1?'<b>Après repos :</b> le mélange reste homogène.':'<b>Après repos :</b> deux phases bien séparées.'; }
+  agit=0;
+}
+ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

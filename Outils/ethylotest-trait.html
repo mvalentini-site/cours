@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Où tracer le trait ? – l'éthylotest chimique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;--orange:#e8892c;--vert:#3f8f4a;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{text-decoration:none;}
+.kicker a:hover{text-decoration:underline;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 440px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:150px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:185px;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+
+/* schéma */
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;background:#fffdf6;touch-action:none;}
+svg text{font-family:var(--font);}
+.leg{font-size:17px;fill:var(--faded);}
+.verre{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+#trait{cursor:ew-resize;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.mesure{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;margin:8px 8px 2px;font-variant-numeric:tabular-nums;}
+.mesure b{font-size:18px;font-weight:800;}
+
+/* programme */
+.code{background:#fbf8ef;border:1px solid var(--rule);padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.5;white-space:pre;overflow-x:auto;color:var(--ink);}
+.code .com{color:#7a6a4f;}
+.code .kw{color:#1c3d6e;font-weight:700;}
+.code .trou{background:#fdf3d3;}
+.appel{display:flex;gap:6px;align-items:center;margin:10px 0 8px;flex-wrap:wrap;}
+.appel input{flex:1 1 260px;font-family:ui-monospace,Consolas,monospace;font-size:15px;padding:7px 9px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);min-width:0;}
+.console{background:#f3efe2;border:1px solid var(--rule);border-left:3px solid var(--accent);padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.55;white-space:pre-wrap;min-height:120px;color:var(--ink);}
+.console .err{color:var(--red);}
+.console .invite{color:var(--faded);}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:52px;}
+.faire{font-size:15px;line-height:1.5;padding-left:20px;}
+.faire li{margin:3px 0;}
+.retour{margin:6px 2px 30px;font-size:15px;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch02-oxydoreduction/index.html">Outil · Oxydoréduction · 1re Spé · Activité 2.4</a></div>
+    <h1>Où tracer le trait ?</h1>
+    <div class="meta">Tout l'air d'un ballon de 1,0 L traverse le tube de l'éthylotest, qui contient 8,5 × 10⁻⁶ mol d'ions dichromate.
+      Choisis la quantité d'éthanol n₀ du ballon, souffle, et mesure la partie verte. Exécute aussi le programme « etat_final.py ».</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Éthanol dans le ballon n₀
+      <input type="range" id="N" min="0" max="1500" step="1" value="0"><output id="Nv"></output></label>
+    <div class="boutons">
+      <button class="btn plein" id="go">Souffler dans le tube</button>
+      <button class="btn" id="raz">Tube neuf</button>
+    </div>
+    <label class="coche"><input type="checkbox" id="voirTrait"> Placer un trait sur le tube</label>
+  </section>
+
+  <div class="plan">
+    <div>
+      <section class="carte schema">
+        <svg id="svg" viewBox="0 52 900 262" role="img" aria-label="Ballon de 1,0 L relié au tube de l'éthylotest rempli de grains orange ; la partie verte avance depuis l'entrée de l'air">
+          <!-- ballon -->
+          <ellipse cx="92" cy="150" rx="74" ry="86" fill="#f4d9d0" stroke="#1c1208" stroke-width="2.5"/>
+          <path d="M150 165 Q168 168 178 170 V190 Q168 190 150 182" fill="#f4d9d0" stroke="#1c1208" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="92" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#1c1208">ballon</text>
+          <text x="92" y="168" text-anchor="middle" class="leg">1,0 L d'air</text>
+          <text id="ballonN" x="92" y="258" text-anchor="middle" class="leg"></text>
+          <!-- embout -->
+          <rect x="176" y="166" width="34" height="28" fill="#cfc6b3" stroke="#1c1208" stroke-width="2"/>
+          <!-- tube -->
+          <rect x="210" y="158" width="640" height="44" fill="var(--orange)"/>
+          <rect id="vert" x="210" y="158" width="0" height="44" fill="var(--vert)"/>
+          <g id="grains" opacity=".35"></g>
+          <path class="verre" d="M210 156H846A6 24 0 0 1 846 204H210"/>
+          <path d="M850 168 v24" stroke="#1c1208" stroke-width="2.5"/>
+          <!-- flux d'air -->
+          <g id="flux"></g>
+          <text x="232" y="146" class="leg">entrée de l'air expiré →</text>
+          <!-- règle -->
+          <g id="regle"></g>
+          <text x="530" y="300" text-anchor="middle" class="leg">fraction de la longueur du tube</text>
+          <!-- trait -->
+          <g id="trait" style="display:none">
+            <rect id="traitZone" x="-14" y="98" width="28" height="122" fill="transparent"/>
+            <line x1="0" x2="0" y1="124" y2="214" stroke="#1c1208" stroke-width="3"/>
+            <text x="0" y="114" text-anchor="middle" font-size="17" font-weight="700" fill="#1c1208">trait limite</text>
+          </g>
+        </svg>
+        <div class="mesure">
+          <span>Partie verte : <b id="lecVert">0</b> de la longueur</span>
+          <span id="lecTraitW" hidden>Trait placé à : <b id="lecTrait"></b> de la longueur</span>
+        </div>
+        <p class="petit">Les grains sont tous identiques : les 8,5 × 10⁻⁶ mol d'ions dichromate sont répartis régulièrement sur toute la
+          longueur du tube. La lecture se fait sur la règle, à 0,01 près. Le trait se déplace à la souris.</p>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+      <section class="carte">
+        <h3>Ce que tu peux faire</h3>
+        <ul class="faire">
+          <li>Questions 1 à 3 : exécute l'appel du fichier <code>etat_final(10, 1, 6, 2, 1, 0)</code> et compare à ta prévision.</li>
+          <li>Question 4 : règle n₀ pour qu'un quart du tube devienne vert, puis vérifie ton tableau d'avancement.</li>
+          <li>Question 5 : écris l'appel qui correspond à l'éthylotest et compare le reste d'ions dichromate au tube.</li>
+          <li>Question 7 : avec la quantité d'éthanol que tu as calculée pour la limite légale, place le trait.</li>
+          <li>Question 8 : cherche à partir de quelle quantité d'éthanol tout le tube devient vert.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div>
+      <section class="carte">
+        <h3>Le programme « etat_final.py »</h3>
+<div class="code" id="code"></div>
+        <label class="coche" style="margin-top:8px"><input type="checkbox" id="complet"> Afficher les deux lignes complétées (correction de la question 2)</label>
+      </section>
+      <section class="carte">
+        <h3>Exécuter un appel</h3>
+        <div class="appel">
+          <input id="appel" value="etat_final(10, 1, 6, 2, 1, 0)" spellcheck="false" aria-label="Appel de la fonction">
+          <button class="btn plein" id="exec" style="min-width:120px">Exécuter</button>
+        </div>
+        <div class="console" id="console" aria-live="polite"><span class="invite">La sortie du programme s'affiche ici.</span></div>
+        <p class="petit" style="margin:8px 0 0">Écris les nombres comme en Python : 8.5e-6 pour 8,5 × 10⁻⁶ (point décimal, pas de virgule).
+          Si ton appel décrit l'éthylotest (nA = 8.5e-6, a = 2, b = 3), le tube se règle sur la valeur de nB.</p>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch02-oxydoreduction/index.html">← Retour au chapitre 2 · Oxydoréduction</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 2.4 ---------- */
+const N_DICHRO=8.5e-6;        // mol d'ions dichromate dans le tube
+const A=2, B=3;               // 2 Cr2O7^2- + 3 C2H6O -> 4 Cr3+ + 3 C2H4O2
+const X0=210, X1=850, LG=X1-X0;  // tube en px
+const $=id=>document.getElementById(id);
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const fr=(v,d=2)=>v.toFixed(d).replace('.',',');
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* écriture scientifique à la française : 3,19 × 10⁻⁶ */
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sci(v,d=2){
+  if(v===0) return '0';
+  let e=Math.floor(Math.log10(Math.abs(v))), m=v/10**e;
+  if(+m.toFixed(d)>=10){m/=10;e++;}
+  return fr(m,d)+' × 10'+String(e).split('').map(c=>SUP[c]).join('');
+}
+
+/* ---------- état ---------- */
+let n0=0, front=0, cible=0, souffle=false, traitF=null;
+const fraction=n=>borne(A*Math.min(N_DICHRO/A,n/B)/N_DICHRO);   // dichromate consommé / initial
+
+/* grains et règle */
+(function(){
+  let g='', s=11;
+  const al=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let x=X0+6;x<X1-4;x+=10) for(let y=164;y<200;y+=10) g+=`<circle cx="${(x+(al()-.5)*4).toFixed(1)}" cy="${(y+(al()-.5)*4).toFixed(1)}" r="3.6" fill="#fff"/>`;
+  $('grains').innerHTML=g;
+  let r=`<path d="M${X0} 236H${X1}" stroke="#1c1208" stroke-width="1.5"/>`;
+  for(let k=0;k<=100;k++){
+    const x=X0+LG*k/100, l=k%10===0?16:k%5===0?10:5;
+    r+=`<path d="M${x.toFixed(1)} 236v${l}" stroke="#1c1208" stroke-width="${k%10?1:1.5}"/>`;
+    if(k%10===0) r+=`<text x="${x.toFixed(1)}" y="270" text-anchor="middle" font-size="17" fill="#5f4e33">${k===0?'0':k===100?'1':fr(k/100,1)}</text>`;
+  }
+  $('regle').innerHTML=r;
+})();
+
+/* ---------- dessin ---------- */
+let t=0;
+function dessiner(){
+  $('vert').setAttribute('width',(LG*front).toFixed(1));
+  // petites flèches d'air pendant le souffle
+  let f='';
+  if(souffle && !reduit){ for(let i=0;i<6;i++){const x=X0+((t*260+i*110)%(LG+60))-30; if(x>X0&&x<X1-10) f+=`<path d="M${x.toFixed(0)} 180h16m-6 -5l6 5l-6 5" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`;} }
+  $('flux').innerHTML=f;
+  if(traitF!==null){ $('trait').setAttribute('transform',`translate(${(X0+LG*traitF).toFixed(1)} 0)`); }
+}
+function ecrire(){
+  $('Nv').textContent=sci(n0)+' mol';
+  $('ballonN').textContent='n₀ = '+sci(n0)+' mol';
+  $('lecVert').textContent=fr(Math.round(front*100)/100);
+  $('lecTraitW').hidden=traitF===null;
+  if(traitF!==null) $('lecTrait').textContent=fr(traitF);
+  let txt;
+  if(souffle) txt='<b>L\'air traverse le tube.</b> L\'éthanol qu\'il contient réagit avec les ions dichromate qu\'il rencontre en premier : les grains virent au vert.';
+  else if(front===0) txt='<b>Tube neuf.</b> Tous les grains sont orange. Règle la quantité d\'éthanol du ballon, puis souffle.';
+  else if(front>=1) txt='<b>Tout le tube est vert.</b> Il ne reste plus d\'ions dichromate dans le tube.';
+  else txt='<b>Tout l\'air est passé.</b> La partie verte ne bouge plus. Lis sa longueur sur la règle.';
+  if(traitF!==null && !souffle && front>0){
+    txt+= front>traitF+.005?' La partie verte dépasse le trait.':front<traitF-.005?' La partie verte n\'atteint pas le trait.':' La partie verte arrive juste au trait.';
+  }
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  $('go').textContent=souffle?'L\'air passe…':'Souffler dans le tube';
+}
+
+/* ---------- animation ---------- */
+let avant=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; t+=dt;
+  if(souffle){
+    front=Math.min(cible,front+dt*(reduit?10:0.22));
+    if(front>=cible){souffle=false;}
+    ecrire();
+  }
+  dessiner(); requestAnimationFrame(boucle);
+}
+function regler(n){
+  n0=n; $('N').value=Math.round(n0*1e8); souffle=false; front=0; ecrire();
+}
+$('N').oninput=e=>{n0=e.target.value*1e-8; souffle=false; front=0; ecrire();};
+$('go').onclick=()=>{ if(souffle) return; front=0; cible=fraction(n0); souffle=true; ecrire(); };
+$('raz').onclick=()=>{souffle=false; front=0; ecrire();};
+$('voirTrait').onchange=e=>{traitF=e.target.checked?0.5:null; $('trait').style.display=e.target.checked?'':'none'; ecrire();};
+
+/* trait déplaçable */
+(function(){
+  const svg=$('svg'); let tire=false;
+  const pos=ev=>{const p=svg.createSVGPoint(); p.x=ev.clientX; p.y=ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse());};
+  $('trait').addEventListener('pointerdown',ev=>{tire=true; $('trait').setPointerCapture(ev.pointerId); ev.preventDefault();});
+  $('trait').addEventListener('pointermove',ev=>{ if(!tire) return; traitF=borne(Math.round((pos(ev).x-X0)/LG*100)/100); ecrire(); });
+  $('trait').addEventListener('pointerup',()=>{tire=false;});
+  $('trait').setAttribute('tabindex','0');
+  $('trait').addEventListener('keydown',ev=>{ if(traitF===null) return;
+    if(ev.key==='ArrowLeft'){traitF=borne(Math.round(traitF*100-1)/100);ecrire();ev.preventDefault();}
+    if(ev.key==='ArrowRight'){traitF=borne(Math.round(traitF*100+1)/100);ecrire();ev.preventDefault();} });
+})();
+
+/* ---------- le programme Python ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function afficherCode(){
+  const c=$('complet').checked;
+  const L=[
+    ['com','# Équation de la forme :  a A + b B -> c C + d D'],
+    ['',''],
+    ['def','def etat_final(nA, a, nB, b, c, d):'],
+    ['','    x1 = nA / a     <span class="com"># avancement si A est le réactif limitant</span>'],
+    ['','    x2 = nB / b     <span class="com"># avancement si B est le réactif limitant</span>'],
+    ['','    xf = min(x1, x2)'],
+    ['','    print("Avancement final :", xf, "mol")'],
+    ['','    print("Reste de A :", nA - a * xf, "mol")'],
+    ['trou','    print("Reste de B :", '+(c?'nB - b * xf':'...')+', "mol")'],
+    ['','    print("C formé :", c * xf, "mol")'],
+    ['trou','    print("D formé :", '+(c?'d * xf':'...')+', "mol")'],
+  ];
+  $('code').innerHTML=L.map(([k,s])=>k==='com'?`<span class="com">${esc(s)}</span>`:k==='def'?'<span class="kw">def</span> etat_final(nA, a, nB, b, c, d):'
+    :k==='trou'?`<span class="trou">${s}</span>`:s).join('\n');
+}
+/* affichage d'un flottant comme le fait Python (repr) */
+function py(x){
+  if(!isFinite(x)) return x>0?'inf':x<0?'-inf':'nan';
+  if(x===0) return Object.is(x,-0)?'-0.0':'0.0';
+  const [m,eS]=x.toExponential().split('e'); const e=+eS;
+  if(e<-4||e>=16) return m+'e'+(e<0?'-':'+')+String(Math.abs(e)).padStart(2,'0');
+  let s=x.toString(); if(!/[.e]/.test(s)) s+='.0'; return s;
+}
+function evaluer(txt){
+  txt=txt.trim();
+  if(!/^[0-9eE+\-*\/.() ]+$/.test(txt)) throw new Error('SyntaxError: invalid syntax');
+  if(/^[0-9]+$/.test(txt)) return {v:+txt,entier:true};
+  let v; try{ v=Function('"use strict";return ('+txt+')')(); }catch(err){ throw new Error('SyntaxError: invalid syntax'); }
+  if(typeof v!=='number'||isNaN(v)) throw new Error('SyntaxError: invalid syntax');
+  return {v,entier:false};
+}
+function executer(){
+  const s=$('appel').value.trim(), out=[];
+  const m=s.match(/^etat_final\s*\((.*)\)$/);
+  try{
+    if(!m) throw new Error("SyntaxError: invalid syntax  (écris l'appel sous la forme etat_final(nA, a, nB, b, c, d))");
+    if(/,/.test(m[1])===false||m[1].split(',').length!==6){
+      const k=m[1].trim()?m[1].split(',').length:0;
+      throw new Error(`TypeError: etat_final() takes 6 positional arguments but ${k} were given`);
+    }
+    const [nA,a,nB,b,c,d]=m[1].split(',').map(evaluer).map(o=>o.v);
+    if(a===0||b===0) throw new Error('ZeroDivisionError: division by zero');
+    const x1=nA/a, x2=nB/b, xf=Math.min(x1,x2);
+    out.push('Avancement final : '+py(xf)+' mol');
+    out.push('Reste de A : '+py(nA-a*xf)+' mol');
+    out.push('Reste de B : '+py(nB-b*xf)+' mol');
+    out.push('C formé : '+py(c*xf)+' mol');
+    out.push('D formé : '+py(d*xf)+' mol');
+    $('console').innerHTML='<span class="invite">&gt;&gt;&gt; '+esc(s)+'</span>\n'+out.join('\n');
+    if(Math.abs(nA-N_DICHRO)<1e-12 && a===A && b===B && nB>=0 && nB<=15e-6){
+      regler(nB); $('console').innerHTML+='\n<span class="invite"># Le tube est réglé sur n₀ = '+sci(nB)+' mol : souffle pour voir.</span>';
+    }
+  }catch(err){
+    $('console').innerHTML='<span class="invite">&gt;&gt;&gt; '+esc(s)+'</span>\n<span class="err">'+esc(err.message)+'</span>';
+  }
+}
+$('exec').onclick=executer;
+$('appel').addEventListener('keydown',e=>{if(e.key==='Enter') executer();});
+$('complet').onchange=afficherCode;
+
+/* paramètre d'URL pour le professeur : ?n0=3.19e-6 règle le ballon et souffle */
+const q=new URLSearchParams(location.search);
+if(q.has('n0')){ const v=parseFloat(q.get('n0')); if(isFinite(v)) regler(borne(v,0,15e-6)); front=fraction(n0); }
+if(q.has('trait')){ $('voirTrait').checked=true; traitF=borne(parseFloat(q.get('trait'))||0.5); $('trait').style.display=''; }
+if(q.has('exec')){ $('appel').value=q.get('exec'); executer(); front=fraction(n0); }
+afficherCode(); ecrire(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

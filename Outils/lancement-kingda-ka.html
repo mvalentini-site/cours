@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le lancement de Kingda Ka – énergie mécanique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;--ec:#b23a28;--epp:#2f6f9f;--em:#2a6b42;--dis:#a8813e;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:110px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.reglage output small{font-weight:500;font-size:14px;color:var(--faded);}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:150px;}
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.options{display:flex;flex-wrap:wrap;gap:4px 24px;margin:6px 8px 2px;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.mesures{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
+.mesures div{background:#fff;border:1px solid var(--rule);padding:6px 8px;text-align:center;font-size:13px;color:var(--faded);}
+.mesures b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+#barres{display:block;width:100%;height:auto;background:#fff;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:72px;}
+.bilan.fini{border-left-color:var(--green);}
+.bilan.rate{border-left-color:#b23a28;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch14-energie-mecanique/index.html">Outil · Énergie mécanique · 1re Spé · Activité 14.5</a></div>
+    <h1>Le lancement de Kingda Ka</h1>
+    <div class="meta">Entre A et B, le train est propulsé sur une portion horizontale. En B, la propulsion cesse et le train monte
+      sans moteur jusqu'au sommet C, 139 m plus haut. Choisis la vitesse en B et suis les énergies tout le long du parcours.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Vitesse en B
+      <input type="range" id="V" min="100" max="230" step="1" value="206"><output id="Vv"></output></label>
+    <label class="reglage">Masse du train
+      <input type="range" id="M" min="5" max="9" step="0.5" value="8"><output id="Mv"></output></label>
+    <label class="reglage">Frottements f
+      <input type="range" id="F" min="0" max="15" step="0.5" value="0"><output id="Fv"></output></label>
+    <div class="boutons">
+      <button class="btn plein" id="go">Lancer</button>
+      <button class="btn" id="raz">Revenir en A</button>
+    </div>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 900 470" role="img" aria-label="Profil du parcours : portion horizontale de A à B avec propulsion, puis bosse presque verticale jusqu'au sommet C à 139 m au-dessus de B">
+        <rect x="0" y="420" width="900" height="50" fill="#e7e0cf"/>
+        <path d="M0 420H900" stroke="#87704c" stroke-width="1.5"/>
+        <!-- axe des altitudes -->
+        <path d="M22 420V70M22 70l-5 10h10z" stroke="#1c1208" stroke-width="1.5" fill="#1c1208"/>
+        <text x="30" y="80" font-size="16" font-style="italic" fill="#1c1208">z</text>
+        <text x="12" y="425" font-size="14" text-anchor="end" fill="#1c1208">0</text>
+        <g id="piste"></g>
+        <g id="reperes"></g>
+        <g id="train"></g>
+      </svg>
+      <div class="options">
+        <label class="coche"><input type="checkbox" id="pauses" checked> Faire une pause en B et en C</label>
+        <label class="coche"><input type="checkbox" id="ralenti"> Ralenti (× 1/4)</label>
+      </div>
+      <p class="petit">Profil à l'échelle pour les hauteurs ; la longueur de la portion AB n'est pas à l'échelle. L'origine des altitudes est en B (z<sub>B</sub> = 0)
+        et E<sub>pp</sub> = m × g × z avec g = 9,81 N·kg⁻¹. Les frottements sont modélisés par une force de valeur constante f, opposée au déplacement,
+        à partir de B : c'est un réglage de la simulation, pas une valeur mesurée sur le vrai circuit.</p>
+    </section>
+
+    <div>
+      <section class="carte">
+        <h3>Énergies du train</h3>
+        <div class="mesures">
+          <div>position<b id="pos">A</b></div>
+          <div>altitude z<b id="alt"></b></div>
+          <div>vitesse v<b id="vit"></b></div>
+        </div>
+        <svg id="barres" viewBox="0 0 440 330" role="img" aria-label="Diagramme en barres de l'énergie cinétique, de l'énergie potentielle de pesanteur, de l'énergie mécanique et de l'énergie dissipée"></svg>
+        <label class="coche" style="margin-top:8px"><input type="checkbox" id="voir"> Afficher les valeurs des énergies</label>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Questions 2 à 4 : arrête-toi en B puis en C et compare les trois barres E<sub>c</sub>, E<sub>pp</sub> et E<sub>m</sub>.</li>
+          <li>Question 5 : cherche la plus petite vitesse en B pour laquelle le train passe le sommet, et compare à ton calcul.</li>
+          <li>Question 6 : refais l'essai avec une autre masse.</li>
+          <li>Question 7 : reviens à 206 km·h⁻¹, puis ajoute des frottements et observe l'énergie dissipée.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch14-energie-mecanique/index.html">← Retour au chapitre 14 : Énergie mécanique</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 14.5 ---------- */
+const G=9.81, H=139;                    // N·kg⁻¹ ; hauteur de C au-dessus de B (m)
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fr=(v,d=2)=>(Math.abs(v)<5*10**(-d-1)?0:v).toFixed(d).replace('.',',');
+const borne=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* ---------- le parcours (en m) : B en (0 ; 0), C en (60 ; 139) ---------- */
+const XA=-110;
+const SEG=[
+  {t:'arc',cx:0,cz:40,r:40,a0:-Math.PI/2,a1:0},
+  {t:'ligne',x0:40,z0:40,x1:40,z1:H-20},
+  {t:'arc',cx:60,cz:H-20,r:20,a0:Math.PI,a1:0},
+  {t:'ligne',x0:80,z0:H-20,x1:80,z1:40},
+  {t:'arc',cx:120,cz:40,r:40,a0:Math.PI,a1:1.5*Math.PI},
+  {t:'ligne',x0:120,z0:0,x1:210,z1:0},
+];
+const PTS=[{s:0,x:0,z:0}];
+SEG.forEach(g=>{
+  const L=g.t==='arc'?g.r*Math.abs(g.a1-g.a0):Math.hypot(g.x1-g.x0,g.z1-g.z0), n=Math.ceil(L/0.25);
+  for(let k=1;k<=n;k++){const u=k/n; let x,z;
+    if(g.t==='arc'){const a=g.a0+u*(g.a1-g.a0); x=g.cx+g.r*Math.cos(a); z=g.cz+g.r*Math.sin(a);}
+    else {x=g.x0+u*(g.x1-g.x0); z=g.z0+u*(g.z1-g.z0);}
+    const p=PTS[PTS.length-1]; PTS.push({s:p.s+Math.hypot(x-p.x,z-p.z),x,z});}
+});
+const SFIN=PTS[PTS.length-1].s;
+const SC=PTS.reduce((b,p)=>p.z>b.z?p:b,PTS[0]).s;           // abscisse curviligne du sommet C
+function point(s){                                         // position sur la piste (s < 0 : portion AB)
+  if(s<=0) return {x:s,z:0,ang:0};
+  let i=Math.min(PTS.length-2,Math.floor(s/0.25)); while(i>0&&PTS[i].s>s)i--; while(i<PTS.length-2&&PTS[i+1].s<s)i++;
+  const p=PTS[i], q=PTS[i+1], u=borne((s-p.s)/(q.s-p.s),0,1);
+  return {x:p.x+u*(q.x-p.x), z:p.z+u*(q.z-p.z), ang:Math.atan2(q.z-p.z,q.x-p.x)};
+}
+
+/* ---------- dessin (1 m = 2,6 px pour les hauteurs) ---------- */
+const K=2.6, SX=x=>x<0?190+x*1.25:190+x*K, SZ=z=>420-z*K;
+function dessinerPiste(){
+  let d=`M${SX(XA)} ${SZ(0)}H${SX(0)}`; PTS.forEach(p=>d+=`L${SX(p.x).toFixed(1)} ${SZ(p.z).toFixed(1)}`);
+  let s='';
+  for(let x=46;x<=74;x+=7) s+=`<path d="M${SX(x)} ${SZ(H-20+Math.sqrt(Math.max(0,400-(x-60)**2)))+6}V420" stroke="#c9c2b2" stroke-width="1.5"/>`;
+  [40,80].forEach(x=>{for(let z=40;z<H-20;z+=12) s+=`<path d="M${SX(x)-8} ${SZ(z)}h16" stroke="#c9c2b2" stroke-width="1.2"/>`;});
+  s+=`<path d="${d}" fill="none" stroke="#1c1208" stroke-width="7" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#e8b04a" stroke-width="3.5" stroke-linejoin="round"/>`;
+  $('piste').innerHTML=s;
+  const xc=SX(60), yc=SZ(H);
+  $('reperes').innerHTML=
+    `<circle cx="${SX(XA)}" cy="420" r="4.5" fill="#1c1208"/><text x="${SX(XA)}" y="446" text-anchor="middle" font-size="17" font-weight="700" fill="#1c1208">A</text>`
+   +`<circle cx="${SX(0)}" cy="420" r="4.5" fill="#1c1208"/><text x="${SX(0)}" y="446" text-anchor="middle" font-size="17" font-weight="700" fill="#1c1208">B</text>`
+   +`<circle cx="${xc}" cy="${yc}" r="4.5" fill="#1c1208"/><text x="${xc-34}" y="${yc-2}" text-anchor="end" font-size="17" font-weight="700" fill="#1c1208">C</text>`
+   +`<path d="M${SX(XA)+20} 398H${SX(0)-20}" stroke="#2f6f9f" stroke-width="2"/><path d="M${SX(0)-20} 398l-10 -5v10z" fill="#2f6f9f"/>`
+   +`<text x="${(SX(XA)+SX(0))/2}" y="390" text-anchor="middle" font-size="14" font-weight="600" fill="#2f6f9f">propulsion</text>`
+   +`<path d="M${xc} ${yc}H${SX(140)}" stroke="#1c1208" stroke-dasharray="4 4"/>`
+   +`<path d="M${SX(136)} ${yc+2}V418M${SX(136)-5} ${yc+12}l5 -10l5 10M${SX(136)-5} 408l5 10l5 -10" stroke="#1c1208" stroke-width="1.5" fill="none"/>`
+   +`<text x="${SX(136)+10}" y="${(yc+420)/2}" font-size="16" font-style="italic" fill="#1c1208">h = 139 m</text>`;
+}
+
+/* ---------- état ---------- */
+let vkmh=206, m=8000, f=0;
+let phase='pret', t=0, s=XA, sens=1, parcouru=0, v=0, zmax=0, juste=false, pause='', vu={B:false,C:false};
+const vB=()=>vkmh/3.6;
+const EmB=()=>0.5*m*vB()**2;
+function energies(){
+  const z=point(s).z, Ec=0.5*m*v*v, Epp=m*G*z;
+  return {z,Ec,Epp,Em:Ec+Epp,Ed:f*1000*parcouru};
+}
+
+/* ---------- mouvement ---------- */
+const TOL=1e-3;                                            // «&nbsp;tout juste&nbsp;» : écart inférieur à 0,1 % de Epp(C)
+function avancer(dt){
+  if(phase==='propulsion'){
+    const T=2*(-XA)/vB();                                  // accélération constante de A à B
+    t+=dt; const u=Math.min(t,T);
+    v=vB()*u/T; s=XA+0.5*(vB()/T)*u*u;
+    if(t>=T){s=0;v=vB();phase='montee';t=0; if($('pauses').checked&&!vu.B){vu.B=true;pause='B';}}
+    return;
+  }
+  if(phase!=='montee') return;
+  const pas=0.004; let reste=dt;
+  while(reste>1e-9&&phase==='montee'&&!pause){
+    const h=Math.min(pas,reste); reste-=h;
+    const vit=Math.max(Math.abs(v),juste?0.8:0.05);
+    let s1=s+sens*vit*h, d1=parcouru+vit*h;
+    let Ec1=EmB()-m*G*point(s1).z-f*1000*d1;
+    if(Ec1<0){
+      if(sens>0&&s>SC){v=0;phase='passe';break;}           // arrêt par frottement après la descente
+      const deficit=m*G*H+f*1000*(parcouru+(SC-s))-EmB();    // énergie qui manquerait pour atteindre C
+      if(sens>0&&!juste&&deficit<TOL*m*G*H){juste=true;}
+      if(juste&&sens>0){Ec1=0;}
+      else {sens=-sens; v=0; zmax=point(s).z; if($('pauses').checked&&!vu.C){vu.C=true;pause='haut';} continue;}
+    }
+    const avant=s; s=s1; parcouru=d1; v=Math.sqrt(2*Math.max(0,Ec1)/m)*sens;
+    zmax=Math.max(zmax,point(s).z);
+    if(sens>0&&avant<SC&&s>=SC&&$('pauses').checked&&!vu.C){vu.C=true;pause='C';s=SC;}
+    if(s>=SFIN){s=SFIN;phase='passe';}
+    if(s<=0){s=0;phase='recul';}
+  }
+}
+
+/* ---------- affichages ---------- */
+const BX=[70,160,250,340], BCOUL=['var(--ec)','var(--epp)','var(--em)','var(--dis)'];
+const BY=E=>290-260*E/20e6;
+function dessinerTrain(){
+  const p=point(s), a=-p.ang*180/Math.PI;
+  $('train').innerHTML=`<g transform="translate(${SX(p.x).toFixed(1)} ${SZ(p.z).toFixed(1)}) rotate(${a.toFixed(1)})">`
+    +`<rect x="-26" y="-17" width="24" height="13" rx="3" fill="#b23a28" stroke="#1c1208" stroke-width="1.3"/>`
+    +`<rect x="0" y="-17" width="24" height="13" rx="3" fill="#b23a28" stroke="#1c1208" stroke-width="1.3"/>`
+    +`<path d="M24 -17q9 0 10 13h-10z" fill="#b23a28" stroke="#1c1208" stroke-width="1.3"/>`
+    +`<circle cx="-20" cy="-3" r="3" fill="#1c1208"/><circle cx="-8" cy="-3" r="3" fill="#1c1208"/><circle cx="6" cy="-3" r="3" fill="#1c1208"/><circle cx="18" cy="-3" r="3" fill="#1c1208"/></g>`;
+}
+function ecrire(){
+  $('Vv').innerHTML=`${vkmh} km·h⁻¹ <small>(${fr(vB(),1)} m·s⁻¹)</small>`;
+  $('Mv').innerHTML=`${fr(m/1000,1)} × 10³ kg`;
+  $('Fv').textContent=f?fr(f,1)+' kN':'négligés';
+  const E=energies(), voir=$('voir').checked;
+  const p=s<=XA+0.5?'A':Math.abs(s)<0.5?'B':Math.abs(s-SC)<0.6?'C':s<0?'entre A et B':s<SC?'entre B et C':'après C';
+  $('pos').textContent=p; $('alt').textContent=fr(Math.max(0,E.z),1)+' m';
+  $('vit').innerHTML=`${fr(Math.abs(v)*3.6,0)} km·h⁻¹`;
+  // barres
+  let g='';
+  for(let e=0;e<=20;e+=2) g+=`<path d="M40 ${BY(e*1e6)}H420" stroke="rgba(28,18,8,${e%10?'.06':'.14'})"/><text class="leg" x="34" y="${BY(e*1e6)+4}" text-anchor="end" style="font-size:12px">${e}</text>`;
+  g+=`<text class="leg" x="6" y="14" style="font-size:12px">énergie (MJ)</text><path d="M40 20V290H420" fill="none" stroke="#1c1208" stroke-width="1.5"/>`;
+  const vals=[E.Ec,E.Epp,E.Em,E.Ed], noms=[['E','c'],['E','pp'],['E','m'],['dissipée','']];
+  vals.forEach((val,k)=>{
+    const y=BY(Math.min(val,20e6)), x=BX[k];
+    g+=`<rect x="${x-28}" y="${y.toFixed(1)}" width="56" height="${(290-y).toFixed(1)}" fill="${BCOUL[k]}" opacity="${k===3&&!f?.25:.9}"/>`;
+    g+=k<3?`<text x="${x}" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#1c1208">${noms[k][0]}<tspan font-size="11" dy="4">${noms[k][1]}</tspan></text>`
+          :`<text x="${x}" y="308" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1208">énergie</text><text x="${x}" y="322" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1208">dissipée</text>`;
+    if(voir) g+=`<text x="${x}" y="${(y-7).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1208">${fr(val/1e6,2)} MJ</text>`;
+  });
+  $('barres').innerHTML=g;
+  // boutons et bilan
+  $('go').textContent=phase==='pret'?'Lancer':(phase==='passe'||phase==='recul')?'Relancer':(marche&&!pause)?'Pause':'Continuer';
+  let txt, cl='';
+  const vk=fr(Math.abs(v)*3.6,0);
+  if(phase==='pret') txt=`<b>Le train est à l'arrêt en A.</b> Choisis sa vitesse en B, puis lance la propulsion.`;
+  else if(pause==='B') txt=`<b>Point B.</b> La propulsion cesse : le train roule à ${vkmh} km·h⁻¹ et commence à monter sans moteur. Clique sur «&nbsp;Continuer&nbsp;».`;
+  else if(pause==='C') txt=juste?`<b>Point C.</b> Le train arrive au sommet avec une vitesse presque nulle : il passe tout juste. Clique sur «&nbsp;Continuer&nbsp;».`
+                               :`<b>Point C.</b> Le train passe le sommet à ${vk} km·h⁻¹. Clique sur «&nbsp;Continuer&nbsp;».`;
+  else if(pause==='haut') txt=`<b>Le train s'arrête avant le sommet</b>, à z = ${fr(zmax,1)} m, puis il va redescendre en arrière. Clique sur «&nbsp;Continuer&nbsp;».`;
+  else if(phase==='propulsion') txt=`<b>Entre A et B</b>, le système hydraulique propulse le train sur la portion horizontale.`;
+  else if(phase==='montee') txt=s<SC?`<b>Entre B et C</b>, le train monte sans moteur.`:`<b>Après le sommet C</b>, le train redescend de l'autre côté.`;
+  else if(phase==='passe'){txt=juste?`<b>Le train franchit le sommet tout juste</b>, avec une vitesse presque nulle en C.`:`<b>Le train a franchi le sommet C.</b> Lancé en B à ${vkmh} km·h⁻¹, il est passé en C à ${fr(vC,0)} km·h⁻¹.`; cl='fini';}
+  else {txt=`<b>Le train n'a pas franchi le sommet.</b> Lancé en B à ${vkmh} km·h⁻¹, il est monté jusqu'à z = ${fr(zmax,1)} m, puis il est redescendu en arrière : il repasse en B à ${vk} km·h⁻¹.`; cl='rate';}
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  $('bilan').className='carte bilan '+cl;
+}
+
+/* ---------- boucle ---------- */
+let marche=false, avantMs=0, vC=0;
+function boucle(ms){
+  const dt=Math.max(0,Math.min(.05,(ms-avantMs)/1000||0)); avantMs=ms;
+  if(marche&&!pause){
+    const sAv=s;
+    avancer(dt*($('ralenti').checked?.25:1));
+    if(sAv<SC&&s>=SC) vC=Math.abs(v)*3.6;
+    if(phase==='passe'||phase==='recul') marche=false;
+    ecrire();
+  }
+  dessinerTrain(); requestAnimationFrame(boucle);
+}
+function remettre(){marche=false;phase='pret';t=0;s=XA;sens=1;parcouru=0;v=0;zmax=0;juste=false;pause='';vu={B:false,C:false};vC=0;ecrire();dessinerTrain();}
+$('go').onclick=()=>{
+  if(phase==='passe'||phase==='recul') remettre();
+  if(phase==='pret'){phase='propulsion';marche=true;}
+  else if(pause){pause='';marche=true;}
+  else marche=!marche;
+  ecrire();
+};
+$('raz').onclick=remettre;
+$('V').oninput=e=>{vkmh=+e.target.value;remettre();};
+$('M').oninput=e=>{m=+e.target.value*1000;remettre();};
+$('F').oninput=e=>{f=+e.target.value;remettre();};
+$('voir').onchange=ecrire;
+
+dessinerPiste();
+/* ?etat=B ou ?etat=C : place le train en B ou en C (206 km·h⁻¹, sans frottements) pour la démonstration */
+const etat=new URLSearchParams(location.search).get('etat');
+remettre();
+if(etat==='B'||etat==='C'){
+  phase='propulsion'; marche=true; $('voir').checked=true;
+  for(let k=0;k<4000&&!(etat==='B'?pause==='B':pause==='C');k++){ if(pause==='B'&&etat==='C') pause=''; const sAv=s; avancer(0.01); if(sAv<SC&&s>=SC) vC=Math.abs(v)*3.6; }
+  ecrire(); dessinerTrain();
+}
+requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

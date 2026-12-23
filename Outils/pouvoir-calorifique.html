@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pouvoir calorifique de la paraffine – bougie et canette</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--red);--crumb:#e7b1a6;--eau:#cfe3f0;--alu:#b9bcc0;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 260px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:80px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--rule);}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:250px;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+
+/* schéma */
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:76vh;background:#fffdf6;}
+#svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.trait{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;}
+.ecran{fill:#e9f1e4;stroke:var(--ink);stroke-width:2;}
+.ecran-t{font-size:22px;font-weight:800;fill:var(--ink);font-variant-numeric:tabular-nums;}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+
+/* tableaux */
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px 5px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;white-space:nowrap;font-size:14px;}
+td b{font-size:17px;font-weight:800;}
+td.neuf{background:#fdf3d3;}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs li:last-child{border-bottom:none;padding-bottom:0;}
+.masque-calc .calculs{display:none;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:60px;}
+.bilan.fini{border-left-color:var(--green);}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+#graphe{display:block;width:100%;height:auto;background:#fff;}
+#graphe text{font-family:var(--font);font-size:12px;fill:var(--faded);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch09-combustions/index.html">Outil · Combustions · 1re Spé · Activité 9A</a></div>
+    <h1>Pouvoir calorifique d'une bougie</h1>
+    <div class="meta">Une bougie chauffe-plat chauffe 200 mL d'eau dans une canette en aluminium.
+      Suis le protocole du Doc. 4 étape par étape : pesées, températures, puis éteins la bougie au bon moment.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="boutons">
+      <button class="btn plein" id="go"></button>
+      <button class="btn" id="raz">Recommencer</button>
+      <button class="btn" id="autre" title="Autre canette, autre bougie, eau un peu différente">Autre groupe</button>
+    </div>
+    <div class="boutons" role="group" aria-label="Vitesse du temps">
+      <span style="align-self:center;font-size:15px;margin-right:4px">Temps accéléré</span>
+      <button class="btn choix" data-v="1">× 1</button>
+      <button class="btn choix" data-v="10">× 10</button>
+      <button class="btn choix" data-v="30">× 30</button>
+      <button class="btn choix" data-v="60">× 60</button>
+    </div>
+    <label class="coche"><input type="checkbox" id="chem"> Cheminée en aluminium autour de la flamme</label>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 640 600" role="img" aria-label="Canette d'eau fixée à une potence, chauffée par une bougie chauffe-plat posée sur un support élévateur ; thermomètre et balance">
+        <!-- potence -->
+        <rect x="30" y="560" width="200" height="16" fill="#8d8b85" stroke="#1c1208" stroke-width="2"/>
+        <rect x="64" y="70" width="10" height="492" fill="#b9bcc0" stroke="#1c1208" stroke-width="1.5"/>
+        <rect x="68" y="196" width="160" height="8" fill="#b9bcc0" stroke="#1c1208" stroke-width="1.5"/>
+        <rect x="56" y="190" width="26" height="20" rx="3" fill="#6b3a1c"/>
+        <!-- canette -->
+        <g id="canette">
+          <rect x="230" y="120" width="120" height="226" rx="10" fill="#d9dcdf" stroke="#1c1208" stroke-width="2.5"/>
+          <rect id="eau" x="233" width="114" fill="#cfe3f0"/>
+          <line id="niv" x1="233" x2="347" stroke="#5f93b8" stroke-width="2"/>
+          <ellipse id="suie" cx="290" cy="344" rx="56" ry="7" fill="#1c1208" opacity="0"/>
+          <rect x="216" y="188" width="20" height="24" rx="3" fill="#6b3a1c"/>
+        </g>
+        <!-- thermomètre -->
+        <line x1="300" y1="64" x2="300" y2="318" stroke="#1c1208" stroke-width="5" stroke-linecap="round"/>
+        <line x1="300" y1="64" x2="300" y2="318" stroke="#e7e3d8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M300 64V44H380" class="trait" stroke-width="1.5"/>
+        <rect class="ecran" x="380" y="20" width="150" height="48" rx="5"/>
+        <text id="thT" class="ecran-t" x="455" y="45" text-anchor="middle" dominant-baseline="central"></text>
+        <text class="leg" x="455" y="88" text-anchor="middle">Thermomètre</text>
+        <!-- cheminée -->
+        <g id="cheminee" style="display:none">
+          <rect x="196" y="300" width="188" height="110" fill="#b9bcc0" opacity=".35" stroke="#5f4e33" stroke-width="2" stroke-dasharray="6 4"/>
+          <text class="leg" x="392" y="320">cheminée</text>
+        </g>
+        <!-- flamme -->
+        <g id="flamme" style="display:none">
+          <path id="fl1" fill="#e8b04a" opacity=".9"/>
+          <path id="fl2" fill="#fbe7a6"/>
+          <path d="M290 396v-10" stroke="#1c1208" stroke-width="2"/>
+        </g>
+        <g id="fumee" style="display:none"><path d="M290 380c-8-14 8-22 0-36s8-22 0-34" fill="none" stroke="#87704c" stroke-width="2" opacity=".6"/></g>
+        <!-- bougie -->
+        <g id="bougie">
+          <rect x="262" y="396" width="56" height="22" fill="#d3d1cb" stroke="#1c1208" stroke-width="2"/>
+          <rect id="cire" x="264" width="52" fill="#fffdf6"/>
+          <path d="M250 418h80v6h-80z" fill="#a9a59b" stroke="#1c1208" stroke-width="1.5"/>
+        </g>
+        <g id="eteignoir" style="display:none">
+          <path d="M268 396L290 352L312 396Z" fill="#8d8b85" stroke="#1c1208" stroke-width="2"/>
+          <path d="M290 352L330 300" stroke="#1c1208" stroke-width="3"/>
+        </g>
+        <!-- support élévateur -->
+        <rect x="226" y="424" width="128" height="10" fill="#b9bcc0" stroke="#1c1208" stroke-width="1.5"/>
+        <path d="M236 434L344 546M344 434L236 546" stroke="#5f4e33" stroke-width="3"/>
+        <rect x="226" y="546" width="128" height="12" fill="#b9bcc0" stroke="#1c1208" stroke-width="1.5"/>
+        <text class="leg" x="290" y="590" text-anchor="middle">Support élévateur</text>
+        <!-- balance -->
+        <rect x="440" y="470" width="180" height="88" rx="6" fill="#e7e3d8" stroke="#1c1208" stroke-width="2"/>
+        <rect x="460" y="456" width="140" height="14" rx="3" fill="#b9bcc0" stroke="#1c1208" stroke-width="1.5"/>
+        <rect class="ecran" x="470" y="496" width="120" height="40" rx="4"/>
+        <text id="balT" class="ecran-t" x="530" y="516" text-anchor="middle" dominant-baseline="central" font-size="20"></text>
+        <text class="leg" x="530" y="590" text-anchor="middle">Balance</text>
+        <text id="balQ" class="leg" x="530" y="440" text-anchor="middle"></text>
+        <!-- chrono -->
+        <text class="leg" x="455" y="150" text-anchor="middle">Durée de chauffage</text>
+        <text id="chrono" x="455" y="180" text-anchor="middle" font-size="24" font-weight="800" fill="#1c1208"></text>
+        <text class="leg" x="455" y="230" text-anchor="middle">Salle : 21 °C</text>
+      </svg>
+      <p class="petit">Bougie chauffe-plat : environ 12 g de paraffine, qui brûle en environ quatre heures.
+        Thermomètre au dixième de degré, balance au centième de gramme.</p>
+    </section>
+
+    <div>
+      <section class="carte">
+        <h3>Mes mesures</h3>
+        <div class="tab-wrap"><table>
+          <thead><tr><th>m<sub>can</sub> (g)</th><th>V (mL)</th><th>m<sub>eau</sub> (g)</th><th>θ<sub>i</sub> (°C)</th><th>θ<sub>f</sub> (°C)</th><th>m<sub>i</sub> (g)</th><th>m<sub>f</sub> (g)</th><th>Δm (g)</th></tr></thead>
+          <tbody><tr id="mes"></tr></tbody></table></div>
+      </section>
+      <section class="carte">
+        <h3>Température de l'eau au cours du chauffage</h3>
+        <svg id="graphe" viewBox="0 0 560 220" aria-label="Graphique de la température de l'eau en fonction du temps"></svg>
+      </section>
+      <section class="carte masque-calc" id="carteCalc">
+        <label class="coche"><input type="checkbox" id="voir"> Afficher les calculs (questions 2, 3 et 7)</label>
+        <ul class="calculs" id="calc" style="margin-top:8px"></ul>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Suivre le protocole et remplir le tableau « Mes mesures » de ta fiche.</li>
+          <li>Questions 2 et 3 : calculer Q₁, Q₂, Q, puis PC<sub>exp</sub> avec tes propres mesures.</li>
+          <li>Questions 4 à 6 : cliquer sur « Autre groupe » plusieurs fois pour obtenir d'autres résultats de la classe.</li>
+          <li>Question 7 : observer le fond de la canette en fin d'expérience.</li>
+          <li>Question 8 : refaire l'expérience avec la cheminée en aluminium et comparer.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch09-combustions/index.html">← Retour au chapitre 9 : Combustions</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 9A ---------- */
+const CEAU=4180, CALU=900, PCTAB=43e6;            // J/(kg·°C), J/(kg·°C), J/kg
+const DEBIT=12/(4*3600);                           // g/s : 12 g en 4 h
+const TA=21.0, HPERTE=0.2;                         // °C ; W/°C (échanges eau-air, modèle)
+const ETA0=0.3635, ETA_CHEM=0.17;                  // part de l'énergie qui atteint la canette (modèle)
+const $=id=>document.getElementById(id);
+const fr=(v,d=1)=>{let [e,f]=Math.abs(v).toFixed(d).split('.');if(e.length>4)e=e.replace(/\B(?=(\d{3})+$)/g,' ');return (v<0&&+Math.abs(v).toFixed(d)?'−':'')+e+(f?','+f:'');};
+const borne=(v,a,b)=>Math.min(b,Math.max(a,v));
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- un « groupe » : canette, bougie, eau ---------- */
+let G;
+let graine=11; const alea=()=>(graine=(graine*16807)%2147483647)/2147483647;
+const gauss=()=>{let s=0;for(let i=0;i<6;i++)s+=alea();return (s-3)/0.707;};
+function groupeDefaut(){ G={mcan:13.00,V:200,thi:16.0,mi:14.62,eta:ETA0,debit:DEBIT}; }
+function groupeAlea(){
+  G={mcan:12.6+Math.round(alea()*8)/10, V:200, thi:15+Math.round(alea()*20)/10,
+     mi:14.3+Math.round(alea()*70)/100, eta:borne(ETA0*(1+0.10*gauss()),0.26,0.46), debit:DEBIT*(0.9+0.2*alea())};
+}
+
+/* ---------- état ---------- */
+// etape : 0 rien, 1 canette pesée, 2 eau versée, 3 bougie pesée, 4 allumée, 5 éteinte, 6 bougie repesée
+let etape=0, th=0, tps=0, brule=0, vitesse=30, mes={}, pts=[], marche=false, tExt=0;
+const C=()=>G.V/1000*CEAU+G.mcan/1000*CALU;       // J/°C
+function zero(){etape=0;th=G.thi;tps=0;brule=0;mes={};pts=[];marche=false;tExt=0;}
+
+const ETAPES=['Peser la canette vide','Verser 200 mL d\'eau froide','Peser la bougie dans sa coupelle',
+  'Allumer la bougie','Éteindre avec l\'éteignoir','Peser à nouveau la bougie','Expérience terminée'];
+function action(){
+  if(etape===0){mes.mcan=G.mcan;}
+  else if(etape===1){mes.V=G.V;mes.meau=G.V*1.00;}
+  else if(etape===2){mes.mi=G.mi;}
+  else if(etape===3){mes.thi=Math.round(th*10)/10;marche=true;pts=[[0,th]];}
+  else if(etape===4){marche=false;mes.thf=Math.round(th*10)/10;tExt=0;}
+  else if(etape===5){mes.mf=Math.round((G.mi-brule)*100)/100;mes.dm=Math.round((mes.mi-mes.mf)*100)/100;}
+  else return;
+  etape++; ecrire();
+}
+
+/* ---------- pas de temps ---------- */
+function avancer(dt){
+  if(!marche) return;
+  const eta=G.eta+($('chem').checked?ETA_CHEM:0);
+  const P=G.debit*43e3;                            // W : g/s × J/g
+  brule+=G.debit*dt;
+  th+=(eta*P-HPERTE*(th-TA))/C()*dt; tps+=dt;
+  if(!pts.length||tps-pts[pts.length-1][0]>=5) pts.push([tps,th]);
+  if(brule>=11.5){ action(); }
+}
+
+/* ---------- dessin ---------- */
+function dessiner(ms){
+  // eau : canette de rayon 3,3 cm, 18 px par cm
+  const vol=etape>=2?G.V:0, hpx=vol/(Math.PI*3.3*3.3)*18;
+  $('eau').setAttribute('y',343-hpx); $('eau').setAttribute('height',hpx);
+  $('niv').setAttribute('y1',343-hpx); $('niv').setAttribute('y2',343-hpx); $('niv').style.display=vol?'':'none';
+  const u=borne((th-10)/30,0,1);
+  $('eau').setAttribute('fill',`rgb(${207+u*18|0},${227-u*4|0},${240-u*14|0})`);
+  $('thT').textContent=etape>=2?fr(th)+' °C':'—';
+  $('suie').setAttribute('opacity',borne(brule/1.4,0,1)*($('chem').checked?.9:.75));
+  const allume=etape===4;
+  $('flamme').style.display=allume?'':'none';
+  if(allume){
+    const f=reduit?0:Math.sin(ms/90)*2+Math.sin(ms/37)*1.2;
+    $('fl1').setAttribute('d',`M290 344C${276+f} 360 ${274} 380 290 392C${306} 380 ${304+f} 360 290 344Z`);
+    $('fl2').setAttribute('d',`M290 368C${284+f/2} 376 284 386 290 391C296 386 ${296+f/2} 376 290 368Z`);
+  }
+  $('eteignoir').style.display=(etape===5&&tExt<1.2)?'':'none';
+  $('fumee').style.display=(etape===5&&tExt>=1.2&&tExt<4)?'':'none';
+  const reste=borne((G.mi-brule-2.6)/12,0,1);
+  $('cire').setAttribute('y',416-18*reste); $('cire').setAttribute('height',18*reste);
+  $('cheminee').style.display=$('chem').checked?'':'none';
+  const s=Math.floor(tps); $('chrono').textContent=`${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')} s`;
+  // balance
+  const sur=etape===1?'canette vide':etape===3?'bougie + coupelle':etape===6?'bougie + coupelle':'';
+  $('balQ').textContent=sur?'Sur la balance : '+sur:'';
+  $('balT').textContent=etape===1?fr(G.mcan,2)+' g':etape===3?fr(G.mi,2)+' g':etape===6?fr(mes.mf,2)+' g':'0,00 g';
+}
+
+function graphe(){
+  const W=560,H=220,x0=46,y0=190,y1=14,x1=545;
+  const tmax=Math.max(1200,Math.ceil((tps+60)/300)*300);
+  const X=t=>x0+(x1-x0)*t/tmax, Y=v=>y0-(y0-y1)*(v-10)/30;
+  let s='';
+  for(let v=10;v<=40;v+=5) s+=`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ede7d3"/><text x="${x0-6}" y="${Y(v)}" text-anchor="end" dominant-baseline="central">${v}</text>`;
+  for(let t=0;t<=tmax;t+=300) s+=`<text x="${X(t)}" y="${y0+16}" text-anchor="middle">${t/60}</text>`;
+  s+=`<line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="#1c1208"/><line x1="${x0}" x2="${x0}" y1="${y0}" y2="${y1}" stroke="#1c1208"/>`;
+  s+=`<line x1="${x0}" x2="${x1}" y1="${Y(TA)}" y2="${Y(TA)}" stroke="#87704c" stroke-dasharray="5 4"/><text x="${x1}" y="${Y(TA)-7}" text-anchor="end">salle</text>`;
+  s+=`<text x="${x1}" y="${y0-6}" text-anchor="end">t (min)</text><text x="${x0+4}" y="${y1-2}">θ (°C)</text>`;
+  if(pts.length){const p=[...pts]; if(etape>=4) p.push([tps,th]);
+    s+=`<polyline fill="none" stroke="var(--red)" stroke-width="2.5" points="${p.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}"/>`;}
+  $('graphe').innerHTML=s;
+}
+
+/* ---------- tableau, calculs, bilan ---------- */
+function ecrire(){
+  const c=(v,d,k)=>`<td class="${k===etape-1?'neuf':''}">${v===undefined?'':'<b>'+fr(v,d)+'</b>'}</td>`;
+  const dm=mes.dm;
+  $('mes').innerHTML=c(mes.mcan,1,0)+c(mes.V,0,1)+c(mes.meau,0,1)+c(mes.thi,1,3)+c(mes.thf,1,4)+c(mes.mi,2,2)+c(mes.mf,2,5)+c(dm,2,5);
+  $('go').textContent=ETAPES[etape]; $('go').disabled=etape>=6;
+  const voir=$('voir').checked;
+  $('carteCalc').className='carte'+(voir?'':' masque-calc');
+  if(etape>=6){
+    const dth=mes.thf-mes.thi, q1=mes.meau/1000*CEAU*dth, q2=mes.mcan/1000*CALU*dth, q=q1+q2, pc=q/(dm/1000);
+    $('calc').innerHTML=
+      `<li>Q₁ = m<sub>eau</sub> × c<sub>eau</sub> × (θ<sub>f</sub> − θ<sub>i</sub>) = ${fr(mes.meau/1000,3)} × 4 180 × ${fr(dth)} = <b>${fr(q1,0)} J</b></li>`
+     +`<li>Q₂ = m<sub>can</sub> × c<sub>alu</sub> × (θ<sub>f</sub> − θ<sub>i</sub>) = ${fr(mes.mcan/1000,4)} × 900 × ${fr(dth)} = <b>${fr(q2,0)} J</b></li>`
+     +`<li>Q = Q₁ + Q₂ = <b>${fr(q,0)} J</b> ; la canette en représente ${fr(100*q2/q)} %</li>`
+     +`<li>PC<sub>exp</sub> = Q / Δm = ${fr(q,0)} / ${fr(dm/1000,5)} = <b>${fr(pc/1e6,1)} MJ·kg⁻¹</b></li>`
+     +`<li>η = Q / (Δm × PC<sub>tab</sub>) = ${fr(q,0)} / (${fr(dm/1000,5)} × 43 × 10⁶) = <b>${fr(q/(dm/1000*PCTAB),2)}</b></li>`;
+  } else $('calc').innerHTML='<li>Les calculs s\'affichent quand toutes les mesures sont faites.</li>';
+  const txt=[
+    '<b>Étape 1.</b> Pèse la canette vide et sèche.',
+    '<b>Étape 2.</b> Verse 200 mL d\'eau du robinet, un peu plus froide que la salle (21 °C).',
+    '<b>Étape 3.</b> Pèse la bougie dans sa coupelle, avant de l\'allumer.',
+    '<b>Étape 4.</b> Allume la bougie. La température initiale θ<sub>i</sub> est relevée à ce moment.',
+    '<b>Chauffage en cours.</b> Laisse chauffer jusqu\'à environ 15 °C d\'élévation, puis éteins la bougie.',
+    '<b>Bougie éteinte.</b> θ<sub>f</sub> est noté. Pèse à nouveau la bougie, sans renverser la cire liquide.',
+    '<b>Mesures terminées.</b> Regarde le fond de la canette. Tu peux recommencer, changer de groupe ou ajouter la cheminée.'][etape];
+  $('bilan').classList.toggle('fini',etape>=6);
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  document.querySelectorAll('.choix').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===vitesse));
+  $('chem').disabled=etape>=4&&etape<6;
+}
+
+/* ---------- boucle ---------- */
+let avant=0, tg=0;
+function boucle(ms){
+  const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms;
+  if(marche){ const n=Math.ceil(vitesse); for(let i=0;i<n;i++) avancer(dt*vitesse/n); }
+  if(etape===5) tExt+=dt;
+  dessiner(ms);
+  if(ms-tg>200||!marche){ if(marche){ecrire();} graphe(); tg=ms; }
+  requestAnimationFrame(boucle);
+}
+$('go').onclick=action;
+$('raz').onclick=()=>{zero();ecrire();};
+$('autre').onclick=()=>{groupeAlea();zero();ecrire();};
+document.querySelectorAll('.choix').forEach(b=>b.onclick=()=>{vitesse=+b.dataset.v;ecrire();});
+$('voir').onchange=ecrire; $('chem').onchange=ecrire;
+
+groupeDefaut(); zero();
+/* ?etat=fin (et &calculs) : expérience déjà faite avec les valeurs de l'activité (extinction à 31,0 °C) */
+if(new URLSearchParams(location.search).get('etat')==='fin'){
+  for(let k=0;k<3;k++) action(); action();
+  while(th<30.95) avancer(0.05);
+  action(); action();
+  if(new URLSearchParams(location.search).has('calculs')) $('voir').checked=true;
+}
+ecrire(); graphe(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

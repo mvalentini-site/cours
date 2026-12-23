@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Effet loupe – distance focale et image virtuelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;--obj:#8a2a9a;--img:#b23a28;--ray:#d08a1c;--verre:#7fb2d9;--grille:#9fd3e6;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{text-decoration:none;}
+.kicker a:hover{text-decoration:underline;}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:14px;align-items:start;}
+@media(max-width:1180px){.deux{grid-template-columns:minmax(0,1fr);}}
+
+.reglage{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;font-size:15px;margin:6px 0;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:96px;font-variant-numeric:tabular-nums;}
+.reglage .nom{min-width:150px;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.btn{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn.mini{padding:4px 9px;font-size:14px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.actif{background:var(--paper2);border-color:var(--ink);font-weight:600;}
+select{font:inherit;font-size:15px;padding:5px 6px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:8px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+
+svg{display:block;width:100%;height:auto;background:#fffdf6;user-select:none;-webkit-user-select:none;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 2px 2px;}
+.lecture{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums;}
+.lecture b{font-weight:800;}
+.vue{max-width:280px;margin:0 auto;background:#3a332a;padding:9px;border-radius:4px;}
+.vue svg{background:#3a332a;}
+.legVue{font-size:13px;color:var(--faded);text-align:center;margin-top:4px;}
+
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:5px 6px;text-align:center;font-size:14.5px;}
+thead th{background:var(--paper2);font-weight:600;font-size:14px;}
+.sans-c .c{display:none;}
+.ov{text-decoration:overline;}
+.valeurs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;margin-top:6px;}
+.valeurs li{padding:3px 0;border-bottom:1px dashed var(--rule);}
+.valeurs li:last-child{border-bottom:none;}
+.faire{font-size:15px;line-height:1.5;padding-left:20px;}
+.faire li{margin:3px 0;}
+.retour{margin:6px 2px 30px;font-size:15px;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch16-lentilles-minces/index.html">Outil · Lentilles minces · 1re Spé · Activité 16B</a></div>
+    <h1>Effet loupe</h1>
+    <div class="meta">Un bijoutier observe une pierre précieuse en la plaçant tout près d'une lentille convergente. Estime d'abord la distance focale
+      de plusieurs lentilles, puis rapproche l'objet de la lentille : où est l'image, et comment est-elle ?</div>
+  </aside>
+
+<main>
+  <div class="plan">
+    <div>
+      <section class="carte">
+        <h3>1. Estimer la distance focale (document A)</h3>
+        <div class="deux">
+          <div>
+            <svg id="bancA" viewBox="0 0 640 200" role="img" aria-label="Lentille sur un banc, face à une fenêtre lointaine, et écran"></svg>
+            <label class="reglage"><span class="nom">Lentille</span>
+              <select id="lent"><option value="0">lentille n° 1</option><option value="1" selected>lentille n° 2 (marquée 10 δ)</option><option value="2">lentille n° 3</option><option value="3">lentille n° 4</option></select></label>
+            <label class="reglage"><span class="nom">Distance lentille–écran</span><input type="range" id="dEA" min="2" max="30" step="0.1" value="18"><output id="dEAV"></output></label>
+            <div class="boutons">
+              <button class="btn mini" data-da="-1">− 1 cm</button><button class="btn mini" data-da="-0.1">− 1 mm</button>
+              <button class="btn mini" data-da="0.1">+ 1 mm</button><button class="btn mini" data-da="1">+ 1 cm</button>
+              <button class="btn plein" id="releverA">Noter dans le tableau</button>
+            </div>
+          </div>
+          <div>
+            <div class="vue"><svg id="vueA" viewBox="0 0 260 260" role="img" aria-label="Image de la fenêtre sur l'écran"></svg></div>
+            <p class="legVue">Sur l'écran : l'arbre et le bâtiment vus par la fenêtre, à une vingtaine de mètres</p>
+          </div>
+        </div>
+        <table style="margin-top:10px" id="tabA" class="sans-c">
+          <thead><tr><th>Lentille</th><th>n° 1</th><th>n° 2</th><th>n° 3</th><th>n° 4</th></tr></thead>
+          <tbody><tr><th style="font-weight:500">f′ mesurée (cm)</th><td id="fA0">…</td><td id="fA1">…</td><td id="fA2">…</td><td id="fA3">…</td></tr>
+          <tr class="c"><th style="font-weight:500">C = 1/f′ (δ)</th><td id="cA0">…</td><td id="cA1">…</td><td id="cA2">…</td><td id="cA3">…</td></tr></tbody></table>
+        <label class="coche"><input type="checkbox" id="voirC"> Calculer la vergence C (f′ en mètres)</label>
+      </section>
+
+      <section class="carte">
+        <h3>2. Document B : tracer les rayons</h3>
+        <div class="boutons" style="margin-bottom:6px">
+          <button class="btn" id="sit1">Situation 1</button><button class="btn" id="sit2">Situation 2</button>
+        </div>
+        <svg id="docB" viewBox="0 0 1000 400" role="img" aria-label="Quadrillage avec la lentille, F, F', l'objet AB et les rayons"></svg>
+        <label class="reglage"><span class="nom">Position de l'objet</span><input type="range" id="OAB" min="-20" max="-1" step="0.5" value="-14"><output id="OABV"></output></label>
+        <label class="coche"><input type="checkbox" id="voirRay"> Tracer les rayons issus de B (traits pleins : rayons réels ; tirets : prolongements)</label>
+        <label class="coche"><input type="checkbox" id="voirVal"> Afficher les mesures sur le schéma</label>
+        <ul class="valeurs" id="valB" hidden></ul>
+        <p class="petit">Quadrillage : 1 carreau = 2 cm horizontalement et 0,5 cm verticalement. F et F′ sont à 4 carreaux de O ; AB mesure 2 carreaux.</p>
+      </section>
+    </div>
+
+    <div>
+      <section class="carte">
+        <h3>3. Sur le banc : la lentille de 10 δ</h3>
+        <svg id="bancC" viewBox="0 0 640 190" role="img" aria-label="Banc d'optique avec la lampe et l'objet, la lentille, l'écran ou l'œil"></svg>
+        <label class="reglage"><span class="nom">Distance objet–lentille</span><input type="range" id="dO" min="2" max="40" step="0.5" value="30"><output id="dOV"></output></label>
+        <label class="reglage" id="regE"><span class="nom">Distance lentille–écran</span><input type="range" id="dE" min="1" max="140" step="0.1" value="40"><output id="dEV"></output></label>
+        <div class="boutons">
+          <button class="btn actif" id="modeE">Chercher l'image sur l'écran</button>
+          <button class="btn" id="modeO">Enlever l'écran et regarder</button>
+        </div>
+        <div style="margin-top:10px">
+          <div class="vue"><svg id="vueC" viewBox="0 0 260 260" role="img" aria-label="Ce que l'on voit"></svg></div>
+          <p class="legVue" id="legC"></p>
+        </div>
+      </section>
+
+      <section class="carte">
+        <h3>Ce que tu peux faire</h3>
+        <ul class="faire">
+          <li>Q1 et Q2 : pour chaque lentille, cherche l'image nette de la fenêtre, note la distance lentille–écran et calcule la vergence.</li>
+          <li>Protocole : avec la lentille de 10 δ, forme l'image d'un objet sur l'écran, puis place l'objet à moins de 10 cm.</li>
+          <li>Q3 à Q5 : trace les rayons des situations 1 et 2, puis compare avec le schéma.</li>
+          <li>Q6 et Q7 : quelle situation est l'effet loupe ? Mesure A′B′ en carreaux et calcule γ.</li>
+          <li>Q8 : déplace l'objet de part et d'autre de F et note ce qui change.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch16-lentilles-minces/index.html">← Retour au chapitre 16 · Lentilles minces</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 16B ---------- */
+const FOC=[5.0,10,12.5,20];      // cm, lentilles de la collection (valeurs indicatives du corrigé)
+const LOIN=2000;                 // cm : fenêtre et arbre à 20 m environ
+const DIAM=4;                    // cm, diamètre des lentilles
+const F_B=8;                     // cm, distance focale du document B
+const AB_B=1;                    // cm, objet du document B
+const F_C=10;                    // cm, lentille de 10 δ
+const AB_C=2;                    // cm, lettre éclairée du banc
+const $=id=>document.getElementById(id);
+const fr=(v,d=1)=>(Math.abs(v)<5e-12?0:v).toFixed(d).replace('.',',').replace(/^-/,'−');
+const sg=(v,d=1)=>(v>0?'+':'')+fr(v,d);
+const borne=(v,a,b)=>Math.min(b,Math.max(a,v));
+function conj(OA,f){const inv=1/f+1/OA;return Math.abs(inv)<1e-12?Infinity:1/inv;}
+
+/* =====================================================================
+   1. Distance focale : image d'un objet lointain
+   ===================================================================== */
+let lent=1, dEA=18; const fMes=[null,null,null,null];
+function dessinerA(){
+  const f=FOC[lent], OAp=conj(-LOIN,f);
+  const X=c=>120+c*16, Y0=95;
+  let g=`<rect x="10" y="20" width="70" height="120" fill="#dfeef8" stroke="#87704c" stroke-width="3"/>
+    <path d="M45 20V140M10 80H80" stroke="#87704c" stroke-width="3"/>
+    <path d="M30 120l14-40l14 40z" fill="#4f8a4f"/><rect x="41" y="120" width="6" height="12" fill="#6b4a2a"/>
+    <text x="45" y="160" text-anchor="middle" font-size="13" fill="#5f4e33">fenêtre (loin)</text>
+    <path d="M90 ${Y0-30}H${X(0)}M90 ${Y0+30}H${X(0)}" stroke="#f0c040" stroke-width="2" opacity=".7"/>
+    <rect x="100" y="172" width="530" height="12" fill="#d9d2c1" stroke="#87704c"/>`;
+  for(let c=0;c<=30;c++){const x=X(c);g+=`<path d="M${x} 172v${c%5===0?9:5}" stroke="#1c1208" stroke-width="${c%5===0?1.1:.6}"/>`;}
+  // faisceau convergent
+  const xi=X(Math.min(OAp,32)), xe=X(dEA), he=30*Math.abs(dEA-OAp)/OAp;
+  g+=dEA>OAp?`<path d="M${X(0)} ${Y0-30}L${xi} ${Y0}L${X(0)} ${Y0+30}ZM${xi} ${Y0}L${xe} ${Y0-he}L${xe} ${Y0+he}Z" fill="#f7d26a" opacity=".4"/>`
+    :`<path d="M${X(0)} ${Y0-30}L${xe} ${Y0-he}L${xe} ${Y0+he}L${X(0)} ${Y0+30}Z" fill="#f7d26a" opacity=".4"/>`;
+  g+=`<path d="M${X(0)} ${Y0-40}Q${X(0)+9} ${Y0} ${X(0)} ${Y0+40}Q${X(0)-9} ${Y0} ${X(0)} ${Y0-40}Z" fill="var(--verre)" fill-opacity=".55" stroke="#1c3d6e" stroke-width="1.5"/>
+    <rect x="${X(0)-3}" y="${Y0+40}" width="6" height="${172-Y0-40}" fill="#87704c"/>
+    <rect x="${xe-4}" y="${Y0-55}" width="8" height="110" fill="#fff" stroke="#1c1208"/>
+    <rect x="${xe-3}" y="${Y0+55}" width="6" height="${172-Y0-55}" fill="#87704c"/>
+    <text x="${X(0)}" y="${Y0-48}" text-anchor="middle" font-size="13" fill="#1c3d6e">lentille n° ${lent+1}</text>
+    <text x="${xe}" y="${Y0-62}" text-anchor="middle" font-size="13" fill="#5f4e33">écran</text>
+    <path d="M${X(0)} 150H${xe}M${X(0)} 145v10M${xe} 145v10" stroke="#5f4e33" stroke-width="1.2"/>`;
+  $('bancA').innerHTML=g;
+  // vue sur l'écran : paysage renversé, flou de défocalisation
+  const flou=DIAM*Math.abs(dEA-OAp)/OAp, k=260/12;          // px par cm, écran de 12 cm
+  const taille=dEA/LOIN*1000;                                 // hauteur (cm) de l'image d'un arbre de 10 m
+  const s=borne(flou*k/2.2,0,40), e=taille*k/100;
+  $('vueA').innerHTML=`<defs><filter id="flA" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="${s.toFixed(2)}"/></filter></defs>
+    <rect width="260" height="260" fill="#efede6"/>
+    <g filter="url(#flA)"><g transform="translate(130 130) scale(${(-e).toFixed(4)})">
+      <rect x="-110" y="-60" width="220" height="120" fill="#cfe2ef"/>
+      <rect x="-110" y="35" width="220" height="25" fill="#8fbf6f"/>
+      <path d="M-50 40L-20 -50L10 40Z" fill="#2f6b3a"/><rect x="-24" y="38" width="8" height="10" fill="#6b4a2a"/>
+      <rect x="30" y="-5" width="70" height="45" fill="#b8b4aa"/><path d="M38 5h12v10h-12zM60 5h12v10h-12zM82 5h12v10h-12z" fill="#6b7f95"/>
+    </g></g>
+    <rect x=".5" y=".5" width="259" height="259" fill="none" stroke="#1c1208"/>`;
+  $('dEAV').textContent=fr(dEA,1)+' cm'; $('dEA').value=dEA;
+}
+function ecrireTabA(){
+  fMes.forEach((v,i)=>{$('fA'+i).textContent=v===null?'…':fr(v,1);$('cA'+i).textContent=v===null?'…':fr(100/v,1);});
+  $('tabA').className=$('voirC').checked?'':'sans-c';
+}
+$('lent').onchange=e=>{lent=+e.target.value;dessinerA();};
+$('dEA').oninput=e=>{dEA=+e.target.value;dessinerA();};
+document.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>{dEA=borne(Math.round((dEA+ +b.dataset.da)*10)/10,2,30);dessinerA();});
+$('releverA').onclick=()=>{fMes[lent]=dEA;ecrireTabA();};
+$('voirC').onchange=ecrireTabA;
+
+/* =====================================================================
+   2. Document B : quadrillage, f' = 8 cm, AB = 1 cm
+   ===================================================================== */
+let OAB=-14;
+const GX=40, GY=40;               // px par carreau (horizontal 2 cm, vertical 0,5 cm)
+const BX0=500, BY0=200;           // position de O
+const BX=u=>BX0+u/2*GX, BY=v=>BY0-v/0.5*GY;
+function dessinerB(){
+  const OAp=conj(OAB,F_B), gam=isFinite(OAp)?OAp/OAB:null, ApBp=gam===null?null:gam*AB_B;
+  let g=`<defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <clipPath id="cB"><rect x="0" y="0" width="1000" height="400"/></clipPath></defs>`;
+  for(let x=BX0%GX;x<=1000;x+=GX) g+=`<path d="M${x} 0V400" stroke="var(--grille)" stroke-width="1"/>`;
+  for(let y=BY0%GY;y<=400;y+=GY) g+=`<path d="M0 ${y}H1000" stroke="var(--grille)" stroke-width="1"/>`;
+  g+=`<path d="M0 ${BY0}H1000" stroke="#555" stroke-width="1.6" stroke-dasharray="7 5"/><text x="985" y="${BY0+24}" font-size="18" fill="#1c1208">Δ</text>`;
+  g+=`<path d="M${BX0} ${BY0+185}V${BY0-170}" stroke="#1c1208" stroke-width="3" marker-start="url(#fl)" marker-end="url(#fl)"/>
+    <text x="${BX0+10}" y="20" font-size="15" fill="#1c1208">Lentille mince convergente</text>
+    <text x="${BX0-16}" y="${BY0+24}" font-size="16" fill="#1c1208">O</text>`;
+  [[-F_B,'F'],[F_B,'F′']].forEach(([u,n])=>{g+=`<path d="M${BX(u)} ${BY0-7}v14" stroke="#1c1208" stroke-width="2"/><text x="${BX(u)}" y="${BY0-14}" text-anchor="middle" font-size="16" fill="#1c1208">${n}</text>`;});
+  g+=`<path d="M40 ${BY0+170}h${GX}M40 ${BY0+165}v10M${40+GX} ${BY0+165}v10" stroke="#1c1208" stroke-width="1.5"/><text x="${40+GX/2}" y="${BY0+158}" text-anchor="middle" font-size="14" fill="#1c1208">2 cm</text>
+    <path d="M120 ${BY0+140}v${GY}M115 ${BY0+140}h10M115 ${BY0+140+GY}h10" stroke="#1c1208" stroke-width="1.5"/><text x="132" y="${BY0+166}" font-size="14" fill="#1c1208">0,5 cm</text>
+    <path d="M60 40H220" stroke="#1c1208" stroke-width="1.6" marker-end="url(#fl)"/><text x="60" y="30" font-size="14" fill="#1c1208">Sens de propagation de la lumière</text>`;
+  // rayons
+  if($('voirRay').checked){
+    const xB=BX(OAB), yB=BY(AB_B), xO=BX0, fin=1000;
+    const tr=(p,c,d)=>`<path d="M${p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="2" ${d?'stroke-dasharray="7 5"':''}/>`;
+    let r='';
+    const p1=(BY0-yB)/(BX(F_B)-xO); r+=tr([[xB,yB],[xO,yB],[fin,yB+p1*(fin-xO)]],'#d08a1c');
+    const p2=(BY0-yB)/(xO-xB); r+=tr([[xB,yB],[fin,yB+p2*(fin-xB)]],'#b85a1c');
+    let yL=null;
+    if(Math.abs(OAB+F_B)>0.2){
+      if(OAB<-F_B){const p3=(BY0-yB)/(BX(-F_B)-xB); yL=yB+p3*(xO-xB); r+=tr([[xB,yB],[xO,yL],[fin,yL]],'#8a5a2a');}
+      else{ // le support du rayon incident passe par F
+        const p3=(yB-BY0)/(xB-BX(-F_B)); yL=yB+p3*(xO-xB); r+=tr([[BX(-F_B),BY0],[xB,yB]],'#8a5a2a',1)+tr([[xB,yB],[xO,yL],[fin,yL]],'#8a5a2a');}
+    }
+    if(isFinite(OAp)&&OAp<0){const xi=BX(OAp), yi=BY(ApBp);
+      r+=tr([[xO,yB],[xi,yi]],'#87704c',1)+tr([[xB,yB],[xi,yi]],'#87704c',1); if(yL!==null) r+=tr([[xO,yL],[xi,yL]],'#87704c',1);}
+    g+=`<g clip-path="url(#cB)">${r}</g>`;
+  }
+  // objet
+  g+=`<path d="M${BX(OAB)} ${BY0}V${BY(AB_B)}" stroke="var(--obj)" stroke-width="3" marker-end="url(#fl)"/>
+    <text x="${BX(OAB)}" y="${BY0+24}" text-anchor="middle" font-size="16" fill="#1c1208">A</text>
+    <text x="${BX(OAB)}" y="${BY(AB_B)-12}" text-anchor="middle" font-size="16" fill="#1c1208">B</text>`;
+  // image (seulement avec les rayons)
+  if($('voirRay').checked&&isFinite(OAp)&&BX(OAp)>0&&BX(OAp)<1000&&Math.abs(ApBp)<5.5){
+    g+=`<path d="M${BX(OAp)} ${BY0}V${BY(ApBp)}" stroke="var(--img)" stroke-width="3" ${OAp<0?'stroke-dasharray="7 4"':''} marker-end="url(#fl)"/>
+      <text x="${BX(OAp)+(OAp<0?-10:12)}" y="${BY0+(ApBp<0?-8:22)}" text-anchor="${OAp<0?'end':'start'}" font-size="16" font-weight="700" fill="var(--img)">A′</text>
+      <text x="${BX(OAp)+(OAp<0?-10:12)}" y="${BY(ApBp)+5}" text-anchor="${OAp<0?'end':'start'}" font-size="16" font-weight="700" fill="var(--img)">B′</text>`;
+  }
+  $('docB').innerHTML=g;
+  $('OABV').textContent=fr(-OAB/2,1)+' carr.';
+  $('OAB').value=OAB;
+  $('valB').innerHTML=`<li><span class="ov">OA</span> = <b>${fr(OAB,1)} cm</b> (${fr(-OAB/2,1)} carreaux avant O) ; <span class="ov">AB</span> = <b>+1,0 cm</b> ; f′ = <b>8,0 cm</b></li>`
+    +(isFinite(OAp)?`<li><span class="ov">OA′</span> = <b>${sg(OAp,1)} cm</b> (${fr(Math.abs(OAp)/2,1)} carreaux ${OAp>0?'après':'avant'} O)</li><li><span class="ov">A′B′</span> = <b>${sg(ApBp,1)} cm</b> (${fr(Math.abs(ApBp)/0.5,1)} carreaux) ; γ = <b>${sg(gam,2)}</b></li>`
+      :`<li>Les rayons émergents sont parallèles : pas d'image à distance finie.</li>`);
+  $('sit1').classList.toggle('actif',OAB===-14); $('sit2').classList.toggle('actif',OAB===-3);
+}
+$('OAB').oninput=e=>{OAB=+e.target.value;dessinerB();};
+$('sit1').onclick=()=>{OAB=-14;dessinerB();};
+$('sit2').onclick=()=>{OAB=-3;dessinerB();};
+$('voirRay').onchange=dessinerB;
+$('voirVal').onchange=e=>{$('valB').hidden=!e.target.checked;};
+
+/* =====================================================================
+   3. Banc : lentille de 10 δ, écran ou œil
+   ===================================================================== */
+let dO=30, dE=40, mode='ecran';
+const lettre=`<path d="M-22 50V-50H14C40 -50 40 0 14 0H-22" fill="none" stroke="#1c1208" stroke-width="14" stroke-linejoin="round"/>`;
+function dessinerC(){
+  const OA=-dO, OAp=conj(OA,F_C);
+  const X=c=>40+c*3.6, xL=X(60), xa=X(60-dO), xe=X(60+dE), Y0=88;
+  let g=`<rect x="20" y="160" width="610" height="12" fill="#d9d2c1" stroke="#87704c"/>`;
+  for(let c=0;c<=160;c+=5){const x=X(c); if(x>628) break; g+=`<path d="M${x} 160v${c%10===0?8:5}" stroke="#1c1208" stroke-width="${c%10===0?1:.6}"/>`;
+    if(c%20===0) g+=`<text x="${x}" y="186" text-anchor="middle" font-size="11" fill="#1c1208">${c}</text>`;}
+  g+=`<path d="M20 ${Y0}H630" stroke="#87704c" stroke-dasharray="5 4"/>`;
+  // faisceau
+  const h=34; let lum=`M${xa} ${Y0}L${xL} ${Y0-h}L${xL} ${Y0+h}Z`;
+  const xfin=mode==='ecran'?xe:Math.min(xL+90,628);
+  const dfin=(xfin-xL)/3.6, hE=isFinite(OAp)?h*(1-dfin/OAp):h;
+  if(isFinite(OAp)&&OAp>0&&OAp<dfin){const xi=X(60+OAp);lum+=`M${xL} ${Y0-h}L${xi} ${Y0}L${xL} ${Y0+h}ZM${xi} ${Y0}L${xfin} ${Y0-Math.abs(hE)}L${xfin} ${Y0+Math.abs(hE)}Z`;}
+  else lum+=`M${xL} ${Y0-h}L${xfin} ${Y0-hE}L${xfin} ${Y0+hE}L${xL} ${Y0+h}Z`;
+  g+=`<path d="${lum}" fill="#f7d26a" opacity=".35"/>`;
+  g+=`<rect x="${xa-44}" y="${Y0-24}" width="36" height="48" rx="5" fill="#55504a" stroke="#1c1208"/><circle cx="${xa-26}" cy="${Y0}" r="10" fill="#fbe7a0"/>
+    <rect x="${xa-2.5}" y="${Y0-36}" width="5" height="72" fill="#e9e3d3" stroke="#1c1208"/><path d="M${xa} ${Y0}V${Y0-AB_C*9}" stroke="var(--obj)" stroke-width="3"/>
+    <path d="M${xa-3} ${Y0+36}h6V160h-6z" fill="#87704c"/>
+    <path d="M${xL} ${Y0-44}Q${xL+10} ${Y0} ${xL} ${Y0+44}Q${xL-10} ${Y0} ${xL} ${Y0-44}Z" fill="var(--verre)" fill-opacity=".55" stroke="#1c3d6e" stroke-width="1.5"/>
+    <path d="M${xL-3} ${Y0+44}h6V160h-6z" fill="#87704c"/><text x="${xL}" y="${Y0-52}" text-anchor="middle" font-size="13" fill="#1c3d6e">10 δ</text>`;
+  if(mode==='ecran') g+=`<rect x="${xe-4}" y="${Y0-55}" width="8" height="110" fill="#fff" stroke="#1c1208"/><path d="M${xe-3} ${Y0+55}h6V160h-6z" fill="#87704c"/><text x="${xe}" y="${Y0-62}" text-anchor="middle" font-size="13" fill="#5f4e33">écran</text>`;
+  else g+=`<g transform="translate(${xL+70} ${Y0})"><path d="M14 -12Q-6 0 14 12" fill="#fff" stroke="#1c1208" stroke-width="1.6"/><circle cx="6" cy="0" r="4" fill="#1c3d6e"/><text x="10" y="-20" text-anchor="middle" font-size="13" fill="#5f4e33">œil</text></g>`;
+  $('bancC').innerHTML=g;
+
+  const k=260/12;   // px par cm dans la vue
+  let vue='<rect width="260" height="260" fill="#efede6"/>', leg='';
+  if(mode==='ecran'){
+    const OE=dE, flou=!isFinite(OAp)?DIAM:DIAM*Math.abs(OE-OAp)/Math.abs(OAp);
+    const haut=AB_C*OE/dO, e=haut*k/100, s=borne(flou*k/2.2,0,60);
+    const lum2=borne(0.95*Math.pow(6/Math.max(6,haut+flou),1.2),0.15,0.95);
+    vue+=`<defs><filter id="flC" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${s.toFixed(2)}"/></filter></defs>
+      <g filter="url(#flC)" opacity="${lum2.toFixed(2)}"><g transform="translate(130 130) scale(${(-e).toFixed(4)})">${lettre}</g></g>`;
+    leg='Sur l\'écran (carré de 12 cm de côté)';
+  }else{
+    if(isFinite(OAp)&&OAp<0){
+      const gam=OAp/OA, e0=AB_C*k/100*1.6, e=gam*e0;
+      vue+=`<g transform="translate(70 200) scale(${e0.toFixed(4)}) translate(0 -50)" opacity=".35">${lettre}</g>
+        <text x="70" y="250" text-anchor="middle" font-size="12" fill="#5f4e33">objet AB</text>
+        <g transform="translate(175 ${200-0}) scale(${e.toFixed(4)}) translate(0 -50)">${lettre}</g>
+        <text x="175" y="250" text-anchor="middle" font-size="12" fill="#5f4e33">à travers la lentille</text>`;
+      leg='L\'objet et ce que tu vois à travers la lentille, à la même échelle';
+    }else{
+      vue+=`<defs><filter id="flD" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+        <g filter="url(#flD)" opacity=".5"><g transform="translate(130 130) scale(-0.9)">${lettre}</g></g>`;
+      leg='L\'œil, contre la lentille, ne voit rien de net';
+    }
+  }
+  vue+='<rect x=".5" y=".5" width="259" height="259" fill="none" stroke="#1c1208"/>';
+  $('vueC').innerHTML=vue; $('legC').textContent=leg;
+  $('dOV').textContent=fr(dO,1)+' cm'; $('dEV').textContent=fr(dE,1)+' cm';
+  $('dO').value=dO; $('dE').value=dE;
+  $('regE').style.display=mode==='ecran'?'':'none';
+  $('modeE').classList.toggle('actif',mode==='ecran'); $('modeO').classList.toggle('actif',mode!=='ecran');
+}
+$('dO').oninput=e=>{dO=+e.target.value;dessinerC();};
+$('dE').oninput=e=>{dE=+e.target.value;dessinerC();};
+$('modeE').onclick=()=>{mode='ecran';dessinerC();};
+$('modeO').onclick=()=>{mode='oeil';dessinerC();};
+
+/* ?etat=correction : focales notées, rayons et mesures affichés en situation 2 (pour le professeur) */
+if(new URLSearchParams(location.search).get('etat')==='correction'){
+  FOC.forEach((f,i)=>fMes[i]=f); $('voirC').checked=true; $('voirRay').checked=true; $('voirVal').checked=true; $('valB').hidden=false;
+  OAB=-3; dO=5; mode='oeil';
+}
+dessinerA(); ecrireTabA(); dessinerB(); dessinerC();
+</script>
+</body>
+</html>

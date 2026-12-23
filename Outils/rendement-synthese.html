@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Une synthèse rentable ? – rendement du savon et du conservateur E210</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;
+  --r1:#b5651d;--r2:#2f6f9f;--prod:#2a6b42;--prod2:#7fb08f;--manque:#e9dfc6;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.en-onglets .onglets{overflow:visible;}
+.en-onglets .panneau{padding:14px 16px 12px;min-height:0;margin-bottom:12px;}
+
+/* commandes */
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input[type=range]{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:98px;font-variant-numeric:tabular-nums;}
+.reglage .fixe{font-weight:800;font-size:17px;}
+.saisie{display:flex;align-items:center;gap:8px;font-size:15px;flex:0 1 auto;}
+.saisie input{width:86px;font:inherit;font-size:18px;font-weight:800;padding:5px 8px;border:1px solid rgba(28,18,8,.3);border-radius:4px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.donnees{font-size:14px;color:var(--faded);margin-top:8px;line-height:1.5;}
+
+/* schéma */
+.schema{padding:8px;}
+#svg{display:block;width:100%;max-width:760px;margin:0 auto;height:auto;background:#fffdf6;}
+#svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.titre{font-size:16px;font-weight:600;fill:var(--ink);}
+.eti{font-size:15px;fill:var(--ink);}
+.val{font-size:15px;font-weight:800;fill:var(--ink);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.masque .res{visibility:hidden;}
+
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:10px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.calculs{list-style:none;font-size:15px;font-variant-numeric:tabular-nums;}
+.calculs li{padding:6px 0;border-bottom:1px dashed var(--rule);line-height:1.5;}
+.calculs li:last-child{border-bottom:none;padding-bottom:0;}
+.calculs .q{display:inline-block;min-width:34px;font-size:13px;font-weight:600;color:var(--faded);}
+.masque-calc .res{visibility:hidden;}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:60px;line-height:1.5;}
+.bilan.alerte{border-left-color:var(--red);}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch08-syntheses-chimiques/index.html">Outil · Synthèses chimiques · 1re Spé · Activité 8.3</a></div>
+    <h1>Une synthèse rentable ?</h1>
+    <div class="meta">Rien ne se perd… en théorie. Compare la masse de produit que tu as réellement obtenue à la masse maximale
+      que l'on obtiendrait si tout le réactif limitant était transformé et si rien n'était perdu : c'est le rendement η = m<sub>exp</sub> / m<sub>max</sub>.</div>
+  </aside>
+
+<main>
+  <div class="onglets" role="tablist">
+    <button class="onglet actif" role="tab" aria-selected="true" data-s="savon" style="--c:var(--green)">
+      <span class="num">1</span><span class="lib">Le savon (activité 8.2)</span></button>
+    <button class="onglet" role="tab" aria-selected="false" data-s="e210" style="--c:var(--blue)">
+      <span class="num">2</span><span class="lib">Le conservateur E210 (activité 8.1)</span></button>
+  </div>
+
+  <section class="panneau" id="p-savon" role="tabpanel">
+    <div class="commandes">
+      <label class="reglage">Huile d'olive (oléine)
+        <input type="range" id="Vo" min="2" max="20" step="0.5" value="10"><output id="Vov"></output></label>
+      <label class="reglage">Soude à 10 mol·L⁻¹
+        <input type="range" id="Vs" min="1" max="20" step="1" value="10"><output id="Vsv"></output></label>
+      <label class="saisie"><span>Masse de savon pesée m<sub>exp</sub></span>
+        <input type="text" inputmode="decimal" id="mS" value="6,8"> g</label>
+      <div class="boutons"><button class="btn" id="razS">Valeurs de l'activité</button></div>
+    </div>
+    <p class="donnees">C₅₇H₁₀₄O₆ + 3 NaOH → C₃H₈O₃ + 3 C₁₇H₃₃COONa &nbsp;·&nbsp; oléine : ρ = 0,91 g·mL⁻¹, M = 885,4 g·mol⁻¹ &nbsp;·&nbsp; savon : M = 304,4 g·mol⁻¹.
+      Remplace 6,8 g par ta propre mesure si tu l'as.</p>
+  </section>
+
+  <section class="panneau" id="p-e210" role="tabpanel" hidden>
+    <div class="commandes">
+      <label class="reglage">Alcool benzylique
+        <input type="range" id="Va" min="0.5" max="5" step="0.1" value="2"><output id="Vav"></output></label>
+      <label class="reglage">Permanganate à 0,30 mol·L⁻¹
+        <input type="range" id="Vp" min="20" max="200" step="5" value="100"><output id="Vpv"></output></label>
+      <label class="saisie">Brut <input type="text" inputmode="decimal" id="mB" value="2,05"> g</label>
+      <label class="saisie">Recristallisé <input type="text" inputmode="decimal" id="mR" value="1,62"> g</label>
+      <div class="boutons"><button class="btn" id="razE">Valeurs de l'activité</button></div>
+    </div>
+    <p class="donnees">3 C₆H₅CH₂OH + 4 MnO₄⁻ → 3 C₆H₅COO⁻ + 4 MnO₂ + HO⁻ + 4 H₂O, puis chaque ion benzoate donne une molécule d'acide benzoïque &nbsp;·&nbsp;
+      alcool : ρ = 1,04 g·mL⁻¹, M = 108,1 g·mol⁻¹ &nbsp;·&nbsp; acide benzoïque : M = 122,1 g·mol⁻¹.</p>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 640 560" role="img" aria-label="Comparaison des réactifs et des masses de produit"></svg>
+      <p class="petit" id="noteSvg"></p>
+    </section>
+
+    <div>
+      <section class="carte" id="carteCalc">
+        <h3>Les calculs</h3>
+        <ul class="calculs" id="calc"></ul>
+        <label class="coche"><input type="checkbox" id="voir"> Afficher les résultats des calculs (pour te corriger)</label>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Questions 1 à 3 : faire tes calculs pour le savon, puis cocher « Afficher les résultats » pour te corriger.</li>
+          <li>Question 4 : entrer ta masse de savon m<sub>exp</sub> et comparer la barre verte à la masse maximale.</li>
+          <li>Questions 5 et 6 : passer à l'onglet E210 et comparer brut et recristallisé.</li>
+          <li>Questions 7 et 8 : changer les volumes pour voir quel réactif devient limitant, et repérer la part de produit manquante (document 4).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch08-syntheses-chimiques/index.html">← Retour au chapitre 8 : Synthèses chimiques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- données de l'activité 8.3 (documents 2 et 3) ---------- */
+const SAVON={rho:0.91,Mo:885.4,c:10,Ms:304.4,mexp:6.8,Vo:10,Vs:10};
+const E210={rho:1.04,Ma:108.1,c:0.30,Mb:122.1,brut:2.05,recri:1.62,Va:2.0,Vp:100};
+const $=id=>document.getElementById(id);
+const fr=(v,d=2)=>(Math.abs(v)<5e-12?0:v).toFixed(d).replace('.',',');
+const lire=s=>{const v=parseFloat(String(s).replace(',','.').replace(/\s/g,'')); return isFinite(v)&&v>=0?v:NaN;};
+let S='savon';
+
+/* ---------- dessin ---------- */
+const X0=190, XL=330;                                   // début et longueur max des barres
+function barre(y,h,long,coul,opts={}){
+  const w=Math.max(0,long);
+  return `<rect x="${X0}" y="${y}" width="${w}" height="${h}" fill="${coul}" ${opts.trait?`stroke="${opts.trait}" stroke-width="2" ${opts.pointille?'stroke-dasharray="6 4"':''}`:''} rx="2"/>`;
+}
+function axe(y,max,unite,pas){
+  let s=`<path d="M${X0} ${y}H${X0+XL}" stroke="#1c1208" stroke-width="1.5"/>`;
+  for(let v=0;v<=max*1.0001;v+=pas){const x=X0+v/max*XL;
+    s+=`<path d="M${x} ${y}v6" stroke="#1c1208" stroke-width="1.2"/><text class="leg" x="${x}" y="${y+20}" text-anchor="middle">${fr(v,pas<1?1:0)}</text>`;}
+  return s+`<text class="leg" x="${X0+XL}" y="${y+38}" text-anchor="end">${unite}</text>`;
+}
+const pasJoli=max=>{const brut=max/5, p=10**Math.floor(Math.log10(brut)), r=brut/p; return (r<1.5?1:r<3.5?2:5)*p;};
+
+function calculer(){
+  if(S==='savon'){
+    const Vo=+$('Vo').value, Vs=+$('Vs').value, m=lire($('mS').value);
+    const mo=SAVON.rho*Vo, no=mo/SAVON.Mo, ns=SAVON.c*Vs/1000;
+    const a=no/1, b=ns/3, xmax=Math.min(a,b), lim=a<=b?'oléine':'soude';
+    const nsav=3*xmax, mmax=nsav*SAVON.Ms;
+    return {Vo,Vs,m,mo,no,ns,a,b,xmax,lim,nsav,mmax,eta:m/mmax,defaut:Vo===SAVON.Vo&&Vs===SAVON.Vs};
+  }
+  const Va=+$('Va').value, Vp=+$('Vp').value, mb=lire($('mB').value), mr=lire($('mR').value);
+  const ma=E210.rho*Va, na=ma/E210.Ma, np=E210.c*Vp/1000;
+  const a=na/3, b=np/4, xmax=Math.min(a,b), lim=a<=b?'alcool benzylique':'ions permanganate';
+  const nac=3*xmax, mmax=nac*E210.Mb;
+  return {Va,Vp,mb,mr,ma,na,np,a,b,xmax,lim,nac,mmax,etaB:mb/mmax,etaR:mr/mmax,defaut:Math.abs(Va-E210.Va)<1e-9&&Vp===E210.Vp};
+}
+
+function dessiner(R){
+  const voir=$('voir').checked; let s='';
+  // ---- partie 1 : les réactifs ----
+  const r1=S==='savon'?['oléine','n(oléine) / 1']:['alcool','n(alcool) / 3'];
+  const r2=S==='savon'?['soude','n(soude) / 3']:['permanganate','n(MnO₄⁻) / 4'];
+  const maxN=Math.max(R.a,R.b)*1000, pasN=pasJoli(maxN), echN=Math.ceil(maxN/pasN)*pasN;
+  s+=`<text class="titre" x="20" y="30">1. Quel réactif s'épuise en premier ?</text>`;
+  s+=`<text class="leg" x="20" y="52">Chaque barre : quantité de matière divisée par le nombre stœchiométrique.</text>`;
+  const L1=R.a*1000/echN*XL, L2=R.b*1000/echN*XL;
+  [[r1,L1,R.a,'var(--r1)',80],[r2,L2,R.b,'var(--r2)',130]].forEach(([r,L,v,c,y])=>{
+    s+=`<text class="eti" x="${X0-12}" y="${y+16}" text-anchor="end">${r[1]}</text>`;
+    s+=barre(y,32,L,c);
+    s+=`<text class="val res" x="${X0+L+8}" y="${y+21}">${fr(v*1000,1)} mmol</text>`;
+  });
+  const lmin=Math.min(L1,L2);
+  s+=`<path d="M${X0+lmin} 70V174" stroke="#1c1208" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  s+=axe(184,echN,'quantité (mmol)',pasN);
+  // ---- partie 2 : le produit ----
+  const nom=S==='savon'?'de savon':'d\'acide benzoïque';
+  s+=`<text class="titre" x="20" y="268">2. Masse ${nom} : maximale et obtenue</text>`;
+  const masses=S==='savon'?[[`m<tspan dy="4" font-size="11">exp</tspan>`,R.m,'var(--prod)']]
+                         :[[`brut`,R.mb,'var(--prod2)'],[`recristallisé`,R.mr,'var(--prod)']];
+  const maxM=Math.max(R.mmax,...masses.map(x=>isNaN(x[1])?0:x[1])), pasM=pasJoli(maxM), echM=Math.ceil(maxM*1.05/pasM)*pasM;
+  const LM=R.mmax/echM*XL;
+  const y0=300, h=S==='savon'?46:34, gap=S==='savon'?0:12;
+  s+=`<text class="eti" x="${X0-12}" y="${y0+h/2+5}" text-anchor="end">m<tspan dy="4" font-size="11">max</tspan></text>`;
+  s+=barre(y0,h,LM,'none',{trait:'#1c1208',pointille:true});
+  s+=`<text class="val res" x="${X0+LM+8}" y="${y0+h/2+5}">${fr(R.mmax,2)} g</text>`;
+  masses.forEach(([lab,m,c],k)=>{
+    const y=y0+(h+gap+14)*(k+1)-(S==='savon'?0:0), L=isNaN(m)?0:m/echM*XL;
+    s+=`<text class="eti" x="${X0-12}" y="${y+h/2+5}" text-anchor="end">${lab}</text>`;
+    s+=barre(y,h,LM,'var(--manque)')+barre(y,h,Math.min(L,XL),c);
+    if(!isNaN(m)) s+=`<text class="val" x="${X0+Math.max(L,LM)+8}" y="${y+h/2-3}">${fr(m,2)} g</text><text class="val res" x="${X0+Math.max(L,LM)+8}" y="${y+h/2+15}" style="fill:var(--prod)">η = ${fr(100*m/R.mmax,0)} %</text>`;
+    if(L<LM-60&&!isNaN(m)) s+=`<text class="leg" x="${X0+(L+LM)/2}" y="${y+h/2+5}" text-anchor="middle">manquant</text>`;
+  });
+  const yAx=y0+(h+gap+14)*(masses.length+1)-4;
+  s+=`<path d="M${X0+LM} ${y0-8}V${yAx-4}" stroke="#1c1208" stroke-width="1" stroke-dasharray="2 3"/>`;
+  s+=axe(yAx,echM,'masse (g)',pasM);
+  // légende
+  const yl=yAx+60;
+  s+=`<rect x="20" y="${yl-12}" width="22" height="14" fill="none" stroke="#1c1208" stroke-width="1.5" stroke-dasharray="4 3"/><text class="leg" x="48" y="${yl}">si tout le réactif limitant était transformé, sans perte</text>`;
+  s+=`<rect x="20" y="${yl+12}" width="22" height="14" fill="var(--manque)"/><text class="leg" x="48" y="${yl+24}">produit manquant : resté dissous, collé à la verrerie, ou pas formé (doc. 4)</text>`;
+  const svg=$('svg'); svg.setAttribute('viewBox',`0 0 640 ${yl+40}`); svg.innerHTML=s;
+  svg.classList.toggle('masque',!voir);
+  $('noteSvg').innerHTML=S==='savon'
+    ?'Les barres de la partie 1 ont la même échelle : la plus courte indique le réactif limitant. Le savon pesé encore humide peut fausser la masse.'
+    :'Les masses 2,05 g et 1,62 g du document 3 ont été obtenues avec 2,0 mL d\'alcool benzylique et 100 mL de permanganate.';
+}
+
+function ecrire(R){
+  const voir=$('voir').checked, b=(v)=>`<b class="res">${v}</b>`;
+  let L=[];
+  if(S==='savon'){
+    $('Vov').textContent=fr(R.Vo,1)+' mL'; $('Vsv').textContent=fr(R.Vs,0)+' mL';
+    L=[`<span class="q">Q1</span> m(oléine) = ρ × V = 0,91 × ${fr(R.Vo,1)} = ${b(fr(R.mo,2)+' g')}`,
+       `<span class="q">Q1</span> n(oléine) = m / M = ${voir?fr(R.mo,2):'…'} / 885,4 = ${b(fr(R.no*1000,1)+' mmol')}`,
+       `<span class="q">Q1</span> n(soude) = c × V = 10 × ${fr(R.Vs/1000,3)} = ${b(fr(R.ns*1000,0)+' mmol')}`,
+       `<span class="q">Q2</span> n(oléine) / 1 = ${b(fr(R.a*1000,1)+' mmol')} ; n(soude) / 3 = ${b(fr(R.b*1000,1)+' mmol')} → réactif limitant : ${b(R.lim)}`,
+       `<span class="q">Q3</span> n(savon) = 3 × x<sub>max</sub> = ${b(fr(R.nsav*1000,1)+' mmol')} ; m<sub>max</sub> = n × M = ${b(fr(R.mmax,2)+' g')}`,
+       `<span class="q">Q4</span> η = m<sub>exp</sub> / m<sub>max</sub> = ${isNaN(R.m)?'…':fr(R.m,2)} / ${voir?fr(R.mmax,2):'…'} = ${b(isNaN(R.m)?'…':fr(R.eta,2)+' soit '+fr(100*R.eta,0)+' %')}`];
+  } else {
+    $('Vav').textContent=fr(R.Va,1)+' mL'; $('Vpv').textContent=fr(R.Vp,0)+' mL';
+    L=[`<span class="q">Q5</span> m(alcool) = ρ × V = 1,04 × ${fr(R.Va,1)} = ${b(fr(R.ma,2)+' g')} ; n(alcool) = m / M = ${b(fr(R.na*1000,1)+' mmol')}`,
+       `<span class="q">Q5</span> vérification : n(alcool) / 3 = ${b(fr(R.a*1000,2)+' mmol')} ; n(MnO₄⁻) / 4 = ${fr(R.Vp/1000,3)} × 0,30 / 4 = ${b(fr(R.b*1000,2)+' mmol')} → limitant : ${b(R.lim)}`,
+       `<span class="q">Q5</span> n<sub>max</sub>(acide) = ${R.a<=R.b?'n(alcool)':'3 × n(MnO₄⁻) / 4'} = ${b(fr(R.nac*1000,1)+' mmol')} ; m<sub>max</sub> = n × M = ${b(fr(R.mmax,2)+' g')}`,
+       `<span class="q">Q6</span> brut : η = ${isNaN(R.mb)?'…':fr(R.mb,2)} / ${voir?fr(R.mmax,2):'…'} = ${b(isNaN(R.mb)?'…':fr(100*R.etaB,0)+' %')}`,
+       `<span class="q">Q6</span> recristallisé : η = ${isNaN(R.mr)?'…':fr(R.mr,2)} / ${voir?fr(R.mmax,2):'…'} = ${b(isNaN(R.mr)?'…':fr(100*R.etaR,0)+' %')}`];
+  }
+  $('calc').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
+  $('carteCalc').classList.toggle('masque-calc',!voir);
+  // bilan : des observations, pas la conclusion
+  let t='', alerte=false;
+  if(S==='savon'){
+    if(isNaN(R.m)) {t='Entre une masse en grammes, par exemple 6,8.'; alerte=true;}
+    else if(R.m>R.mmax) {t='<b>Attention :</b> la masse pesée dépasse la masse maximale. C\'est impossible pour un produit pur et sec : le savon était-il encore humide, ou mélangé à autre chose ?'; alerte=true;}
+    else t=`La barre verte occupe ${voir?'<b>'+fr(100*R.eta,0)+' %</b>':'une partie'} de la masse maximale. Le reste du savon espéré n'a pas été récupéré.`;
+    if(!R.defaut) t+=' <br>Tu as changé les volumes du protocole : la masse de 6,8 g correspond aux volumes de l\'activité 8.2.';
+    if(R.lim==='soude') t+=' <br>Avec ces volumes, c\'est la soude qui s\'épuise en premier.';
+  } else {
+    if(isNaN(R.mb)||isNaN(R.mr)) {t='Entre les deux masses en grammes.'; alerte=true;}
+    else if(R.mb>R.mmax||R.mr>R.mmax) {t='<b>Attention :</b> une masse dépasse la masse maximale : produit encore humide ou impur ?'; alerte=true;}
+    else t='Le produit brut pèse plus lourd que le produit recristallisé : la recristallisation a fait perdre une partie de la masse. Le brut contient-il seulement de l\'acide benzoïque ? L\'activité 8.4 permet de le vérifier.';
+    if(R.mr>R.mb) {t='<b>Attention :</b> le produit recristallisé ne peut pas peser plus que le brut dont il provient.'; alerte=true;}
+    if(!R.defaut) t+=' <br>Tu as changé les volumes : les masses 2,05 g et 1,62 g correspondent aux volumes du document 3.';
+    if(R.lim!=='alcool benzylique') t+=' <br>Avec ces volumes, ce sont les ions permanganate qui s\'épuisent en premier.';
+  }
+  $('bilan').innerHTML=t; $('bilan').classList.toggle('alerte',alerte);
+}
+function maj(){const R=calculer(); ecrire(R); dessiner(R);}
+
+['Vo','Vs','mS','Va','Vp','mB','mR'].forEach(id=>$(id).addEventListener('input',maj));
+$('voir').onchange=maj;
+$('razS').onclick=()=>{$('Vo').value=10;$('Vs').value=10;$('mS').value='6,8';maj();};
+$('razE').onclick=()=>{$('Va').value=2;$('Vp').value=100;$('mB').value='2,05';$('mR').value='1,62';maj();};
+function changer(s){
+  S=s;
+  document.querySelectorAll('.onglet').forEach(o=>{const a=o.dataset.s===s; o.classList.toggle('actif',a); o.setAttribute('aria-selected',a);});
+  $('p-savon').hidden=s!=='savon'; $('p-e210').hidden=s!=='e210'; maj();
+}
+document.querySelectorAll('.onglet').forEach(o=>o.onclick=()=>changer(o.dataset.s));
+/* Paramètres d'adresse : ?synthese=e210 ouvre le conservateur ; ?voir=1 affiche les résultats des calculs. */
+const P=new URLSearchParams(location.search);
+if(P.get('voir')) $('voir').checked=true;
+changer(P.get('synthese')==='e210'?'e210':'savon');
+</script>
+</body>
+</html>

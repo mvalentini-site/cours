@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rendement d'un treuil – moteur monte-charge</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0;max-width:100%;font-size:15px;}
+.reglage input{flex:1;min-width:50px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:19px;min-width:76px;font-variant-numeric:tabular-nums;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--rule);}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;min-width:185px;}
+.schema{padding:8px;}
+#svg{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.leg{font-size:14px;fill:var(--faded);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+.chrono{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;}
+.ecran{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;background:#1c2a1c;color:#9be88a;padding:4px 16px;border-radius:6px;min-width:190px;text-align:right;}
+.ecran.marche{color:#e8f87a;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px 5px;text-align:center;font-size:15px;}
+thead th{background:var(--paper2);font-weight:600;font-size:14px;white-space:nowrap;}
+td b{font-size:16px;font-weight:800;}
+tr.actif td{background:#fdf3d3;}
+.calc{display:none;}
+.voir .calc{display:table-cell;}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;margin-top:8px;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);}
+.bilan{border-left:3px solid var(--faded2);font-size:15px;min-height:60px;}
+.bilan.fini{border-left-color:var(--green);}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+kbd{font:inherit;font-size:13px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 5px;background:#fff;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch13-energie-des-systemes-electriques/index.html">Outil · Énergie électrique · 1re Spé · Activité 13D</a></div>
+    <h1>Rendement d'un treuil</h1>
+    <div class="meta">Un moteur monte-charge soulève une masse m d'une hauteur h. Règle la masse, la hauteur et la tension,
+      chronomètre la durée Δt de la montée, relève U et I sur les multimètres et note tes essais.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Masse m
+      <input type="range" id="M" min="100" max="500" step="100" value="300"><output id="Mv"></output></label>
+    <label class="reglage">Hauteur h
+      <input type="range" id="H" min="0.2" max="1" step="0.1" value="0.8"><output id="Hv"></output></label>
+    <label class="reglage">Tension U
+      <input type="range" id="U" min="4.5" max="7.5" step="0.5" value="6"><output id="Uv"></output></label>
+  </section>
+
+  <div class="plan">
+    <section class="carte schema">
+      <svg id="svg" viewBox="0 0 640 640" role="img" aria-label="Potence avec le moteur monte-charge en haut, la ficelle, la masse suspendue, un mètre vertical et les deux repères ; à droite le générateur, le voltmètre et l'ampèremètre">
+        <!-- paillasse -->
+        <rect x="0" y="610" width="640" height="30" fill="#e4d6b8"/>
+        <path d="M0 610H640" stroke="#1c1208" stroke-width="2"/>
+        <!-- potence -->
+        <rect x="70" y="596" width="140" height="14" fill="#87704c" stroke="#1c1208" stroke-width="1.5"/>
+        <rect x="104" y="40" width="10" height="556" fill="#9a9a96" stroke="#1c1208" stroke-width="1.5"/>
+        <rect x="104" y="48" width="200" height="10" fill="#9a9a96" stroke="#1c1208" stroke-width="1.5"/>
+        <rect x="96" y="42" width="26" height="22" fill="#5f4e33"/>
+        <!-- moteur et réducteur -->
+        <rect x="250" y="20" width="74" height="54" rx="6" fill="#2f6f9f" stroke="#1c1208" stroke-width="2"/>
+        <rect x="324" y="30" width="22" height="34" fill="#87704c" stroke="#1c1208" stroke-width="1.5"/>
+        <text x="287" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">moteur</text>
+        <text x="287" y="60" text-anchor="middle" font-size="10" fill="#e6eef6">+ réducteur</text>
+        <g id="tambour"><circle cx="360" cy="47" r="14" fill="#d8d4cb" stroke="#1c1208" stroke-width="2"/><path id="rayon" d="M360 47L360 35" stroke="#1c1208" stroke-width="2.5"/></g>
+        <!-- ficelle et masse -->
+        <line id="fil" x1="374" y1="47" x2="374" stroke="#5f4e33" stroke-width="1.6"/>
+        <g id="charge"></g>
+        <!-- mètre -->
+        <g id="metre"></g>
+        <g id="reperes"></g>
+        <!-- instruments -->
+        <g transform="translate(486 150)">
+          <rect width="138" height="72" rx="8" fill="#d8d4cb" stroke="#1c1208" stroke-width="2"/>
+          <rect x="10" y="10" width="118" height="34" rx="4" fill="#1c2a1c"/>
+          <text id="affG" x="120" y="36" text-anchor="end" font-size="23" font-weight="800" fill="#9be88a" style="font-variant-numeric:tabular-nums"></text>
+          <text x="69" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1208">générateur</text>
+        </g>
+        <g transform="translate(486 260)">
+          <rect width="138" height="72" rx="8" fill="#e8b04a" stroke="#1c1208" stroke-width="2"/>
+          <rect x="10" y="10" width="118" height="34" rx="4" fill="#1c2a1c"/>
+          <text id="affV" x="120" y="36" text-anchor="end" font-size="23" font-weight="800" fill="#9be88a" style="font-variant-numeric:tabular-nums"></text>
+          <text x="69" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1208">voltmètre (moteur)</text>
+        </g>
+        <g transform="translate(486 370)">
+          <rect width="138" height="72" rx="8" fill="#e8b04a" stroke="#1c1208" stroke-width="2"/>
+          <rect x="10" y="10" width="118" height="34" rx="4" fill="#1c2a1c"/>
+          <text id="affA" x="120" y="36" text-anchor="end" font-size="23" font-weight="800" fill="#9be88a" style="font-variant-numeric:tabular-nums"></text>
+          <text x="69" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1208">ampèremètre (moteur)</text>
+        </g>
+        <circle id="voyant" cx="287" cy="94" r="7" fill="#c9c2b2" stroke="#1c1208" stroke-width="1.5"/>
+        <text x="300" y="98" font-size="12" fill="#5f4e33">marche</text>
+      </svg>
+      <p class="petit">Chaque disque est une masse de 100 g. La masse part sous le repère bas et le moteur
+        s'arrête tout seul un peu au-dessus du repère haut. U et I sont mesurées pendant la montée.
+        Les valeurs sont celles d'un modèle de moteur monte-charge de laboratoire, avec les petites variations d'une vraie mesure.</p>
+    </section>
+
+    <div>
+      <section class="carte">
+        <h3>Chronomètre</h3>
+        <div class="chrono">
+          <div class="ecran" id="ecran">0,00 s</div>
+          <div class="boutons">
+            <button class="btn plein" id="moteur">Mettre le moteur en marche</button>
+            <button class="btn" id="chrono">Chrono : départ</button>
+            <button class="btn" id="bas">Redescendre la masse</button>
+          </div>
+        </div>
+        <label class="coche"><input type="checkbox" id="auto"> Chronométrage automatique (déclenché aux repères)</label>
+        <p class="petit" style="margin-left:0">Sans l'automatique, c'est toi qui déclenches le chronomètre quand le bas de la masse
+          passe le repère bas, puis l'arrêtes au repère haut (bouton ou touche <kbd>Espace</kbd>).</p>
+      </section>
+      <section class="carte">
+        <h3>Mes essais</h3>
+        <div class="tab-wrap"><table id="tab">
+          <thead><tr><th>Essai</th><th>m (g)</th><th>h (m)</th><th>U (V)</th><th>I (A)</th><th>Δt (s)</th>
+            <th class="calc">E<sub>pp</sub> (J)</th><th class="calc">E<sub>élec</sub> (J)</th><th class="calc">η</th></tr></thead>
+          <tbody id="lignes"></tbody></table></div>
+        <div class="boutons" style="margin-top:10px">
+          <button class="btn plein" id="noter" disabled>Noter l'essai</button>
+          <button class="btn" id="annuler">Supprimer le dernier</button>
+          <button class="btn" id="vider">Tout effacer</button>
+        </div>
+        <label class="coche"><input type="checkbox" id="voir"> <span>Calculer E<sub>pp</sub> = m × g × h, E<sub>élec</sub> = U × I × Δt et η = E<sub>pp</sub> / E<sub>élec</sub> (g = 9,81 N·kg⁻¹)</span></label>
+      </section>
+      <section class="carte bilan" id="bilan" aria-live="polite"></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 2 : chronomètre une montée de 300 g sur 0,80 m sous 6,0 V, recommence trois fois et compare les durées.</li>
+          <li>Question 3 : ne change qu'un paramètre à la fois (tension, hauteur) et compare les rendements.</li>
+          <li>Question 4 : garde h et U fixés, fais varier la masse de 100 g à 500 g.</li>
+          <li>Coche le calcul seulement après avoir calculé η toi-même pour un essai (question 1).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch13-energie-des-systemes-electriques/index.html">← Retour au chapitre 13 : Énergie des systèmes électriques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- modèle du moteur monte-charge (valeurs indicatives du corrigé de l'activité 13D) ----------
+   I = 0,16 + 0,0004 × m(g) + 0,0067 × (U − 6)   → 0,20 A (100 g) … 0,36 A (500 g) sous 6,0 V ; 0,27 / 0,28 / 0,29 A sous 4,5 / 6,0 / 7,5 V
+   Δt sur 0,80 m sous 6,0 V : 6,5 – 6,6 – 6,8 – 7,0 – 7,2 s de 100 g à 500 g ; vitesse proportionnelle à (U − 0,24 V)  */
+const G=9.81, DT6={100:6.5,200:6.6,300:6.8,400:7.0,500:7.2};
+const $=id=>document.getElementById(id);
+const fr=(v,d=2)=>v.toFixed(d).replace('.',',');
+const gauss=()=>{let s=0;for(let k=0;k<6;k++)s+=Math.random();return (s-3)/Math.sqrt(.5);};
+const intensite=(m,U)=>0.16+0.0004*m+0.0067*(U-6);
+const vitesse=(m,U)=>0.80/DT6[m]*(U-0.24)/5.76;           // m·s⁻¹
+
+/* ---------- état ---------- */
+let m=300, h=0.8, U=6;
+let z=-0.05, marche=false, fv=1, fi=0;                    // z : bas de la masse par rapport au repère bas (m)
+let ch=0, chMarche=false, chFait=false, tps=0;            // chronomètre
+let auto=false, essais=[], dernier=null, angle=0;
+
+/* ---------- géométrie du schéma ---------- */
+const XC=374, Y0=560, PX=330;                             // repère bas (y), pixels par mètre
+const yDe=zz=>Y0-zz*PX;
+function dessinerFixe(){
+  let s='<rect x="420" y="'+(Y0-PX*1.0-14)+'" width="38" height="'+(PX*1.0+28)+'" fill="#f3e3a6" stroke="#1c1208" stroke-width="1.5"/>';
+  for(let c=0;c<=100;c++){const y=Y0-c*PX/100, l=c%10===0?14:c%5===0?9:5;
+    s+=`<path d="M420 ${y.toFixed(1)}h${l}" stroke="#1c1208" stroke-width="${c%10===0?1.4:.8}"/>`;
+    if(c%10===0) s+=`<text x="456" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="11" fill="#1c1208">${c}</text>`;}
+  s+=`<text class="leg" x="439" y="${Y0+30}" text-anchor="middle" style="font-size:12px">mètre (cm)</text>`;
+  $('metre').innerHTML=s;
+}
+function dessinerReperes(){
+  const yh=yDe(h);
+  $('reperes').innerHTML=
+    `<path d="M150 ${Y0}H470" stroke="#b23a28" stroke-width="2" stroke-dasharray="7 5"/>`
+   +`<path d="M150 ${yh}H470" stroke="#b23a28" stroke-width="2" stroke-dasharray="7 5"/>`
+   +`<text x="152" y="${Y0-6}" font-size="13" font-weight="600" fill="#b23a28">repère bas</text>`
+   +`<text x="152" y="${yh-6}" font-size="13" font-weight="600" fill="#b23a28">repère haut</text>`
+   +`<path d="M290 ${Y0-4}V${yh+4}M285 ${Y0-12}l5 8l5 -8M285 ${yh+12}l5 -8l5 8" stroke="#b23a28" stroke-width="1.6" fill="none"/>`
+   +`<text x="282" y="${(Y0+yh)/2+5}" text-anchor="end" font-size="16" font-weight="800" fill="#b23a28">h = ${fr(h,2)} m</text>`;
+}
+function dessinerCharge(){
+  const yb=yDe(z), n=m/100, e=13;
+  let s='';
+  for(let k=0;k<n;k++){const y=yb-(k+1)*e;
+    s+=`<rect x="${XC-24}" y="${y}" width="48" height="${e-1}" rx="3" fill="#8d8b85" stroke="#1c1208" stroke-width="1.2"/>`;}
+  const yt=yb-n*e;
+  s+=`<path d="M${XC} ${yb}V${yt-18}" stroke="#1c1208" stroke-width="3"/><rect x="${XC-26}" y="${yb}" width="52" height="5" fill="#1c1208"/>`
+    +`<path d="M${XC} ${yt-18}c-9 0 -9 -12 0 -12" fill="none" stroke="#1c1208" stroke-width="2"/>`;
+  $('charge').innerHTML=s;
+  $('fil').setAttribute('y2',yt-30);
+  $('rayon').setAttribute('d',`M360 47L${(360+12*Math.sin(angle)).toFixed(1)} ${(47-12*Math.cos(angle)).toFixed(1)}`);
+}
+
+/* ---------- affichages ---------- */
+const lectureU=()=>marche?U*(1+0.002*Math.sin(tps*7.1)):0;
+const lectureI=()=>marche?intensite(m,U)+fi+0.0015*Math.sin(tps*5.3):0;
+function instruments(){
+  $('affG').textContent=fr(U,1)+' V';
+  $('affV').textContent=fr(lectureU(),2)+' V';
+  $('affA').textContent=fr(lectureI(),2)+' A';
+  $('voyant').setAttribute('fill',marche?'#4fb83f':'#c9c2b2');
+  $('ecran').textContent=fr(ch,2)+' s'; $('ecran').className='ecran'+(chMarche?' marche':'');
+}
+function ecrire(){
+  $('Mv').textContent=m+' g'; $('Hv').textContent=fr(h,2)+' m'; $('Uv').textContent=fr(U,1)+' V';
+  const fin=z>=h+0.05-1e-9;
+  $('moteur').textContent=marche?'Arrêter le moteur':'Mettre le moteur en marche';
+  $('moteur').disabled=fin&&!marche;
+  $('chrono').textContent=chMarche?'Chrono : arrêt':'Chrono : départ';
+  $('chrono').disabled=auto||(chFait&&!chMarche);
+  $('noter').disabled=!(chFait&&!chMarche&&dernier);
+  const voir=$('voir').checked;
+  $('tab').className=voir?'voir':'';
+  $('lignes').innerHTML=essais.length?essais.map((e,k)=>{
+      const epp=e.m/1000*G*e.h, eel=e.U*e.I*e.dt;
+      return `<tr${k===essais.length-1?' class="actif"':''}><td>${k+1}</td><td>${e.m}</td><td>${fr(e.h,2)}</td><td>${fr(e.U,1)}</td><td>${fr(e.I,2)}</td><td><b>${fr(e.dt,2)}</b></td>`
+        +`<td class="calc">${fr(epp,2)}</td><td class="calc">${fr(eel,1)}</td><td class="calc"><b>${fr(epp/eel,2)}</b></td></tr>`;}).join('')
+    :`<tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td class="calc">…</td><td class="calc">…</td><td class="calc">…</td></tr>`;
+  let txt;
+  if(marche) txt=`<b>La masse monte.</b> U et I restent constantes pendant la montée : relève-les sur les multimètres.`;
+  else if(fin&&chFait) txt=`<b>Montée terminée.</b> Δt = ${fr(ch,2)} s, U = ${fr(dernier.U,1)} V et I = ${fr(dernier.I,2)} A. Clique sur «&nbsp;Noter l'essai&nbsp;», puis redescends la masse pour recommencer.`;
+  else if(fin) txt=`<b>Montée terminée</b>, mais le chronomètre n'a pas mesuré la durée. Redescends la masse et recommence.`;
+  else txt=`<b>Prêt.</b> La charge de ${m} g est en position basse. Mets le moteur en marche et chronomètre la montée entre les deux repères.`;
+  if($('bilan').innerHTML!==txt) $('bilan').innerHTML=txt;
+  $('bilan').classList.toggle('fini',fin&&chFait);
+}
+
+/* ---------- chronomètre ---------- */
+function basculerChrono(){
+  if(auto) return;
+  if(!chMarche&&!chFait){ch=0;chMarche=true;}
+  else if(chMarche){chMarche=false;chFait=true;}
+  ecrire();
+}
+
+/* ---------- animation ---------- */
+let avant=0;
+function boucle(ms){
+  const dt=Math.max(0,Math.min(.05,(ms-avant)/1000||0)); avant=ms; tps+=dt;
+  if(marche){
+    const v=vitesse(m,U)*fv, z1=Math.min(h+0.05,z+v*dt);
+    if(auto){
+      if(z<0&&z1>=0){chMarche=true;ch=(z1-0)/v;}
+      else if(chMarche&&z<h&&z1>=h){ch+=(h-z)/v;chMarche=false;chFait=true;}
+      else if(chMarche) ch+=dt;
+    } else if(chMarche) ch+=dt;
+    angle+=v*dt/0.006;                                   // tambour de 6 mm de rayon
+    z=z1;
+    if(z>=h+0.05-1e-9){marche=false; if(chMarche&&auto){chMarche=false;chFait=true;}}
+    dernier={U,I:Math.round(intensite(m,U)*100+fi*100)/100};
+    ecrire(); dessinerCharge();
+  } else if(chMarche){ch+=dt; ecrire();}
+  instruments(); requestAnimationFrame(boucle);
+}
+function demarrer(){
+  if(marche){marche=false;ecrire();return;}
+  if(z<=-0.05+1e-9){fv=1+0.01*gauss(); fi=0.002*gauss();}  // petites différences d'un essai à l'autre
+  marche=true; ecrire();
+}
+function redescendre(){
+  marche=false; z=-0.05; ch=0; chMarche=false; chFait=false; dernier=null;
+  dessinerCharge(); ecrire();
+}
+function regler(){
+  m=+$('M').value; h=+$('H').value; U=+$('U').value;
+  dessinerReperes(); redescendre();
+}
+$('M').oninput=regler; $('H').oninput=regler; $('U').oninput=regler;
+$('moteur').onclick=demarrer;
+$('chrono').onclick=basculerChrono;
+$('bas').onclick=redescendre;
+$('auto').onchange=e=>{auto=e.target.checked; redescendre();};
+$('voir').onchange=ecrire;
+$('noter').onclick=()=>{essais.push({m,h,U,I:dernier.I,dt:Math.round(ch*100)/100}); dernier=null; ecrire();};
+$('annuler').onclick=()=>{essais.pop();ecrire();};
+$('vider').onclick=()=>{essais=[];ecrire();};
+document.addEventListener('keydown',e=>{
+  if(e.code!=='Space'||e.target.tagName==='INPUT') return;
+  e.preventDefault(); if(!e.repeat) basculerChrono();
+});
+document.addEventListener('keyup',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT') e.preventDefault();});
+
+/* ?etat=essais : remplit le tableau avec la série du corrigé (300 g, 0,80 m, 6,0 V, trois essais) pour la démonstration */
+if(new URLSearchParams(location.search).get('etat')==='essais'){
+  [6.78,6.85,6.81].forEach(d=>essais.push({m:300,h:0.8,U:6,I:0.28,dt:d}));
+  $('voir').checked=true;
+}
+dessinerFixe(); regler(); requestAnimationFrame(boucle);
+</script>
+</body>
+</html>
