@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deux carburants pour une formule – Entités organiques</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+#fig{cursor:grab;touch-action:none;}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch07-structure-des-entites-organiques/index.html">Outil · Entités organiques · 1re Spé · Activité 7.1</a></div>
+    <h1>Deux carburants pour une formule</h1>
+    <div class="meta">Une même formule brute, deux molécules différentes. Fais tourner les modèles à la souris, compte les atomes et observe la disposition des liaisons.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="ligne" role="group" aria-label="Modèle :"><span class="etiq">Modèle :</span><span class="boutons groupe" id="m" data-def="A"><button class="btn choix" type="button" data-v="A">C₂H₆O, modèle 1</button><button class="btn choix" type="button" data-v="B">C₂H₆O, modèle 2</button><button class="btn choix" type="button" data-v="C">C₃H₆O, modèle 1</button><button class="btn choix" type="button" data-v="D">C₃H₆O, modèle 2</button><button class="btn choix" type="button" data-v="E">Acide du vinaigre</button></span></div>
+<div class="boutons"><button class="btn" type="button" id="rot">Arrêter la rotation</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 470" role="img" aria-label="Modèle moléculaire en trois dimensions"></svg>
+      <p class="petit">Fais glisser la souris sur le modèle pour le tourner. Boules noires : carbone. Blanches : hydrogène. Rouges : oxygène. Deux bâtonnets : liaison double.</p>
+    </section>
+    </div>
+    <div>
+    <section class="carte"><h3>Le compte des atomes</h3><div class="lecture" id="cpt"></div></section>
+<section class="carte"><label class="coche"><input type="checkbox" id="ang"> Colorer un atome central et afficher l'angle entre deux de ses liaisons</label><div class="boutons" style="margin-top:8px"><div class="ligne" role="group" aria-label="Atome observé :"><span class="etiq">Atome observé :</span><span class="boutons groupe" id="centre" data-def="0"><button class="btn choix" type="button" data-v="0">carbone</button><button class="btn choix" type="button" data-v="1">oxygène ou carbone de C=O</button></span></div></div><div class="lecture" id="angle"></div></section>
+<section class="carte schema">
+      <svg class="fig" id="semi" viewBox="0 0 640 170" role="img" aria-label="Formule semi-développée du modèle"></svg>
+    </section>
+<section class="carte"><label class="coche"><input type="checkbox" id="voirF"> Afficher la formule semi-développée</label><label class="coche"><input type="checkbox" id="groupe"> Entourer le groupe caractéristique et afficher le nom</label></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 2 : dessine la formule semi-développée des deux modèles de C₂H₆O, puis vérifie-la.</li>
+          <li>Question 3 : affiche l'angle autour d'un carbone, puis autour de l'oxygène.</li>
+          <li>Questions 5 à 7 : compare les deux modèles de C₃H₆O et la disposition autour du carbone de C=O.</li>
+          <li>Question 8 : entoure le groupe caractéristique de l'acide du vinaigre sur ta fiche, puis vérifie.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch07-structure-des-entites-organiques/index.html">← Retour au chapitre 7 : Structure des entités organiques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 7.1 ---------- */
+// molécule = arbre : [symbole, ordre de la liaison, 't' (quatre directions) ou 'p' (plan), enfants]
+const h1=['H',1,'t',[]], CH3=['C',1,'t',[h1,h1,h1]], AR={A:['C',1,'t',[['C',1,'t',[['O',1,'t',[h1]],h1,h1]],h1,h1]],B:['C',1,'t',[['O',1,'t',[CH3]],h1,h1]],C:['C',1,'t',[['C',1,'p',[CH3,['O',2,'t',[]]]],h1,h1]],D:['C',1,'t',[['C',1,'t',[['C',1,'p',[h1,['O',2,'t',[]]]],h1,h1]],h1,h1]],E:['C',1,'t',[['C',1,'p',[['O',1,'t',[h1]],['O',2,'t',[]]]],h1,h1]]};
+const INF={A:['éthanol','C₂H₆O','groupe hydroxyle : famille des alcools',[['CH₃',160],['CH₂',300],['OH',440]],[2,2]],B:['méthoxyméthane (DME)','C₂H₆O','ce n\'est pas un alcool : l\'oxygène est entre deux carbones',[['CH₃',160],['O',300],['CH₃',440]],null],C:['propanone','C₃H₆O','groupe carbonyle au milieu de la chaîne : famille des cétones',[['CH₃',160],['C',300,'O'],['CH₃',440]],[1,1]],D:['propanal','C₃H₆O','groupe carbonyle en bout de chaîne : famille des aldéhydes',[['CH₃',120],['CH₂',250],['C',380,'O'],['H',500]],[2,3]],E:['acide éthanoïque','C₂H₄O₂','groupe carboxyle : famille des acides carboxyliques',[['CH₃',160],['C',300,'O'],['OH',440]],[1,2]]};
+const v3=(a,b,k)=>a.map((x,i)=>x+b[i]*k), cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], ps=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], nr=a=>{const n=Math.sqrt(ps(a,a));return a.map(x=>x/n);};
+let at=[], li=[], ry=.5, rx=.35, tourne=true, prise=null;
+function construire(){at=[{s:'H',p:[0,0,0]}];li=[]; const pose=(n,par,d,u)=>{const l=n[0]==='H'||at[par].s==='H'?1.0:n[1]===2?1.22:1.48, p=v3(at[par].p,d,l), i=at.push({s:n[0],p})-1; li.push([par,i,n[1]]); const w=cr(d,u);
+    n[3].forEach((e,k)=>{let q; if(n[2]==='p') q=v3(v3([0,0,0],d,.5),u,k?-.866:.866); else {const a=k*2*Math.PI/3; q=v3(v3(v3([0,0,0],d,1/3),u,.943*Math.cos(a)),w,.943*Math.sin(a));} q=nr(q); const m=nr(v3(d,q,-ps(d,q))); pose(e,i,q,m);});};
+  pose(AR[V.m],0,[1,0,0],[0,1,0]); const g=[0,1,2].map(k=>at.reduce((s,a)=>s+a.p[k],0)/at.length); at.forEach(a=>a.p=v3(a.p,g,-1));}
+const centre=()=>{if(V.centre==='0') return 1; let i=at.findIndex((a,k)=>a.s==='C'&&li.some(l=>l[2]===2&&l.includes(k)&&(l[0]===k||l[1]===k))); return i>=0?i:at.findIndex(a=>a.s==='O');};
+const vois=i=>li.filter(l=>l[0]===i||l[1]===i).map(l=>l[0]===i?l[1]:l[0]);
+sur('m',construire); sur('rot',()=>tourne=!tourne);
+const F0=$('fig'); F0.onpointerdown=e=>{prise=[e.clientX,e.clientY];F0.setPointerCapture(e.pointerId);}; F0.onpointermove=e=>{if(!prise)return;ry+=(e.clientX-prise[0])*.01;rx+=(e.clientY-prise[1])*.01;prise=[e.clientX,e.clientY];dessine();}; F0.onpointerup=()=>prise=null;
+tic=dt=>{if(tourne&&!prise){ry+=dt*.5;dessine();}};
+const dessine=()=>{ if(!at.length) construire(); const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx), K=92, Q=at.map(a=>{const x=a.p[0]*cy+a.p[2]*sy,z=-a.p[0]*sy+a.p[2]*cy,y=a.p[1]*cx-z*sx,w=a.p[1]*sx+z*cx,k=K*(1+w*.07);return [320+x*k,235-y*k,w,k/K];});
+  const ob=[]; const c0=V.ang?centre():-1, vv=c0>=0?vois(c0).slice(0,2):[]; at.forEach((a,i)=>{const r=(a.s==='H'?17:27)*Q[i][3],f=a.s==='H'?'#f7f4ec':a.s==='O'?RO:'#35322d'; ob.push([Q[i][2],C(Q[i][0],Q[i][1],r,f,i===c0?OC:EN,`stroke-width="${i===c0?6:1.5}"`)+C(Q[i][0]-r*.3,Q[i][1]-r*.35,r*.25,'#fff','none','opacity=".45"')]);});
+  li.forEach(l=>{const p=Q[l[0]],q=Q[l[1]],d=Math.hypot(q[0]-p[0],q[1]-p[1])||1,nx=-(q[1]-p[1])/d,ny=(q[0]-p[0])/d,jaune=c0>=0&&l.includes(c0)&&vv.some(v=>v===l[0]||v===l[1])&&(l[0]===c0||l[1]===c0); (l[2]===2?[-7,7]:[0]).forEach(o=>ob.push([(p[2]+q[2])/2-.3,L(p[0]+nx*o,p[1]+ny*o,q[0]+nx*o,q[1]+ny*o,jaune?OC:'#9a9385',l[2]===2?6:9)]));});
+  ecrire('fig',ob.sort((a,b)=>a[0]-b[0]).map(o=>o[1]).join(''));};
+maj=()=>{ if(!at.length) construire(); const n=s=>at.filter(a=>a.s===s).length, I=INF[V.m];
+  ecrire('cpt',`Carbone : <b>${n('C')}</b> · Hydrogène : <b>${n('H')}</b> · Oxygène : <b>${n('O')}</b><br>Formule brute : <b>${I[1]}</b>`);
+  const c=centre(), vv=vois(c), an=vv.length>1?Math.acos(ps(nr(v3(at[vv[0]].p,at[c].p,-1)),nr(v3(at[vv[1]].p,at[c].p,-1))))*180/Math.PI:0; ecrire('angle',V.ang?`Atome entouré : <b>${at[c].s==='C'?'carbone':'oxygène'}</b>, lié à ${vv.length} atomes<br>Angle entre deux liaisons du modèle : environ <b>${fr(an,0)}°</b>`:'');
+  let s=''; const O=I[3]; if(V.voirF||V.groupe){O.forEach(([t,x,o],i)=>{s+=T(x,110,t,{a:'middle',s:26,b:1}); if(o) s+=T(x,30,'O',{a:'middle',s:26,b:1})+L(x-4,48,x-4,92,EN,2.5)+L(x+4,48,x+4,92,EN,2.5); if(i){const g=O[i-1]; s+=L(g[1]+(g[0].length>1?30:14),110,x-(t.length>1?30:14),110,EN,2.5);}});
+    if(V.groupe){ if(I[4]) {const x1=O[I[4][0]][1]-38,x2=O[I[4][1]][1]+38,ht=O[I[4][0]][2]?8:84; s+=R(x1,ht,x2-x1,130-ht,'none',RO,'rx="16" stroke-width="2.5"');} s+=T(320,154,I[0]+' · '+I[2],{a:'middle',s:14,b:1,f:RO}); }} else s=T(320,85,'Dessine-la d\'abord sur ta fiche.',{a:'middle',f:GR}); ecrire('semi',s);
+  $('rot').textContent=tourne?'Arrêter la rotation':'Reprendre la rotation'; dessine(); };
+demarrer();
+</script>
+</body>
+</html>

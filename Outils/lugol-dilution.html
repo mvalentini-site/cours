@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Lugol du labo de SVT – Dosage par étalonnage</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch01b-dosage-par-etalonnage/index.html">Outil · Dosage par étalonnage · 1re Spé · Activité 1.7</a></div>
+    <h1>Le Lugol du labo de SVT</h1>
+    <div class="meta">Un flacon de Lugol ancien, une gamme étalon à 470 nm. Choisis le facteur de dilution, mesure l'absorbance et juge si la mesure est exploitable.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="ligne" role="group" aria-label="Je dilue le Lugol :"><span class="etiq">Je dilue le Lugol :</span><span class="boutons groupe" id="F" data-def="10"><button class="btn choix" type="button" data-v="1">pur</button><button class="btn choix" type="button" data-v="10">10 fois</button><button class="btn choix" type="button" data-v="20">20 fois</button><button class="btn choix" type="button" data-v="50">50 fois</button><button class="btn choix" type="button" data-v="100">100 fois</button><button class="btn choix" type="button" data-v="200">200 fois</button><button class="btn choix" type="button" data-v="500">500 fois</button></span></div>
+<div class="boutons"><button class="btn plein" type="button" id="mes">Mesurer l'absorbance</button><button class="btn" type="button" id="raz">Effacer les mesures</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 250" role="img" aria-label="Flacon, cuve de solution diluée et colorimètre"></svg>
+    </section>
+<section class="carte schema">
+      <svg class="fig" id="gr" viewBox="0 0 640 420" role="img" aria-label="Gamme étalon et mesures"></svg>
+      <p class="petit">Points bleus : gamme étalon du document 1. Traits rouges : absorbances que tu as mesurées, sans leur concentration.</p>
+    </section>
+    </div>
+    <div>
+    <section class="carte"><h3>Tes mesures à 470 nm</h3><div class="tab-wrap"><table id="tab"></table></div></section>
+<section class="carte"><label class="coche"><input type="checkbox" id="droite"> Afficher la droite A = k × C (question 3)</label></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher l'exploitation de la dernière mesure</label><div class="calculs" id="calc"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Questions 1 et 2 : compare les points de la gamme à une droite passant par l'origine.</li>
+          <li>Questions 5 et 6 : refais les deux essais du préparateur (10 fois et 100 fois).</li>
+          <li>Question 7 : calcule la perte de diiode, puis affiche l'exploitation pour vérifier.</li>
+          <li>Question 8 : prévois l'absorbance pour une dilution de 50 fois, puis mesure-la. Quel autre facteur convient ?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch01b-dosage-par-etalonnage/index.html">← Retour au chapitre 1 (partie 2) : Dosage par étalonnage</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 1.7 ---------- */
+const CL=34.4, G0=[[.1,.16],[.2,.32],[.3,.48],[.4,.64],[.5,.8],[1,1.38],[2,1.82]];
+const abs=c=>c<=.5?1.6*c:.8+1.17*(1-Math.exp(-(c-.5)/.73));   // passe par tous les points de la gamme et par l'essai 1
+let M=[]; sur('mes',()=>{const K=+V.F; M=M.filter(m=>m[0]!==K); M.push([K,Math.round(abs(CL/K)*100)/100]);}); sur('raz',()=>M=[]);
+maj=()=>{
+  const K=+V.F, c=CL/K, col=u=>teinte('#fff6dc','#7a3608',1-Math.exp(-u*.55)); let s='';
+  s+=P('M40 90h90v130h-90ZM62 90V60h46v30',EN,2.5,'#7a3608')+R(48,130,74,46,'#fff',EN)+T(85,146,'Lugol',{a:'middle',b:1})+T(85,164,'à 1 %',{a:'middle',s:12})+F(150,150,225,150,EN,2)+T(188,134,K>1?'dilué '+K+' fois':'pur',{a:'middle',s:13});
+  s+=R(245,80,60,140,col(c),EN,'stroke-width="2.5"')+T(275,236,'cuve',{a:'middle',s:13,f:GR})+F(325,150,385,150,EN,2);
+  const der=M[M.length-1], lu=der&&der[0]===K; s+=R(405,70,200,150,'#ede7d3',EN,'rx="8" stroke-width="2"')+R(425,92,160,56,'#dfe8d2',EN)+T(505,121,lu?'A = '+fr(der[1],2):'– – –',{a:'middle',s:26,b:1})+T(505,180,'colorimètre, 470 nm',{a:'middle',s:13})+T(505,202,'blanc fait à l\'eau distillée',{a:'middle',s:12,f:GR});
+  ecrire('fig',s);
+  const G=repere({x:60,y:40,w:550,h:310,x0:0,x1:2.2,y0:0,y1:2.2,xt:.2,yt:.2,xd:1,yd:1,xl:'C (mmol·L⁻¹)',yl:'A'}); s=G.s;
+  if(V.droite) s+=R(G.X(0),40,G.X(.5)-G.X(0),310,VE,'none','opacity=".10"')+G.trait([[0,0],[1.375,2.2]],VE,2)+T(G.X(1.06),G.Y(1.95),'A = 1,60 × C',{a:'end',f:VE,b:1});
+  G0.forEach(p=>s+=G.croix(p[0],p[1],BL)); M.forEach(m=>{s+=L(60,G.Y(m[1]),610,G.Y(m[1]),RO,1.5,'stroke-dasharray="7 5"');}); if(der) s+=T(606,G.Y(der[1])+(der[1]>.3?12:-12),'dilution '+der[0]+' : A = '+fr(der[1],2),{a:'end',s:13,f:RO});
+  ecrire('gr',s);
+  ecrire('tab','<thead><tr><th>Facteur de dilution</th>'+(M.map(m=>`<th>${m[0]}</th>`).join('')||'<th>…</th>')+'</tr></thead><tbody><tr><th>A mesurée</th>'+(M.map(m=>`<td>${fr(m[1],2)}</td>`).join('')||'<td>fais une première mesure</td>')+'</tr></tbody>');
+  if(!der) ecrire('calc','<p>Fais d\'abord une mesure.</p>'); else {const [f,a]=der, cd=a/1.6, cf=cd*f, ce=10/253.8*1000;
+    ecrire('calc',a>.805?`<p>A = ${fr(a,2)} dépasse 0,80 : on est <b>hors du domaine de proportionnalité</b>.</p><p>La relation A = 1,60 × C ne s'applique pas : il faut diluer davantage.</p>`:`<p>Solution diluée : C = ${fr(a,2)} / 1,60 = <b>${fr(cd,3)} mmol·L⁻¹</b></p><p>Lugol du flacon : ${fr(cd,3)} × ${f} = <b>${fr(cf,1)} mmol·L⁻¹</b></p><p>Étiquette : 10 g·L⁻¹ / 253,8 g·mol⁻¹ = ${fr(ce,1)} mmol·L⁻¹</p><p>Écart relatif : <b>${fr(100*Math.abs(cf-ce)/ce,0)} %</b></p>`+(a<.15?'<p>L\'absorbance est très faible : l\'arrondi de l\'appareil pèse beaucoup sur ce résultat.</p>':''));}
+};
+demarrer();
+</script>
+</body>
+</html>

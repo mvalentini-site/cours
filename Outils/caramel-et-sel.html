@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le caramel et le sel – Cohésion de la matière</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch06-cohesion-de-la-matiere/index.html">Outil · Cohésion de la matière · 1re Spé · Activité 6.1</a></div>
+    <h1>Le caramel et le sel</h1>
+    <div class="meta">Le sucre fond à 186 °C, le sel à 801 °C. Choisis un solide, chauffe-le et observe ses entités : à partir de quelle température se mettent-elles à glisser les unes sur les autres ?</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="ligne" role="group" aria-label="Solide :"><span class="etiq">Solide :</span><span class="boutons groupe" id="m" data-def="SU"><button class="btn choix" type="button" data-v="F2">Difluor</button><button class="btn choix" type="button" data-v="CH4">Méthane</button><button class="btn choix" type="button" data-v="AC">Propanone</button><button class="btn choix" type="button" data-v="H2O">Eau</button><button class="btn choix" type="button" data-v="SU">Saccharose</button><button class="btn choix" type="button" data-v="NaCl">Chlorure de sodium</button><button class="btn choix" type="button" data-v="CaF2">Fluorure de calcium</button></span></div>
+<label class="reglage">Température
+      <input type="range" id="t" min="-250" max="1500" step="1" value="-250" data-u="°C" data-d="0"><output id="t_o"></output></label>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 440" role="img" aria-label="Entités du solide choisi, qui vibrent ou glissent selon la température"></svg>
+      <p class="petit">Seule l'organisation des entités est représentée, pas leur taille. Au-delà de la fusion, le modèle montre le liquide ; l'ébullition et la décomposition ne sont pas simulées (le sucre brunit en fondant).</p>
+    </section>
+    </div>
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="ther" viewBox="0 0 640 230" role="img" aria-label="Échelle des températures avec la plaque de cuisson et les solides déjà fondus"></svg>
+      <p class="petit">Une croix se pose sur l'échelle chaque fois que tu fais fondre un solide.</p>
+    </section>
+<section class="carte"><h3>Dans la casserole</h3><div class="lecture" id="lec"></div></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_int"> Afficher ce qui assure la cohésion (questions 1 et 6)</label><div class="calculs" id="int"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 1 : observe si le solide est formé de molécules ou d'ions, puis complète ton tableau.</li>
+          <li>Question 2 : fais fondre les sept solides et compare l'ordre obtenu à celui de tes interactions.</li>
+          <li>Question 5 : compare les charges des ions dans le chlorure de sodium et dans le fluorure de calcium.</li>
+          <li>Question 6 : quand le sucre fond, vérifie que ses molécules restent entières.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch06-cohesion-de-la-matiere/index.html">← Retour au chapitre 6 : Cohésion de la matière</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 6.1 ---------- */
+const S={F2:['Difluor','molécules F₂, apolaires',-219,'interactions de Van der Waals'],CH4:['Méthane','molécules CH₄, apolaires',-182,'interactions de Van der Waals'],AC:['Propanone','molécules CH₃−CO−CH₃, polaires',-95,'interactions de Van der Waals (entre molécules polaires)'],H2O:['Eau','molécules H₂O, polaires',0,'liaisons hydrogène, et interactions de Van der Waals'],SU:['Saccharose (sucre)','molécules C₁₂H₂₂O₁₁, avec 8 groupes O−H',186,'liaisons hydrogène, nombreuses, et interactions de Van der Waals'],NaCl:['Chlorure de sodium (sel)','ions Na⁺ et Cl⁻',801,'interactions électrostatiques entre ions'],CaF2:['Fluorure de calcium','ions Ca²⁺ et F⁻',1418,'interactions électrostatiques entre ions, plus fortes car Ca²⁺ porte deux charges']};
+let h=0, vus={}, ent=[]; const prep=()=>{ent=[]; for(let j=0;j<5;j++) for(let i=0;i<8;i++) ent.push({i,j,x:0,y:0,p:(i*7+j*13)%17,a:0});}; prep();
+sur('m',()=>{regler('t',-250);prep();});
+const dessin=(m,x,y,a,i,j)=>{const c=Math.cos(a),s=Math.sin(a),q=(u,v,r,col,t,ft)=>boule(x+u*c-v*s,y+u*s+v*c,r,col,t,ft);
+  switch(m){case 'F2':return q(-9,0,12,'#7fae3a')+q(9,0,12,'#7fae3a');case 'CH4':return q(0,-14,7,'#e8e4da')+q(-13,6,7,'#e8e4da')+q(13,6,7,'#e8e4da')+q(0,0,13,'#4a4640');case 'AC':return q(-17,8,11,'#4a4640')+q(17,8,11,'#4a4640')+q(0,-14,10,RO)+q(0,1,12,'#4a4640');
+   case 'H2O':return q(-12,9,8,'#e8e4da','δ⁺',EN)+q(12,9,8,'#e8e4da','δ⁺',EN)+q(0,-2,13,RO,'δ⁻');case 'SU':{let o='';for(let k=0;k<8;k++){const b=k*Math.PI/4;o+=q(24*Math.cos(b),17*Math.sin(b),5,k%2?RO:'#e8e4da');}return `<ellipse cx="${x}" cy="${y}" rx="23" ry="15" fill="#8a8478" transform="rotate(${a*57.3} ${x} ${y})"/>`+o;}
+   case 'NaCl':return (i+j)%2?boule(x,y,22,VE,'Cl⁻'):boule(x,y,15,VI,'Na⁺');default:return j%2===0?((i%2)?boule(x,y,17,BL,'Ca²⁺'):''):boule(x,y,17,'#7fae3a','F⁻');}};
+tic=dt=>{h+=dt; const f=S[V.m][2], fondu=V.t>=f, K=Math.max(20,V.t+273), v=fondu?18+K/40:0;
+  ent.forEach(e=>{if(fondu){e.x+=(e.dx||0)*dt;e.y+=(e.dy||0)*dt;if(!e.n||h>e.n){const b=Math.random()*6.28;e.dx=v*Math.cos(b)+(e.i-3.5)*1.2;e.dy=v*Math.sin(b)+6;e.n=h+.4+Math.random();}e.a+=dt*Math.sin(e.p)*1.2;} else {e.x*=.85;e.y*=.85;e.a*=.85;}}); dessine();};
+const dessine=()=>{const f=S[V.m][2], fondu=V.t>=f, am=1+4*Math.min(1,(V.t+273)/(f+273)); let s=R(40,40,560,380,fondu?'#fdf1e3':'#fffdf6')+P('M40 60V420H600V60',EN,4);
+  ent.map(e=>{const bx=96+e.i*64+(V.m==='SU'||V.m==='AC'?((e.j%2)*20-10):0); let x=bx+e.x, y=142+e.j*60+e.y; if(fondu){x=borne(x,72,568);y=borne(y,170,392);e.x=x-bx;e.y=y-(142+e.j*60);} return [e,x+am*Math.sin(h*9+e.p*3),y+am*Math.cos(h*8+e.p*5)];}).forEach(([e,x,y])=>s+=dessin(V.m,x,y,e.a+(V.m==='CH4'||V.m==='F2'?e.p:0),e.i,e.j));
+  s+=T(320,22,fondu?'Les entités glissent les unes sur les autres : liquide':'Les entités vibrent sur place : solide',{a:'middle',b:1,s:16}); ecrire('fig',s);};
+maj=()=>{
+  const [n,e,f,c]=S[V.m], fondu=V.t>=f; if(fondu) vus[V.m]=1; const X=v=>40+(v+250)/1750*560; let s='';
+  s+=R(X(20),96,X(250)-X(20),26,'#f7e3c0')+T(X(260),82,'plaque de cuisson : jusqu\'à 250 °C environ',{s:12,f:GR}); s+=R(40,100,560,18,'none',EN,'rx="9"')+R(41,101,X(V.t)-41,16,RO,'none','rx="8"');
+  for(let v=-250;v<=1500;v+=250) s+=L(X(v),118,X(v),126,EN,1)+T(X(v),138,fr(v,0),{a:'middle',s:12,f:GR}); s+=T(600,158,'θ (°C)',{a:'end',s:13,b:1});
+  Object.keys(vus).forEach(k=>{const x=X(S[k][2]); s+=P(`M${x-5} 104l10 10m0 -10l-10 10`,EN,3);});
+  const l=Object.keys(vus).sort((a,b)=>S[a][2]-S[b][2]).map(k=>S[k][0].split(' (')[0]); s+=T(40,30,l.length?'Déjà fondus, du premier au dernier :':'Aucun solide fondu pour l\'instant',{s:13,f:GR})+(l.length?T(40,52,l.slice(0,5).join(' · '),{s:13,b:1})+T(40,70,l.slice(5).join(' · '),{s:13,b:1}):'')+T(320,200,'Température : '+fr(V.t,0)+' °C',{a:'middle',s:18,b:1}); ecrire('ther',s);
+  ecrire('lec',`<b>${n}</b><br>Entités : ${e}<br>État : <b>${fondu?'liquide':'solide'}</b>${fondu?`, fusion à <b>${fr(f,0)} °C</b>`:''}`);
+  ecrire('int',`<p>Cohésion : <b>${c}</b>.</p><p>${/ions/.test(e)?'À la fusion, les ions restent des ions : ils ne sont plus fixés à une place.':'À la fusion, les liaisons covalentes de chaque molécule ne sont pas rompues : ce sont les interactions entre molécules qui cèdent.'}</p>`);
+  dessine();
+};
+demarrer();
+</script>
+</body>
+</html>

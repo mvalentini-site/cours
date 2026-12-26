@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pourquoi le sirop de menthe est-il vert ? – Dosage par étalonnage</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch01b-dosage-par-etalonnage/index.html">Outil · Dosage par étalonnage · 1re Spé · Activité 1.5</a></div>
+    <h1>Pourquoi le sirop de menthe est-il vert ?</h1>
+    <div class="meta">Un jaune et un bleu, mais aucun colorant vert. Dose les deux colorants, observe le spectre de la solution, la lumière qui traverse la cuve et la couleur obtenue.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Tartrazine (E102)
+      <input type="range" id="j" min="0" max="1.5" step="0.05" value="1" data-u="× doc. 2" data-d="2"><output id="j_o"></output></label>
+<label class="reglage">Bleu patenté V (E131)
+      <input type="range" id="b" min="0" max="1.5" step="0.05" value="0" data-u="× doc. 1" data-d="2"><output id="b_o"></output></label>
+<label class="reglage">Radiation observée
+      <input type="range" id="l" min="400" max="700" step="1" value="550" data-u="nm" data-d="0"><output id="l_o"></output></label>
+<div class="boutons"><button class="btn" type="button" id="e102">E102 seul</button><button class="btn" type="button" id="e131">E131 seul</button><button class="btn plein" type="button" id="menthe">Sirop de menthe</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="sp" viewBox="0 0 640 430" role="img" aria-label="Spectre d&#x27;absorption de la solution"></svg>
+      <p class="petit">Tartrazine : mesures du document 2. Bleu patenté V : courbe du document 1. On considère que les absorbances s'ajoutent.</p>
+    </section>
+    </div>
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="cuve" viewBox="0 0 640 290" role="img" aria-label="Lumière blanche qui traverse la cuve et lumière transmise"></svg>
+    </section>
+<section class="carte"><h3>À la longueur d'onde choisie</h3><div class="lecture" id="lec"></div></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_exp"> Afficher l'explication de la couleur</label><div class="calculs" id="exp"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 1 : clique sur « E131 seul » et déplace la radiation observée jusqu'au maximum.</li>
+          <li>Questions 3 et 4 : trace le spectre de la tartrazine sur ta fiche, puis compare-le à « E102 seul ».</li>
+          <li>Question 5 : clique sur « Sirop de menthe » et cherche les radiations qui traversent la cuve.</li>
+          <li>Change les doses : peux-tu obtenir un vert plus jaune ? plus bleu ?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch01b-dosage-par-etalonnage/index.html">← Retour au chapitre 1 (partie 2) : Dosage par étalonnage</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 1.5 ---------- */
+const TL=[400,410,420,430,440,450,460,470,480,490,500,510,520,540,560,600,650,700],TA=[.9,1.06,1.17,1.19,1.12,.97,.8,.58,.41,.27,.15,.08,.05,.02,.01,.01,0,0];
+const tar=l=>{let i=TL.findIndex(v=>v>=l); if(i<=0) return TA[0]; const u=(l-TL[i-1])/(TL[i]-TL[i-1]); return melange(TA[i-1],TA[i],u);};
+const bleu=l=>1.1*Math.exp(-(((l-638)/34)**2))+.18*Math.exp(-(((l-410)/28)**2));
+const A=l=>V.j*tar(l)+V.b*bleu(l), Tr=l=>10**-A(l);
+// couleur perçue : fonctions colorimétriques approchées, puis sRVB
+const g=(l,m,a,b)=>Math.exp(-.5*((l-m)/(l<m?a:b))**2), xyz=l=>[1.056*g(l,599.8,37.9,31)+.362*g(l,442,16,26.7)-.065*g(l,501.1,20.4,26.2),.821*g(l,568.8,46.9,40.5)+.286*g(l,530.9,16.3,31.1),1.217*g(l,437,11.8,36)+.681*g(l,459,26,13.8)];
+function couleur(f){let S=[0,0,0],W=[0,0,0]; for(let l=400;l<=700;l+=5){const c=xyz(l),t=f(l); for(let i=0;i<3;i++){S[i]+=c[i]*t;W[i]+=c[i];}} const [X,Y,Z]=[S[0]/W[0]*.9505,S[1]/W[1],S[2]/W[2]*1.089];
+  return 'rgb('+[3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z].map(v=>{v=borne(v);return Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055));}).join()+')';}
+const RAD=[[400,440,'#8a4fa8','violet'],[440,510,'#4a5ee0','bleu'],[510,570,'#2e9a34','vert'],[570,590,'#f0d020','jaune'],[590,610,'#f08a20','orange'],[610,701,'#e03a2a','rouge']], rad=l=>RAD.find(r=>l>=r[0]&&l<r[1]);
+const met=(j,b)=>()=>{regler('j',j);regler('b',b);}; sur('e102',met(1,0)); sur('e131',met(0,1)); sur('menthe',met(1,.55));
+maj=()=>{
+  const G=repere({x:60,y:40,w:550,h:300,x0:400,x1:700,y0:0,y1:2.4,xt:50,yt:.4,yd:1,xl:'λ (nm)',yl:'Absorbance A'}); let s=G.s, a=[],j=[],b=[];
+  for(let l=400;l<=700;l+=2){a.push([l,Math.min(2.4,A(l))]);j.push([l,V.j*tar(l)]);b.push([l,V.b*bleu(l)]);}
+  if(V.j&&V.b) s+=G.trait(j,'#c79a1a',1.5,'stroke-dasharray="6 5"')+G.trait(b,'#3a62c8',1.5,'stroke-dasharray="6 5"');
+  s+=G.trait(a,EN,3)+L(G.X(V.l),40,G.X(V.l),340,RO,1.5)+C(G.X(V.l),G.Y(Math.min(2.4,A(V.l))),5,RO);
+  RAD.forEach(r=>s+=R(G.X(r[0]),390,G.X(Math.min(700,r[1]))-G.X(r[0]),18,r[2])); ecrire('sp',s);
+  s=T(95,24,'lumière blanche',{a:'middle',s:13,f:GR})+T(320,24,'cuve',{a:'middle',s:13,f:GR})+T(530,24,'lumière transmise',{a:'middle',s:13,f:GR});
+  for(let i=0;i<30;i++){const l=405+i*10, y=48+i*6, t=Tr(l), c=rad(l)[2]; s+=L(30,y,265,y,c,5)+L(375,y,melange(375,600,1),y,c,5,`opacity="${t.toFixed(2)}"`);}
+  const co=couleur(Tr); s+=R(265,38,110,198,co,EN,'stroke-width="2"')+R(60,250,520,30,co,EN)+T(320,265,'couleur perçue de la solution',{a:'middle',s:13,b:1}); ecrire('cuve',s);
+  const t=Tr(V.l); ecrire('lec',`Radiation : <b>${V.l} nm</b>, ${rad(V.l)[3]}<br>Absorbance : <b>A = ${fr(A(V.l),2)}</b><br>Part de cette lumière qui traverse la cuve : <b>${fr(100*t,0)} %</b>`);
+  ecrire('exp',V.j&&V.b?'<p>La tartrazine absorbe le violet et le bleu, le bleu patenté V absorbe l\'orange et le rouge.</p><p>Il reste surtout les radiations autour de 500 à 570 nm : la solution transmet du vert.</p>':V.j?'<p>La solution absorbe surtout le violet et le bleu, autour de 430 nm.</p><p>Elle transmet le vert, le jaune et le rouge : ensemble, ces radiations donnent du jaune.</p>':V.b?'<p>La solution absorbe surtout l\'orange et le rouge, autour de 638 nm.</p><p>Elle transmet le violet, le bleu et le vert : elle paraît bleue.</p>':'<p>Sans colorant, toutes les radiations traversent : la solution est incolore.</p>');
+};
+demarrer();
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La piste de bobsleigh de La Plagne – Énergie mécanique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch14-energie-mecanique/index.html">Outil · Énergie mécanique · 1re Spé · Activité 14.7</a></div>
+    <h1>La piste de bobsleigh de La Plagne</h1>
+    <div class="meta">Après la poussée, plus de moteur ni de frein : le bob descend de D vers A. Règle la force de frottement et suis ses énergies tout au long de la piste.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Force de frottement
+      <input type="range" id="f" min="0" max="300" step="1" value="0" data-u="N" data-d="0"><output id="f_o"></output></label>
+<label class="reglage">Vitesse en D
+      <input type="range" id="v0" min="20" max="60" step="1" value="40" data-u="km·h⁻¹" data-d="0"><output id="v0_o"></output></label>
+<div class="boutons"><button class="btn plein" type="button" id="go">Lancer la descente</button><button class="btn" type="button" id="raz">Retour en D</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 360" role="img" aria-label="Profil de la piste avec le bob"></svg>
+      <p class="petit">Profil simplifié : la pente est supposée régulière et les 19 virages ne sont pas représentés. Les hauteurs sont agrandies par rapport aux longueurs.</p>
+    </section>
+<section class="carte"><h3>Au passage du bob</h3><div class="lecture" id="lec"></div></section>
+    </div>
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="bar" viewBox="0 0 640 350" role="img" aria-label="Énergies cinétique, potentielle de pesanteur et mécanique"></svg>
+    </section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher le bilan avec les valeurs du document 3</label><div class="calculs" id="calc"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 1 : lance la descente sans frottement, puis avec. Laquelle des trois barres est concernée ?</li>
+          <li>Questions 2 et 3 : calcule l'énergie mécanique en D et en A, puis compare aux barres.</li>
+          <li>Question 5 : cherche la force de frottement qui donne 120 km·h⁻¹ à l'arrivée. Retrouves-tu ton calcul ?</li>
+          <li>Question 6 : remets le frottement à zéro et lis la vitesse d'arrivée.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch14-energie-mecanique/index.html">← Retour au chapitre 14 : Énergie mécanique</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 14.7 ---------- */
+const m=390,g=9.81,LP=1507,HD=124; let x=0,on=false,t=0; const v2=x=>{const a=V.v0/3.6;return Math.max(0,a*a+2*(g*HD*x/LP-V.f*x/m));};
+['f','v0','raz'].forEach(i=>sur(i,()=>{x=0;t=0;on=false;})); sur('go',()=>{x=0;t=0;on=true;});
+tic=dt=>{if(on){for(let i=0;i<8;i++){const d=dt*8/8;x=Math.min(LP,x+Math.sqrt(v2(x))*d);if(x<LP)t+=d;}if(x>=LP) on=false;maj();}};
+maj=()=>{
+  const A=[590,300],D=[150,90], q=x/LP, B=[D[0]+(A[0]-D[0])*q,D[1]+(A[1]-D[1])*q], a=Math.atan2(A[1]-D[1],A[0]-D[0])*57.3, v=Math.sqrt(v2(x)); let s=P(`M20 90H150L590 300H630V345H20Z`,'#b9c8d4',2,'#eef4f8')+L(150,90,590,300,'#6fa6c9',6)+T(134,108,'D',{b:1,s:17})+T(596,280,'A',{b:1,s:17})+F(30,300,30,98,GR,1.5)+F(30,110,30,298,GR,1.5)+T(40,200,'124 m',{b:1,s:14})+T(350,240,'1 507 m',{a:'end',s:14,b:1})+L(20,300,590,300,GR,1,'stroke-dasharray="5 5"');
+  s+=`<g transform="translate(${B[0]} ${B[1]-4}) rotate(${a})">`+P('M-30 -4H14Q32 -5 34 -14Q20 -22 -4 -20L-30 -18Z',EN,2,RO)+C(-14,-24,7,EN)+C(2,-24,7,EN)+'</g>'; if(V.f) s+=F(B[0]-20,B[1]-30,B[0]-20-(16+V.f*.3)*Math.cos(a/57.3),B[1]-30-(16+V.f*.3)*Math.sin(a/57.3),'#b57a10',4)+T(B[0]+4,B[1]-52,'f',{f:'#b57a10',b:1,s:17}); s+=R(430,40,180,64,EN,'none','rx="6"')+T(520,72,fr(v*3.6,0)+' km·h⁻¹',{a:'middle',s:25,b:1,f:'#ffd75e'}); ecrire('fig',s);
+  const Ec=.5*m*v*v, Ep=m*g*HD*(1-q), E0=.5*m*(V.v0/3.6)**2+m*g*HD, mx=540e3, Y=e=>290-e/mx*245; s=''; for(let e=0;e<=500;e+=100) s+=L(70,Y(e*1e3),620,Y(e*1e3),'#e6dfcb',1)+T(62,Y(e*1e3),e,{a:'end',s:12,f:GR}); [['Ec',Ec,BL],['Epp',Ep,VE],['Em',Ec+Ep,RO]].forEach(([n,e,c],i)=>{const X=120+i*170; if(n==='Em'){s+=R(X,Y(Ec),100,290-Y(Ec),BL)+R(X,Y(e),100,Y(Ec)-Y(e),VE);} else s+=R(X,Y(e),100,290-Y(e),c); s+=T(X+50,308,n,{a:'middle',b:1,s:17})+T(X+50,Y(e)+(n==='Em'?16:-12),fr(e/1000,0),{a:'middle',s:14,b:1,f:n==='Em'?'#fff':EN});});
+  s+=L(440,Y(E0),620,Y(E0),RO,2,'stroke-dasharray="6 4"')+T(616,Y(E0)-28,'Em au départ',{a:'end',s:12,f:RO})+T(20,18,'énergie (kJ)',{b:1,s:13}); ecrire('bar',s);
+  ecrire('lec',`Distance parcourue : <b>${fr(x,0)} m</b> · altitude : <b>${fr(HD*(1-q),0)} m</b><br>Vitesse : <b>${fr(v,1)} m·s⁻¹</b>, soit <b>${fr(v*3.6,0)} km·h⁻¹</b><br>`+(x>=LP?`Arrivée après <b>${fr(t,0)} s</b> de descente.`:'Pendant la descente, le film est accéléré 8 fois.'));
+  ecrire('calc','<p>En D : Ec = ½ × 390 × 11,1² = 2,4 × 10⁴ J ; Epp = 390 × 9,81 × 124 = 4,74 × 10⁵ J ; <b>Em = 4,98 × 10⁵ J</b></p><p>En A : Em = Ec = ½ × 390 × 33,3² = <b>2,17 × 10⁵ J</b></p><p>W(f) = ΔEm = <b>−2,82 × 10⁵ J</b></p><p>f = 2,82 × 10⁵ / 1 507 = <b>187 N</b>, environ 5 % du poids (3 826 N)</p><p>Sans frottement : v<sub>A</sub> = 50,6 m·s⁻¹ = <b>182 km·h⁻¹</b></p><p>Le bob perd environ <b>56 %</b> de son énergie mécanique, dissipée par les frottements.</p>'); };
+demarrer();
+</script>
+</body>
+</html>

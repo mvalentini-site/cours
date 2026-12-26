@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un savon de Marseille au laboratoire – Synthèses chimiques</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch08-syntheses-chimiques/index.html">Outil · Synthèses chimiques · 1re Spé · Activité 8.2</a></div>
+    <h1>Un savon de Marseille au laboratoire</h1>
+    <div class="meta">Après trente minutes de reflux, le savon est mélangé au glycérol, à la soude et à l'éthanol. Verse le mélange dans l'eau de ton choix et filtre. Pendant ce temps, suis la distillation du professeur.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="ligne" role="group" aria-label="Je verse le mélange dans :"><span class="etiq">Je verse le mélange dans :</span><span class="boutons groupe" id="e" data-def="s"><button class="btn choix" type="button" data-v="s">de l'eau salée saturée</button><button class="btn choix" type="button" data-v="d">de l'eau distillée</button></span></div>
+<div class="boutons"><button class="btn plein" type="button" id="verser">Verser et agiter</button><button class="btn" type="button" id="filtrer">Filtrer sous vide</button><button class="btn" type="button" id="raz">Recommencer</button></div>
+<label class="reglage">Chauffage de la distillation
+      <input type="range" id="q" min="0" max="40" step="0.5" value="0" data-u="min" data-d="1"><output id="q_o"></output></label>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 400" role="img" aria-label="Bécher puis filtration sous vide"></svg>
+      <p class="petit">Grumeaux clairs : savon solide. Points bleus : savon dissous. Points orange : glycérol, soude et éthanol, dissous dans les deux cas.</p>
+    </section>
+<section class="carte"><h3>Ce que tu observes</h3><div class="lecture" id="lec"></div></section>
+    </div>
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="dis" viewBox="0 0 640 420" role="img" aria-label="Montage de distillation fractionnée et courbe de température"></svg>
+    </section>
+<section class="carte"><h3>En tête de colonne</h3><div class="lecture" id="ldis"></div></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher l'explication (questions 4 et 5)</label><div class="calculs" id="calc"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 5 : essaie l'eau distillée, puis l'eau salée. Dans quel cas le filtre retient-il du savon ?</li>
+          <li>Question 5 : que deviennent le glycérol et la soude lors de la filtration ?</li>
+          <li>Question 4 : augmente la durée de chauffage. Quel liquide est recueilli pendant le premier palier ?</li>
+          <li>Question 7 : prévois le résultat de tes deux tests avec un morceau de savon avant de les faire.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch08-syntheses-chimiques/index.html">← Retour au chapitre 8 : Synthèses chimiques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 8.2 ---------- */
+let e=0, u=0, h=0; sur('verser',()=>{if(e===0){e=1;u=0;}}); sur('filtrer',()=>{if(e===1&&u>=1){e=2;u=0;}}); sur('raz',()=>{e=0;u=0;}); sur('e',()=>{e=0;u=0;});
+const pt=[...Array(70)].map((_,i)=>[((i*73)%97)/97,((i*41)%89)/89]);
+tic=dt=>{h+=dt; if(e&&u<1){u=Math.min(1,u+dt/2.5);if(u>=1) maj();} dessine();};
+const grum=(x,y,r)=>`<path d="M${x-r} ${y}Q${x-r} ${y-r} ${x} ${y-r*.8}Q${x+r} ${y-r} ${x+r*.9} ${y}Q${x+r} ${y+r*.7} ${x} ${y+r*.7}Q${x-r} ${y+r*.8} ${x-r} ${y}Z" fill="#f3e6b8" stroke="#a8935a"/>`;
+const dessine=()=>{ const sale=V.e==='s'; let s='';
+  if(e<2){ s+=P('M170 120V370H470V120',EN,2.5)+R(172,e?170:210,296,e?198:158,'#dcebf5')+T(320,390,sale?'100 mL d\'eau salée saturée froide':'100 mL d\'eau distillée froide',{a:'middle',b:1});
+    if(!e) s+=P('M430 40L520 20L560 80L470 100Z',EN,2.5,'#f0e2b0')+T(400,34,'mélange après reflux',{a:'end',s:13,f:GR}); else { const k=2+6*(1-u); for(let i=0;i<40;i++) s+=C(185+pt[i][0]*270+k*Math.sin(h*3+i),185+pt[i][1]*170,4,'#e0852a');
+      if(sale) for(let i=0;i<22;i++) s+=grum(195+pt[i+40][0]*250+k*Math.cos(h*2+i),melange(300,melange(178,215,pt[i+40][1]),u),4+11*u); else for(let i=40;i<70;i++) s+=C(185+pt[i][0]*270+k*Math.sin(h*2+i),185+pt[i][1]*170,4,BL); } }
+  else { s+=P('M220 50H420L400 140H240Z',EN,2.5,'#fff')+L(240,138,400,138,EN,5)+P('M300 140V200H340V140',EN,2.5,'#fff')+P('M290 200H350V235L430 370H210L290 235Z',EN,2.5,'#fff')+P(`M${melange(212,250,u*.8)} ${melange(368,305,u)}H${melange(428,390,u*.8)}L428 368H212Z`,'none',0,'#dcebf5')+P('M352 222H450',EN,9)+P('M352 222H450','#fff',5)+T(460,222,'vers la trompe à eau',{s:13,f:GR})+T(425,60,'entonnoir Büchner',{s:13,f:GR})+T(425,136,'papier filtre',{s:13,f:GR})+T(445,350,'filtrat',{s:13,f:GR});
+    if(sale) for(let i=0;i<20;i++) s+=grum(262+pt[i][0]*116,128-pt[i][1]*38,12); for(let i=0;i<40*u;i++) s+=C(262+pt[i][0]*116,360-pt[i][1]*50*u,4,i%2||sale?'#e0852a':BL); if(u<1) for(let k=0;k<3;k++) s+=C(320,150+((h*120+k*40)%150),4,'#8dbbe0'); }
+  ecrire('fig',s); };
+maj=()=>{ const sale=V.e==='s';
+  $('verser').disabled=e>0; $('filtrer').disabled=!(e===1&&u>=1);
+  ecrire('lec',e===0?'Le mélange est refroidi. Choisis l\'eau, puis verse.':e===1?(u<1?'On agite…':sale?'Des grumeaux de savon solide se séparent et remontent.':'Aucun solide n\'apparaît : le mélange mousse et reste trouble.'):sale?'Le savon reste sur le filtre. Le glycérol, la soude et l\'éthanol passent dans le filtrat.':'<span class="faux">Rien ne reste sur le filtre :</span> tout le savon, dissous, est passé dans le filtrat.');
+  // distillation : montée, palier à 78 °C, montée, palier à 100 °C
+  const te=t=>t<8?20+3*t:t<10?44+17*(t-8):t<23?78:t<26?78+22*(t-23)/3:100, vol=t=>t<10?0:t<23?3.5*(t-10):t<26?45.5+(t-23)*.5:47+3*(t-26), q=V.q, th=te(q), v=vol(q); let s='';
+  s+=C(110,330,38,'#fff',EN,'stroke-width="2.5"')+`<path d="M73 324A38 38 0 1 0 147 324Z" fill="#dcebf5"/>`+R(98,120,24,174,'#fff',EN,'stroke-width="2"')+[0,1,2,3,4,5,6].map(i=>L(i%2?122:98,146+i*20,i%2?108:112,152+i*20,EN,1.5)).join('')+R(106,60,8,76,'#fff',EN)+R(108,melange(130,66,th/110),4,melange(4,68,th/110),RO)+P('M122 128L280 200',EN,16)+P('M122 128L280 200','#fff',12)+P('M150 128L262 180',BL,3,'none','opacity=".5"')+P('M262 250V330H318V250',EN,2.5)+R(264,328-Math.min(74,v*.9),52,Math.min(74,v*.9),v>47?'#cfd9e6':'#e6edd8');
+  if(v>0&&q<40) s+=C(286,215+((v*30)%40),3.5,BL); s+=T(110,390,'mélange eau et éthanol',{a:'middle',s:12,f:GR})+T(290,350,'distillat',{a:'middle',s:12,f:GR})+T(110,44,fr(th,0)+' °C',{a:'middle',b:1,s:17})+T(200,120,'réfrigérant droit',{s:12,f:GR})+T(90,200,'colonne',{a:'end',s:12,f:GR})+T(90,215,'de Vigreux',{a:'end',s:12,f:GR});
+  const G=repere({x:390,y:60,w:230,h:250,x0:0,x1:40,y0:0,y1:120,xt:10,yt:20,xl:'durée (min)',yl:'θ (°C)'}), p=[]; for(let t=0;t<=q;t+=.25) p.push([t,te(t)]); s+=G.s+G.trait(p,RO,3); ecrire('dis',s);
+  ecrire('ldis',`Température : <b>${fr(th,0)} °C</b> · volume recueilli : <b>${fr(v,0)} mL</b><br>`+(q<10?'Le mélange chauffe, rien ne coule encore.':q<23?'La température reste constante : un premier liquide est recueilli.':q<26?'La température remonte : il faut changer de récipient.':'Nouveau palier : un second liquide passe.'));
+  ecrire('calc','<p>Le savon est très peu soluble dans l\'eau salée : il devient solide et le filtre le retient. C\'est le relargage.</p><p>Le glycérol, la soude et l\'éthanol sont très solubles : ils partent avec le filtrat.</p><p>L\'éthanol bout à 78 °C, l\'eau à 100 °C : l\'éthanol est recueilli en premier.</p>'); dessine(); };
+demarrer();
+</script>
+</body>
+</html>

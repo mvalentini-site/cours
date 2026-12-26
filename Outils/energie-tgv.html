@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La 5e génération de TGV – Énergie électrique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch13-energie-des-systemes-electriques/index.html">Outil · Énergie électrique · 1re Spé · Activité 13.2</a></div>
+    <h1>La 5e génération de TGV</h1>
+    <div class="meta">Un TGV Sud-Est demande 6 500 kW à 300 km/h. Réduis sa puissance, change le rendement et la durée, et compare l'énergie utile à l'énergie dissipée.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Réduction de puissance
+      <input type="range" id="red" min="0" max="40" step="1" value="0" data-u="%" data-d="0"><output id="red_o"></output></label>
+<label class="reglage">Rendement du moteur
+      <input type="range" id="eta" min="0.2" max="1" step="0.05" value="0.9" data-u="" data-d="2"><output id="eta_o"></output></label>
+<label class="reglage">Durée du trajet
+      <input type="range" id="d" min="0.5" max="4" step="0.5" value="1" data-u="h" data-d="1"><output id="d_o"></output></label>
+<div class="boutons"><button class="btn plein" type="button" id="v5">TGV de 5e génération (−25 %)</button><button class="btn" type="button" id="th">Même train, moteur thermique</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 400" role="img" aria-label="Chaîne énergétique du moteur, avec des flèches proportionnelles aux énergies"></svg>
+      <p class="petit">La largeur de chaque flèche est proportionnelle à l'énergie.</p>
+    </section>
+    </div>
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="log" viewBox="0 0 640 370" role="img" aria-label="Puissances comparées"></svg>
+    </section>
+<section class="carte"><label class="coche"><input type="checkbox" id="lin"> Remplacer l'échelle logarithmique par une échelle ordinaire</label></section>
+<section class="carte"><h3>Relevés</h3><div class="lecture" id="lec"></div></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher les calculs (questions 3 à 6)</label><div class="calculs" id="calc"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 2 : dessine la chaîne énergétique du moteur électrique, puis compare-la à la figure.</li>
+          <li>Questions 3 et 4 : calcule la puissance et l'énergie du TGV de 5e génération avant de cliquer sur le bouton.</li>
+          <li>Question 5 : que devient l'énergie dissipée si on remplace le moteur électrique par un moteur thermique ?</li>
+          <li>Question 6 : passe à une échelle ordinaire. Quelles puissances ne se voient plus ?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch13-energie-des-systemes-electriques/index.html">← Retour au chapitre 13 : Énergie des systèmes électriques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 13.2 ---------- */
+let h=0; sur('v5',()=>{regler('red',25);regler('eta',.9);}); sur('th',()=>regler('eta',.3)); sur('eta',()=>{});
+tic=dt=>{h+=dt*(1-V.red/200);fig();};
+const fig=()=>{ const P0=6500e3*(1-V.red/100), E=P0*V.d*3600, th=V.eta<=.45, w=150*E/(6500e3*4*3600)*Math.min(4,4/V.d), W=Math.max(30,w), wu=W*V.eta, wd=W-wu; let s='';
+  const t=(h*170)%760-60; s+=L(0,72,640,72,GR,2)+P(`M${t-250} 66V34H${t-30}Q${t+20} 38 ${t+30} 66Z`,EN,2,'#c9d5e6')+[0,1,2,3,4,5].map(i=>R(t-238+i*34,42,20,10,'#fff',EN)).join('')+C(t-215,68,6,EN)+C(t-20,68,6,EN);
+  const cy=210; s+=R(20,cy-W/2,190,W,OC)+P(`M210 ${cy-W/2-12}L245 ${cy}L210 ${cy+W/2+12}Z`,'none',0,OC)+C(300,cy,62,'#ede7d3',EN,'stroke-width="2.5"')+T(300,cy-9,'Moteur',{a:'middle',b:1})+T(300,cy+11,th?'thermique':'électrique',{a:'middle',b:1});
+  s+=R(358,cy-W/2,160,wu,VE)+P(`M518 ${cy-W/2-10}L550 ${cy-W/2+wu/2}L518 ${cy-W/2+wu+10}Z`,'none',0,VE); if(wd>.5) s+=R(300-wd/2,cy+60,wd,60,RO)+P(`M${300-wd/2-10} ${cy+120}L300 ${cy+146}L${300+wd/2+10} ${cy+120}Z`,'none',0,RO);
+  s+=T(110,cy+W/2+24,th?'énergie chimique':'énergie électrique',{a:'middle',s:13,b:1})+T(110,cy+W/2+42,sci(E,2)+' J',{a:'middle',s:13})+T(450,cy-W/2-30,'énergie mécanique',{a:'middle',s:13,b:1,f:VE})+T(560,cy-W/2+wu/2,'le train',{s:14,b:1})+T(375+wd/2,cy+110,'énergie dissipée',{s:13,b:1,f:RO})+T(300,cy+168,'Environnement',{a:'middle',b:1}); ecrire('fig',s); };
+maj=()=>{ const P0=6500e3*(1-V.red/100), E=P0*V.d*3600, D=[['Calculatrice',1e-3],['Lampe de poche',1],['Électroménager',1e3],['TGV',P0],['Centrale',1e9]]; let s=''; const X=i=>80+i*112, H=290, Y=p=>V.lin?H-p/1e9*250:H-(Math.log10(p)+4)/14*250;
+  for(let i=0;i<=(V.lin?5:14);i++){const y=V.lin?H-i*50:H-i*250/14; s+=L(65,y,625,y,'#e6dfcb',1)+T(58,y,V.lin?(i?fr(i*.2,1)+' GW':'0'):'10'+exposant(i-4),{a:'end',s:V.lin?12:11,f:GR});}
+  D.forEach(([n,p],i)=>s+=R(X(i),Y(p),74,H-Y(p),n==='TGV'?RO:BL)+T(X(i)+37,H+18,n,{a:'middle',s:12.5})); ecrire('log',s+T(65,18,V.lin?'Puissance P, échelle ordinaire':'Puissance P (W), échelle logarithmique',{b:1,s:13})+T(345,340,V.lin?'La centrale écrase tout : les autres barres sont invisibles.':'Chaque graduation vaut dix fois la précédente.',{a:'middle',s:13,f:GR}));
+  ecrire('lec',`Puissance électrique : <b>${fr(P0/1000,0)} kW</b><br>Rendement : <b>${fr(V.eta,2)}</b> · durée : <b>${fr(V.d,1)} h</b>`);
+  ecrire('calc',`<p>P = 6 500 × ${fr(1-V.red/100,2)} = <b>${fr(P0/1000,0)} kW</b> = ${sci(P0,2)} W</p><p>E = P × Δt = ${sci(P0,2)} × ${fr(V.d*3600,0)} = <b>${sci(E,2)} J</b></p><p>Énergie dissipée : ${fr(1-V.eta,2)} × E = <b>${sci(E*(1-V.eta),2)} J</b></p><p>Ordre de grandeur de 6 500 kW : 6,5 × 10⁶ W, soit 10⁷ W. Entre la calculatrice et la centrale, il y a douze puissances de dix.</p>`); fig(); };
+demarrer();
+</script>
+</body>
+</html>

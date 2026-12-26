@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La houle au large de Biarritz – Ondes mécaniques</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch15-ondes-mecaniques/index.html">Outil · Ondes mécaniques · 1re Spé · Activité 15.4</a></div>
+    <h1>La houle au large de Biarritz</h1>
+    <div class="meta">Une houle régulière passe sous la bouée. Compare ce qu'enregistre la bouée au cours du temps et ce que photographie l'avion à un instant donné.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Amplitude
+      <input type="range" id="A" min="0.2" max="1" step="0.1" value="0.8" data-u="m" data-d="1"><output id="A_o"></output></label>
+<label class="reglage">Période
+      <input type="range" id="T0" min="5" max="8" step="0.5" value="6" data-u="s" data-d="1"><output id="T0_o"></output></label>
+<label class="reglage">Position de la seconde bouée
+      <input type="range" id="D" min="0" max="190" step="1" value="112" data-u="m" data-d="0"><output id="D_o"></output></label>
+<div class="boutons"><button class="btn plein" type="button" id="go">Faire avancer la houle</button><button class="btn" type="button" id="raz">Retour à t = 0</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 300" role="img" aria-label="Mer en coupe avec les deux bouées"></svg>
+      <p class="petit">La hauteur des vagues est très agrandie. En eau profonde, la période fixe la longueur d'onde : quand tu changes l'une, l'autre change aussi.</p>
+    </section>
+<section class="carte schema">
+      <svg class="fig" id="gx" viewBox="0 0 640 330" role="img" aria-label="Élévation de la mer selon la position, à un instant donné"></svg>
+    </section>
+    </div>
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="gt" viewBox="0 0 640 330" role="img" aria-label="Élévation des bouées au cours du temps"></svg>
+    </section>
+<section class="carte"><h3>Relevés à cet instant</h3><div class="lecture" id="lec"></div></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher les calculs (questions 1 à 8)</label><div class="calculs" id="calc"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Questions 1 et 3 : lis la période sur un graphique et la longueur d'onde sur l'autre. Mesure sur plusieurs motifs.</li>
+          <li>Question 6 : arrête la houle à t = 1,5 s et lis l'élévation de la bouée 1.</li>
+          <li>Question 7 : place la seconde bouée à 112 m, puis à 28 m. Montent-elles ensemble ?</li>
+          <li>Question 8 : suis la crête repérée par le triangle pour estimer sa vitesse.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch15-ondes-mecaniques/index.html">← Retour au chapitre 15 : Ondes mécaniques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 15.4 ---------- */
+let t=0,on=false; sur('go',()=>{if(t>=24)t=0;on=!on;}); sur('raz',()=>{t=0;on=false;}); tic=dt=>{if(on){t+=dt;if(t>=24){t=24;on=false;}maj();}};
+maj=()=>{
+  const lam=56*(V.T0/6)**2, S=(x,u)=>V.A*Math.sin(2*Math.PI*(u/V.T0-x/lam)), X=x=>60+x*2.725; let s=R(0,0,640,300,'#eef5fa'), p=[]; for(let x=-25;x<=215;x+=2) p.push(X(x).toFixed(1)+' '+(170-55*S(x,t)).toFixed(1)); s+=P('M'+p.join('L')+'V300H-10Z','#3f7ba6',2.5,'#b9d8ea');
+  [[0,'bouée 1',RO],[V.D,'bouée 2',VE]].forEach(([x,n,k])=>{const y=170-55*S(x,t); s+=L(X(x),y,X(x),296,GR,1,'stroke-dasharray="3 4"')+P(`M${X(x)-13} ${y-5}H${X(x)+13}L${X(x)+7} ${y+10}H${X(x)-7}Z`,EN,1.5,k)+L(X(x),y-5,X(x),y-26,EN,2)+C(X(x),y-28,4,k)+(n==='bouée 2'&&V.D<25?'':T(X(x),n==='bouée 2'?52:52,n,{a:'middle',b:1,f:k}));});
+  let xc=lam*(t/V.T0-.25); while(xc>200) xc-=lam; while(xc<0) xc+=lam; if(xc<=205){const y=170-55*V.A-14; s+=P(`M${X(xc)-8} ${y-12}h16l-8 11Z`,'none',0,OC);} s+=F(420,24,520,24,EN)+T(410,24,'sens de propagation',{a:'end',s:13})+T(20,24,'t = '+fr(t,1)+' s',{b:1,s:20}); ecrire('fig',s);
+  const o={x:60,y:36,w:545,h:220,y0:-1,y1:1,yt:.5,yd:1,x0:0}, G=repere({...o,x1:24,xt:2,xl:'t (s)',yl:'s (m) : élévation des bouées au cours du temps'}), M=repere({...o,x1:200,xt:20,xl:'x (m)',yl:'s (m) : la mer photographiée à cet instant'}); const cb=(x,k)=>{const q=[];for(let u=0;u<=24.01;u+=.1) q.push([u,S(x,u)]);return G.trait(q,k,2.5);};
+  ecrire('gt',G.s+cb(V.D,VE)+cb(0,RO)+L(G.X(t),36,G.X(t),256,EN,1.5,'stroke-dasharray="5 4"')+C(G.X(t),G.Y(S(0,t)),6,RO)+C(G.X(t),G.Y(S(V.D,t)),6,VE)+C(70,306,6,RO)+T(82,306,'bouée 1',{b:1,s:13})+C(170,306,6,VE)+T(182,306,'bouée 2',{b:1,s:13}));
+  const q=[];for(let x=0;x<=200;x+=1) q.push([x,S(x,t)]); ecrire('gx',M.s+M.trait(q,BL,2.5)+C(M.X(0),M.Y(S(0,t)),6,RO)+C(M.X(V.D),M.Y(S(V.D,t)),6,VE));
+  ecrire('lec',`Date : <b>${fr(t,1)} s</b><br>Élévation de la bouée 1 : <b>${fr(S(0,t),2)} m</b><br>Élévation de la bouée 2 : <b>${fr(S(V.D,t),2)} m</b>`);
+  const v=lam/V.T0, r=V.D/lam; ecrire('calc',`<p>A = ${fr(V.A,1)} m ; creux = 2 A = ${fr(2*V.A,1)} m ; T = ${fr(V.T0,1)} s ; f = 1 / T = ${fr(1/V.T0,2)} Hz ; λ = ${fr(lam,0)} m</p><p>v = λ / T = <b>${fr(v,1)} m·s⁻¹</b> = <b>${fr(v*3.6,0)} km·h⁻¹</b></p><p>s(t) = ${fr(V.A,1)} × sin(2π t / ${fr(V.T0,1)})</p><p>La seconde bouée est à ${fr(r,2)} λ de la première : `+(Math.abs(r-Math.round(r))<.02?'nombre entier de longueurs d\'onde, elles montent <b>ensemble</b>.':Math.abs(r-Math.floor(r)-.5)<.02?'l\'une est en haut quand l\'autre est en bas, elles sont <b>en opposition</b>.':'elles sont décalées.')+`</p><p>Pour 2,0 km : Δt = 2 000 / ${fr(v,1)} = <b>${fr(2000/v,0)} s</b>, environ ${fr(2000/v/60,1)} min</p>`); $('go').textContent=on?'Arrêter la houle':'Faire avancer la houle'; };
+demarrer();
+</script>
+</body>
+</html>

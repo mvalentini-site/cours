@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combien de ballons ? – La mole</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch01-la-mole/index.html">Outil · La mole · 1re Spé · Activité 1.2</a></div>
+    <h1>Combien de ballons ?</h1>
+    <div class="meta">Une bouteille d'hélium louée pour le bal du lycée, des ballons de 4,0 L à gonfler. Ouvre le robinet et surveille le manomètre, puis compare trois bouteilles de laboratoire.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Pression dans la bouteille pleine
+      <input type="range" id="P0" min="2" max="200" step="1" value="18" data-u="bar" data-d="0"><output id="P0_o"></output></label>
+<label class="reglage">Volume d'un ballon
+      <input type="range" id="VB" min="2" max="8" step="0.5" value="4" data-u="L" data-d="1"><output id="VB_o"></output></label>
+<div class="boutons"><button class="btn plein" type="button" id="un">Gonfler un ballon</button><button class="btn" type="button" id="dix">Gonfler 10 ballons</button><button class="btn" type="button" id="raz">Bouteille pleine</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 470" role="img" aria-label="Bouteille d&#x27;hélium avec son manomètre et ballons gonflés"></svg>
+      <p class="petit">La bouteille a un volume intérieur de 14 L et reste à 20 °C. Un point représente la même quantité de gaz dans la bouteille et dans les ballons. La pression atmosphérique vaut 1,013 bar.</p>
+    </section>
+<section class="carte schema">
+      <svg class="fig" id="lab" viewBox="0 0 640 250" role="img" aria-label="Trois bouteilles de laboratoire posées sur une balance"></svg>
+      <p class="petit">Document 1. Les trois bouteilles ont la même capacité : 2,3 m³ de gaz à 15 °C et 1,013 bar.</p>
+    </section>
+    </div>
+    <div>
+    <section class="carte"><h3>Ce que tu lis</h3><div class="lecture" id="etat"></div></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher la démarche pour la question 5</label><div class="calculs" id="calc"></div></section>
+<section class="carte"><label class="coche"><input type="checkbox" id="voirEnt"> Montrer les entités des trois bouteilles (à cocher après la question 2)</label></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 1 : compare les masses des trois bouteilles, puis fais ton hypothèse avant de montrer les entités.</li>
+          <li>Question 4 : augmente la pression de la bouteille pleine et observe comment les entités se resserrent.</li>
+          <li>Question 5 : calcule d'abord ton nombre de ballons, puis gonfle-les un par un pour le vérifier.</li>
+          <li>Observe la pression quand la bouteille ne gonfle plus rien : la bouteille est-elle vraiment vide ?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch01-la-mole/index.html">← Retour au chapitre 1 : La mole</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 1.2 ---------- */
+const PA=1.013, VBt=14, VMA=24.1; let nb=0, rnd=[...Array(400)].map(()=>[Math.random(),Math.random()]);
+const pres=()=>V.P0-nb*PA*V.VB/VBt, reste=()=>Math.floor((pres()-PA)*VBt/(PA*V.VB)+1e-9);
+const maxi=()=>Math.floor((V.P0-PA)*VBt/(PA*V.VB)+1e-9);
+const gonfle=k=>{nb+=Math.min(k,Math.max(0,reste()));};
+sur('un',()=>gonfle(1)); sur('dix',()=>gonfle(10)); sur('raz',()=>nb=0); sur('P0',()=>nb=0); sur('VB',()=>nb=0);
+maj=()=>{
+  const p=pres(); let s='';
+  // bouteille
+  s+=P('M60 150Q60 105 105 100V82H135V100Q180 105 180 150V430H60Z',EN,2.5,'#f3ead2')+R(100,64,40,20,'#b9a88c',EN);
+  const N=Math.round(borne(p/200)*330)+4; for(let i=0;i<N;i++) s+=C(70+rnd[i][0]*100,150+rnd[i][1]*270,2.6,BL);
+  // manomètre
+  const a=(-220+260*borne(p/V.P0))*Math.PI/180; s+=L(140,74,218,74,EN,5)+C(262,74,46,'#fff',EN,'stroke-width="2.5"');
+  for(let i=0;i<=10;i++){const b=(-220+26*i)*Math.PI/180; s+=L(262+38*Math.cos(b),74+38*Math.sin(b),262+44*Math.cos(b),74+44*Math.sin(b),EN,1.5);}
+  s+=L(262,74,262+34*Math.cos(a),74+34*Math.sin(a),RO,3)+C(262,74,4,EN)+T(262,102,'bar',{a:'middle',s:11,f:GR})+T(318,74,fr(p,1)+' bar',{s:22,b:1});
+  s+=T(120,450,'14 L',{a:'middle',b:1});
+  // ballons
+  const cols=12, r=Math.min(17,8+V.VB*2), montre=Math.min(nb,96), CO=[RO,BL,VE,OC,VI];
+  for(let i=0;i<montre;i++){const x=222+(i%cols)*36, y=160+Math.floor(i/cols)*35; s+=C(x,y,r,CO[i%5],'none','opacity=".85"');}
+  s+=T(425,450,nb?nb+(nb>1?' ballons gonflés':' ballon gonflé')+(nb>96?' (96 dessinés)':''):'aucun ballon gonflé',{a:'middle',b:1,s:16});
+  ecrire('fig',s);
+  const vide=reste()<=0; $('un').disabled=$('dix').disabled=vide;
+  ecrire('etat',`Pression dans la bouteille : <b>${fr(p,2)} bar</b><br>Ballons gonflés : <b>${nb}</b> de ${fr(V.VB,1)} L<br>`+(vide?'Le robinet est ouvert, mais plus rien ne sort : <b>le ballon suivant ne peut plus être gonflé.</b>':'La pression dans la bouteille dépasse celle de l\'air : le gaz sort.'));
+  const v1=VMA*PA/V.P0, n1=VBt/v1, n2=VBt/VMA, nbal=V.VB/VMA;
+  ecrire('calc',`<p>Volume molaire dans la bouteille pleine, à ${fr(V.P0,0)} bar : V<sub>m</sub> = ${fr(v1,2)} L·mol⁻¹</p><p>Quantité au départ : n = 14 / ${fr(v1,2)} = <b>${fr(n1,2)} mol</b></p><p>Il reste à la fin : 14 / 24,1 = <b>${fr(n2,2)} mol</b></p><p>Un ballon contient ${fr(V.VB,1)} / 24,1 = <b>${fr(nbal,3)} mol</b></p><p>Nombre de ballons : (${fr(n1,2)} − ${fr(n2,2)}) / ${fr(nbal,3)}, soit <b>${maxi()} ballons</b></p><p>Avec la valeur arrondie du document 2 (1,4 L·mol⁻¹ à 18 bar), on trouve 56 ballons : l'écart vient seulement de l'arrondi.</p>`);
+  s=''; [['Hélium He','0,389 kg',OC,5],['Argon Ar','3,888 kg',VI,9],['Diazote N₂','2,725 kg',VE,8]].forEach(([n,m,c,r],k)=>{const x=60+k*200;
+    s+=P(`M${x} 70Q${x} 45 ${x+45} 42V30H${x+65}V42Q${x+110} 45 ${x+110} 70V170H${x}Z`,EN,2,'#f3ead2')+R(x-12,170,134,10,'#8d8b85')+R(x-4,180,118,40,'#ede7d3',EN)+T(x+55,200,m,{a:'middle',b:1,s:17})+T(x+55,236,n,{a:'middle'});
+    if(V.voirEnt) for(let i=0;i<10;i++) s+=C(x+16+(i%4)*26,64+Math.floor(i/4)*36,r,c);});
+  ecrire('lab',s+(V.voirEnt?T(320,14,'1 rond représente environ 10 mol, soit 6 × 10²⁴ entités',{a:'middle',s:13,f:GR}):''));
+};
+demarrer();
+</script>
+</body>
+</html>

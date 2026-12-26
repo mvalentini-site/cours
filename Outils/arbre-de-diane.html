@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'arbre de Diane – Oxydoréduction</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch02-oxydoreduction/index.html">Outil · Oxydoréduction · 1re Spé · Activité 2.1</a></div>
+    <h1>L'arbre de Diane</h1>
+    <div class="meta">Un fil de cuivre plongé dans une solution incolore de nitrate d'argent se couvre d'aiguilles brillantes. Laisse passer une heure en accéléré, pèse, teste, et regarde le transfert d'électrons de près.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Temps écoulé
+      <input type="range" id="t" min="0" max="60" step="1" value="0" data-u="min" data-d="0"><output id="t_o"></output></label>
+<div class="boutons"><button class="btn plein" type="button" id="go">Lancer l'expérience</button><button class="btn" type="button" id="soude">Verser de la soude</button><button class="btn" type="button" id="raz">Recommencer</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 480" role="img" aria-label="Bécher contenant le fil de cuivre et zoom sur les atomes et les ions"></svg>
+      <p class="petit">À gauche, le bécher. À droite, un zoom sur la surface du fil : les ions nitrate, spectateurs, et l'eau ne sont pas dessinés.</p>
+    </section>
+    </div>
+    <div>
+    <section class="carte"><h3>Observations et pesées</h3><div class="lecture" id="obs"></div></section>
+<section class="carte"><h3>Compte ce que tu vois dans le zoom</h3><div class="tab-wrap"><table id="tab"></table></div></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher les calculs (questions 6 à 8)</label><div class="calculs" id="calc"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Questions 1 et 2 : lance l'expérience, note ce qui change, puis verse de la soude à la fin.</li>
+          <li>Questions 3 à 5 : suis un échange dans le zoom. Qui cède les électrons ? Qui les capte ?</li>
+          <li>Question 6 : relève les masses à 60 min et calcule les quantités de matière.</li>
+          <li>Question 7 : compare le nombre d'atomes de cuivre partis et le nombre d'atomes d'argent formés dans le zoom.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch02-oxydoreduction/index.html">← Retour au chapitre 2 : Oxydoréduction</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 2.1 ---------- */
+let marche=false, soude=false, h=0; const NE=4;
+let gr=11; const al=()=>(gr=(gr*16807)%2147483647)/2147483647, AIG=[...Array(46)].map(()=>[al(),al()<.5?-1:1,.5+al()*.5,al()-.5]);
+sur('go',()=>{if(V.t>=60){regler('t',0);soude=false;} marche=!marche;}); sur('t',()=>{marche=false;if(V.t<60) soude=false;}); sur('soude',()=>soude=true); sur('raz',()=>{marche=soude=false;regler('t',0);});
+tic=dt=>{h+=dt; if(marche){const v=Math.min(60,V.t+dt*4.3); V.t=v; $('t').value=v; $('t_o').textContent=fr(v,0)+'\u00a0min'; if(v>=60) marche=false;} maj();};
+maj=()=>{
+  const u=V.t/60, a=1-(1-u)**2, af=(1-(1-1)**2); let s='';
+  // bécher
+  const sol=teinte('#eef5f8','#9cc9ea',a); s+=P('M40 150V430H270V150',EN,2.5)+R(42,190,226,238,sol);
+  const lw=16-6*a; s+=R(155-lw/2,90,lw,310,'#c46a35','#8a4520');
+  AIG.forEach(q=>{const y=205+q[0]*185, l=a*70*q[2], x=155+q[1]*lw/2; if(l>3) s+=P(`M${x} ${y}l${q[1]*l} ${q[3]*30}M${x+q[1]*l*.5} ${y+q[3]*15}l${q[1]*l*.3} ${-14*a}M${x+q[1]*l*.65} ${y+q[3]*20}l${q[1]*l*.25} ${13*a}`,'#9a9a9e',2.2);});
+  if(soude&&a>.05){for(let i=0;i<60;i++){const q=AIG[i%46]; s+=C(56+((i*37)%198),405-((i*13)%26),6,'#4a8fd0','none',`opacity="${(.35+.5*a).toFixed(2)}"`);} }
+  s+=T(155,452,soude?(a>.05?'un précipité bleu apparaît':'rien ne se passe'):a<.02?'solution incolore':'la solution se colore',{a:'middle',f:GR,s:13})+T(155,74,'fil de cuivre',{a:'middle',s:13,f:GR});
+  // zoom : 4 échanges successifs
+  s+=R(310,40,310,390,'#f4f9fb',EN,'rx="10"')+P('M176 250L310 60M176 262L310 410',GR,1,'none','stroke-dasharray="4 4"');
+  const k=a*NE; for(let i=0;i<6;i++) for(let j=0;j<2;j++){const id=i<1||i>4?9:i-1, parti=j===1?borne(k-id):0; if(j===1&&id<NE){const q=borne((k-id-.4)/.6), x=372+q*(190-id*18), y=82+i*62+q*12*Math.sin(id*2); const ion=k-id>.4; s+=boule(x,y,22,ion?'#4a9ad4':'#c46a35',ion?'Cu²⁺':'Cu');} else s+=boule(330+j*42,82+i*62,22,'#c46a35','Cu');}
+  for(let i=0;i<NE;i++){const f=k-i, y=82+(i+1)*62; for(const z of [-1,1]){const p=borne(f/.4), ag=f>.4, x0=560-(i%2)*46, y0=y+z*26, x=melange(x0,414,p), yy=melange(y0,y+z*16,p); s+=boule(x+(f<=0?3*Math.sin(h*1.6+i+z):0),yy,15,ag?'#8f8f95':'#d9d9de',ag?'Ag':'Ag⁺',ag?'#fff':EN); if(f>.1&&f<.5) s+=boule(melange(376,405,(f-.1)/.4),y+z*7,8,RO,'e⁻');}}
+  ecrire('fig',s);
+  const mcu=2.5-.3175*a, mag=1.08*a; ecrire('obs',`Masse du fil de cuivre, sans ses aiguilles : <b>${fr(mcu,2)} g</b><br>Masse des aiguilles : <b>${fr(mag,2)} g</b><br>`+(soude?(a>.05?'Avec la soude : <b>précipité bleu</b>.':'Avec la soude : aucun précipité.'):'La soude n\'a pas encore été versée.'));
+  const n=Math.floor(k+1e-6), nb=[...Array(NE)].filter((_,i)=>k-i>.4).length;
+  ecrire('tab',`<thead><tr><th>Atomes Cu devenus ions Cu²⁺</th><th>Électrons transférés</th><th>Ions Ag⁺ devenus atomes Ag</th></tr></thead><tbody><tr><td>${nb}</td><td>${2*nb}</td><td>${2*nb}</td></tr></tbody>`);
+  ecrire('calc','<p>Cuivre disparu : (2,50 − 2,18) / 63,5 = <b>5,0 × 10⁻³ mol</b></p><p>Argent formé : 1,08 / 107,9 = <b>1,0 × 10⁻² mol</b>, soit deux fois plus</p><p>Cu = Cu²⁺ + 2 e⁻ : le cuivre cède des électrons, c\'est le réducteur</p><p>Ag⁺ + e⁻ = Ag : l\'ion argent en capte un, c\'est l\'oxydant</p><p><b>Cu(s) + 2 Ag⁺(aq) → Cu²⁺(aq) + 2 Ag(s)</b></p>');
+  $('go').textContent=marche?'Pause':V.t>=60?'Revoir':V.t>0?'Reprendre':'Lancer l\'expérience';
+};
+demarrer();
+</script>
+</body>
+</html>

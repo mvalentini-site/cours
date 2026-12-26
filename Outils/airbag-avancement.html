@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les réactions de l'airbag – Avancement</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch03-avancement/index.html">Outil · Avancement · 1re Spé · Activité 3.1</a></div>
+    <h1>Les réactions de l'airbag</h1>
+    <div class="meta">Une étincelle décompose l'azoture de sodium et le diazote gonfle le coussin. Règle la masse de la cartouche, fais progresser l'avancement et regarde ce qu'il reste à la fin.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Masse de NaN₃
+      <input type="range" id="m" min="3.9" max="195" step="1.3" value="130" data-u="g" data-d="1"><output id="m_o"></output></label>
+<label class="reglage">Avancement x
+      <input type="range" id="p" min="0" max="1000" step="1" value="0" data-u="" data-d="0"><output id="p_o"></output></label>
+<label class="reglage">Quantité de KNO₃
+      <input type="range" id="k" min="0" max="1" step="0.05" value="0.5" data-u="mol" data-d="2"><output id="k_o"></output></label>
+<div class="boutons"><button class="btn plein" type="button" id="go">Déclencher l'airbag</button><button class="btn" type="button" id="raz">Recommencer</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 440" role="img" aria-label="Volant, coussin de l&#x27;airbag et cartouche"></svg>
+      <p class="petit">Le coussin du conducteur a un volume de 70 L. Une mole de gaz occupe 24 L dans les conditions de l'airbag. La réaction réelle dure environ 30 ms.</p>
+    </section>
+    </div>
+    <div>
+    <section class="carte"><h3>Réaction 1 (quantités en mol)</h3><div class="tab-wrap"><table id="t1"></table></div></section>
+<section class="carte"><h3>Réaction 2 : éliminer le sodium</h3><div class="tab-wrap"><table id="t2"></table></div>
+<label class="coche" style="margin-top:8px"><input type="checkbox" id="masque"> Masquer les valeurs pour s'entraîner</label></section>
+<section class="carte"><h3>Bilan</h3><div class="lecture" id="bil"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 1 : règle la masse sur 3,9 g (soit 0,06 mol) et fais progresser l'avancement pas à pas.</li>
+          <li>Question 3 : reviens à 130 g, déclenche l'airbag et compare le volume de gaz aux 70 L du coussin.</li>
+          <li>Question 4 : après la réaction 1, change la quantité de KNO₃ pour qu'il ne reste plus de sodium.</li>
+          <li>Masque les valeurs, remplis tes tableaux, puis vérifie-les.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch03-avancement/index.html">← Retour au chapitre 3 : Avancement</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 3.1 ---------- */
+let marche=false; sur('m',()=>{marche=false;regler('p',0);}); sur('p',()=>marche=false); sur('raz',()=>{marche=false;regler('p',0);}); sur('go',()=>{if(V.p>=1000) regler('p',0); marche=!marche;});
+const lab=()=>{$('p_o').textContent=fr(V.m/65/2*V.p/1000,V.m<20?3:2)+'\u00a0mol';};
+tic=dt=>{if(marche){V.p=Math.min(1000,V.p+dt*280); $('p').value=V.p; if(V.p>=1000) marche=false; maj();}};
+maj=()=>{
+  const n0=V.m/65, xf=n0/2, x=xf*V.p/1000, d=V.m<20?3:2, vol=3*x*24, u=vol/70, f=v=>V.masque?'…':fr(v,d); lab();
+  let s=''; const r=Math.cbrt(Math.min(u,1.6));
+  s+=P('M470 420Q440 300 380 250',GR,16)+`<ellipse cx="330" cy="225" rx="34" ry="130" fill="none" stroke="${EN}" stroke-width="12"/>`+R(318,190,34,70,'#8d8b85',EN,'rx="6"');
+  if(u>.01){const w=205*r,h=150*r, mou=u<.9; s+=P(`M318 ${225-h*.55}Q${318-w*.5} ${225-h*(mou?.7:1)} ${318-w} ${225-h*(mou?.2:.35)}Q${318-w*1.1} ${225+h*.15} ${318-w*.85} ${225+h*(mou?.75:.55)}Q${318-w*.4} ${225+h*.95} 318 ${225+h*.55}Z`,EN,2.5,'#fff');
+    const N=Math.round(vol/3); for(let i=0;i<N;i++){const a=i*2.4,q=Math.sqrt((i+.5)/N)*.78; s+=C(318-w*.52+w*.44*q*Math.cos(a),225+h*.62*q*Math.sin(a)+(mou?h*.1:0),4,BL);}}
+  s+=R(430,40,190,120,'#fbf6e6',EN,'rx="8"')+T(525,60,'dans la cartouche',{a:'middle',s:13,f:GR}); const nb=Math.round(24*V.m/195), rest=Math.round(nb*(1-V.p/1000)); for(let i=0;i<nb;i++) s+=C(448+(i%8)*22,86+Math.floor(i/8)*24,8,i<rest?VI:'#a9a49a');
+  s+=C(440,182,7,VI)+T(453,182,'NaN₃',{s:13})+C(505,182,7,'#a9a49a')+T(518,182,'Na',{s:13})+C(560,182,5,BL)+T(571,182,'N₂',{s:13})+T(40,420,'Volume de N₂ : '+fr(vol,vol<10?2:0)+' L',{s:19,b:1}); ecrire('fig',s);
+  const act=V.p===0?0:V.p<1000?1:2, lig=(k,t,c)=>`<tr class="${k===act?'actif':''}"><th>${t}</th>${c.map(v=>`<td>${v}</td>`).join('')}</tr>`;
+  ecrire('t1','<thead><tr><th></th><th>x</th><th>2 NaN₃(s)</th><th>2 Na(s)</th><th>3 N₂(g)</th></tr></thead><tbody>'+lig(0,'État initial',['0',f(n0),'0','0'])+lig(1,'En cours',act===1?[fr(x,d),f(n0-2*x),f(2*x),f(3*x)]:['x','n₀ − 2x','2x','3x'])+lig(2,'État final',act===2?[f(xf),f(0),f(2*xf),f(3*xf)]:['…','…','…','…'])+'</tbody>');
+  const na=n0, x2=Math.min(na/10,V.k/2); ecrire('t2',act<2?'<tbody><tr><td>Va d\'abord au bout de la réaction 1.</td></tr></tbody>':'<thead><tr><th></th><th>x</th><th>10 Na</th><th>2 KNO₃</th><th>K₂O</th><th>5 Na₂O</th><th>N₂</th></tr></thead><tbody>'+lig(9,'État initial',['0',f(na),f(V.k),'0','0','0'])+lig(9,'État final',[f(x2),f(na-10*x2),f(V.k-2*x2),f(x2),f(5*x2),f(x2)])+'</tbody>');
+  ecrire('bil',act<2?'La réaction n\'est pas terminée : il reste de l\'azoture de sodium.':V.masque?'À toi de conclure : le coussin est-il gonflé ? Reste-t-il du sodium ?':`Coussin : <b>${fr(vol,vol<10?2:0)} L</b> de gaz pour 70 L. `+(u<.9?'Le coussin reste mou.':u>1.15?'Le coussin est trop dur : il devient dangereux.':'Le coussin est bien gonflé.')+'<br>'+(na-10*x2>1e-6?`<span class="faux">Il reste ${fr(na-10*x2,d)} mol de sodium, dangereux.</span>`:`<span class="juste">Il ne reste plus de sodium</span>, mais ${fr(V.k-2*x2,d)} mol de KNO₃.`));
+  $('go').textContent=marche?'Pause':V.p>=1000?'Revoir':'Déclencher l\'airbag';
+};
+demarrer();
+</script>
+</body>
+</html>

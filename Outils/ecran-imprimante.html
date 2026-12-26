@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Écran ou imprimante ? – Couleurs</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch17-couleurs/index.html">Outil · Couleurs · 1re Spé · Activité 17.2</a></div>
+    <h1>Écran ou imprimante ?</h1>
+    <div class="meta">L'écran fabrique ses couleurs en ajoutant des lumières, l'imprimante en retirant une partie de la lumière blanche. Trie les sept situations, puis fabrique le titre vert des deux façons.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="ligne" role="group" aria-label="Situation :"><span class="etiq">Situation :</span><span class="boutons groupe" id="q" data-def="A"><button class="btn choix" type="button" data-v="A">A</button><button class="btn choix" type="button" data-v="B">B</button><button class="btn choix" type="button" data-v="C">C</button><button class="btn choix" type="button" data-v="D">D</button><button class="btn choix" type="button" data-v="E">E</button><button class="btn choix" type="button" data-v="F">F</button><button class="btn choix" type="button" data-v="G">G</button></span></div>
+<div class="boutons"><button class="btn plein" type="button" id="add">On ajoute des lumières</button><button class="btn plein" type="button" id="sou">La matière retire de la lumière</button><button class="btn" type="button" id="raz">Recommencer le tri</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 300" role="img" aria-label="Situation à trier et trajet de la lumière"></svg>
+    </section>
+<section class="carte"><h3>Ton tri</h3><div class="tab-wrap"><table id="tab"></table></div></section>
+    </div>
+    <div>
+    <section class="carte"><h3>L'écran</h3><label class="coche"><input type="checkbox" id="r"> Sous-pixel rouge</label> <label class="coche"><input type="checkbox" id="v"> Sous-pixel vert</label> <label class="coche"><input type="checkbox" id="b"> Sous-pixel bleu</label></section>
+<section class="carte schema">
+      <svg class="fig" id="ec" viewBox="0 0 640 190" role="img" aria-label="Sous-pixels de l&#x27;écran et couleur vue"></svg>
+    </section>
+<section class="carte"><h3>La feuille imprimée</h3><label class="coche"><input type="checkbox" id="c"> Encre cyan</label> <label class="coche"><input type="checkbox" id="m"> Encre magenta</label> <label class="coche"><input type="checkbox" id="j"> Encre jaune</label></section>
+<section class="carte schema">
+      <svg class="fig" id="pa" viewBox="0 0 640 260" role="img" aria-label="Lumière blanche traversant les encres et diffusée par le papier"></svg>
+    </section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher la conclusion (questions 2 à 4)</label><div class="calculs" id="calc"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 1 : pour chaque situation, choisis l'un des deux boutons. Le trajet de la lumière s'affiche ensuite.</li>
+          <li>Question 2 : éteins tous les sous-pixels, retire toutes les encres et compare.</li>
+          <li>Question 3 : fabrique le vert sur l'écran, puis sur le papier. Quelle lumière chaque encre absorbe-t-elle ?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch17-couleurs/index.html">← Retour au chapitre 17 : Couleurs</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 17.2 ---------- */
+const LU=['#d8322a','#2f9e44','#2b5fd0'], NL=['rouge','vert','bleu'], nom=a=>({'111':'blanc','000':'noir','100':'rouge','010':'vert','001':'bleu','110':'jaune','101':'magenta','011':'cyan'})[a.join('')], teint=a=>({'111':'#ffffff','000':'#1c1a18','100':LU[0],'010':LU[1],'001':LU[2],'110':'#f5d928','101':'#cf3fa4','011':'#2bb5d8'})[a.join('')];
+const SI={A:[1,'L\'écran d\'un téléphone affiche une photographie.','Les sous-pixels émettent chacun leur lumière.',[1,1,0],'écran'],B:[0,'Une affiche imprimée est éclairée par la lumière du jour.','Les encres absorbent une partie de la lumière du jour.',[1,0,1],'encre magenta'],C:[1,'Un projecteur rouge et un projecteur vert éclairent le même rideau blanc.','Les deux lumières s\'ajoutent sur le rideau.',[1,1,0],'rideau blanc'],D:[0,'Le soleil traverse un vitrail et dessine des taches colorées sur le sol.','Le verre absorbe une partie de la lumière du soleil.',[0,0,1],'verre bleu'],E:[0,'Un peintre mélange de la peinture jaune et de la peinture cyan.','Chaque peinture absorbe une partie de la lumière.',[0,1,0],'jaune + cyan'],F:[1,'Un vidéoprojecteur envoie une image sur le tableau blanc.','Les lumières rouge, verte et bleue s\'ajoutent sur le tableau.',[1,1,1],'tableau blanc'],G:[0,'On regarde un paysage à travers des lunettes aux verres jaunes.','Le verre jaune absorbe la lumière bleue.',[1,1,0],'verre jaune']};
+let rep={}; const choix=x=>rep[V.q]=x; sur('add',()=>choix(1)); sur('sou',()=>choix(0)); sur('raz',()=>{rep={};regler('q','A');});
+maj=()=>{
+  const S=SI[V.q], a=rep[V.q]; let s=T(20,28,'Situation '+V.q,{b:1,s:19})+T(20,56,S[1],{s:14.5});
+  if(a===undefined) s+=T(320,170,'Ajoute-t-on des lumières, ou la matière en retire-t-elle ?',{a:'middle',f:GR});
+  else {s+=T(20,86,(a===S[0]?'Exact. ':'Pas tout à fait. ')+S[2],{b:1,s:14.5,f:a===S[0]?VE:RO}); [0,1,2].forEach(i=>{const y=150+i*36; if(S[0]){if(S[3][i]) s+=C(60,y,13,LU[i])+T(82,y-13,NL[i],{s:12,f:LU[i]})+F(78,y,292,185,LU[i],4);} else {s+=F(60,y,286,y,LU[i],4)+T(60,y-11,NL[i],{s:12,f:LU[i]})+(S[3][i]?F(352,y,480,y,LU[i],4):T(362,y,'absorbé',{s:13,f:GR}));}});
+    s+=R(292,130,54,118,S[0]?'#fffefa':teint(S[3]),EN)+T(319,268,S[4],{a:'middle',s:13})+(S[0]?F(352,186,480,186,EN,3):'')+C(540,186,34,teint(S[3]),EN,'stroke-width="2"')+T(540,238,'on voit : '+nom(S[3]),{a:'middle',b:1,s:14});} ecrire('fig',s);
+  ecrire('tab','<tbody><tr><th>Situation</th>'+Object.keys(SI).map(k=>`<th>${k}</th>`).join('')+'</tr><tr><th>Modèle choisi</th>'+Object.keys(SI).map(k=>`<td>${rep[k]===undefined?'…':`<span class="${rep[k]===SI[k][0]?'juste':'faux'}">${rep[k]?'additive':'soustractive'}</span>`}</td>`).join('')+'</tr></tbody>');
+  const e=[V.r,V.v,V.b].map(Number); s=''; for(let k=0;k<4;k++) for(let i=0;i<3;i++) for(let j=0;j<2;j++) s+=R(24+k*78+i*24,24+j*66,20,58,e[i]?LU[i]:'#3b3833','none','rx="4"'); s+=T(172,170,'écran vu à la loupe',{a:'middle',s:13,f:GR})+F(345,86,420,86,EN)+R(440,30,170,100,teint(e),EN,'rx="6" stroke-width="2"')+T(525,150,'on voit : '+nom(e),{a:'middle',b:1}); ecrire('ec',s);
+  const n=[V.c,V.m,V.j].map(Number), o=n.map(x=>1-x), H=[['cyan','#2bb5d8','rouge'],['magenta','#cf3fa4','verte'],['jaune','#f5d928','bleue']].filter((x,i)=>n[i]); s=R(20,190,390,40,'#fff',EN)+T(215,211,'papier blanc',{a:'middle',s:13,f:GR}); H.forEach((x,i)=>s+=R(20,166-i*24,390,24,x[1],EN)+T(30,178-i*24,`encre ${x[0]} : absorbe la lumière ${x[2]}`,{s:12,b:1,f:x[0]==='magenta'?'#fff':EN})); const top=190-H.length*24; [0,1,2].forEach(i=>{s+=F(50+i*28,24,50+i*28,top-4,LU[i],4); if(o[i]) s+=F(300+i*28,top-4,300+i*28,26,LU[i],4);}); s+=T(62,248,'lumière blanche',{s:12,f:GR})+T(410,248,'lumière diffusée',{a:'end',s:12,f:GR})+R(440,60,170,120,teint(o),EN,'rx="6" stroke-width="2"')+T(525,202,'on voit : '+nom(o),{a:'middle',b:1}); ecrire('pa',s);
+  ecrire('calc','<p>Écran éteint : aucune lumière émise, donc noir. Feuille sans encre : elle diffuse toute la lumière blanche, donc blanche.</p><p>Titre vert à l\'écran : seuls les sous-pixels <b>verts</b> sont allumés. Sur le papier : <b>cyan</b> (absorbe le rouge) et <b>jaune</b> (absorbe le bleu), seul le vert reste.</p><p>Critère : si des sources ajoutent leurs lumières, synthèse <b>additive</b> ; si la matière absorbe une partie de la lumière, synthèse <b>soustractive</b>.</p>'); };
+demarrer();
+</script>
+</body>
+</html>

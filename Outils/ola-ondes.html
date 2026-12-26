@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La ola du Vélodrome – Ondes mécaniques</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch15-ondes-mecaniques/index.html">Outil · Ondes mécaniques · 1re Spé · Activité 15.1</a></div>
+    <h1>La ola du Vélodrome</h1>
+    <div class="meta">Une vague humaine fait le tour des tribunes, et pourtant personne n'a quitté sa place. Suis l'élément rouge pendant le passage de l'onde.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="ligne" role="group" aria-label="Onde :"><span class="etiq">Onde :</span><span class="boutons groupe" id="o" data-def="ola"><button class="btn choix" type="button" data-v="ola">la ola</button><button class="btn choix" type="button" data-v="eau">les rides sur l'eau</button><button class="btn choix" type="button" data-v="son">le son dans l'air</button></span></div>
+<label class="reglage">Largeur de la ola
+      <input type="range" id="w" min="6" max="12" step="1" value="9" data-u="m" data-d="0"><output id="w_o"></output></label>
+<label class="coche"><input type="checkbox" id="coupe"> Interrompre le milieu au centre</label>
+<div class="boutons"><button class="btn plein" type="button" id="go">Lancer l'onde</button><button class="btn" type="button" id="pause">Pause</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 440" role="img" aria-label="Milieu de propagation traversé par une perturbation"></svg>
+    </section>
+<section class="carte"><div class="lecture" id="leg"></div></section>
+    </div>
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="gr" viewBox="0 0 640 320" role="img" aria-label="Déplacement de l&#x27;élément rouge au cours du temps"></svg>
+      <p class="petit">L'élément rouge est écarté de sa place, puis il y revient.</p>
+    </section>
+<section class="carte"><h3>Relevés</h3><div class="lecture" id="lec"></div></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher les réponses (questions 4 à 7)</label><div class="calculs" id="calc"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Questions 1 et 2 : lance la ola et décris le mouvement du supporter rouge. Avance-t-il avec elle ?</li>
+          <li>Question 3 : interromps le milieu, puis relance l'onde. Que se passe-t-il ?</li>
+          <li>Question 4 : prévois la durée du tour de 500 m, puis laisse tourner le chronomètre.</li>
+          <li>Questions 5 à 7 : passe aux rides, puis au son. Dans quel sens bouge l'élément rouge ?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch15-ondes-mecaniques/index.html">← Retour au chapitre 15 : Ondes mécaniques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 15.1 ---------- */
+let t=0,on=false; const FIN={ola:500/12,eau:9,son:5}, pul=u=>u>0&&u<1?Math.sin(Math.PI*u)**2:0;
+const go=()=>{t=0;on=true;}; sur('go',go); sur('pause',()=>on=!on&&t<FIN[V.o]); ['o','w','coupe'].forEach(i=>sur(i,()=>{t=0;on=false;}));
+tic=dt=>{if(on){t+=dt;if(t>=FIN[V.o]){t=FIN[V.o];on=false;}maj();}};
+const eau=(x,t)=>{const r=Math.abs(x),z=t*.5-r;return z>0&&z<.9?Math.sin(2*Math.PI*z/.3)*Math.sin(Math.PI*z/.9)/(1+.35*r):0;};
+const sieges=(i,t)=>V.coupe&&i>=20?0:pul((t-(i+1)*.05)/(V.w/12)), air=(x,t)=>V.coupe&&x>330?0:pul((t-(x-80)/200)/.9);
+maj=()=>{
+  let s='', el; const o=V.o; $('w').disabled=o!=='ola'; $('coupe').disabled=o==='eau';
+  if(o==='ola'){ el=t=>sieges(27,t); const a0=Math.PI*.78, ang=d=>a0-d/500*2*Math.PI, pt=(d,k)=>[320+(200+k)*Math.cos(ang(d)),120+(84+k*.7)*Math.sin(ang(d))];
+    s+=`<ellipse cx="320" cy="120" rx="208" ry="90" fill="#e4dcc6" stroke="${EN}"/><ellipse cx="320" cy="120" rx="165" ry="62" fill="#a9cf9c" stroke="${EN}"/>`+R(235,85,170,70,'none','#fff','stroke-width="2"')+L(320,85,320,155,'#fff');
+    const dd=t*12; if(!V.coupe||dd<13) {const p=[];for(let d=Math.max(0,dd-V.w*1.5);d<=dd+.1;d+=2) p.push(pt(d,-14)); if(p.length>1) s+=P('M'+p.map(q=>q.map(x=>x.toFixed(1)).join(' ')).join('L'),RO,14);}
+    s+=T(320,120,'vue de dessus',{a:'middle',s:13})+T(20,24,'chronomètre',{s:13,f:GR})+T(20,48,fr(t,1)+' s',{b:1,s:22})+R(0,300,640,140,'#d9d0b8');
+    for(let i=0;i<40;i++){if(V.coupe&&i>=20&&i<23) {s+=R(6+i*15.8,375,12,24,'none',GR);continue;} const h=sieges(i,t),x=12+i*15.8,y=372-h*42,c=i===27?RO:[BL,'#6f8fb5','#8a7350'][i%3]; s+=R(x-6,384,12,20,'#efe8d6',GR)+R(x-5,y,10,404-y,c,'none','rx="4"')+C(x,y-6,5.5,'#e2b691',EN)+L(x-4,y+6,x-7,y+6+14-h*34,c,3)+L(x+4,y+6,x+7,y+6+14-h*34,c,3);}
+    s+=F(200,274,300,274,EN)+T(310,274,'sens de propagation',{s:13}); }
+  if(o==='eau'){ el=t=>eau(2,t); const X=x=>120+x*130; s+=R(0,0,640,210,'#dcecf5'); for(let z=0;z<3;z++){const r=t*.5-.075-z*.3; if(r>0&&r<4.2) s+=`<circle cx="120" cy="105" r="${r*130}" fill="none" stroke="#4d86ad" stroke-width="${3.5-z}" opacity="${Math.max(.15,1-r/4)}"/>`;} s+=C(120,105,4,EN)+T(20,24,'vue de dessus',{s:13,b:1})+C(X(2),105,8,RO,EN)+R(0,210,640,230,'#fffdf6');
+    const p=[];for(let x=0;x<=640;x+=3) p.push(x+' '+(330-34*eau((x-120)/130,t)).toFixed(1)); s+=P('M'+p.join('L')+'V440H0Z','#4d86ad',2.5,EAU)+C(X(2),330-34*eau(2,t)-3,9,RO,EN)+T(20,234,'vue en coupe',{s:13,b:1})+T(X(2),270,'bouchon',{a:'middle',b:1,f:RO})+T(120,270,'impact',{a:'middle',s:13})+F(120,415,120,415)+F(420,410,520,410,EN)+T(410,410,'sens de propagation',{a:'end',s:13})+L(120,374,X(2),374,GR,1.5)+T(250,390,'2 m',{a:'middle',s:13}); }
+  if(o==='son'){ el=t=>air(460,t); const m=26*air(80,t); s+=P('M20 150H45L70 100V340L45 290H20Z',EN,2,'#c9bfa6')+L(74+m,105,74+m,335,EN,5)+R(80,90,550,260,'#eef5f9'); if(V.coupe) s+=R(330,90,300,260,'#fffdf6',GR,'stroke-dasharray="6 5"')+T(480,220,'vide',{a:'middle',b:1,s:18,f:GR}); s+=L(74+m,105,74+m,335,EN,5);
+    for(let x=88;x<630;x+=12){if(V.coupe&&x>330) break; const k=Math.abs(x-460)<6; s+=L(x+26*air(x,t),105,x+26*air(x,t),335,k?RO:'#5b86a6',k?5:2.5);} s+=T(20,370,'haut-parleur',{s:13})+T(460,370,V.coupe?'':'couche d\'air suivie',{a:'middle',s:13,b:1,f:RO})+F(200,60,300,60,EN)+T(310,60,'sens de propagation',{s:13})+T(320,410,'Chaque trait représente une couche d\'air.',{a:'middle',s:13,f:GR}); }
+  ecrire('fig',s); const f=o==='ola'?5:FIN[o], ty=o==='eau'?[-1,1]:[0,1], G=repere({x:60,y:36,w:545,h:220,x0:0,x1:f,y0:ty[0],y1:ty[1],xt:1,yt:.5,yd:1,xl:'t (s)',yl:o==='son'?'déplacement le long de l\'axe':'déplacement vertical'}); const p=[]; for(let u=0;u<=Math.min(t,f);u+=f/300) p.push([u,el(u)]); ecrire('gr',G.s+G.trait(p,RO,3));
+  ecrire('leg',{ola:'Chaque supporter se lève quand il voit son voisin se lever, puis se rassoit. En bas, une partie de la tribune ; en haut, le stade entier.',eau:'Les rides partent du point d\'impact. Leur hauteur est très agrandie.',son:'La membrane avance puis recule une fois. La scène est très ralentie et le déplacement des couches d\'air est très agrandi.'}[o]);
+  ecrire('lec',`Durée écoulée : <b>${fr(t,1)} s</b><br>`+(o==='ola'?(V.coupe?'La ola s\'arrête là où les supporters manquent.':`Distance parcourue par la ola : <b>${fr(t*12,0)} m</b><br>Distance parcourue par le supporter rouge : <b>0 m</b>`):o==='eau'?`Rayon de la première ride : <b>${fr(t*.5,1)} m</b><br>Distance entre le bouchon et l'impact : <b>2,0 m</b>`:V.coupe?'Sans couches d\'air à pousser, le son ne se propage pas.':'La couche rouge revient à sa place après le passage du son.'));
+  ecrire('calc',{ola:'<p>Δt = d / v = 500 / 12 = <b>42 s</b>, moins d\'une minute.</p><p>Le supporter bouge de bas en haut, l\'onde avance à l\'horizontale : onde <b>transversale</b>.</p>',eau:'<p>Milieu : l\'eau. Grandeur perturbée : la hauteur de la surface.</p><p>L\'onde apporte de l\'énergie au bouchon, mais n\'emporte pas de matière.</p><p>Le bouchon monte et descend, l\'onde avance à l\'horizontale : onde <b>transversale</b>.</p>',son:'<p>Les couches d\'air avancent et reculent dans la direction de propagation : onde <b>longitudinale</b>.</p>'}[o]); $('pause').textContent=on||!t||t>=FIN[o]?'Pause':'Reprendre'; };
+demarrer();
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Du panier à la Station spatiale – Mouvement d'un système</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch12-mouvement-d-un-systeme/index.html">Outil · Mouvement d'un système · 1re Spé · Activité 12.1</a></div>
+    <h1>Du panier à la Station spatiale</h1>
+    <div class="meta">Un ballon qui monte et redescend, une Station qui tourne sans moteur : qu'est-ce qui courbe ces trajectoires ? Choisis un point et construis le vecteur variation de vitesse, étape par étape.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <div class="ligne" role="group" aria-label="Mouvement :"><span class="etiq">Mouvement :</span><span class="boutons groupe" id="m" data-def="b"><button class="btn choix" type="button" data-v="b">Ballon de basket</button><button class="btn choix" type="button" data-v="s">Station spatiale</button><button class="btn choix" type="button" data-v="c">Pierre de curling</button></span></div>
+<label class="reglage">Point étudié
+      <input type="range" id="i" min="2" max="7" step="1" value="4" data-u="" data-d="0"><output id="i_o"></output></label>
+<div class="boutons"><button class="btn plein" type="button" id="plus">Étape suivante</button><button class="btn" type="button" id="raz">Effacer la construction</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 470" role="img" aria-label="Positions successives, vecteurs vitesse et construction de la variation de vitesse"></svg>
+    </section>
+<section class="carte"><div class="lecture" id="et"></div></section>
+    </div>
+    <div>
+    <section class="carte"><h3>Données et mesures</h3><div class="lecture" id="lec"></div></section>
+<section class="carte"><label class="coche"><input type="checkbox" id="force"> Tracer la somme des forces qui s'exercent sur le système</label></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher la réponse chiffrée</label><div class="calculs" id="calc"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 2 : construis d'abord Δv au point M₄ sur ta fiche, puis déroule les étapes pour vérifier.</li>
+          <li>Questions 3 et 5 : trace la force. Que remarques-tu sur sa direction et son sens, quel que soit le point ?</li>
+          <li>Question 4 : choisis la Station et change de point : vers où Δv est-il toujours dirigé ?</li>
+          <li>Question 7 : choisis la pierre de curling et compare le sens de Δv à celui du mouvement.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch12-mouvement-d-un-systeme/index.html">← Retour au chapitre 12 : Mouvement d'un système</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 12.1 ---------- */
+let e=0; const IND='₀₁₂₃₄₅₆₇₈'; sur('m',()=>{e=0; const x=V.m==='b'?[2,7,4]:V.m==='s'?[2,4,3]:[2,2,2]; $('i').min=x[0]; $('i').max=x[1]; regler('i',x[2]);}); sur('i',()=>e=Math.min(e,3)); sur('plus',()=>e=Math.min(3,e+1)); sur('raz',()=>e=0);
+const v2=(p,v,k)=>[p[0]+v[0]*k,p[1]+v[1]*k], fl=(p,v,k,c,w)=>F(p[0],p[1],p[0]+v[0]*k,p[1]+v[1]*k,c,w);
+maj=()=>{
+  let s='', M=[], vit, K, t='', ie=V.i; const m=V.m;
+  if(m==='b'){ M=[...Array(8)].map((_,k)=>{const u=k*.1;return [55+150*4.9*u,330-150*(4.9*u-4.905*u*u)];}); vit=k=>[4.9,-(4.9-9.81*.1*k)]; K=18.75;
+    for(let x=0;x<=640;x+=37.5) s+=L(x,0,x,470,'#efe9d8',1); for(let y=0;y<=470;y+=37.5) s+=L(0,y,640,y,'#efe9d8',1);
+    s+=L(20,440,57.5,440,EN,3)+T(66,440,'0,25 m pour les positions, 2 m·s⁻¹ pour les vitesses',{s:13,f:GR}); }
+  if(m==='s'){ M=[170,130,90,50,10].map(a=>[320+165*Math.cos(a*Math.PI/180),235-165*Math.sin(a*Math.PI/180)]); vit=k=>{const a=[170,130,90,50,10][k]*Math.PI/180;return [Math.sin(a),Math.cos(a)];}; K=95;
+    s+=C(320,235,165,'none',GR,'stroke-dasharray="5 6"')+C(320,235,48,'#bcd6ea',EN)+T(320,235,'Terre',{a:'middle',b:1}); }
+  if(m!=='c'){ M.forEach((p,k)=>{s+=C(p[0],p[1],5,EN)+T(p[0]+(m==='s'&&k<2?-12:m==='s'?10:k+1===ie?12:4),p[1]+(m==='s'?(k===2?-16:8):k+1===ie?36:19),'M'+IND[k+1],{a:m==='s'&&k<2?'end':'start',b:k+1===ie});});
+    const a=vit(ie-2), b=vit(ie), P0=M[ie-1], D=[b[0]-a[0],b[1]-a[1]]; const nom=(p,v,k,t,c,dy)=>T(p[0]+v[0]*k+6,p[1]+v[1]*k+(dy||-10),t,{f:c,b:1});
+    if(e<3||m==='b') s+=fl(M[ie-2],a,K,BL)+nom(M[ie-2],a,K,'v'+IND[ie-1],BL)+fl(M[ie],b,K,VE)+nom(M[ie],b,K,'v'+IND[ie+1],VE,m==='s'?14:-10);
+    if(e>=1) s+=fl(P0,b,K,VE,2.5); if(e>=2) s+=fl(v2(P0,b,K),[-a[0],-a[1]],K,BL,2.5)+T(v2(v2(P0,b,K),a,-K/2)[0]+(m==='s'?6:0),v2(v2(P0,b,K),a,-K/2)[1]+(m==='s'?-10:-10),'−v'+IND[ie-1],{f:BL,s:13,b:1}); if(e>=3) s+=fl(P0,D,K,RO,5)+T(P0[0]+D[0]*K-10,P0[1]+D[1]*K+(m==='b'?16:6),'Δv'+IND[ie],{f:RO,b:1,a:'end',s:16});
+    if(V.force){const f=m==='b'?[0,1]:[(320-P0[0])/165,(235-P0[1])/165]; const o=0; s+=F(P0[0]+o,P0[1],P0[0]+o+f[0]*85,P0[1]+f[1]*85,VI,4)+T(P0[0]+o+f[0]*85+10,P0[1]+f[1]*85+(m==='s'?14:0),'F',{f:VI,b:1,s:17});}
+    const no=m==='b'?Math.hypot(...D):null; t=['On connaît les vecteurs vitesse au point d\'avant et au point d\'après.',`On reporte le vecteur v${IND[ie+1]} à partir du point M${IND[ie]}.`,`Au bout, on ajoute l'opposé du vecteur v${IND[ie-1]}.`,`Du point M${IND[ie]} au bout de la construction : c'est Δv${IND[ie]} = v${IND[ie+1]} − v${IND[ie-1]}.`][e];
+    ecrire('lec',m==='b'?`Système : le ballon. Référentiel : terrestre.<br>Valeur de v${IND[ie-1]} : <b>${fr(Math.hypot(...a),1)} m·s⁻¹</b> · valeur de v${IND[ie+1]} : <b>${fr(Math.hypot(...b),1)} m·s⁻¹</b><br>Durée entre deux points : 0,10 s`:'Système : la Station. Référentiel : géocentrique.<br>Vitesse : <b>7,7 km·s⁻¹</b>, constante en valeur<br>Masse : 4,2 × 10⁵ kg · force de la Terre : 3,7 × 10⁶ N');
+    ecrire('calc',m==='b'?`<p>Δv${IND[ie]} est vertical, vers le bas, de valeur <b>${fr(no,1)} m·s⁻¹</b>, quel que soit le point.</p><p>Le poids a la même direction et le même sens.</p>`:'<p>Δv est dirigé vers le centre de la Terre, comme la force de gravitation.</p><p>En 1,0 s : Δv = F × Δt / m = 3,7 × 10⁶ × 1,0 / 4,2 × 10⁵ = <b>8,8 m·s⁻¹</b></p><p>C\'est très peu devant 7 700 m·s⁻¹ : c\'est surtout la direction de la vitesse qui change.</p>');
+  } else { const k=130; s+=R(0,130,640,200,'#e6f1f7')+[[110,2],[370,1.8]].map(([x,v],j)=>`<ellipse cx="${x}" cy="230" rx="30" ry="24" fill="#8d8b85" stroke="${EN}" stroke-width="2"/>`+F(x+30,230,x+30+v*k*.8,230,j?VE:BL,4)+T(x+30+v*k*.4,206,fr(v,1)+' m·s⁻¹',{a:'middle',b:1,f:j?VE:BL})+T(x,276,j?'1,0 s plus tard':'au début',{a:'middle',s:13,f:GR})).join('')+T(20,150,'glace, vue de dessus',{s:13,f:GR});
+    if(e>=1) s+=F(150,370,150+1.8*k,370,VE,4)+T(144,370,'v₂',{a:'end',f:VE,b:1}); if(e>=2) s+=F(150+1.8*k,390,150+1.8*k-2*k,390,BL,4)+T(150+1.8*k+10,392,'−v₁',{f:BL,b:1}); if(e>=3) s+=F(150,420,150-.2*k,420,RO,5)+T(162,421,'Δv',{f:RO,b:1}); if(V.force) s+=F(340,300,270,300,VI,4)+T(262,300,'F',{a:'end',f:VI,b:1,s:17});
+    t=['La pierre glisse vers la droite et ralentit.','On trace la vitesse à la fin, v₂.','Au bout, on ajoute l\'opposé de la vitesse au début, v₁.','Δv = v₂ − v₁ est dirigé vers la gauche, opposé au mouvement.'][e]; ecrire('lec','Système : la pierre, m = 19 kg. Référentiel : terrestre.<br>Vitesse : de <b>2,0</b> à <b>1,8 m·s⁻¹</b> en 1,0 s'); ecrire('calc','<p>Δv = 1,8 − 2,0 = −0,2 m·s⁻¹ : opposé au mouvement</p><p>Somme des forces : F = m × Δv / Δt = 19 × 0,2 / 1,0 = <b>3,8 N</b>, opposée au mouvement (frottements de la glace)</p>'); }
+  ecrire('fig',s); ecrire('et',`<b>Étape ${e} sur 3.</b> ${t}`); $('plus').disabled=e>2; $('i').disabled=m==='c'; };
+demarrer();
+</script>
+</body>
+</html>

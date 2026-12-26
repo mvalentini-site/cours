@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combien de temps tiendra la pile ? – Énergie électrique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/parcours.css?v=4">
+<style>
+body{--accent:var(--blue);--crumb:#a9c4ea;}
+.une-colonne.en-onglets .layout{max-width:1400px;padding-top:24px;gap:18px;}
+main{min-width:0}
+aside .meta{margin-bottom:0}
+.kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2);}
+.kicker a:hover{color:var(--ink);}
+h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.carte{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;margin-bottom:12px;}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:1000px){.plan{grid-template-columns:minmax(0,1fr);}}
+.commandes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.reglage{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;max-width:640px;font-size:15px;}
+.reglage input{flex:1;min-width:70px;accent-color:var(--accent);}
+.reglage output{font-weight:800;font-size:18px;min-width:92px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.boutons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.btn{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px;}
+.btn:hover,.btn:focus-visible{border-color:var(--ink);outline:none;}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.plein{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600;}
+.btn.choix[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.etiq{font-size:15px;color:var(--faded);}
+.coche{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;}
+.coche input{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
+.schema{padding:8px;}
+svg.fig{display:block;width:100%;height:auto;max-height:80vh;background:#fffdf6;}
+svg text{font-family:var(--font);}
+.petit{font-size:13px;color:var(--faded);line-height:1.45;margin:6px 8px 4px;}
+sup,sub{font-size:.72em;line-height:0;}
+.lecture{font-size:15.5px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.lecture b{font-weight:800;}
+.calculs{font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px;}
+.calculs p{padding:6px 0;border-bottom:1px dashed var(--rule);}
+.calculs p:last-child{border-bottom:none;padding-bottom:0;}
+.cache .voir:not(:checked){} .cache:not(:has(.voir:checked)) .calculs{display:none;}
+.tab-wrap{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid rgba(28,18,8,.3);padding:6px;text-align:center;font-size:14.5px;line-height:1.4;}
+thead th{background:var(--paper2);font-weight:600;}
+tbody th{text-align:left;font-weight:500;background:var(--paper);}
+td.ok{background:#e3f0e2;} td.non{background:#f8e0da;} tr.actif td,tr.actif th{background:#fdf3d3;}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);max-width:100%;}
+.mini{font:inherit;width:28px;height:28px;border:1px solid var(--rule);background:var(--paper);border-radius:4px;cursor:pointer;font-weight:800;}
+.mini:hover{border-color:var(--ink);}
+.juste{color:var(--green);font-weight:600;} .faux{color:var(--red);font-weight:600;}
+.faire ul{list-style:none;font-size:14.5px;}
+.faire li{padding:4px 0 4px 16px;position:relative;}
+.faire li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:7px;border:1.5px solid var(--faded2);transform:rotate(45deg);}
+.retour{font-size:15px;margin:6px 0 30px;}
+.retour a{color:var(--ink);}
+</style>
+<link rel="stylesheet" href="../assets/css/bandeau.css?v=72e515a4">
+</head>
+<body class="une-colonne en-onglets">
+
+<!-- bandeau du site : début -->
+<header class="bandeau-site">
+  <a class="brand" href="../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../index.html#accueil">Accueil</a>
+    <a href="../index.html#1ere-spe">1res Spé</a>
+    <a href="../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../index.html#5eme">5ème</a>
+    <a href="../index.html#4eme">4ème</a>
+    <a href="../index.html#outils" aria-current="page">Outils</a>
+    <a href="../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../index.html#postbac">Post Bac.</a>
+    <a href="../index.html#profs">Profs</a>
+    <a href="../index.html#apropos">À propos</a>
+  </nav>
+</header>
+<!-- bandeau du site : fin -->
+
+<div class="layout">
+  <aside>
+    <div class="kicker"><a href="../1ere-spe/ch13-energie-des-systemes-electriques/index.html">Outil · Énergie électrique · 1re Spé · Activité 13.1</a></div>
+    <h1>Combien de temps tiendra la pile ?</h1>
+    <div class="meta">Une petite lampe sur une pile plate neuve. Règle l'intensité, ferme l'interrupteur et regarde la charge s'écouler jusqu'à ce que la pile soit déchargée.</div>
+  </aside>
+
+<main>
+  <section class="carte commandes">
+    <label class="reglage">Intensité du courant
+      <input type="range" id="I" min="0.05" max="0.95" step="0.01" value="0.2" data-u="A" data-d="2"><output id="I_o"></output></label>
+<div class="boutons"><button class="btn plein" type="button" id="go">Fermer l'interrupteur</button><button class="btn" type="button" id="h">Avancer d'une demi-heure</button><button class="btn" type="button" id="raz">Pile neuve</button></div>
+  </section>
+
+  <div class="plan">
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="fig" viewBox="0 0 640 400" role="img" aria-label="Circuit avec la pile, l&#x27;interrupteur, la lampe et l&#x27;ampèremètre"></svg>
+      <p class="petit">Temps accéléré : une heure dure environ 4 secondes. Les points représentent la charge qui circule : plus l'intensité est grande, plus il en passe par seconde.</p>
+    </section>
+    </div>
+    <div>
+    <section class="carte schema">
+      <svg class="fig" id="cur" viewBox="0 0 640 370" role="img" aria-label="Tension de la pile en fonction de la charge délivrée"></svg>
+      <p class="petit">Courbe du document 1, mesurée par le fabricant pour un courant d'environ 0,2 A.</p>
+    </section>
+<section class="carte"><h3>Relevés</h3><div class="lecture" id="lec"></div></section>
+<section class="carte"><h3>Tes décharges complètes</h3><div class="tab-wrap"><table id="tab"></table></div></section>
+<section class="carte cache"><label class="coche"><input type="checkbox" class="voir" id="v_calc"> Afficher la relation (questions 2, 5 et 6)</label><div class="calculs" id="calc"></div></section>
+      <section class="carte faire">
+        <h3>Ce que tu peux faire</h3>
+        <ul>
+          <li>Question 1 : repère sur la courbe la charge délivrée quand la tension atteint 2,7 V.</li>
+          <li>Question 2 : décharge la pile avec 0,95 A, 0,5 A, 0,2 A puis 0,1 A et compare les durées à ton tableau.</li>
+          <li>Question 4 : règle ici l'intensité que tu as mesurée au laboratoire.</li>
+          <li>Question 5 : calcule la durée, compare-la à ton estimation, puis lance la décharge.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <p class="retour"><a href="../1ere-spe/ch13-energie-des-systemes-electriques/index.html">← Retour au chapitre 13 : Énergie des systèmes électriques</a></p>
+</main>
+</div>
+
+<script>
+/* ---------- outils communs : réglages, écriture des nombres, dessin ---------- */
+const $=id=>document.getElementById(id);
+const BL='#1c3d6e', RO='#a63020', VE='#2a5c3a', OC='#e8b04a', VI='#3a1c6b', EN='#1c1208', GR='#5f4e33', EAU='#cfe3f0';
+const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), melange=(a,b,u)=>a+(b-a)*borne(u);
+const fr=(v,d=2)=>{let s=(Math.abs(v)<.5*10**-d?0:v).toFixed(d); const [e,f]=s.replace('-','').split('.');
+  return (s[0]==='-'?'−':'')+(e.length>4?e.replace(/\B(?=(\d{3})+$)/g,'\u202f'):e)+(f?','+f:'');};
+const exposant=n=>String(n).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(v,d=2)=>{if(!v) return '0'; let [m,e]=v.toExponential(d).split('e'); return (m[0]==='-'?'−':'')+m.replace('-','').replace('.',',')+' × 10'+exposant(+e);};
+const teinte=(a,b,u)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),p=h(a),q=h(b);return 'rgb('+p.map((x,i)=>Math.round(melange(x,q[i],u))).join()+')';};
+// dessin SVG : chaque fonction rend un morceau de SVG
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" fill="${o.f||EN}" text-anchor="${o.a||'start'}"${o.b?' font-weight="800"':''} dominant-baseline="${o.v||'central'}"${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=EN,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const R=(x,y,w,h,f='none',c='none',e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${c}" ${e}/>`;
+const C=(x,y,r,f='none',c='none',e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${c}" ${e}/>`;
+const P=(d,c=EN,w=2,f='none',e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const F=(x1,y1,x2,y2,c=RO,w=3)=>{const l=Math.hypot(x2-x1,y2-y1); if(l<2) return ''; const t=Math.min(12,l*.6),u=(x2-x1)/l,v=(y2-y1)/l,a=x2-u*t,b=y2-v*t,k=t*.45;
+  return L(x1,y1,a,b,c,w)+`<path d="M${x2} ${y2}L${a-v*k} ${b+u*k}L${a+v*k} ${b-u*k}Z" fill="${c}"/>`;};
+const boule=(x,y,r,c,t,ft='#fff')=>C(x,y,r,c)+(t?T(x,y,t,{a:'middle',s:Math.max(9,r*.85),f:ft,b:1}):'');
+// repère gradué : g = {x,y,w,h, x0,x1,y0,y1, xt,yt (pas), xl,yl (titres), xd,yd (décimales)}
+function repere(g){
+  const X=v=>g.x+(v-g.x0)/(g.x1-g.x0)*g.w, Y=v=>g.y+g.h-(v-g.y0)/(g.y1-g.y0)*g.h; let s=R(g.x,g.y,g.w,g.h,'#fff');
+  for(let v=g.x0;v<=g.x1+1e-9*Math.abs(g.x1)+1e-12;v+=g.xt) s+=L(X(v),g.y,X(v),g.y+g.h,'#e6dfcb',1)+T(X(v),g.y+g.h+14,fr(v,g.xd||0),{a:'middle',s:12,f:GR});
+  for(let v=g.y0;v<=g.y1+1e-9*Math.abs(g.y1)+1e-12;v+=g.yt) s+=L(g.x,Y(v),g.x+g.w,Y(v),'#e6dfcb',1)+T(g.x-7,Y(v),fr(v,g.yd||0),{a:'end',s:12,f:GR});
+  const z=g.y0<0&&g.y1>0?Y(0):g.y+g.h;
+  s+=L(g.x,g.y,g.x,g.y+g.h,EN,1.5)+L(g.x,z,g.x+g.w,z,EN,1.5)+T(g.x+g.w,g.y+g.h+32,g.xl,{a:'end',s:13,b:1})+T(g.x,g.y-13,g.yl,{s:13,b:1});
+  return {X,Y,s,trait:(pts,c=BL,w=2.5,e='')=>pts.length?P('M'+pts.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),c,w,'none',e):'',
+    croix:(x,y,c=RO)=>P(`M${X(x)-5} ${Y(y)}h10M${X(x)} ${Y(y)-5}v10`,c,2)};
+}
+// réglages : V[id] contient toujours la valeur de chaque curseur, choix ou case
+const V={}; let maj=()=>{}, tic=null, avant=0;
+const lire=e=>{V[e.id]=+e.value; const o=$(e.id+'_o'); if(o) o.textContent=fr(+e.value,+e.dataset.d)+(e.dataset.u?'\u00a0'+e.dataset.u:'');};
+const regler=(id,v)=>{const e=$(id); if(e.classList.contains('groupe')){V[id]=v; e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));} else if(e.type==='checkbox') V[id]=e.checked=!!+v; else {e.value=v; lire(e);}};
+const quand={}, sur=(id,f)=>{const e=$(id); if(e.tagName==='BUTTON') e.onclick=()=>{f(); maj();}; else quand[id]=f;};
+const change=id=>{if(quand[id]) quand[id](); maj();};
+const ecrire=(id,h)=>{const e=$(id); if(e._h!==h){e._h=h; e.innerHTML=h;}};
+function demarrer(){
+  document.querySelectorAll('input[type=range]').forEach(e=>{lire(e); e.oninput=()=>{lire(e); change(e.id);};});
+  document.querySelectorAll('.groupe').forEach(g=>{regler(g.id,g.dataset.def); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{regler(g.id,b.dataset.v); change(g.id);});});
+  document.querySelectorAll('.coche input').forEach(e=>{V[e.id]=e.checked; e.onchange=()=>{V[e.id]=e.checked; change(e.id);};});
+  maj();
+  // état préparé dans l'adresse, par exemple ?m=130&lancer (curseur, choix, case ou bouton)
+  new URLSearchParams(location.search).forEach((v,k)=>{const e=$(k); if(!e) return; if(e.tagName==='BUTTON') e.click(); else {regler(k,v===''?1:v); change(k);}});
+  if(tic) requestAnimationFrame(function pas(ms){const dt=Math.min(.05,(ms-avant)/1000||0); avant=ms; tic(dt); requestAnimationFrame(pas);});
+}
+
+/* ---------- simulation de l'activité 13.1 ---------- */
+const UQ=[[0,4.62],[.04,4.36],[.1,4.18],[.2,4.03],[.3,3.94],[.4,3.85],[.5,3.76],[.6,3.65],[.7,3.5],[.8,3.29],[.9,2.95],[.95,2.7]], U=q=>{const i=Math.max(1,UQ.findIndex(p=>p[0]>=q-1e-9)); const [a,b]=[UQ[i-1],UQ[i]]; return melange(a[1],b[1],(q-a[0])/(b[0]-a[0]));};
+let q=0,t=0,on=false,ph=0,tab=[], pur=true; const fin=()=>q>=.95-1e-9, avance=d=>{const x=Math.min(d,(.95-q)/V.I); q+=V.I*x;t+=x;if(q>=.95-1e-9){q=.95;on=false;if(pur&&!tab.some(l=>l[0]===V.I)){tab.push([V.I,t]);if(tab.length>6)tab.shift();}}};
+sur('go',()=>{if(!fin()) on=!on;}); sur('h',()=>avance(.5)); sur('raz',()=>{q=t=0;on=false;pur=true;}); sur('I',()=>{if(q>0) pur=false;});
+tic=dt=>{if(on){ph+=dt*V.I*420;avance(dt/4);maj();}};
+maj=()=>{
+  let s=P('M130 170V80H510V320H130V250',EN,3)+R(85,170,90,80,'#d8702a',EN,'rx="4" stroke-width="2"')+R(85,200,90,50,'#35322d')+T(130,226,'4,5 V',{a:'middle',b:1,f:'#fff'})+T(150,160,'+',{b:1,s:20})+T(150,264,'−',{b:1,s:20});
+  s+=R(290,70,60,20,'#fffdf6')+L(290,80,on?350:342,on?80:54,EN,4)+C(290,80,4,EN)+C(350,80,4,EN)+T(320,34,on?'interrupteur fermé':'interrupteur ouvert',{a:'middle',s:13,f:GR});
+  const u=on?borne(V.I/.5,.25,1)*(U(q)/4.6)**2:0; s+=(u?C(510,200,30+42*u,'#f8d34a','none',`opacity="${(.2+.3*u).toFixed(2)}"`):'')+C(510,200,28,'#fffdf6',EN,'stroke-width="3"')+L(490,180,530,220,EN,3)+L(530,180,490,220,EN,3)+T(550,240,'lampe',{s:13,f:GR})+C(320,320,30,'#fffdf6',EN,'stroke-width="3"')+T(320,320,'A',{a:'middle',b:1,s:22})+T(320,368,on?fr(V.I,2)+' A':'0,00 A',{a:'middle',b:1,s:18})+T(362,336,'A',{s:12,f:GR})+T(278,336,'COM',{a:'end',s:12,f:GR});
+  if(on){const per=[[130,170],[130,80],[510,80],[510,320],[130,320],[130,250]], lg=[90,380,240,380,70]; const N=Math.round(6+V.I*40); for(let i=0;i<N;i++){let d=(ph+i*1160/N)%1160,k=0;while(d>lg[k]){d-=lg[k];k++;} const a=per[k],b=per[k+1],x=a[0]+(b[0]-a[0])*d/lg[k],y=a[1]+(b[1]-a[1])*d/lg[k]; if(Math.hypot(x-510,y-200)>30&&Math.hypot(x-320,y-320)>32) s+=C(x,y,5,OC,EN);} s+=F(200,80,230,80,RO,3)+T(215,60,'I',{b:1,f:RO,a:'middle'});}
+  s+=T(20,30,fr(t,2)+' h',{b:1,s:24})+T(20,56,'temps écoulé',{s:13,f:GR})+R(40,170,22,80,'#fff',EN)+R(41,170+79*q/.95,20,80*(1-q/.95),fin()?RO:VE)+T(51,268,'charge',{a:'middle',s:11,f:GR}); ecrire('fig',s);
+  const G=repere({x:60,y:36,w:545,h:270,x0:0,x1:1.2,y0:2.4,y1:4.8,xt:.1,yt:.3,xd:1,yd:1,xl:'charge délivrée Q (A·h)',yl:'tension U (V)'}); s=G.s+G.trait([...UQ,[.99,2.42]],'#a9bdd6',2)+G.trait([...UQ.filter(p=>p[0]<q),[q,U(q)]],BL,4)+L(60,G.Y(2.7),605,G.Y(2.7),RO,1.5,'stroke-dasharray="6 5"')+T(600,G.Y(2.7)-10,'pile déchargée',{a:'end',s:12,f:RO})+C(G.X(q),G.Y(U(q)),6,RO); ecrire('cur',s);
+  ecrire('lec',`Intensité : <b>${fr(V.I,2)} A</b> · durée écoulée : <b>${fr(t,2)} h</b><br>Charge délivrée : <b>${fr(q,3)} A·h</b> · tension : <b>${fr(U(q),1)} V</b><br>`+(fin()?'<span class="faux">La pile est déchargée.</span> Remets une pile neuve.':q>0?'La pile n\'est pas encore déchargée.':'La pile est neuve.'));
+  const l=[...tab].sort((a,b)=>b[0]-a[0]); ecrire('tab','<tbody><tr><th>I (A)</th>'+(l.map(x=>`<td>${fr(x[0],2)}</td>`).join('')||'<td>laisse une pile neuve se décharger sans changer I</td>')+'</tr><tr><th>Δt (h)</th>'+(l.map(x=>`<td>${fr(x[1],1)}</td>`).join('')||'<td>…</td>')+'</tr></tbody>');
+  ecrire('calc',`<p>Q = I × Δt, donc Δt = Q / I = 0,95 / ${fr(V.I,2)} = <b>${fr(.95/V.I,1)} h</b></p><p>L'intensité est la charge qui passe chaque seconde : I = Q / Δt.</p><p>La capacité de 0,95 A·h a été mesurée à 0,2 A environ. Avec une intensité très différente, la vraie durée peut s'écarter de ce calcul.</p>`); $('go').textContent=on?'Ouvrir l\'interrupteur':'Fermer l\'interrupteur'; $('go').disabled=$('h').disabled=fin(); };
+demarrer();
+</script>
+</body>
+</html>
