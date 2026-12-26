@@ -140,20 +140,26 @@ def outils_par_chapitre():
         m = re.search(r"file:'(Outils/[^']+)', title:'((?:[^'\\]|\\.)*)', sub:'((?:[^'\\]|\\.)*)'.*chapitres:\[([^\]]*)\]", ligne)
         if m and not ligne.lstrip().startswith("//"):
             fichier, titre, sous = (x.replace("\\'", "'") for x in m.groups()[:3])
+            rub = "cours" if "rubrique:'cours'" in ligne else "outils"  # flashcards : rangées dans « Cours »
             for ch in re.findall(r"'([^']+)'", m.group(4)):
-                par.setdefault(ch, []).append((fichier, titre, sous))
+                par.setdefault(ch, []).append((fichier, titre, sous, rub))
     return par
 
 
+def carte_outil(f, t, s, fmt="Outil"):
+    return (f'        <a class="piece outil" href="../../{html.escape(f)}"><span class="nom"><b>{html.escape(t)}</b>'
+            f'<small>{html.escape(s)}</small></span><span class="fmt">{fmt}</span></a>')
+
+
 def bloc_outils(outils):
-    cartes = "\n".join(
-        f'        <a class="piece outil" href="../../{html.escape(f)}"><span class="nom"><b>{html.escape(t)}</b>'
-        f'<small>{html.escape(s)}</small></span><span class="fmt">Outil</span></a>' for f, t, s in outils)
+    cartes = "\n".join(carte_outil(f, t, s) for f, t, s in outils)
     return ('    <section class="rubrique outils">\n      <h2>Outils interactifs</h2>\n'
             f'      <div class="pieces">\n{cartes}\n      </div>\n    </section>')
 
 
 def corps(docs, outils=()):
+    revisions = [o[:3] for o in outils if o[3] == "cours"]
+    outils = [o[:3] for o in outils if o[3] != "cours"]
     groupes = {c: [] for c in RUBRIQUES}
     activites = {}
     for nom, url in docs:
@@ -193,8 +199,12 @@ def corps(docs, outils=()):
         if diapos:
             contenu = f'      <div class="duo">\n{contenu}\n      </div>'
         blocs.append(section("act", "Activités", contenu))
-    if groupes["cours"]:
-        blocs.insert(0, section("cours", RUBRIQUES["cours"], pieces(groupes["cours"])))
+    if groupes["cours"] or revisions:
+        contenu = pieces(groupes["cours"]) if groupes["cours"] else ""
+        if revisions:
+            cartes = "\n".join(carte_outil(f, t, s, "Révision") for f, t, s in revisions)
+            contenu = (contenu + "\n" if contenu else "") + f'      <div class="pieces">\n{cartes}\n      </div>'
+        blocs.insert(0, section("cours", RUBRIQUES["cours"], contenu))
     if outils:
         blocs.append(bloc_outils(outils))
     for c in ("atelier", "exo", "autre"):

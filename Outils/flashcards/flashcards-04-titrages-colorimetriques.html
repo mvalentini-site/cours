@@ -5,79 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Michel Valentini">
 <title>Flashcards 4 – Titrages colorimétriques</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
-        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
-  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
-  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
-  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
-  header h1 span{color:var(--bleu)}
-  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  /* Jetons du site (assets/css/parcours.css) */
+  :root{--paper:#f6f1e4;--paper2:#ede7d3;--surface:#fdfaf0;--ink:#1c1208;--faded:#5f4e33;--faded2:#87704c;
+        --rule:rgba(28,18,8,.16);--blue:#1c3d6e;--green:#2a5c3a;--red:#a63020;--purple:#3a1c6b;--orange:#b5651d;--olive:#3a3a1c;
+        --accent:var(--blue);--font:'Bricolage Grotesque',system-ui,sans-serif;--jaune:#fdf3d3}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:17px}
+  body{background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5;min-height:100vh}
+  a{color:inherit}
+  /* bandeau du site (assets/css/bandeau.css) */
+  .bandeau-site{position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;
+    background:var(--ink);color:var(--paper);padding:0 clamp(16px,4vw,48px);height:52px;font-size:14px}
+  .bandeau-site a{color:inherit;text-decoration:none;white-space:nowrap}
+  .bandeau-site .brand{font-weight:600;letter-spacing:-.01em}
+  .bandeau-site nav{display:flex;align-items:center;gap:4px}
+  .bandeau-site nav a{padding:6px 12px;border-radius:999px;opacity:.7}
+  .bandeau-site nav a:hover,.bandeau-site nav a[aria-current]{opacity:1;background:rgba(255,255,255,.12)}
+  .bandeau-site nav .sep{width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 6px}
+  @media (max-width:820px){.bandeau-site{height:auto;flex-wrap:wrap;padding-block:10px;gap:6px}
+    .bandeau-site nav{width:100%;overflow-x:auto;padding-bottom:2px}}
+
+  .wrap{max-width:860px;margin:0 auto;padding:32px clamp(16px,4vw,48px) 72px;display:flex;flex-direction:column;gap:14px}
+  .kicker{font-size:14px;color:var(--faded);margin-bottom:2px}
+  .kicker a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faded2)}
+  .kicker a:hover{color:var(--ink)}
+  h1{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1;letter-spacing:-.02em;font-variation-settings:'opsz' 96}
+  .meta{font-size:15px;color:var(--faded);max-width:62ch}
+  .panel{background:var(--surface);border:1px solid var(--rule);padding:14px 16px}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
-  .chip b{font-weight:650}
-  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
-  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
-  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
-  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
-  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
-  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
-  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
-  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
-  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+  .chip{font:inherit;font-size:14.5px;padding:6px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:4px}
+  .chip:hover,.chip:focus-visible{border-color:var(--ink);outline:none}
+  .chip b{font-weight:600}
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:var(--paper2);box-shadow:inset 0 0 0 1px var(--rule)}
+  .chip .dot.ok{background:#4f9a5e;box-shadow:none} .chip .dot.mid{background:#d99a3a;box-shadow:none}
+  .opts{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:10px;font-size:14.5px}
+  .opts label{display:flex;gap:8px;align-items:center;cursor:pointer}
+  .opts input{width:16px;height:16px;accent-color:var(--accent)}
+  .capline{font-size:14px;color:var(--faded);margin-top:8px;min-height:1.2em}
+  .bar{height:6px;background:var(--paper2);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:14px;color:var(--faded);margin-top:6px;font-variant-numeric:tabular-nums}
+  .count .ok{color:var(--green);font-weight:600} .count .ko{color:var(--red);font-weight:600}
 
   .scene{perspective:1400px;cursor:pointer;outline:none}
+  .scene:focus-visible .face{box-shadow:0 0 0 3px rgba(28,61,110,.3)}
   .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
   .scene.flipped .flash{transform:rotateY(180deg)}
-  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
-        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
-  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
-  .face.front{border-top:6px solid var(--bleu)}
-  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
-  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
-  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
-  .q{font-size:1.28rem;line-height:1.45;text-align:center}
-  .a{font-size:1.15rem;line-height:1.5}
-  .a .main{font-size:1.25rem;text-align:center}
-  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
-  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
-  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
-  .u{color:var(--muted);font-size:.92em}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);
+        border:1px solid var(--rule);padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.front{box-shadow:inset 0 4px 0 var(--blue)}
+  .face.back{transform:rotateY(180deg);background:#fffdf6;box-shadow:inset 0 4px 0 var(--green)}
+  .tag{position:absolute;top:14px;left:18px;font-size:13px;font-weight:600;color:var(--faded)}
+  .tag .k{margin-left:8px;font-weight:500}
+  .k.def{color:var(--blue)} .k.rel{color:var(--purple)} .k.calc{color:var(--orange)} .k.piege{color:var(--red)} .k.odg{color:var(--green)} .k.exp{color:var(--olive)}
+  .q{font-size:1.3rem;line-height:1.4;text-align:center;font-weight:500;letter-spacing:-.005em}
+  .a{font-size:1.08rem;line-height:1.5}
+  .a .main{font-size:1.2rem;text-align:center}
+  .a .why{font-size:.94rem;color:var(--faded);border-left:3px solid var(--rule);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--faded2)}
+  .box{display:inline-block;border:2px solid var(--red);border-radius:4px;padding:1px 9px}
+  .u{color:var(--faded);font-size:.92em}
   .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
   .m .r,.m sub{font-style:normal}
+  sup,sub{font-size:.72em;line-height:0}
   .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
   .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
   .fr>span:last-child{padding:0 .2em}
   .vec{position:relative;display:inline-block}
   .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
-  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  .hl{background:var(--jaune);padding:0 .2em}
   svg{display:block;margin:4px auto 0;max-width:100%}
+  svg text{font-family:var(--font)}
 
-  .btns{display:flex;gap:10px}
-  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
-  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
-  .btns button:disabled{opacity:.35;cursor:default}
-  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .btns{display:flex;gap:8px}
+  .btn{flex:1;font:inherit;font-size:15.5px;font-weight:600;padding:11px 10px;border-radius:4px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+  .btn:hover:not(:disabled),.btn:focus-visible{border-color:var(--ink);outline:none}
+  .btn:disabled{opacity:.4;cursor:default}
+  .b-flip{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .b-flip:hover:not(:disabled){background:var(--ink);border-color:var(--ink)}
+  .b-ok{color:var(--green)} .b-ko{color:var(--red)}
+  .b-ok:not(:disabled){border-color:var(--green)} .b-ko:not(:disabled){border-color:var(--red)}
+  .keys{font-size:13px;color:var(--faded2);text-align:center}
   .end{text-align:center;display:none}
-  .end h2{margin:4px 0 6px;font-size:1.3rem}
-  .end p{margin:6px 0 14px;color:var(--muted)}
-  .end .row{display:flex;gap:10px;flex-wrap:wrap}
-  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
-  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
-  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
-  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+  .end h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:4px 0 6px}
+  .end p{margin:6px 0 14px;color:var(--faded)}
+  .end .row{display:flex;gap:8px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:14.5px;background:#fff}
+  .end td{padding:5px 10px;border:1px solid rgba(28,18,8,.2);text-align:left}
+  footer{font-size:13px;color:var(--faded2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+  footer a{text-decoration:none} footer a:hover{color:var(--ink);text-decoration:underline}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1rem} .a .main{font-size:1.08rem} .flash{min-height:340px} .keys{display:none} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<header class="bandeau-site">
+  <a class="brand" href="../../index.html#accueil">Cahier de physique-chimie</a>
+  <nav>
+    <a href="../../index.html#accueil">Accueil</a>
+    <a href="../../index.html#1ere-spe" aria-current="page">1res Spé</a>
+    <a href="../../index.html#1ere-ens">Ens. Sci.</a>
+    <a href="../../index.html#5eme">5ème</a>
+    <a href="../../index.html#4eme">4ème</a>
+    <a href="../../index.html#outils">Outils</a>
+    <a href="../../index.html#actus">Actus</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="../../index.html#postbac">Post Bac.</a>
+    <a href="../../index.html#profs">Profs</a>
+    <a href="../../index.html#apropos">À propos</a>
+  </nav>
+</header>
+
 <div class="wrap">
-  <header>
-    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
-    <h1><span>Chapitre 4</span> — Titrages colorimétriques</h1>
-  </header>
+  <div>
+    <div class="kicker"><a href="../../1ere-spe/ch04-titrages/index.html">← Chapitre 4 · Titrages colorimétriques · 1re Spé</a></div>
+    <h1>Flashcards</h1>
+  </div>
+  <p class="meta">Lis la question, cherche la réponse dans ta tête, puis retourne la carte. Choisis une capacité pour ne réviser qu'elle.</p>
 
   <div class="panel">
     <div class="chips" id="chips"></div>
@@ -98,9 +145,9 @@
       </div>
     </div>
     <div class="btns" style="margin-top:12px">
-      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
-      <button class="b-flip" id="bflip">Retourner</button>
-      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+      <button class="btn b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="btn b-flip" id="bflip">Retourner</button>
+      <button class="btn b-ok" id="bok" disabled>✓ Je savais</button>
     </div>
     <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
   </div>
@@ -110,12 +157,12 @@
     <p id="endText"></p>
     <table id="endTab"></table>
     <div class="row">
-      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
-      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+      <button class="btn b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="btn b-flip" id="brestart">Recommencer tout le paquet</button>
     </div>
   </div>
 
-  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+  <footer><span>M. Valentini · Lycée Sévigné</span><span>Ta progression reste enregistrée dans ce navigateur.</span></footer>
 </div>
 
 <script>
