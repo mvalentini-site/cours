@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Michel Valentini">
+<title>Flashcards 10 – Interactions et champs</title>
+<style>
+  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
+        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
+  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
+  header h1 span{color:var(--bleu)}
+  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip b{font-weight:650}
+  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
+  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+
+  .scene{perspective:1400px;cursor:pointer;outline:none}
+  .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .scene.flipped .flash{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
+        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
+  .face.front{border-top:6px solid var(--bleu)}
+  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
+  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
+  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
+  .q{font-size:1.28rem;line-height:1.45;text-align:center}
+  .a{font-size:1.15rem;line-height:1.5}
+  .a .main{font-size:1.25rem;text-align:center}
+  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
+  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
+  .u{color:var(--muted);font-size:.92em}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
+  .m .r,.m sub{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+  .fr>span:last-child{padding:0 .2em}
+  .vec{position:relative;display:inline-block}
+  .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
+  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  svg{display:block;margin:4px auto 0;max-width:100%}
+
+  .btns{display:flex;gap:10px}
+  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
+  .btns button:disabled{opacity:.35;cursor:default}
+  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .end{text-align:center;display:none}
+  .end h2{margin:4px 0 6px;font-size:1.3rem}
+  .end p{margin:6px 0 14px;color:var(--muted)}
+  .end .row{display:flex;gap:10px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
+  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
+    <h1><span>Chapitre 10</span> — Interactions et champs</h1>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="chips"></div>
+    <div class="capline" id="capline"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="shuffle" checked> Mélanger les cartes</label>
+      <label><input type="checkbox" id="reverse" checked> Revoir à la fin les cartes ratées</label>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="pos"></span><span><span class="ok" id="nok">0 ✓</span> · <span class="ko" id="nko">0 ✗</span></span></div>
+    <div class="scene" id="scene" tabindex="0" aria-live="polite" style="margin-top:10px">
+      <div class="flash">
+        <div class="face front"><div class="tag" id="tagF"></div><div class="q" id="q"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+        <div class="face back"><div class="tag" id="tagB"></div><div class="a" id="a"></div><div class="hint">Sois honnête : savais-tu répondre ?</div></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="b-flip" id="bflip">Retourner</button>
+      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+    </div>
+    <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
+  </div>
+
+  <div class="panel end" id="end">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <table id="endTab"></table>
+    <div class="row">
+      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+    </div>
+  </div>
+
+  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+</div>
+
+<script>
+/* ============ Contenu du chapitre ============
+   type : def, rel, calc, piege, odg, exp */
+const CHAPITRE = {num:"10", titre:"Interactions et champs", cle:"fc-1re-10"};
+
+const CAPACITES = {
+  "C10.1":"Interpréter des expériences mettant en jeu l'interaction électrostatique.",
+  "C10.2":"Utiliser la loi de Coulomb.",
+  "C10.3":"Citer les analogies entre la loi de Coulomb et la loi d'interaction gravitationnelle.",
+  "C10.4":"Utiliser les expressions vectorielles des forces et des champs de gravitation et électrostatique.",
+  "C10.5":"Caractériser localement une ligne de champ.",
+  "C10.6":"Illustrer l'interaction électrostatique. Cartographier un champ électrostatique."
+};
+
+const F=`<span class="vec">F</span>`, G=`<span class="vec">G</span>`, E=`<span class="vec">E</span>`, U=`<span class="vec">u</span>`;
+
+const CARTES = [
+ // C10.1
+ {c:"C10.1",t:"def",q:"Quelle est la charge d'un proton ? d'un électron ? Que vaut <span class='m'>e</span> ?",
+  a:`<div class="main">Proton : <b>+<span class="m">e</span></b> ; électron : <b>−<span class="m">e</span></b><br><span class="box"><span class="m">e</span> = 1,60 × 10<sup>−19</sup> C</span></div><div class="why"><span class="m">e</span> est la charge élémentaire.</div>`},
+ {c:"C10.1",t:"def",q:"Quand on électrise un objet, quelles particules se déplacent ?",
+  a:`<div class="main">Seuls les <b>électrons</b>.</div><div class="why">Gagner des électrons : charge négative. En perdre : charge positive.</div>`},
+ {c:"C10.1",t:"def",q:"Deux charges de même signe ? de signes contraires ?",
+  a:`<div class="main">Même signe : elles se <b>repoussent</b>.<br>Signes contraires : elles s'<b>attirent</b>.</div>`},
+ {c:"C10.1",t:"def",q:"On frotte du verre avec de la laine. Quel est le signe de chacun ?",
+  a:`<div class="main">La laine arrache des électrons au verre : verre <b>positif</b>, laine <b>négative</b>.</div>`},
+ {c:"C10.1",t:"def",q:"Une baguette chargée attire une boule neutre. Pourquoi ? (électrisation par influence)",
+  a:`<div class="main">Les électrons de la boule se déplacent d'un côté : la boule reste neutre mais ses charges sont séparées, elle est <b>attirée</b>.</div>`},
+ {c:"C10.1",t:"def",q:"Après contact avec la baguette, la boule est repoussée. Pourquoi ? (électrisation par contact)",
+  a:`<div class="main">La boule a pris (ou cédé) des électrons à la baguette : elle porte une charge <b>de même signe</b> que la baguette.</div>`},
+ {c:"C10.1",t:"def",q:"Pourquoi les cheveux se dressent-ils quand on enlève un pull ?",
+  a:`<div class="main">Le frottement arrache des électrons aux cheveux : ils portent tous une charge <b>de même signe</b> et se <b>repoussent</b>.</div>`},
+
+ // C10.2
+ {c:"C10.2",t:"rel",q:"Énonce la loi de Coulomb (valeur de la force). Unités ?",
+  a:`<div class="main"><span class="box m">F<sub>e</sub> = k × <span class="fr"><span>|q<sub>A</sub>| × |q<sub>B</sub>|</span><span>d<sup>2</sup></span></span></span></div><div class="why"><span class="m">F<sub>e</sub></span> en N, <span class="m">q</span> en C, <span class="m">d</span> en m ; <span class="m">k</span> = 9,0 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>.</div>`},
+ {c:"C10.2",t:"def",q:"Quelle est la direction des forces électrostatiques entre A et B ? Que dire de leurs valeurs ?",
+  a:`<div class="main">Direction : la droite (AB). Les forces sont <b>opposées</b> : ${F}<sub>A/B</sub> = −${F}<sub>B/A</sub>.</div>`},
+ {c:"C10.2",t:"calc",q:"Charges 2,0 µC et −2,0 µC, distantes de 3,0 cm. Valeur de la force ?",
+  a:`<div class="main"><span class="m">F<sub>e</sub></span> = 9,0 × 10<sup>9</sup> × <span class="fr"><span>2,0 × 10<sup>−6</sup> × 2,0 × 10<sup>−6</sup></span><span>(3,0 × 10<sup>−2</sup>)<sup>2</sup></span></span> = <span class="box">40 N</span></div><div class="why">Charges de signes contraires : force attractive.</div>`},
+ {c:"C10.2",t:"piege",q:"Quelles conversions avant d'appliquer la loi de Coulomb ?",
+  a:`<div class="main">Charges en <b>coulomb</b>, distance en <b>mètre</b>, et la distance est <b>au carré</b>.</div>`},
+ {c:"C10.2",t:"calc",q:"La distance entre deux charges double. Comment varie la force ?",
+  a:`<div class="main">Elle est <b>divisée par 4</b> (2<sup>2</sup>).</div>`},
+
+ // C10.3
+ {c:"C10.3",t:"rel",q:"Énonce la loi de la gravitation universelle (valeur de la force).",
+  a:`<div class="main"><span class="box m">F<sub>g</sub> = G × <span class="fr"><span>m<sub>A</sub> × m<sub>B</sub></span><span>d<sup>2</sup></span></span></span></div><div class="why"><span class="m">G</span> = 6,67 × 10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>.</div>`},
+ {c:"C10.3",t:"def",q:"Quelles analogies entre la loi de Coulomb et la loi de la gravitation ?",
+  a:`<div class="main">Même forme : un <b>produit de deux grandeurs</b> (charges ou masses) divisé par le <b>carré de la distance</b>.</div>`},
+ {c:"C10.3",t:"def",q:"Quelle différence essentielle entre force électrostatique et force de gravitation ?",
+  a:`<div class="main">La gravitation est <b>toujours attractive</b> ; la force électrostatique peut être <b>attractive ou répulsive</b>.</div>`},
+ {c:"C10.3",t:"odg",q:"Dans l'atome d'hydrogène, quelle interaction retient l'électron ?",
+  a:`<div class="main">L'interaction <b>électrostatique</b> : environ 10<sup>39</sup> fois plus forte que la gravitation.</div><div class="why">À l'échelle des astres, neutres et très massifs, seule la gravitation compte.</div>`},
+
+ // C10.5
+ {c:"C10.5",t:"def",q:"Champ scalaire, champ vectoriel : quelle différence ?",
+  a:`<div class="main">Scalaire : <b>un nombre</b> en chaque point (température, pression).<br>Vectoriel : <b>un vecteur</b> en chaque point (vent, gravitation).</div>`},
+ {c:"C10.5",t:"def",q:"Qu'est-ce qu'une ligne de champ ?",
+  a:`<div class="main">Une courbe <b>tangente au vecteur champ</b> en chacun de ses points, orientée dans le sens du champ.</div><div class="why">Lignes serrées : champ intense.</div>`},
+ {c:"C10.5",t:"def",q:"Allure des lignes du champ de gravitation d'un astre ?",
+  a:`<div class="main">Des demi-droites <b>radiales</b>, orientées <b>vers l'astre</b>.</div>`},
+ {c:"C10.5",t:"def",q:"Le champ électrostatique « sort » de quelles charges ? « entre » dans lesquelles ?",
+  a:`<div class="main">Il <b>sort</b> d'une charge positive et <b>entre</b> dans une charge négative.</div>`},
+
+ // C10.4
+ {c:"C10.4",t:"rel",q:"Expression vectorielle du champ de gravitation créé par un astre de masse <span class='m'>M</span> ?",
+  a:`<div class="main"><span class="box m">${G} = −G × <span class="fr"><span>M</span><span>r<sup>2</sup></span></span> ${U}</span></div><div class="why">En N/kg ; <span class="m">r</span> : distance au centre de l'astre ; ${U} va de l'astre vers le point.</div>`},
+ {c:"C10.4",t:"rel",q:`Quelle force subit une masse <span class='m'>m</span> placée dans un champ de gravitation ${G} ?`,
+  a:`<div class="main"><span class="box m">${F} = m × ${G}</span></div>`},
+ {c:"C10.4",t:"rel",q:`Quelle force subit une charge <span class='m'>q</span> placée dans un champ électrostatique ${E} ?`,
+  a:`<div class="main"><span class="box m">${F} = q × ${E}</span></div><div class="why"><span class="m">q</span> &gt; 0 : ${F} dans le sens de ${E} ; <span class="m">q</span> &lt; 0 : en sens contraire. <span class="m">E</span> en V/m (ou N/C).</div>`},
+ {c:"C10.4",t:"rel",q:"Expression vectorielle du champ électrostatique créé par une charge <span class='m'>Q</span> ?",
+  a:`<div class="main"><span class="box m">${E} = k × <span class="fr"><span>Q</span><span>r<sup>2</sup></span></span> ${U}</span></div>`},
+ {c:"C10.4",t:"calc",q:"Que vaut le champ de gravitation terrestre au sol ?",
+  a:`<div class="main">Environ <b>9,8 N/kg</b> : c'est l'intensité de la pesanteur <span class="m">g</span>.</div>`},
+ {c:"C10.4",t:"piege",q:"Pour calculer le champ de gravitation à l'altitude de la Station spatiale, quelle distance <span class='m'>r</span> prend-on ?",
+  a:`<div class="main"><span class="m">r = R<sub>T</sub> + h</span> : la distance au <b>centre</b> de la Terre, en mètre.</div>`},
+ {c:"C10.4",t:"piege",q:"Les astronautes de la Station spatiale flottent : la Terre ne les attire-t-elle plus ?",
+  a:`<div class="main">Si : le champ y vaut encore environ 90 % de celui du sol. Ils flottent parce qu'ils sont <b>en chute libre</b> avec la station.</div>`},
+
+ // C10.6
+ {c:"C10.6",t:"def",q:"Caractérise le champ électrostatique entre deux plaques parallèles chargées.",
+  a:`<div class="main">Champ <b>uniforme</b> : perpendiculaire aux plaques, de la plaque <b>+</b> vers la plaque <b>−</b>, même valeur partout.</div>`},
+ {c:"C10.6",t:"rel",q:"Quelle est la valeur du champ uniforme entre deux plaques ?",
+  a:`<div class="main"><span class="box m">E = <span class="fr"><span>U</span><span>d</span></span></span></div><div class="why"><span class="m">U</span> : tension entre les plaques (V) ; <span class="m">d</span> : distance (m) ; <span class="m">E</span> en V/m.</div>`},
+ {c:"C10.6",t:"calc",q:"6,0 V entre deux plaques distantes de 11 cm. Valeur du champ ?",
+  a:`<div class="main"><span class="m">E</span> = <span class="fr"><span>6,0</span><span>0,11</span></span> ≈ <span class="box">55 V/m</span></div>`},
+ {c:"C10.6",t:"def",q:"Comment sont orientées les équipotentielles par rapport aux lignes de champ ?",
+  a:`<div class="main">Elles leur sont <b>perpendiculaires</b>.</div><div class="why">Entre deux plaques : équipotentielles parallèles aux plaques.</div>`},
+ {c:"C10.6",t:"exp",q:"Pourquoi décharge-t-on la boule du pendule avec le doigt avant chaque essai ?",
+  a:`<div class="main">Pour qu'elle reparte <b>neutre</b> : sinon sa charge fausse l'interprétation de l'essai suivant.</div>`}
+];
+
+/* ============ Moteur (commun à tous les chapitres) ============ */
+const TYPES={def:"Définition",rel:"Relation",calc:"Calcul",piege:"Piège",odg:"Ordre de grandeur",exp:"Expérimental"};
+const $=id=>document.getElementById(id);
+let memo={}; try{memo=JSON.parse(localStorage.getItem(CHAPITRE.cle)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(CHAPITRE.cle,JSON.stringify(memo));}catch(e){}};
+CARTES.forEach((c,i)=>c.id=c.c+"-"+i);
+
+let filtre="tout", pile=[], idx=0, nok=0, nko=0, rates=[], flipped=false;
+
+function etatCap(code){
+  const cs=CARTES.filter(c=>code==="tout"||c.c===code);
+  const sues=cs.filter(c=>memo[c.id]===1).length;
+  return sues===cs.length?"ok":(sues>0?"mid":"");
+}
+function chips(){
+  const codes=["tout",...Object.keys(CAPACITES)];
+  $("chips").innerHTML=codes.map(k=>{
+    const n=CARTES.filter(c=>k==="tout"||c.c===k).length;
+    return `<button class="chip${k===filtre?" on":""}" data-k="${k}"><b>${k==="tout"?"Tout le chapitre":k}</b> · ${n}<span class="dot ${etatCap(k)}"></span></button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filtre=b.dataset.k;demarrer();});
+  $("capline").textContent=filtre==="tout"?"Toutes les capacités du chapitre. Pastille verte : toutes les cartes sues à la dernière révision.":filtre+" — "+CAPACITES[filtre];
+}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function demarrer(liste){
+  pile=liste?liste.slice():CARTES.filter(c=>filtre==="tout"||c.c===filtre);
+  if($("shuffle").checked) melanger(pile);
+  idx=0;nok=0;nko=0;rates=[];
+  $("game").style.display="";$("end").style.display="none";
+  chips();afficher();
+}
+function tagHTML(c){return `${c.c}<span class="k ${c.t}">${TYPES[c.t]}</span>`;}
+function afficher(){
+  const c=pile[idx];
+  flipped=false;$("scene").classList.remove("flipped");
+  $("bok").disabled=$("bko").disabled=true;$("bflip").disabled=false;
+  setTimeout(()=>{ $("q").innerHTML=c.q; $("tagF").innerHTML=tagHTML(c); $("a").innerHTML=c.a; $("tagB").innerHTML=tagHTML(c); ajuster(); }, $("scene").dataset.init?180:0);
+  $("scene").dataset.init=1;
+  $("pos").textContent=`Carte ${idx+1} / ${pile.length}`;
+  $("bar").style.width=(100*idx/pile.length)+"%";
+  $("nok").textContent=nok+" ✓";$("nko").textContent=nko+" ✗";
+}
+function ajuster(){ // hauteur de la carte = la plus haute des deux faces
+  const f=document.querySelector(".flash"); f.style.minHeight="";
+  let h=0; document.querySelectorAll(".face").forEach(el=>{h=Math.max(h,[...el.children].reduce((s,x)=>s+x.offsetHeight,0)+90);});
+  f.style.minHeight=Math.max(h, window.innerWidth<520?340:300)+"px";
+}
+function retourner(){
+  if($("game").style.display==="none")return;
+  flipped=!flipped;$("scene").classList.toggle("flipped",flipped);
+  if(flipped){$("bok").disabled=$("bko").disabled=false;}
+}
+function repondre(ok){
+  if(!flipped)return;
+  const c=pile[idx];
+  memo[c.id]=ok?1:0;save();
+  if(ok)nok++;else{nko++;rates.push(c);if($("reverse").checked)pile.push(c);}
+  idx++;
+  if(idx<pile.length)afficher();else fin();
+}
+function fin(){
+  $("bar").style.width="100%";
+  $("game").style.display="none";$("end").style.display="block";
+  const tot=nok+nko, uniq=[...new Set(rates)];
+  $("endTitle").textContent=nko===0?"Bravo, tout est su !":"Paquet terminé";
+  $("endText").textContent=`${nok} réponse${nok>1?"s":""} sue${nok>1?"s":""} sur ${tot}.`+(uniq.length?` Il reste ${uniq.length} carte${uniq.length>1?"s":""} à revoir.`:"");
+  const parCap={};uniq.forEach(c=>parCap[c.c]=(parCap[c.c]||0)+1);
+  $("endTab").innerHTML=Object.keys(parCap).map(k=>`<tr><td><b>${k}</b></td><td>${CAPACITES[k]}</td><td style="color:var(--rouge);font-weight:600">${parCap[k]} à revoir</td></tr>`).join("");
+  $("bagain").style.display=uniq.length?"":"none";
+  $("bagain").onclick=()=>demarrer(uniq);
+  chips();
+}
+$("scene").onclick=retourner;
+$("bflip").onclick=retourner;
+$("bok").onclick=()=>repondre(true);
+$("bko").onclick=()=>repondre(false);
+$("brestart").onclick=()=>demarrer();
+$("shuffle").onchange=()=>demarrer();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();retourner();}
+  if(e.key==="ArrowRight")repondre(true);
+  if(e.key==="ArrowLeft")repondre(false);
+});
+window.addEventListener("resize",ajuster);
+document.title="Flashcards "+CHAPITRE.num+" – "+CHAPITRE.titre;
+demarrer();
+</script>
+</body>
+</html>

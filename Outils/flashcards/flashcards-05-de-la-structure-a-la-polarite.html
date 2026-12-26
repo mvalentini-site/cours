@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Michel Valentini">
+<title>Flashcards 5 – De la structure à la polarité</title>
+<style>
+  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
+        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
+  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
+  header h1 span{color:var(--bleu)}
+  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip b{font-weight:650}
+  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
+  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+
+  .scene{perspective:1400px;cursor:pointer;outline:none}
+  .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .scene.flipped .flash{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
+        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
+  .face.front{border-top:6px solid var(--bleu)}
+  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
+  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
+  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
+  .q{font-size:1.28rem;line-height:1.45;text-align:center}
+  .a{font-size:1.15rem;line-height:1.5}
+  .a .main{font-size:1.25rem;text-align:center}
+  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
+  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
+  .u{color:var(--muted);font-size:.92em}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
+  .m .r,.m sub{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+  .fr>span:last-child{padding:0 .2em}
+  .vec{position:relative;display:inline-block}
+  .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
+  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  svg{display:block;margin:4px auto 0;max-width:100%}
+
+  .btns{display:flex;gap:10px}
+  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
+  .btns button:disabled{opacity:.35;cursor:default}
+  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .end{text-align:center;display:none}
+  .end h2{margin:4px 0 6px;font-size:1.3rem}
+  .end p{margin:6px 0 14px;color:var(--muted)}
+  .end .row{display:flex;gap:10px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
+  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
+    <h1><span>Chapitre 5</span> — De la structure à la polarité</h1>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="chips"></div>
+    <div class="capline" id="capline"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="shuffle" checked> Mélanger les cartes</label>
+      <label><input type="checkbox" id="reverse" checked> Revoir à la fin les cartes ratées</label>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="pos"></span><span><span class="ok" id="nok">0 ✓</span> · <span class="ko" id="nko">0 ✗</span></span></div>
+    <div class="scene" id="scene" tabindex="0" aria-live="polite" style="margin-top:10px">
+      <div class="flash">
+        <div class="face front"><div class="tag" id="tagF"></div><div class="q" id="q"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+        <div class="face back"><div class="tag" id="tagB"></div><div class="a" id="a"></div><div class="hint">Sois honnête : savais-tu répondre ?</div></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="b-flip" id="bflip">Retourner</button>
+      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+    </div>
+    <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
+  </div>
+
+  <div class="panel end" id="end">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <table id="endTab"></table>
+    <div class="row">
+      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+    </div>
+  </div>
+
+  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+</div>
+
+<script>
+/* ============ Contenu du chapitre ============
+   type : def, rel, calc, piege, odg, exp */
+const CHAPITRE = {num:"5", titre:"De la structure à la polarité", cle:"fc-1re-05"};
+
+const CAPACITES = {
+  "C5.1":"Établir le schéma de Lewis de molécules et d'ions mono ou polyatomiques.",
+  "C5.2":"Interpréter la géométrie d'une entité à partir de son schéma de Lewis.",
+  "C5.4":"Déterminer le caractère polaire d'une liaison à partir des électronégativités.",
+  "C5.5":"Déterminer le caractère polaire ou apolaire d'une molécule."
+};
+
+const CARTES = [
+ // C5.1
+ {c:"C5.1",t:"def",q:"Qu'appelle-t-on électrons de valence ?",
+  a:`<div class="main">Les électrons de la <b>couche externe</b> : celle de plus grand numéro dans la configuration électronique.</div>`},
+ {c:"C5.1",t:"calc",q:"Combien d'électrons de valence pour Cl (1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup>) ?",
+  a:`<div class="main">Couche 3 : 2 + 5 = <span class="box">7</span></div>`},
+ {c:"C5.1",t:"def",q:"Énonce les règles du duet et de l'octet.",
+  a:`<div class="main"><b>Duet</b> : H s'entoure de 2 électrons, comme l'hélium.<br><b>Octet</b> : C, N, O, Cl… s'entourent de 8 électrons, comme le néon ou l'argon.</div>`},
+ {c:"C5.1",t:"def",q:"Doublet liant, doublet non liant : quelle différence ?",
+  a:`<div class="main"><b>Liant</b> : 2 électrons mis en commun entre deux atomes (une liaison covalente, un tiret entre eux).<br><b>Non liant</b> : 2 électrons qui appartiennent à un seul atome (un tiret autour de son symbole).</div>`},
+ {c:"C5.1",t:"exp",q:"Quelles sont les étapes pour établir un schéma de Lewis ?",
+  a:`<div class="main" style="font-size:1rem;text-align:left">1. Électrons de valence de chaque atome.<br>2. Total <span class="m">n<sub>t</sub></span>.<br>3. Nombre de doublets : <span class="m">n<sub>t</sub></span>/2.<br>4. Répartir : d'abord les liaisons, puis les doublets non liants.<br>5. Vérifier duet et octet.</div>`},
+ {c:"C5.1",t:"piege",q:"Pour vérifier l'octet d'un atome, quels électrons compte-t-on ?",
+  a:`<div class="main"><b>Tous</b> les électrons autour de lui : 2 par doublet liant et 2 par doublet non liant.</div>`},
+ {c:"C5.1",t:"calc",q:"Combien de doublets dans la molécule CO<sub>2</sub> ? Quelles liaisons ?",
+  a:`<div class="main"><span class="m">n<sub>t</sub></span> = 4 + 2 × 6 = 16, soit <b>8 doublets</b>.<br>Deux <b>liaisons doubles</b> C=O, 2 doublets non liants par O.</div>`},
+ {c:"C5.1",t:"calc",q:"Quel est le schéma de Lewis du diazote N<sub>2</sub> ?",
+  a:`<div class="main"><span class="m">n<sub>t</sub></span> = 2 × 5 = 10, soit 5 doublets : une <b>liaison triple</b> et un doublet non liant par N.</div>`},
+ {c:"C5.1",t:"def",q:"Pourquoi l'argon ne forme-t-il aucune liaison ?",
+  a:`<div class="main">Il a déjà <b>8 électrons de valence</b> : il respecte l'octet sans rien mettre en commun.</div>`},
+ {c:"C5.1",t:"def",q:"Qu'est-ce qu'une lacune électronique ? Comment la représente-t-on ?",
+  a:`<div class="main">Il manque un doublet à un atome pour respecter le duet ou l'octet. On dessine une <b>case vide</b> à côté de son symbole.</div><div class="why">Exemple : le bore dans BH<sub>3</sub>.</div>`},
+ {c:"C5.1",t:"rel",q:"Pour un ion, comment calcule-t-on le nombre total d'électrons de valence <span class='m'>n<sub>t</sub></span> ?",
+  a:`<div class="main">Somme des électrons de valence, puis <b>+1 par charge −</b> et <b>−1 par charge +</b>.</div><div class="why">Un ion négatif a gagné des électrons, un ion positif en a perdu.</div>`},
+ {c:"C5.1",t:"calc",q:"Calcule <span class='m'>n<sub>t</sub></span> pour l'ion oxonium H<sub>3</sub>O<sup>+</sup>.",
+  a:`<div class="main">3 × 1 + 6 − 1 = <span class="box">8</span>, soit 4 doublets.</div>`},
+ {c:"C5.1",t:"def",q:"Comment trouve-t-on l'atome qui porte la charge formelle ?",
+  a:`<div class="main">On compte les électrons qu'il possède : <b>1 par doublet liant</b>, <b>2 par doublet non liant</b>, et on compare avec l'atome isolé.</div><div class="why">Moins : ⊕ ; plus : ⊖ ; autant : pas de charge.</div>`},
+ {c:"C5.1",t:"piege",q:"Lacune et charge formelle : est-ce la même chose ?",
+  a:`<div class="main">Non. La lacune dit ce qui <b>manque pour l'octet</b> ; la charge formelle <b>compare avec l'atome isolé</b>.</div><div class="why">B dans BH<sub>3</sub> : lacune sans charge. O dans HO<sup>−</sup> : charge sans lacune.</div>`},
+ {c:"C5.1",t:"piege",q:"Que vaut la somme des charges formelles d'un ion ?",
+  a:`<div class="main">La <b>charge de l'ion</b>.</div><div class="why">Exemple : dans CO<sub>3</sub><sup>2−</sup>, deux O portent chacun ⊖.</div>`},
+
+ // C5.2
+ {c:"C5.2",t:"def",q:"Sur quelle idée repose la méthode de Gillespie (VSEPR) ?",
+  a:`<div class="main">Autour de l'atome central, les doublets (liants et non liants) <b>se repoussent</b> et s'écartent le plus possible.</div>`},
+ {c:"C5.2",t:"def",q:"Que signifie la notation AX<sub><span class='m'>n</span></sub>E<sub><span class='m'>m</span></sub> ?",
+  a:`<div class="main">A : atome central ; <span class="m">n</span> : nombre d'atomes liés à A ; <span class="m">m</span> : nombre de doublets non liants de A.</div><div class="why"><span class="m">n + m</span> = nombre de directions autour de A.</div>`},
+ {c:"C5.2",t:"piege",q:"Une liaison double compte pour combien de X dans AX<sub><span class='m'>n</span></sub>E<sub><span class='m'>m</span></sub> ?",
+  a:`<div class="main">Pour <b>un seul X</b> : elle relie A à un seul atome.</div>`},
+ {c:"C5.2",t:"rel",q:"Géométrie et angle pour AX<sub>2</sub>, AX<sub>3</sub>, AX<sub>4</sub> ?",
+  a:`<div class="main">AX<sub>2</sub> : <b>linéaire</b>, 180°<br>AX<sub>3</sub> : <b>plane triangulaire</b>, 120°<br>AX<sub>4</sub> : <b>tétraédrique</b>, 109,5°</div>`},
+ {c:"C5.2",t:"rel",q:"Géométrie pour AX<sub>3</sub>E et AX<sub>2</sub>E<sub>2</sub> ?",
+  a:`<div class="main">AX<sub>3</sub>E : <b>pyramidale</b> (≈ 107°)<br>AX<sub>2</sub>E<sub>2</sub> : <b>coudée</b> (≈ 104,5°)</div>`},
+ {c:"C5.2",t:"calc",q:"Quelle est la géométrie de la molécule d'eau H<sub>2</sub>O ?",
+  a:`<div class="main">O central : 2 atomes liés, 2 doublets non liants : AX<sub>2</sub>E<sub>2</sub>, <b>coudée</b>.</div>`},
+ {c:"C5.2",t:"calc",q:"Quelle est la géométrie de l'ammoniac NH<sub>3</sub> ?",
+  a:`<div class="main">N central : 3 atomes liés, 1 doublet non liant : AX<sub>3</sub>E, <b>pyramidale</b>.</div>`},
+ {c:"C5.2",t:"calc",q:"Pourquoi CO<sub>2</sub> est-il linéaire alors que H<sub>2</sub>O est coudée ?",
+  a:`<div class="main">C dans CO<sub>2</sub> n'a <b>aucun doublet non liant</b> (AX<sub>2</sub>) ; O dans H<sub>2</sub>O en a <b>deux</b> (AX<sub>2</sub>E<sub>2</sub>).</div>`},
+ {c:"C5.2",t:"piege",q:"Le méthane CH<sub>4</sub> est-il plat comme son schéma de Lewis ?",
+  a:`<div class="main">Non : il est <b>tétraédrique</b>, angles de 109,5°.</div><div class="why">Le schéma de Lewis dit quels atomes sont liés, pas leur disposition dans l'espace.</div>`},
+ {c:"C5.2",t:"def",q:"Représentation de Cram : que signifient trait plein, triangle plein, triangle hachuré ?",
+  a:`<div class="main">Trait plein : dans le plan. Triangle plein : vers l'avant. Triangle hachuré : derrière la feuille.</div>`},
+
+ // C5.4
+ {c:"C5.4",t:"def",q:"Qu'est-ce que l'électronégativité <span class='m'>χ</span> d'un élément ?",
+  a:`<div class="main">Sa capacité à <b>attirer à lui les électrons</b> d'une liaison covalente. Sans unité.</div>`},
+ {c:"C5.4",t:"def",q:"Comment évolue l'électronégativité dans le tableau périodique ? Quel est l'élément le plus électronégatif ?",
+  a:`<div class="main">Elle augmente <b>vers la droite</b> d'une ligne et <b>vers le haut</b> d'une colonne. Le <b>fluor</b> est le plus électronégatif.</div>`},
+ {c:"C5.4",t:"rel",q:"À quelle condition une liaison A–B est-elle polarisée ?",
+  a:`<div class="main"><span class="box"><span class="m">Δχ</span> = |<span class="m">χ</span>(A) − <span class="m">χ</span>(B)| ≥ 0,4</span></div><div class="why">L'atome le plus électronégatif porte <span class="m">δ</span><sup>−</sup>, l'autre <span class="m">δ</span><sup>+</sup>.</div>`},
+ {c:"C5.4",t:"piege",q:"La liaison C–H est-elle polarisée ?",
+  a:`<div class="main">Non : <span class="m">Δχ</span> = 0,35 &lt; 0,4, elle est considérée comme <b>non polarisée</b>.</div>`},
+ {c:"C5.4",t:"calc",q:"<span class='m'>χ</span>(H) = 2,20, <span class='m'>χ</span>(O) = 3,44. La liaison O–H est-elle polarisée ? Où est <span class='m'>δ</span><sup>−</sup> ?",
+  a:`<div class="main"><span class="m">Δχ</span> = 1,24 ≥ 0,4 : <b>polarisée</b>, <span class="m">δ</span><sup>−</sup> sur <b>O</b>.</div>`},
+ {c:"C5.4",t:"piege",q:"Une liaison entre deux atomes identiques (Cl–Cl) peut-elle être polarisée ?",
+  a:`<div class="main">Jamais : <span class="m">Δχ</span> = 0.</div>`},
+
+ // C5.5
+ {c:"C5.5",t:"def",q:"Quand une molécule est-elle polaire ? apolaire ?",
+  a:`<div class="main"><b>Polaire</b> : les centres G<sup>+</sup> et G<sup>−</sup> des charges partielles sont <b>distincts</b>.<br><b>Apolaire</b> : ils sont <b>confondus</b>, ou aucune liaison n'est polarisée.</div>`},
+ {c:"C5.5",t:"exp",q:"Quelle est la méthode en trois étapes pour la polarité d'une molécule ?",
+  a:`<div class="main" style="font-size:1rem;text-align:left">1. Schéma de Lewis et géométrie.<br>2. Liaisons polarisées et charges <span class="m">δ</span><sup>+</sup>, <span class="m">δ</span><sup>−</sup>.<br>3. Placer G<sup>+</sup> et G<sup>−</sup> : distincts → polaire ; confondus → apolaire.</div>`},
+ {c:"C5.5",t:"calc",q:"CO<sub>2</sub> a deux liaisons polarisées. Est-il polaire ?",
+  a:`<div class="main">Non : il est linéaire, G<sup>+</sup> et G<sup>−</sup> sont confondus sur C : <b>apolaire</b>.</div>`},
+ {c:"C5.5",t:"calc",q:"L'eau H<sub>2</sub>O est-elle polaire ?",
+  a:`<div class="main">Oui : coudée, G<sup>−</sup> sur O et G<sup>+</sup> entre les deux H sont <b>distincts</b>.</div>`},
+ {c:"C5.5",t:"piege",q:"Une molécule qui a des liaisons polarisées est-elle forcément polaire ?",
+  a:`<div class="main">Non : tout dépend de sa <b>géométrie</b>.</div><div class="why">CF<sub>4</sub> (tétraédrique, 4 F identiques) est apolaire ; CHF<sub>3</sub> est polaire.</div>`},
+ {c:"C5.5",t:"exp",q:"Pourquoi un filet d'eau est-il dévié par une baguette électrisée ?",
+  a:`<div class="main">Les molécules d'eau sont <b>polaires</b> : elles s'orientent et sont attirées par la baguette chargée.</div>`}
+];
+
+/* ============ Moteur (commun à tous les chapitres) ============ */
+const TYPES={def:"Définition",rel:"Relation",calc:"Calcul",piege:"Piège",odg:"Ordre de grandeur",exp:"Expérimental"};
+const $=id=>document.getElementById(id);
+let memo={}; try{memo=JSON.parse(localStorage.getItem(CHAPITRE.cle)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(CHAPITRE.cle,JSON.stringify(memo));}catch(e){}};
+CARTES.forEach((c,i)=>c.id=c.c+"-"+i);
+
+let filtre="tout", pile=[], idx=0, nok=0, nko=0, rates=[], flipped=false;
+
+function etatCap(code){
+  const cs=CARTES.filter(c=>code==="tout"||c.c===code);
+  const sues=cs.filter(c=>memo[c.id]===1).length;
+  return sues===cs.length?"ok":(sues>0?"mid":"");
+}
+function chips(){
+  const codes=["tout",...Object.keys(CAPACITES)];
+  $("chips").innerHTML=codes.map(k=>{
+    const n=CARTES.filter(c=>k==="tout"||c.c===k).length;
+    return `<button class="chip${k===filtre?" on":""}" data-k="${k}"><b>${k==="tout"?"Tout le chapitre":k}</b> · ${n}<span class="dot ${etatCap(k)}"></span></button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filtre=b.dataset.k;demarrer();});
+  $("capline").textContent=filtre==="tout"?"Toutes les capacités du chapitre. Pastille verte : toutes les cartes sues à la dernière révision.":filtre+" — "+CAPACITES[filtre];
+}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function demarrer(liste){
+  pile=liste?liste.slice():CARTES.filter(c=>filtre==="tout"||c.c===filtre);
+  if($("shuffle").checked) melanger(pile);
+  idx=0;nok=0;nko=0;rates=[];
+  $("game").style.display="";$("end").style.display="none";
+  chips();afficher();
+}
+function tagHTML(c){return `${c.c}<span class="k ${c.t}">${TYPES[c.t]}</span>`;}
+function afficher(){
+  const c=pile[idx];
+  flipped=false;$("scene").classList.remove("flipped");
+  $("bok").disabled=$("bko").disabled=true;$("bflip").disabled=false;
+  setTimeout(()=>{ $("q").innerHTML=c.q; $("tagF").innerHTML=tagHTML(c); $("a").innerHTML=c.a; $("tagB").innerHTML=tagHTML(c); ajuster(); }, $("scene").dataset.init?180:0);
+  $("scene").dataset.init=1;
+  $("pos").textContent=`Carte ${idx+1} / ${pile.length}`;
+  $("bar").style.width=(100*idx/pile.length)+"%";
+  $("nok").textContent=nok+" ✓";$("nko").textContent=nko+" ✗";
+}
+function ajuster(){ // hauteur de la carte = la plus haute des deux faces
+  const f=document.querySelector(".flash"); f.style.minHeight="";
+  let h=0; document.querySelectorAll(".face").forEach(el=>{h=Math.max(h,[...el.children].reduce((s,x)=>s+x.offsetHeight,0)+90);});
+  f.style.minHeight=Math.max(h, window.innerWidth<520?340:300)+"px";
+}
+function retourner(){
+  if($("game").style.display==="none")return;
+  flipped=!flipped;$("scene").classList.toggle("flipped",flipped);
+  if(flipped){$("bok").disabled=$("bko").disabled=false;}
+}
+function repondre(ok){
+  if(!flipped)return;
+  const c=pile[idx];
+  memo[c.id]=ok?1:0;save();
+  if(ok)nok++;else{nko++;rates.push(c);if($("reverse").checked)pile.push(c);}
+  idx++;
+  if(idx<pile.length)afficher();else fin();
+}
+function fin(){
+  $("bar").style.width="100%";
+  $("game").style.display="none";$("end").style.display="block";
+  const tot=nok+nko, uniq=[...new Set(rates)];
+  $("endTitle").textContent=nko===0?"Bravo, tout est su !":"Paquet terminé";
+  $("endText").textContent=`${nok} réponse${nok>1?"s":""} sue${nok>1?"s":""} sur ${tot}.`+(uniq.length?` Il reste ${uniq.length} carte${uniq.length>1?"s":""} à revoir.`:"");
+  const parCap={};uniq.forEach(c=>parCap[c.c]=(parCap[c.c]||0)+1);
+  $("endTab").innerHTML=Object.keys(parCap).map(k=>`<tr><td><b>${k}</b></td><td>${CAPACITES[k]}</td><td style="color:var(--rouge);font-weight:600">${parCap[k]} à revoir</td></tr>`).join("");
+  $("bagain").style.display=uniq.length?"":"none";
+  $("bagain").onclick=()=>demarrer(uniq);
+  chips();
+}
+$("scene").onclick=retourner;
+$("bflip").onclick=retourner;
+$("bok").onclick=()=>repondre(true);
+$("bko").onclick=()=>repondre(false);
+$("brestart").onclick=()=>demarrer();
+$("shuffle").onchange=()=>demarrer();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();retourner();}
+  if(e.key==="ArrowRight")repondre(true);
+  if(e.key==="ArrowLeft")repondre(false);
+});
+window.addEventListener("resize",ajuster);
+document.title="Flashcards "+CHAPITRE.num+" – "+CHAPITRE.titre;
+demarrer();
+</script>
+</body>
+</html>

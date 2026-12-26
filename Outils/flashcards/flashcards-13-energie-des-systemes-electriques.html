@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Michel Valentini">
+<title>Flashcards 13 – Énergie des systèmes électriques</title>
+<style>
+  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
+        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
+  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
+  header h1 span{color:var(--bleu)}
+  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip b{font-weight:650}
+  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
+  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+
+  .scene{perspective:1400px;cursor:pointer;outline:none}
+  .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .scene.flipped .flash{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
+        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
+  .face.front{border-top:6px solid var(--bleu)}
+  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
+  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
+  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
+  .q{font-size:1.28rem;line-height:1.45;text-align:center}
+  .a{font-size:1.15rem;line-height:1.5}
+  .a .main{font-size:1.25rem;text-align:center}
+  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
+  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
+  .u{color:var(--muted);font-size:.92em}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
+  .m .r,.m sub{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+  .fr>span:last-child{padding:0 .2em}
+  .vec{position:relative;display:inline-block}
+  .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
+  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  svg{display:block;margin:4px auto 0;max-width:100%}
+
+  .btns{display:flex;gap:10px}
+  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
+  .btns button:disabled{opacity:.35;cursor:default}
+  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .end{text-align:center;display:none}
+  .end h2{margin:4px 0 6px;font-size:1.3rem}
+  .end p{margin:6px 0 14px;color:var(--muted)}
+  .end .row{display:flex;gap:10px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
+  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
+    <h1><span>Chapitre 13</span> — Énergie des systèmes électriques</h1>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="chips"></div>
+    <div class="capline" id="capline"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="shuffle" checked> Mélanger les cartes</label>
+      <label><input type="checkbox" id="reverse" checked> Revoir à la fin les cartes ratées</label>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="pos"></span><span><span class="ok" id="nok">0 ✓</span> · <span class="ko" id="nko">0 ✗</span></span></div>
+    <div class="scene" id="scene" tabindex="0" aria-live="polite" style="margin-top:10px">
+      <div class="flash">
+        <div class="face front"><div class="tag" id="tagF"></div><div class="q" id="q"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+        <div class="face back"><div class="tag" id="tagB"></div><div class="a" id="a"></div><div class="hint">Sois honnête : savais-tu répondre ?</div></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="b-flip" id="bflip">Retourner</button>
+      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+    </div>
+    <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
+  </div>
+
+  <div class="panel end" id="end">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <table id="endTab"></table>
+    <div class="row">
+      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+    </div>
+  </div>
+
+  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+</div>
+
+<script>
+/* ============ Contenu du chapitre ============
+   Pour un autre chapitre : changer CHAPITRE, CAPACITES et CARTES.
+   type : def (définition), rel (relation), calc (calcul), piege, odg (ordre de grandeur), exp (expérimental) */
+const CHAPITRE = {num:"13", titre:"Énergie des systèmes électriques", cle:"fc-1re-13"};
+
+const CAPACITES = {
+  "C13.1":"Relier l'intensité d'un courant continu et le débit de charges.",
+  "C13.2":"Expliquer les conséquences pratiques de la résistance interne d'une source réelle de tension.",
+  "C13.3":"Déterminer la caractéristique d'une source réelle de tension et la modéliser.",
+  "C13.4":"Citer quelques ordres de grandeur de puissances.",
+  "C13.5":"Définir le rendement d'un convertisseur.",
+  "C13.6":"Évaluer le rendement d'un dispositif.",
+  "C13.7":"Utiliser un multimètre, adapter le calibre.",
+  "C13.11":"Respecter les règles de sécurité électriques."
+};
+
+const SVG_CARAC = `<svg viewBox="0 0 300 165" width="300" height="165" font-family="Segoe UI,sans-serif" font-size="13">
+ <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+ <line x1="40" y1="140" x2="285" y2="140" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+ <line x1="40" y1="140" x2="40" y2="12" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+ <text x="262" y="158">I (A)</text><text x="46" y="16">U (V)</text>
+ <line x1="40" y1="40" x2="270" y2="40" stroke="#1c7ed6" stroke-width="2.5" stroke-dasharray="6 4"/>
+ <line x1="40" y1="40" x2="230" y2="140" stroke="#e03131" stroke-width="3"/>
+ <text x="14" y="45" fill="#333" font-style="italic">E₀</text>
+ <text x="190" y="33" fill="#1c7ed6">source idéale</text>
+ <text x="150" y="85" fill="#e03131">source réelle</text>
+ <text x="96" y="122" fill="#e03131">pente = −r</text>
+</svg>`;
+
+const CARTES = [
+ // ---------- C13.1 ----------
+ {c:"C13.1",t:"def",q:"Qu'est-ce qu'un courant électrique ?",
+  a:`<div class="main">Un <b>déplacement ordonné de porteurs de charge</b>.</div><div class="why">Dans un métal : les électrons libres. Dans une solution : les ions (positifs et négatifs).</div>`},
+ {c:"C13.1",t:"rel",q:"Quelle relation lie l'intensité <span class='m'>I</span>, la charge <span class='m'>Q</span> et la durée <span class='m'>Δt</span> ? Donne les unités.",
+  a:`<div class="main"><span class="box m">I = <span class="fr"><span>Q</span><span>Δt</span></span></span></div><div class="why"><span class="m">I</span> en ampère (A), <span class="m">Q</span> en coulomb (C), <span class="m">Δt</span> en seconde (s). L'intensité est un <b>débit de charges</b>.</div>`},
+ {c:"C13.1",t:"def",q:"Dans quel sens circule le courant conventionnel ? Et les électrons ?",
+  a:`<div class="main">Le courant va de la borne <b>+</b> vers la borne <b>−</b>, à l'extérieur du générateur.</div><div class="why">Les électrons circulent dans le <b>sens inverse</b> : ils sortent par la borne −.</div>`},
+ {c:"C13.1",t:"rel",q:"Quelle relation lie la charge <span class='m'>Q</span> au nombre <span class='m'>N</span> d'électrons qui passent ?",
+  a:`<div class="main"><span class="m">Q = N × e</span></div><div class="why"><span class="m">e</span> = 1,60 × 10<sup>−19</sup> C. <span class="m">N</span> est un nombre, sans unité.</div>`},
+ {c:"C13.1",t:"def",q:"Que vaut 1 A·h (ampère-heure) en coulombs ?",
+  a:`<div class="main">1 A·h = 1 A × 3600 s = <b>3600 C</b></div><div class="why">La capacité d'une pile ou d'une batterie est la charge totale qu'elle peut délivrer, souvent donnée en mA·h.</div>`},
+ {c:"C13.1",t:"piege",q:"Dans un circuit en série, l'intensité est-elle plus faible après la lampe qu'avant ?",
+  a:`<div class="main">Non : dans un circuit en série, l'intensité est <b>la même en tout point</b>.</div><div class="why">Les électrons ne s'accumulent nulle part et ne sont pas « consommés » par la lampe.</div>`},
+ {c:"C13.1",t:"calc",q:"Un courant d'intensité 0,50 A circule pendant 2 min. Quelle charge a traversé le circuit ?",
+  a:`<div class="main">Δt = 2 × 60 = 120 s<br><span class="m">Q = I × Δt</span> = 0,50 × 120 = <span class="box">60 C</span></div><div class="why">Piège : convertir d'abord la durée en secondes.</div>`},
+ {c:"C13.1",t:"calc",q:"Une batterie de capacité 2000 mA·h alimente un appareil qui demande 0,40 A. Combien de temps fonctionne-t-il ?",
+  a:`<div class="main">2000 mA·h = 2,0 A·h<br><span class="m">Δt = <span class="fr"><span>Q</span><span>I</span></span></span> = <span class="fr"><span>2,0</span><span>0,40</span></span> = <span class="box">5,0 h</span></div><div class="why">Avec <span class="m">Q</span> en A·h et <span class="m">I</span> en A, la durée sort en heures.</div>`},
+
+ // ---------- C13.2 ----------
+ {c:"C13.2",t:"def",q:"Qu'est-ce qu'une source idéale de tension ?",
+  a:`<div class="main">Un générateur qui maintient une tension <span class="m">E<sub>0</sub></span> <b>constante</b>, quelle que soit l'intensité débitée.</div><div class="why">C'est un modèle : un tel générateur n'existe pas.</div>`},
+ {c:"C13.2",t:"rel",q:"Comment modélise-t-on une source réelle de tension (une pile) ? Donne la relation.",
+  a:`<div class="main">Une source idéale <span class="m">E<sub>0</sub></span> en série avec une résistance interne <span class="m">r</span> :<br><span class="box m">U = E<sub>0</sub> − r × I</span></div><div class="why"><span class="m">U</span> et <span class="m">E<sub>0</sub></span> en V, <span class="m">r</span> en Ω, <span class="m">I</span> en A.</div>`},
+ {c:"C13.2",t:"def",q:"Émilie ajoute des lampes sur sa pile : la tension à ses bornes diminue. Pourquoi ?",
+  a:`<div class="main">Plus la pile débite de courant, plus la tension à ses bornes <b>diminue</b>.</div><div class="why">C'est la chute de tension <span class="m">r × I</span> dans la résistance interne.</div>`},
+ {c:"C13.2",t:"def",q:"Pourquoi une pile qui débite un fort courant chauffe-t-elle ?",
+  a:`<div class="main">À cause de sa <b>résistance interne</b> : une partie de l'énergie électrique est convertie en énergie thermique.</div><div class="why">Puissance perdue dans la pile : <span class="m">r × I</span><sup>2</sup> (effet Joule).</div>`},
+ {c:"C13.2",t:"calc",q:"Une batterie a <span class='m'>E<sub>0</sub></span> = 12 V et <span class='m'>r</span> = 0,50 Ω. Quelle tension délivre-t-elle quand elle débite 4,0 A ?",
+  a:`<div class="main"><span class="m">U = E<sub>0</sub> − r × I</span> = 12 − 0,50 × 4,0 = <span class="box">10 V</span></div><div class="why">La tension a baissé de 2 V : c'est la chute de tension dans la résistance interne.</div>`},
+ {c:"C13.2",t:"rel",q:"Qu'est-ce que l'intensité de court-circuit d'une pile ? Comment l'obtient-on ?",
+  a:`<div class="main">L'intensité quand <span class="m">U</span> = 0 : <span class="box m">I<sub>cc</sub> = <span class="fr"><span>E<sub>0</sub></span><span>r</span></span></span></div><div class="why">On la <b>calcule</b>, on ne la mesure jamais : un court-circuit est dangereux (échauffement, incendie).</div>`},
+
+ // ---------- C13.3 ----------
+ {c:"C13.3",t:"def",q:"Qu'est-ce que la caractéristique d'un dipôle ?",
+  a:`<div class="main">La courbe <span class="m">U = f(I)</span> : la tension à ses bornes en fonction de l'intensité qui le traverse.</div><div class="why"><span class="m">I</span> en abscisse, <span class="m">U</span> en ordonnée. C'est la « carte d'identité » du dipôle.</div>`},
+ {c:"C13.3",t:"exp",q:"Pour tracer la caractéristique d'une pile, comment fait-on varier l'intensité ? Que mesure-t-on ?",
+  a:`<div class="main">On branche la pile sur un <b>rhéostat</b> (résistance réglable) et on modifie <span class="m">R</span>.</div><div class="why">Pour chaque réglage : <span class="m">U</span> au voltmètre (en dérivation) et <span class="m">I</span> à l'ampèremètre (en série).</div>`},
+ {c:"C13.3",t:"def",q:"Quelle est l'allure de la caractéristique d'une pile ? Et celle d'une source idéale ?",
+  a:`<div class="main" style="font-size:1rem">Pile : droite <b>décroissante</b>, ordonnée à l'origine <span class="m">E<sub>0</sub></span>, coefficient directeur <span class="m">−r</span>. Source idéale : droite horizontale.</div>${SVG_CARAC}`},
+ {c:"C13.3",t:"calc",q:"Le tableur modélise la caractéristique d'une pile par <span class='m'>y</span> = −1,5 <span class='m'>x</span> + 4,6 (<span class='m'>I</span> en A, <span class='m'>U</span> en V). Que valent <span class='m'>E<sub>0</sub></span> et <span class='m'>r</span> ?",
+  a:`<div class="main">On identifie avec <span class="m">U = −r × I + E<sub>0</sub></span> :<br><span class="box"><span class="m">E<sub>0</sub></span> = 4,6 V</span> &nbsp; <span class="box"><span class="m">r</span> = 1,5 Ω</span></div><div class="why"><span class="m">E<sub>0</sub></span> = ordonnée à l'origine ; <span class="m">r</span> = opposé du coefficient directeur.</div>`},
+ {c:"C13.3",t:"piege",q:"Le tableur donne <span class='m'>y</span> = −0,0015 <span class='m'>x</span> + 4,6, mais <span class='m'>I</span> a été saisie en <b>mA</b>. Que vaut <span class='m'>r</span> ?",
+  a:`<div class="main">Le coefficient est en V/mA : −0,0015 V/mA = −1,5 V/A<br><span class="box"><span class="m">r</span> = 1,5 Ω</span></div><div class="why">1 Ω = 1 V/A. Toujours vérifier l'unité de <span class="m">I</span> avant d'identifier.</div>`},
+
+ // ---------- C13.4 ----------
+ {c:"C13.4",t:"odg",q:"Ordre de grandeur de la puissance d'un <b>smartphone</b> ? D'une <b>lampe à LED</b> ?",
+  a:`<div class="main">Smartphone : <b>1 W</b> (10<sup>0</sup> W)<br>Lampe à LED : <b>10 W</b> (10<sup>1</sup> W)</div>`},
+ {c:"C13.4",t:"odg",q:"Ordre de grandeur de la puissance d'un <b>ordinateur</b> ? D'un <b>radiateur</b> électrique ?",
+  a:`<div class="main">Ordinateur : <b>100 W</b> (10<sup>2</sup> W)<br>Radiateur : <b>1 kW</b> (10<sup>3</sup> W)</div>`},
+ {c:"C13.4",t:"odg",q:"Ordre de grandeur de la puissance d'une <b>éolienne</b> ? D'une <b>centrale nucléaire</b> ?",
+  a:`<div class="main">Éolienne : <b>1 MW</b> (10<sup>5</sup> à 10<sup>6</sup> W)<br>Centrale nucléaire : <b>1 GW</b> (10<sup>9</sup> W)</div>`},
+ {c:"C13.4",t:"odg",q:"Ordre de grandeur de la puissance d'une <b>calculatrice</b> ?",
+  a:`<div class="main"><b>1 mW</b> (10<sup>−3</sup> W)</div>`},
+ {c:"C13.4",t:"odg",q:"Classe par puissance croissante : radiateur, smartphone, centrale nucléaire, ordinateur, éolienne.",
+  a:`<div class="main">smartphone &lt; ordinateur &lt; radiateur &lt; éolienne &lt; centrale nucléaire</div><div class="why">1 W &lt; 100 W &lt; 1 kW &lt; 1 MW &lt; 1 GW</div>`},
+ {c:"C13.4",t:"piege",q:"Une notice annonce une bouilloire de 2 W. Est-ce vraisemblable ?",
+  a:`<div class="main">Non : une bouilloire, comme un radiateur, consomme de l'ordre du <b>kilowatt</b>.</div><div class="why">C'est plutôt 2 kW (2000 W).</div>`},
+ {c:"C13.4",t:"odg",q:"Quel est l'ordre de grandeur de 6,5 × 10<sup>6</sup> W (un TGV) ?",
+  a:`<div class="main">6,5 ≥ 5, donc <span class="box">10<sup>7</sup> W</span></div><div class="why">On écrit <span class="m">a</span> × 10<sup><span class="m">n</span></sup> : si <span class="m">a</span> &lt; 5, l'ordre de grandeur est 10<sup><span class="m">n</span></sup> ; si <span class="m">a</span> ≥ 5, c'est 10<sup><span class="m">n</span>+1</sup>.</div>`},
+ {c:"C13.4",t:"def",q:"Pourquoi utilise-t-on une échelle logarithmique pour comparer des puissances ?",
+  a:`<div class="main">Pour représenter sur un même axe des valeurs <b>très petites et très grandes</b>.</div><div class="why">D'une graduation à la suivante, on multiplie par 10.</div>`},
+
+ // ---------- C13.5 ----------
+ {c:"C13.5",t:"rel",q:"Définis le rendement <span class='m'>η</span> d'un convertisseur.",
+  a:`<div class="main"><span class="box m">η = <span class="fr"><span>E<sub>utile</sub></span><span>E<sub>reçue</sub></span></span> = <span class="fr"><span>P<sub>utile</sub></span><span>P<sub>reçue</sub></span></span></span></div><div class="why">Les deux énergies (ou puissances) dans la même unité.</div>`},
+ {c:"C13.5",t:"def",q:"Quelle est l'unité du rendement ? Entre quelles valeurs est-il compris ?",
+  a:`<div class="main">Il n'a <b>pas d'unité</b> et il est compris <b>entre 0 et 1</b>.</div><div class="why">Un convertisseur ne restitue pas plus d'énergie qu'il n'en reçoit.</div>`},
+ {c:"C13.5",t:"rel",q:"Comment l'énergie reçue par un convertisseur se répartit-elle ?",
+  a:`<div class="main"><span class="m">E<sub>reçue</sub> = E<sub>utile</sub> + E<sub>dissipée</sub></span></div><div class="why">L'énergie se conserve : rien ne se perd, une partie est dissipée dans l'environnement.</div>`},
+ {c:"C13.5",t:"def",q:"Décris la chaîne énergétique du moteur électrique d'un TGV.",
+  a:`<div class="main" style="font-size:1.05rem">Réseau → <b>énergie électrique</b> → moteur → <b>énergie mécanique</b> (utile) → train</div><div class="why">Le moteur dissipe aussi de l'<b>énergie thermique</b> vers l'environnement.</div>`},
+ {c:"C13.5",t:"odg",q:"Rendement d'un moteur électrique ? D'un moteur thermique ?",
+  a:`<div class="main">Moteur électrique : <span class="m">η</span> ≈ 0,9 (90 %)<br>Moteur thermique : <span class="m">η</span> ≈ 0,3 (30 %)</div>`},
+
+ // ---------- C13.6 ----------
+ {c:"C13.6",t:"rel",q:"Quelle relation donne la puissance électrique d'un dipôle ? Unités ?",
+  a:`<div class="main"><span class="box m">P = U × I</span></div><div class="why"><span class="m">P</span> en watt (W), <span class="m">U</span> en volt (V), <span class="m">I</span> en ampère (A).</div>`},
+ {c:"C13.6",t:"rel",q:"Quelle relation donne l'énergie électrique échangée par un appareil de puissance constante ? Unités ?",
+  a:`<div class="main"><span class="box m">E = P × Δt</span></div><div class="why"><span class="m">E</span> en joule (J), <span class="m">P</span> en watt (W), <span class="m">Δt</span> en seconde (s). On l'appelle aussi travail électrique <span class="m">W<sub>e</sub></span>.</div>`},
+ {c:"C13.6",t:"def",q:"Que vaut 1 W·h (wattheure) en joules ?",
+  a:`<div class="main">1 W·h = 1 W × 3600 s = <b>3600 J</b></div><div class="why">Et 1 kW·h = 3,6 × 10<sup>6</sup> J.</div>`},
+ {c:"C13.6",t:"calc",q:"Un chargeur délivre 2,0 A sous 5,0 V. Quelle est sa puissance ?",
+  a:`<div class="main"><span class="m">P = U × I</span> = 5,0 × 2,0 = <span class="box">10 W</span></div>`},
+ {c:"C13.6",t:"calc",q:"Un sèche-cheveux de 1500 W fonctionne 10 min. Quelle énergie reçoit-il ?",
+  a:`<div class="main">Δt = 10 × 60 = 600 s<br><span class="m">E = P × Δt</span> = 1500 × 600 = <span class="box">9,0 × 10<sup>5</sup> J</span></div><div class="why">P en W et Δt en s pour obtenir des joules.</div>`},
+ {c:"C13.6",t:"calc",q:"Une lampe à LED reçoit 10 W et fournit 4,0 W sous forme de lumière. Quel est son rendement ?",
+  a:`<div class="main"><span class="m">η</span> = <span class="fr"><span>4,0</span><span>10</span></span> = <span class="box">0,40</span> (40 %)</div><div class="why">Valeur entre 0 et 1 : le résultat est cohérent.</div>`},
+ {c:"C13.6",t:"calc",q:"Un moteur de rendement 0,80 reçoit 5,0 kJ. Quelle énergie dissipe-t-il ?",
+  a:`<div class="main"><span class="m">E<sub>dissipée</sub> = (1 − η) × E<sub>reçue</sub></span><br>= 0,20 × 5,0 = <span class="box">1,0 kJ</span></div>`},
+ {c:"C13.6",t:"piege",q:"La puissance d'un TGV de 6500 kW baisse de 25 %. Que vaut la nouvelle puissance ?",
+  a:`<div class="main">On garde 75 % : 0,75 × 6500 = <span class="box">4875 kW</span></div><div class="why">0,25 × 6500 = 1625 kW est la puissance <b>économisée</b>, pas la nouvelle puissance.</div>`},
+ {c:"C13.6",t:"def",q:"Cite deux causes de pertes d'énergie dans un convertisseur.",
+  a:`<div class="main">L'<b>effet Joule</b> (échauffement des conducteurs) et les <b>frottements</b>.</div><div class="why">Dans les deux cas, de l'énergie est dissipée sous forme thermique.</div>`},
+ {c:"C13.6",t:"rel",q:"Que devient la puissance électrique reçue par un conducteur ohmique ?",
+  a:`<div class="main">Elle est <b>entièrement convertie en énergie thermique</b> : c'est l'effet Joule.</div><div class="why"><span class="m">P = U × I = R × I</span><sup>2</sup>. Exemples : radiateur, grille-pain, bouilloire.</div>`},
+
+ // ---------- C13.7 ----------
+ {c:"C13.7",t:"exp",q:"Comment branche-t-on un ampèremètre ? Sur quelles bornes ?",
+  a:`<div class="main">En <b>série</b> : on ouvre le circuit et on l'insère dans la boucle.</div><div class="why">Bornes <b>A</b> et <b>COM</b> ; le courant entre par A. Sélecteur sur A=.</div>`},
+ {c:"C13.7",t:"exp",q:"Comment branche-t-on un voltmètre ? Sur quelles bornes ?",
+  a:`<div class="main">En <b>dérivation</b>, aux bornes du dipôle.</div><div class="why">Bornes <b>V</b> et <b>COM</b>. Sélecteur sur V=.</div>`},
+ {c:"C13.7",t:"exp",q:"Quel calibre choisir pour commencer une mesure d'intensité ?",
+  a:`<div class="main">Le <b>plus grand</b> (A), puis on le diminue (mA) si l'intensité est faible.</div><div class="why">On change de calibre interrupteur ouvert. Un calibre plus petit donne une mesure plus précise.</div>`},
+ {c:"C13.7",t:"exp",q:"Le multimètre affiche « OL ». Que se passe-t-il ?",
+  a:`<div class="main">Le <b>calibre est dépassé</b>.</div><div class="why">Ouvrir l'interrupteur et revenir sur un calibre plus grand.</div>`},
+ {c:"C13.7",t:"exp",q:"L'ampèremètre affiche une valeur négative. Pourquoi ?",
+  a:`<div class="main">Les bornes <b>A et COM sont inversées</b>.</div><div class="why">Il suffit d'échanger les deux fils.</div>`},
+
+ // ---------- C13.11 ----------
+ {c:"C13.11",t:"piege",q:"Pourquoi ne faut-il jamais brancher un ampèremètre directement aux bornes d'une pile ?",
+  a:`<div class="main">Ce serait un <b>court-circuit</b>.</div><div class="why">Le courant serait très intense : échauffement, risque d'incendie, fusible grillé.</div>`},
+ {c:"C13.11",t:"exp",q:"Quand câble-t-on ou modifie-t-on un montage ?",
+  a:`<div class="main"><b>Hors tension</b>, interrupteur ouvert.</div><div class="why">On fait vérifier le montage avant de le mettre sous tension.</div>`}
+];
+
+
+/* ============ Moteur (commun à tous les chapitres) ============ */
+const TYPES={def:"Définition",rel:"Relation",calc:"Calcul",piege:"Piège",odg:"Ordre de grandeur",exp:"Expérimental"};
+const $=id=>document.getElementById(id);
+let memo={}; try{memo=JSON.parse(localStorage.getItem(CHAPITRE.cle)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(CHAPITRE.cle,JSON.stringify(memo));}catch(e){}};
+CARTES.forEach((c,i)=>c.id=c.c+"-"+i);
+
+let filtre="tout", pile=[], idx=0, nok=0, nko=0, rates=[], flipped=false;
+
+function etatCap(code){
+  const cs=CARTES.filter(c=>code==="tout"||c.c===code);
+  const sues=cs.filter(c=>memo[c.id]===1).length;
+  return sues===cs.length?"ok":(sues>0?"mid":"");
+}
+function chips(){
+  const codes=["tout",...Object.keys(CAPACITES)];
+  $("chips").innerHTML=codes.map(k=>{
+    const n=CARTES.filter(c=>k==="tout"||c.c===k).length;
+    return `<button class="chip${k===filtre?" on":""}" data-k="${k}"><b>${k==="tout"?"Tout le chapitre":k}</b> · ${n}<span class="dot ${etatCap(k)}"></span></button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filtre=b.dataset.k;demarrer();});
+  $("capline").textContent=filtre==="tout"?"Toutes les capacités du chapitre. Pastille verte : toutes les cartes sues à la dernière révision.":filtre+" — "+CAPACITES[filtre];
+}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function demarrer(liste){
+  pile=liste?liste.slice():CARTES.filter(c=>filtre==="tout"||c.c===filtre);
+  if($("shuffle").checked) melanger(pile);
+  idx=0;nok=0;nko=0;rates=[];
+  $("game").style.display="";$("end").style.display="none";
+  chips();afficher();
+}
+function tagHTML(c){return `${c.c}<span class="k ${c.t}">${TYPES[c.t]}</span>`;}
+function afficher(){
+  const c=pile[idx];
+  flipped=false;$("scene").classList.remove("flipped");
+  $("bok").disabled=$("bko").disabled=true;$("bflip").disabled=false;
+  setTimeout(()=>{ $("q").innerHTML=c.q; $("tagF").innerHTML=tagHTML(c); $("a").innerHTML=c.a; $("tagB").innerHTML=tagHTML(c); ajuster(); }, $("scene").dataset.init?180:0);
+  $("scene").dataset.init=1;
+  $("pos").textContent=`Carte ${idx+1} / ${pile.length}`;
+  $("bar").style.width=(100*idx/pile.length)+"%";
+  $("nok").textContent=nok+" ✓";$("nko").textContent=nko+" ✗";
+}
+function ajuster(){ // hauteur de la carte = la plus haute des deux faces
+  const f=document.querySelector(".flash"); f.style.minHeight="";
+  let h=0; document.querySelectorAll(".face").forEach(el=>{h=Math.max(h,[...el.children].reduce((s,x)=>s+x.offsetHeight,0)+90);});
+  f.style.minHeight=Math.max(h, window.innerWidth<520?340:300)+"px";
+}
+function retourner(){
+  if($("game").style.display==="none")return;
+  flipped=!flipped;$("scene").classList.toggle("flipped",flipped);
+  if(flipped){$("bok").disabled=$("bko").disabled=false;}
+}
+function repondre(ok){
+  if(!flipped)return;
+  const c=pile[idx];
+  memo[c.id]=ok?1:0;save();
+  if(ok)nok++;else{nko++;rates.push(c);if($("reverse").checked)pile.push(c);}
+  idx++;
+  if(idx<pile.length)afficher();else fin();
+}
+function fin(){
+  $("bar").style.width="100%";
+  $("game").style.display="none";$("end").style.display="block";
+  const tot=nok+nko, uniq=[...new Set(rates)];
+  $("endTitle").textContent=nko===0?"Bravo, tout est su !":"Paquet terminé";
+  $("endText").textContent=`${nok} réponse${nok>1?"s":""} sue${nok>1?"s":""} sur ${tot}.`+(uniq.length?` Il reste ${uniq.length} carte${uniq.length>1?"s":""} à revoir.`:"");
+  const parCap={};uniq.forEach(c=>parCap[c.c]=(parCap[c.c]||0)+1);
+  $("endTab").innerHTML=Object.keys(parCap).map(k=>`<tr><td><b>${k}</b></td><td>${CAPACITES[k]}</td><td style="color:var(--rouge);font-weight:600">${parCap[k]} à revoir</td></tr>`).join("");
+  $("bagain").style.display=uniq.length?"":"none";
+  $("bagain").onclick=()=>demarrer(uniq);
+  chips();
+}
+$("scene").onclick=retourner;
+$("bflip").onclick=retourner;
+$("bok").onclick=()=>repondre(true);
+$("bko").onclick=()=>repondre(false);
+$("brestart").onclick=()=>demarrer();
+$("shuffle").onchange=()=>demarrer();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();retourner();}
+  if(e.key==="ArrowRight")repondre(true);
+  if(e.key==="ArrowLeft")repondre(false);
+});
+window.addEventListener("resize",ajuster);
+document.title="Flashcards "+CHAPITRE.num+" – "+CHAPITRE.titre;
+demarrer();
+</script>
+</body>
+</html>

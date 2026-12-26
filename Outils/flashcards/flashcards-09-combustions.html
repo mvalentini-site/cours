@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Michel Valentini">
+<title>Flashcards 9 – Combustions</title>
+<style>
+  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
+        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
+  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
+  header h1 span{color:var(--bleu)}
+  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip b{font-weight:650}
+  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
+  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+
+  .scene{perspective:1400px;cursor:pointer;outline:none}
+  .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .scene.flipped .flash{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
+        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
+  .face.front{border-top:6px solid var(--bleu)}
+  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
+  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
+  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
+  .q{font-size:1.28rem;line-height:1.45;text-align:center}
+  .a{font-size:1.15rem;line-height:1.5}
+  .a .main{font-size:1.25rem;text-align:center}
+  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
+  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
+  .u{color:var(--muted);font-size:.92em}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
+  .m .r,.m sub{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+  .fr>span:last-child{padding:0 .2em}
+  .vec{position:relative;display:inline-block}
+  .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
+  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  svg{display:block;margin:4px auto 0;max-width:100%}
+
+  .btns{display:flex;gap:10px}
+  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
+  .btns button:disabled{opacity:.35;cursor:default}
+  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .end{text-align:center;display:none}
+  .end h2{margin:4px 0 6px;font-size:1.3rem}
+  .end p{margin:6px 0 14px;color:var(--muted)}
+  .end .row{display:flex;gap:10px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
+  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
+    <h1><span>Chapitre 9</span> — Combustions</h1>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="chips"></div>
+    <div class="capline" id="capline"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="shuffle" checked> Mélanger les cartes</label>
+      <label><input type="checkbox" id="reverse" checked> Revoir à la fin les cartes ratées</label>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="pos"></span><span><span class="ok" id="nok">0 ✓</span> · <span class="ko" id="nko">0 ✗</span></span></div>
+    <div class="scene" id="scene" tabindex="0" aria-live="polite" style="margin-top:10px">
+      <div class="flash">
+        <div class="face front"><div class="tag" id="tagF"></div><div class="q" id="q"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+        <div class="face back"><div class="tag" id="tagB"></div><div class="a" id="a"></div><div class="hint">Sois honnête : savais-tu répondre ?</div></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="b-flip" id="bflip">Retourner</button>
+      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+    </div>
+    <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
+  </div>
+
+  <div class="panel end" id="end">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <table id="endTab"></table>
+    <div class="row">
+      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+    </div>
+  </div>
+
+  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+</div>
+
+<script>
+/* ============ Contenu du chapitre ============
+   type : def, rel, calc, piege, odg, exp */
+const CHAPITRE = {num:"9", titre:"Combustions", cle:"fc-1re-09"};
+
+const CAPACITES = {
+  "C9.1":"Exploiter une série de mesures indépendantes : histogramme, moyenne, écart-type.",
+  "C9.2":"Discuter de l'influence de l'instrument de mesure et du protocole.",
+  "C9.5":"Définir qualitativement une incertitude-type.",
+  "C9.6":"Évaluer une incertitude-type par une approche statistique (type A).",
+  "C9.7":"Citer des exemples de combustibles usuels.",
+  "C9.8":"Écrire l'équation de combustion complète d'un alcane et d'un alcool.",
+  "C9.9":"Estimer l'énergie molaire de réaction à partir des énergies de liaison.",
+  "C9.10":"Estimer le pouvoir calorifique d'un combustible par l'expérience.",
+  "C9.11":"Citer des applications des combustions et les risques associés.",
+  "C9.12":"Citer des axes d'étude actuels pour un développement durable."
+};
+
+const CARTES = [
+ // C9.8
+ {c:"C9.8",t:"def",q:"Qu'est-ce qu'une combustion ?",
+  a:`<div class="main">Une transformation chimique entre un <b>combustible</b> et un <b>comburant</b>, le plus souvent le dioxygène de l'air.</div><div class="why">Elle ne démarre qu'avec un apport d'énergie (flamme, étincelle).</div>`},
+ {c:"C9.8",t:"def",q:"Que forme la combustion complète d'une espèce organique (C, H, O) ?",
+  a:`<div class="main">Seulement du <b>dioxyde de carbone</b> CO<sub>2</sub> et de l'<b>eau</b> H<sub>2</sub>O.</div>`},
+ {c:"C9.8",t:"exp",q:"Dans quel ordre équilibre-t-on une équation de combustion ?",
+  a:`<div class="main">1 devant le combustible, puis on équilibre <b>C</b>, puis <b>H</b>, puis <b>O</b>.</div><div class="why">Si le nombre de O<sub>2</sub> est fractionnaire, on multiplie tout par 2.</div>`},
+ {c:"C9.8",t:"calc",q:"Écris l'équation de combustion complète du propane C<sub>3</sub>H<sub>8</sub>.",
+  a:`<div class="main">C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O</div>`},
+ {c:"C9.8",t:"calc",q:"Écris l'équation de combustion complète du méthane CH<sub>4</sub>.",
+  a:`<div class="main">CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O</div>`},
+ {c:"C9.8",t:"calc",q:"Écris l'équation de combustion complète de l'éthanol C<sub>2</sub>H<sub>6</sub>O.",
+  a:`<div class="main">C<sub>2</sub>H<sub>6</sub>O + 3 O<sub>2</sub> → 2 CO<sub>2</sub> + 3 H<sub>2</sub>O</div><div class="why">Ne pas oublier l'atome O de l'éthanol dans le bilan.</div>`},
+
+ // C9.10
+ {c:"C9.10",t:"rel",q:"Définis le pouvoir calorifique massique <span class='m'>PC</span> d'un combustible.",
+  a:`<div class="main">L'énergie libérée par la combustion complète d'<b>un kilogramme</b> de combustible :<br><span class="box m">Q = m × PC</span></div><div class="why"><span class="m">Q</span> en J, <span class="m">m</span> en kg, <span class="m">PC</span> en J/kg (souvent en MJ/kg).</div>`},
+ {c:"C9.10",t:"rel",q:"Quelle énergie reçoit un corps qui s'échauffe de <span class='m'>θ<sub>i</sub></span> à <span class='m'>θ<sub>f</sub></span>, sans changement d'état ?",
+  a:`<div class="main"><span class="box m">Q = m × c × (θ<sub>f</sub> − θ<sub>i</sub>)</span></div><div class="why"><span class="m">c</span> : capacité thermique massique, en J/(kg·°C).</div>`},
+ {c:"C9.10",t:"odg",q:"Ordres de grandeur des pouvoirs calorifiques : bois, charbon, paraffine, gaz naturel ?",
+  a:`<div class="main">Bois 18 · charbon 33 · paraffine 43 · gaz naturel 50 MJ/kg</div>`},
+ {c:"C9.10",t:"calc",q:"200 g d'eau (<span class='m'>c</span> = 4180 J/(kg·°C)) passent de 13 °C à 28 °C. Énergie reçue ?",
+  a:`<div class="main"><span class="m">Q</span> = 0,200 × 4180 × 15 ≈ <span class="box">1,25 × 10<sup>4</sup> J</span></div><div class="why">La masse en kg.</div>`},
+ {c:"C9.10",t:"calc",q:"La combustion de 0,70 g de paraffine a fourni 12,7 kJ à l'eau. Pouvoir calorifique expérimental ?",
+  a:`<div class="main"><span class="m">PC</span> = <span class="fr"><span>12,7 × 10<sup>3</sup></span><span>0,70 × 10<sup>−3</sup></span></span> ≈ <span class="box">18 MJ/kg</span></div>`},
+
+ // C9.2
+ {c:"C9.2",t:"def",q:"Avec une canette, on trouve 18 MJ/kg pour la paraffine au lieu de 43 MJ/kg. Pourquoi ?",
+  a:`<div class="main">Une grande partie de l'énergie chauffe l'<b>air et les fumées</b>, rayonne autour, ou n'est pas libérée (combustion incomplète, suie).</div>`},
+ {c:"C9.2",t:"piege",q:"Faire plus de mesures avec la canette rapprocherait-il le résultat de 43 MJ/kg ?",
+  a:`<div class="main">Non : l'incertitude diminue, mais la moyenne reste vers 18 car les <b>pertes</b> sont toujours là. C'est le <b>protocole</b> qu'il faut changer.</div>`},
+ {c:"C9.2",t:"exp",q:"Comment améliorer le dispositif de la canette ?",
+  a:`<div class="main">Entourer la flamme d'un <b>écran</b>, <b>isoler</b> la canette, mettre un <b>couvercle</b>, régler la hauteur de la flamme.</div>`},
+
+ // C9.1
+ {c:"C9.1",t:"def",q:"Pourquoi des mesures répétées dans les mêmes conditions donnent-elles des valeurs différentes ?",
+  a:`<div class="main">C'est la <b>dispersion</b> des mesures (lectures, pesées, conditions qui varient un peu).</div>`},
+ {c:"C9.1",t:"def",q:"Que montre un histogramme d'une série de mesures ?",
+  a:`<div class="main">La <b>répartition</b> des valeurs : l'effectif de chaque classe.</div>`},
+ {c:"C9.1",t:"def",q:"Que mesure l'écart-type <span class='m'>s</span> d'une série ?",
+  a:`<div class="main">La <b>dispersion</b> : plus <span class="m">s</span> est grand, plus les valeurs sont dispersées.</div><div class="why">On le calcule à la calculatrice ou au tableur.</div>`},
+
+ // C9.5
+ {c:"C9.5",t:"def",q:"Que représente l'incertitude-type <span class='m'>u</span>(<span class='m'>x</span>) ?",
+  a:`<div class="main">L'étendue des valeurs que l'on peut <b>raisonnablement attribuer</b> à la grandeur mesurée.</div>`},
+ {c:"C9.5",t:"rel",q:"Comment écrit-on le résultat d'une mesure ?",
+  a:`<div class="main"><span class="box"><span class="m">x</span> = <span class="m">x̄</span> ± <span class="m">u</span>(<span class="m">x</span>)</span>, avec son unité.</div>`},
+
+ // C9.6
+ {c:"C9.6",t:"rel",q:"Comment calcule-t-on l'incertitude-type sur la moyenne de <span class='m'>N</span> mesures (type A) ?",
+  a:`<div class="main"><span class="box m">u(x) = <span class="fr"><span>s</span><span>√N</span></span></span></div>`},
+ {c:"C9.6",t:"calc",q:"<span class='m'>s</span> = 1,7 MJ/kg pour 16 mesures. Que vaut <span class='m'>u</span> ?",
+  a:`<div class="main"><span class="m">u</span> = <span class="fr"><span>1,7</span><span>√16</span></span> = <span class="fr"><span>1,7</span><span>4</span></span> ≈ <span class="box">0,4 MJ/kg</span></div>`},
+ {c:"C9.6",t:"rel",q:"Quand un résultat est-il compatible avec une valeur de référence ?",
+  a:`<div class="main"><span class="box"><span class="fr"><span>|<span class="m">x̄</span> − <span class="m">x</span><sub>réf</sub>|</span><span><span class="m">u</span>(<span class="m">x</span>)</span></span> ≤ 2</span></div><div class="why">Sinon, on cherche une erreur dans le protocole.</div>`},
+ {c:"C9.6",t:"calc",q:"<span class='m'>x̄</span> = 43,1 MJ/kg, <span class='m'>u</span> = 0,3 MJ/kg, référence 43 MJ/kg. Compatible ?",
+  a:`<div class="main"><span class="fr"><span>0,1</span><span>0,3</span></span> ≈ 0,3 ≤ 2 : <b>compatible</b>.</div>`},
+
+ // C9.9
+ {c:"C9.9",t:"def",q:"Qu'est-ce que l'énergie de liaison <span class='m'>E<sub>ℓ</sub></span>(A–B) ?",
+  a:`<div class="main">L'énergie à fournir pour <b>rompre une mole</b> de liaisons A–B, à l'état gazeux. Elle est positive.</div><div class="why">Former une mole de ces liaisons libère la même énergie.</div>`},
+ {c:"C9.9",t:"rel",q:"Comment calcule-t-on l'énergie molaire de réaction à partir des énergies de liaison ?",
+  a:`<div class="main"><span class="box"><span class="m">E</span><sub>r,mol</sub> = Σ<span class="m">E<sub>ℓ</sub></span>(rompues) − Σ<span class="m">E<sub>ℓ</sub></span>(formées)</span></div><div class="why">En kJ/mol, pour une mole de combustible.</div>`},
+ {c:"C9.9",t:"def",q:"Que signifie <span class='m'>E</span><sub>r,mol</sub> &lt; 0 ?",
+  a:`<div class="main">Le système <b>cède</b> de l'énergie : la réaction est <b>exothermique</b>.</div>`},
+ {c:"C9.9",t:"calc",q:"Combustion du méthane : quelles liaisons sont rompues ? formées ?",
+  a:`<div class="main">Rompues : <b>4 C–H</b> et <b>2 O=O</b>.<br>Formées : <b>2 C=O</b> et <b>4 O–H</b>.</div>`},
+ {c:"C9.9",t:"calc",q:"Σ<span class='m'>E<sub>ℓ</sub></span>(rompues) = 2656 kJ/mol, Σ<span class='m'>E<sub>ℓ</sub></span>(formées) = 3460 kJ/mol. <span class='m'>E</span><sub>r,mol</sub> ?",
+  a:`<div class="main">2656 − 3460 = <span class="box">−804 kJ/mol</span> : exothermique.</div>`},
+ {c:"C9.9",t:"rel",q:"Comment passe-t-on de l'énergie molaire de réaction au pouvoir calorifique ?",
+  a:`<div class="main"><span class="box m">PC = <span class="fr"><span>|E<sub>r,mol</sub>|</span><span>M</span></span></span></div><div class="why">En kJ/g, c'est-à-dire en MJ/kg.</div>`},
+ {c:"C9.9",t:"piege",q:"D'où vient l'énergie libérée par une combustion ?",
+  a:`<div class="main">Des liaisons : former celles des produits <b>libère plus</b> d'énergie qu'il n'en faut pour rompre celles des réactifs.</div>`},
+
+ // C9.7
+ {c:"C9.7",t:"odg",q:"Cite des combustibles usuels, fossiles et renouvelables.",
+  a:`<div class="main">Fossiles : <b>gaz naturel</b> (méthane), <b>charbon</b>, <b>pétrole</b> et ses dérivés.<br>Renouvelables : <b>bois</b>, biométhane, bioéthanol.</div>`},
+
+ // C9.11
+ {c:"C9.11",t:"def",q:"Que se passe-t-il quand le dioxygène manque pendant une combustion ?",
+  a:`<div class="main">La combustion est <b>incomplète</b> : il se forme aussi du <b>monoxyde de carbone</b> CO et du carbone (suie).</div>`},
+ {c:"C9.11",t:"piege",q:"Pourquoi le monoxyde de carbone CO est-il si dangereux ?",
+  a:`<div class="main">Il est <b>incolore, inodore</b> et très toxique : il prend la place du dioxygène sur l'hémoglobine.</div><div class="why">Prévention : entretien, aération, détecteur de CO.</div>`},
+ {c:"C9.11",t:"def",q:"Qu'est-ce que le triangle du feu ?",
+  a:`<div class="main"><b>Combustible</b>, <b>comburant</b>, <b>énergie d'activation</b>. Pour éteindre un feu, on supprime l'un des trois.</div>`},
+ {c:"C9.11",t:"exp",q:"Bec Bunsen : flamme bleue ou flamme jaune, laquelle correspond à une combustion incomplète ?",
+  a:`<div class="main">La flamme <b>jaune et fumante</b> (virole fermée), qui dépose de la suie.</div>`},
+ {c:"C9.11",t:"odg",q:"Cite des usages des combustions et des risques associés.",
+  a:`<div class="main">Usages : chauffage, cuisson, électricité, transports, industrie.<br>Risques : brûlures, incendies, explosions, CO, particules fines, réchauffement (CO<sub>2</sub>).</div>`},
+
+ // C9.12
+ {c:"C9.12",t:"odg",q:"Cite des pistes étudiées pour un usage plus durable de l'énergie.",
+  a:`<div class="main">Biométhane, bois-énergie géré durablement, dihydrogène par électrolyse, captage du CO<sub>2</sub>, chaudières à condensation, sobriété.</div>`},
+ {c:"C9.12",t:"piege",q:"Le dihydrogène est-il toujours un combustible « zéro carbone » ?",
+  a:`<div class="main">Non : produit à partir de gaz naturel, il rejette du CO<sub>2</sub>. Il ne l'est que produit par <b>électrolyse</b> avec de l'électricité renouvelable.</div>`}
+];
+
+/* ============ Moteur (commun à tous les chapitres) ============ */
+const TYPES={def:"Définition",rel:"Relation",calc:"Calcul",piege:"Piège",odg:"Ordre de grandeur",exp:"Expérimental"};
+const $=id=>document.getElementById(id);
+let memo={}; try{memo=JSON.parse(localStorage.getItem(CHAPITRE.cle)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(CHAPITRE.cle,JSON.stringify(memo));}catch(e){}};
+CARTES.forEach((c,i)=>c.id=c.c+"-"+i);
+
+let filtre="tout", pile=[], idx=0, nok=0, nko=0, rates=[], flipped=false;
+
+function etatCap(code){
+  const cs=CARTES.filter(c=>code==="tout"||c.c===code);
+  const sues=cs.filter(c=>memo[c.id]===1).length;
+  return sues===cs.length?"ok":(sues>0?"mid":"");
+}
+function chips(){
+  const codes=["tout",...Object.keys(CAPACITES)];
+  $("chips").innerHTML=codes.map(k=>{
+    const n=CARTES.filter(c=>k==="tout"||c.c===k).length;
+    return `<button class="chip${k===filtre?" on":""}" data-k="${k}"><b>${k==="tout"?"Tout le chapitre":k}</b> · ${n}<span class="dot ${etatCap(k)}"></span></button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filtre=b.dataset.k;demarrer();});
+  $("capline").textContent=filtre==="tout"?"Toutes les capacités du chapitre. Pastille verte : toutes les cartes sues à la dernière révision.":filtre+" — "+CAPACITES[filtre];
+}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function demarrer(liste){
+  pile=liste?liste.slice():CARTES.filter(c=>filtre==="tout"||c.c===filtre);
+  if($("shuffle").checked) melanger(pile);
+  idx=0;nok=0;nko=0;rates=[];
+  $("game").style.display="";$("end").style.display="none";
+  chips();afficher();
+}
+function tagHTML(c){return `${c.c}<span class="k ${c.t}">${TYPES[c.t]}</span>`;}
+function afficher(){
+  const c=pile[idx];
+  flipped=false;$("scene").classList.remove("flipped");
+  $("bok").disabled=$("bko").disabled=true;$("bflip").disabled=false;
+  setTimeout(()=>{ $("q").innerHTML=c.q; $("tagF").innerHTML=tagHTML(c); $("a").innerHTML=c.a; $("tagB").innerHTML=tagHTML(c); ajuster(); }, $("scene").dataset.init?180:0);
+  $("scene").dataset.init=1;
+  $("pos").textContent=`Carte ${idx+1} / ${pile.length}`;
+  $("bar").style.width=(100*idx/pile.length)+"%";
+  $("nok").textContent=nok+" ✓";$("nko").textContent=nko+" ✗";
+}
+function ajuster(){ // hauteur de la carte = la plus haute des deux faces
+  const f=document.querySelector(".flash"); f.style.minHeight="";
+  let h=0; document.querySelectorAll(".face").forEach(el=>{h=Math.max(h,[...el.children].reduce((s,x)=>s+x.offsetHeight,0)+90);});
+  f.style.minHeight=Math.max(h, window.innerWidth<520?340:300)+"px";
+}
+function retourner(){
+  if($("game").style.display==="none")return;
+  flipped=!flipped;$("scene").classList.toggle("flipped",flipped);
+  if(flipped){$("bok").disabled=$("bko").disabled=false;}
+}
+function repondre(ok){
+  if(!flipped)return;
+  const c=pile[idx];
+  memo[c.id]=ok?1:0;save();
+  if(ok)nok++;else{nko++;rates.push(c);if($("reverse").checked)pile.push(c);}
+  idx++;
+  if(idx<pile.length)afficher();else fin();
+}
+function fin(){
+  $("bar").style.width="100%";
+  $("game").style.display="none";$("end").style.display="block";
+  const tot=nok+nko, uniq=[...new Set(rates)];
+  $("endTitle").textContent=nko===0?"Bravo, tout est su !":"Paquet terminé";
+  $("endText").textContent=`${nok} réponse${nok>1?"s":""} sue${nok>1?"s":""} sur ${tot}.`+(uniq.length?` Il reste ${uniq.length} carte${uniq.length>1?"s":""} à revoir.`:"");
+  const parCap={};uniq.forEach(c=>parCap[c.c]=(parCap[c.c]||0)+1);
+  $("endTab").innerHTML=Object.keys(parCap).map(k=>`<tr><td><b>${k}</b></td><td>${CAPACITES[k]}</td><td style="color:var(--rouge);font-weight:600">${parCap[k]} à revoir</td></tr>`).join("");
+  $("bagain").style.display=uniq.length?"":"none";
+  $("bagain").onclick=()=>demarrer(uniq);
+  chips();
+}
+$("scene").onclick=retourner;
+$("bflip").onclick=retourner;
+$("bok").onclick=()=>repondre(true);
+$("bko").onclick=()=>repondre(false);
+$("brestart").onclick=()=>demarrer();
+$("shuffle").onchange=()=>demarrer();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();retourner();}
+  if(e.key==="ArrowRight")repondre(true);
+  if(e.key==="ArrowLeft")repondre(false);
+});
+window.addEventListener("resize",ajuster);
+document.title="Flashcards "+CHAPITRE.num+" – "+CHAPITRE.titre;
+demarrer();
+</script>
+</body>
+</html>

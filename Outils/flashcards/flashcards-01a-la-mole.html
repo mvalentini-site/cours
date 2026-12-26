@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Michel Valentini">
+<title>Flashcards 1 – La mole</title>
+<style>
+  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
+        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
+  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
+  header h1 span{color:var(--bleu)}
+  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip b{font-weight:650}
+  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
+  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+
+  .scene{perspective:1400px;cursor:pointer;outline:none}
+  .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .scene.flipped .flash{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
+        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
+  .face.front{border-top:6px solid var(--bleu)}
+  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
+  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
+  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
+  .q{font-size:1.28rem;line-height:1.45;text-align:center}
+  .a{font-size:1.15rem;line-height:1.5}
+  .a .main{font-size:1.25rem;text-align:center}
+  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
+  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
+  .u{color:var(--muted);font-size:.92em}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
+  .m .r,.m sub{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+  .fr>span:last-child{padding:0 .2em}
+  .vec{position:relative;display:inline-block}
+  .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
+  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  svg{display:block;margin:4px auto 0;max-width:100%}
+
+  .btns{display:flex;gap:10px}
+  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
+  .btns button:disabled{opacity:.35;cursor:default}
+  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .end{text-align:center;display:none}
+  .end h2{margin:4px 0 6px;font-size:1.3rem}
+  .end p{margin:6px 0 14px;color:var(--muted)}
+  .end .row{display:flex;gap:10px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
+  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
+    <h1><span>Chapitre 1</span> — La mole</h1>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="chips"></div>
+    <div class="capline" id="capline"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="shuffle" checked> Mélanger les cartes</label>
+      <label><input type="checkbox" id="reverse" checked> Revoir à la fin les cartes ratées</label>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="pos"></span><span><span class="ok" id="nok">0 ✓</span> · <span class="ko" id="nko">0 ✗</span></span></div>
+    <div class="scene" id="scene" tabindex="0" aria-live="polite" style="margin-top:10px">
+      <div class="flash">
+        <div class="face front"><div class="tag" id="tagF"></div><div class="q" id="q"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+        <div class="face back"><div class="tag" id="tagB"></div><div class="a" id="a"></div><div class="hint">Sois honnête : savais-tu répondre ?</div></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="b-flip" id="bflip">Retourner</button>
+      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+    </div>
+    <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
+  </div>
+
+  <div class="panel end" id="end">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <table id="endTab"></table>
+    <div class="row">
+      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+    </div>
+  </div>
+
+  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+</div>
+
+<script>
+/* ============ Contenu du chapitre ============
+   Pour un autre chapitre : changer CHAPITRE, CAPACITES et CARTES.
+   type : def (définition), rel (relation), calc (calcul), piege, odg (ordre de grandeur), exp (expérimental) */
+const CHAPITRE = {num:"1", titre:"La mole", cle:"fc-1re-01a"};
+
+const CAPACITES = {
+  "C1a.1":"Déterminer la masse molaire d'une espèce à partir des masses molaires atomiques.",
+  "C1a.2":"Déterminer la quantité de matière d'un échantillon de corps pur à partir de sa masse.",
+  "C1a.3":"Utiliser le volume molaire d'un gaz pour déterminer une quantité de matière.",
+  "C1a.4":"Déterminer la quantité de matière d'un liquide à partir de son volume.",
+  "C1a.5":"Déterminer la quantité de matière d'un soluté à partir de sa concentration.",
+  "C1b.4":"Préparer une solution par dissolution ou par dilution."
+};
+
+const CARTES = [
+ // C1a.1
+ {c:"C1a.1",t:"def",q:"Qu'est-ce qu'une mole ? Que vaut la constante d'Avogadro ?",
+  a:`<div class="main">Une mole est un paquet de <span class="box"><span class="m">N<sub>A</sub></span> = 6,02 × 10<sup>23</sup></span> entités.</div><div class="why">Le chimiste compte les entités en moles ; au laboratoire, on mesure des masses et des volumes.</div>`},
+ {c:"C1a.1",t:"def",q:"Qu'est-ce que la masse molaire <span class='m'>M</span> d'une espèce ? Unité ?",
+  a:`<div class="main">La masse d'<b>une mole</b> de ses entités, en <b>g/mol</b>.</div><div class="why">Masse molaire atomique : dans le tableau périodique. Masse molaire moléculaire : somme des masses molaires des atomes.</div>`},
+ {c:"C1a.1",t:"calc",q:"Calcule la masse molaire de l'eau H<sub>2</sub>O.<br><small>M(H) = 1,0 g/mol ; M(O) = 16,0 g/mol</small>",
+  a:`<div class="main">M(H<sub>2</sub>O) = 2 × 1,0 + 16,0 = <span class="box">18,0 g/mol</span></div>`},
+ {c:"C1a.1",t:"calc",q:"Calcule la masse molaire du dioxyde de carbone CO<sub>2</sub>.<br><small>M(C) = 12,0 g/mol ; M(O) = 16,0 g/mol</small>",
+  a:`<div class="main">M(CO<sub>2</sub>) = 12,0 + 2 × 16,0 = <span class="box">44,0 g/mol</span></div>`},
+ {c:"C1a.1",t:"calc",q:"Calcule la masse molaire de l'hydrogénocarbonate de sodium NaHCO<sub>3</sub>.<br><small>Na : 23,0 ; H : 1,0 ; C : 12,0 ; O : 16,0 g/mol</small>",
+  a:`<div class="main">23,0 + 1,0 + 12,0 + 3 × 16,0 = <span class="box">84,0 g/mol</span></div><div class="why">L'indice 3 ne porte que sur l'atome O qui le précède.</div>`},
+
+ // C1a.2
+ {c:"C1a.2",t:"rel",q:"Quelle relation lie la quantité de matière <span class='m'>n</span>, la masse <span class='m'>m</span> et la masse molaire <span class='m'>M</span> ? Unités ?",
+  a:`<div class="main"><span class="box m">n = <span class="fr"><span>m</span><span>M</span></span></span></div><div class="why"><span class="m">n</span> en mol, <span class="m">m</span> en g, <span class="m">M</span> en g/mol.</div>`},
+ {c:"C1a.2",t:"calc",q:"Quelle quantité de matière d'eau y a-t-il dans 36 g d'eau ? (M = 18,0 g/mol)",
+  a:`<div class="main"><span class="m">n = <span class="fr"><span>m</span><span>M</span></span></span> = <span class="fr"><span>36</span><span>18,0</span></span> = <span class="box">2,0 mol</span></div>`},
+ {c:"C1a.2",t:"calc",q:"Quelle masse de NaHCO<sub>3</sub> (M = 84,0 g/mol) faut-il peser pour en avoir 0,143 mol ?",
+  a:`<div class="main"><span class="m">m = n × M</span> = 0,143 × 84,0 = <span class="box">12,0 g</span></div>`},
+ {c:"C1a.2",t:"exp",q:"Comment prélève-t-on une quantité de matière donnée d'un <b>solide</b> ?",
+  a:`<div class="main">On calcule <span class="m">m = n × M</span>, puis on <b>pèse</b> cette masse dans une coupelle, sur une balance tarée.</div>`},
+
+ // C1a.4
+ {c:"C1a.4",t:"rel",q:"Pour un liquide, quelle relation lie la masse <span class='m'>m</span>, la masse volumique <span class='m'>ρ</span> et le volume <span class='m'>V</span> ?",
+  a:`<div class="main"><span class="box m">m = ρ × V</span></div><div class="why">D'où la quantité de matière : <span class="m">n = <span class="fr"><span>ρ × V</span><span>M</span></span></span></div>`},
+ {c:"C1a.4",t:"piege",q:"Dans <span class='m'>n = ρ × V / M</span>, quelles unités choisir pour <span class='m'>ρ</span> et <span class='m'>V</span> ?",
+  a:`<div class="main"><span class="m">ρ</span> en <b>g/mL</b> avec <span class="m">V</span> en <b>mL</b> (ou g/L avec L).</div><div class="why">Les unités de volume doivent se simplifier pour obtenir une masse en grammes.</div>`},
+ {c:"C1a.4",t:"calc",q:"Quel volume d'huile (ρ = 0,920 g/mL) faut-il mesurer pour en avoir une masse de 82,6 g ?",
+  a:`<div class="main"><span class="m">V = <span class="fr"><span>m</span><span>ρ</span></span></span> = <span class="fr"><span>82,6</span><span>0,920</span></span> ≈ <span class="box">90 mL</span></div>`},
+ {c:"C1a.4",t:"exp",q:"Comment prélève-t-on une quantité de matière donnée d'un <b>liquide</b> ?",
+  a:`<div class="main">On calcule le volume <span class="m">V = <span class="fr"><span>n × M</span><span>ρ</span></span></span>, puis on le <b>mesure</b> avec une éprouvette graduée ou une pipette.</div>`},
+
+ // C1a.3
+ {c:"C1a.3",t:"def",q:"Qu'est-ce que le volume molaire <span class='m'>V<sub>m</sub></span> d'un gaz ? Unité ?",
+  a:`<div class="main">Le volume occupé par <b>une mole de gaz</b>, en <b>L/mol</b>.</div>`},
+ {c:"C1a.3",t:"rel",q:"Quelle relation lie la quantité de matière d'un gaz à son volume ?",
+  a:`<div class="main"><span class="box m">n = <span class="fr"><span>V</span><span>V<sub>m</sub></span></span></span></div><div class="why"><span class="m">n</span> en mol, <span class="m">V</span> en L, <span class="m">V<sub>m</sub></span> en L/mol.</div>`},
+ {c:"C1a.3",t:"piege",q:"Le volume molaire dépend-il de la nature du gaz ?",
+  a:`<div class="main">Non : à même température et même pression, <span class="m">V<sub>m</sub></span> est <b>le même pour tous les gaz</b>.</div><div class="why">Il dépend seulement de la température et de la pression.</div>`},
+ {c:"C1a.3",t:"odg",q:"Que vaut à peu près le volume molaire d'un gaz à 20 °C et 1 bar ?",
+  a:`<div class="main">Environ <b>24 L/mol</b></div>`},
+ {c:"C1a.3",t:"calc",q:"Quelle quantité de matière d'hélium un ballon de 4,8 L contient-il ? (<span class='m'>V<sub>m</sub></span> = 24 L/mol)",
+  a:`<div class="main"><span class="m">n = <span class="fr"><span>V</span><span>V<sub>m</sub></span></span></span> = <span class="fr"><span>4,8</span><span>24</span></span> = <span class="box">0,20 mol</span></div>`},
+ {c:"C1a.3",t:"def",q:"Comment évolue le volume molaire quand la pression augmente ?",
+  a:`<div class="main">Il <b>diminue</b> : le gaz est comprimé.</div><div class="why">C'est pourquoi une bouteille de plongée de 12 L contient beaucoup plus de gaz qu'à la pression atmosphérique.</div>`},
+
+ // C1a.5
+ {c:"C1a.5",t:"rel",q:"Définis la concentration en masse <span class='m'>C<sub>m</sub></span> d'un soluté. Unité ?",
+  a:`<div class="main"><span class="box m">C<sub>m</sub> = <span class="fr"><span>m<sub>soluté</sub></span><span>V<sub>solution</sub></span></span></span></div><div class="why">En g/L.</div>`},
+ {c:"C1a.5",t:"rel",q:"Définis la concentration en quantité de matière <span class='m'>C</span> d'un soluté. Unité ?",
+  a:`<div class="main"><span class="box m">C = <span class="fr"><span>n<sub>soluté</sub></span><span>V<sub>solution</sub></span></span></span></div><div class="why">En mol/L.</div>`},
+ {c:"C1a.5",t:"rel",q:"Quelle relation lie <span class='m'>C<sub>m</sub></span> et <span class='m'>C</span> ?",
+  a:`<div class="main"><span class="box m">C<sub>m</sub> = C × M</span></div><div class="why"><span class="m">C<sub>m</sub></span> en g/L, <span class="m">C</span> en mol/L, <span class="m">M</span> en g/mol.</div>`},
+ {c:"C1a.5",t:"rel",q:"Quelle quantité de soluté contient un volume <span class='m'>V</span> de solution de concentration <span class='m'>C</span> ?",
+  a:`<div class="main"><span class="box m">n = C × V</span></div>`},
+ {c:"C1a.5",t:"calc",q:"Combien de soluté contiennent 200 mL d'une solution à 0,50 mol/L ?",
+  a:`<div class="main"><span class="m">V</span> = 0,200 L<br><span class="m">n = C × V</span> = 0,50 × 0,200 = <span class="box">0,10 mol</span></div><div class="why">Convertir d'abord le volume en litres.</div>`},
+ {c:"C1a.5",t:"piege",q:"Une analyse donne 255 mg/dL de cholestérol. Combien cela fait-il en g/L ?",
+  a:`<div class="main">1 dL = 0,1 L : 255 mg/dL = 2550 mg/L = <span class="box">2,55 g/L</span></div>`},
+
+ // C1b.4
+ {c:"C1b.4",t:"exp",q:"Quelles sont les étapes d'une préparation par <b>dissolution</b> ?",
+  a:`<div class="main" style="font-size:1rem;text-align:left">1. Calculer <span class="m">m = C × V × M</span>.<br>2. Peser le solide dans une coupelle (balance tarée).<br>3. L'introduire dans une fiole jaugée avec un entonnoir, rincer.<br>4. Remplir aux trois quarts, agiter jusqu'à dissolution.<br>5. Compléter jusqu'au trait de jauge, boucher, homogénéiser.</div>`},
+ {c:"C1b.4",t:"rel",q:"Lors d'une dilution, quelle grandeur se conserve ? Quelle relation en découle ?",
+  a:`<div class="main">La <b>quantité de soluté</b> se conserve :<br><span class="box m">C<sub>0</sub> × V<sub>0</sub> = C<sub>1</sub> × V<sub>1</sub></span></div><div class="why">0 : solution mère (volume prélevé) ; 1 : solution fille.</div>`},
+ {c:"C1b.4",t:"rel",q:"Comment calcule-t-on le facteur de dilution <span class='m'>F</span> ?",
+  a:`<div class="main"><span class="box m">F = <span class="fr"><span>C<sub>0</sub></span><span>C<sub>1</sub></span></span> = <span class="fr"><span>V<sub>1</sub></span><span>V<sub>0</sub></span></span></span></div><div class="why"><span class="m">F</span> est supérieur à 1 et sans unité.</div>`},
+ {c:"C1b.4",t:"calc",q:"On veut 50,0 mL d'une solution diluée 2 fois. Quel volume de solution mère faut-il prélever ?",
+  a:`<div class="main"><span class="m">V<sub>0</sub> = <span class="fr"><span>V<sub>1</sub></span><span>F</span></span></span> = <span class="fr"><span>50,0</span><span>2</span></span> = <span class="box">25,0 mL</span></div>`},
+ {c:"C1b.4",t:"exp",q:"Quelle verrerie pour <b>prélever</b> la solution mère ? Pour <b>préparer</b> la solution fille ?",
+  a:`<div class="main">Prélever : <b>pipette jaugée</b> (avec une propipette).<br>Préparer : <b>fiole jaugée</b>.</div><div class="why">Ce sont les verreries les plus précises pour un volume donné.</div>`},
+ {c:"C1b.4",t:"piege",q:"Dissolution ou dilution : quelle différence ?",
+  a:`<div class="main">Dissolution : on part d'un <b>solide</b>.<br>Dilution : on part d'une <b>solution plus concentrée</b>.</div>`}
+];
+
+/* ============ Moteur (commun à tous les chapitres) ============ */
+const TYPES={def:"Définition",rel:"Relation",calc:"Calcul",piege:"Piège",odg:"Ordre de grandeur",exp:"Expérimental"};
+const $=id=>document.getElementById(id);
+let memo={}; try{memo=JSON.parse(localStorage.getItem(CHAPITRE.cle)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(CHAPITRE.cle,JSON.stringify(memo));}catch(e){}};
+CARTES.forEach((c,i)=>c.id=c.c+"-"+i);
+
+let filtre="tout", pile=[], idx=0, nok=0, nko=0, rates=[], flipped=false;
+
+function etatCap(code){
+  const cs=CARTES.filter(c=>code==="tout"||c.c===code);
+  const sues=cs.filter(c=>memo[c.id]===1).length;
+  return sues===cs.length?"ok":(sues>0?"mid":"");
+}
+function chips(){
+  const codes=["tout",...Object.keys(CAPACITES)];
+  $("chips").innerHTML=codes.map(k=>{
+    const n=CARTES.filter(c=>k==="tout"||c.c===k).length;
+    return `<button class="chip${k===filtre?" on":""}" data-k="${k}"><b>${k==="tout"?"Tout le chapitre":k}</b> · ${n}<span class="dot ${etatCap(k)}"></span></button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filtre=b.dataset.k;demarrer();});
+  $("capline").textContent=filtre==="tout"?"Toutes les capacités du chapitre. Pastille verte : toutes les cartes sues à la dernière révision.":filtre+" — "+CAPACITES[filtre];
+}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function demarrer(liste){
+  pile=liste?liste.slice():CARTES.filter(c=>filtre==="tout"||c.c===filtre);
+  if($("shuffle").checked) melanger(pile);
+  idx=0;nok=0;nko=0;rates=[];
+  $("game").style.display="";$("end").style.display="none";
+  chips();afficher();
+}
+function tagHTML(c){return `${c.c}<span class="k ${c.t}">${TYPES[c.t]}</span>`;}
+function afficher(){
+  const c=pile[idx];
+  flipped=false;$("scene").classList.remove("flipped");
+  $("bok").disabled=$("bko").disabled=true;$("bflip").disabled=false;
+  setTimeout(()=>{ $("q").innerHTML=c.q; $("tagF").innerHTML=tagHTML(c); $("a").innerHTML=c.a; $("tagB").innerHTML=tagHTML(c); ajuster(); }, $("scene").dataset.init?180:0);
+  $("scene").dataset.init=1;
+  $("pos").textContent=`Carte ${idx+1} / ${pile.length}`;
+  $("bar").style.width=(100*idx/pile.length)+"%";
+  $("nok").textContent=nok+" ✓";$("nko").textContent=nko+" ✗";
+}
+function ajuster(){ // hauteur de la carte = la plus haute des deux faces
+  const f=document.querySelector(".flash"); f.style.minHeight="";
+  let h=0; document.querySelectorAll(".face").forEach(el=>{h=Math.max(h,[...el.children].reduce((s,x)=>s+x.offsetHeight,0)+90);});
+  f.style.minHeight=Math.max(h, window.innerWidth<520?340:300)+"px";
+}
+function retourner(){
+  if($("game").style.display==="none")return;
+  flipped=!flipped;$("scene").classList.toggle("flipped",flipped);
+  if(flipped){$("bok").disabled=$("bko").disabled=false;}
+}
+function repondre(ok){
+  if(!flipped)return;
+  const c=pile[idx];
+  memo[c.id]=ok?1:0;save();
+  if(ok)nok++;else{nko++;rates.push(c);if($("reverse").checked)pile.push(c);}
+  idx++;
+  if(idx<pile.length)afficher();else fin();
+}
+function fin(){
+  $("bar").style.width="100%";
+  $("game").style.display="none";$("end").style.display="block";
+  const tot=nok+nko, uniq=[...new Set(rates)];
+  $("endTitle").textContent=nko===0?"Bravo, tout est su !":"Paquet terminé";
+  $("endText").textContent=`${nok} réponse${nok>1?"s":""} sue${nok>1?"s":""} sur ${tot}.`+(uniq.length?` Il reste ${uniq.length} carte${uniq.length>1?"s":""} à revoir.`:"");
+  const parCap={};uniq.forEach(c=>parCap[c.c]=(parCap[c.c]||0)+1);
+  $("endTab").innerHTML=Object.keys(parCap).map(k=>`<tr><td><b>${k}</b></td><td>${CAPACITES[k]}</td><td style="color:var(--rouge);font-weight:600">${parCap[k]} à revoir</td></tr>`).join("");
+  $("bagain").style.display=uniq.length?"":"none";
+  $("bagain").onclick=()=>demarrer(uniq);
+  chips();
+}
+$("scene").onclick=retourner;
+$("bflip").onclick=retourner;
+$("bok").onclick=()=>repondre(true);
+$("bko").onclick=()=>repondre(false);
+$("brestart").onclick=()=>demarrer();
+$("shuffle").onchange=()=>demarrer();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();retourner();}
+  if(e.key==="ArrowRight")repondre(true);
+  if(e.key==="ArrowLeft")repondre(false);
+});
+window.addEventListener("resize",ajuster);
+document.title="Flashcards "+CHAPITRE.num+" – "+CHAPITRE.titre;
+demarrer();
+</script>
+</body>
+</html>

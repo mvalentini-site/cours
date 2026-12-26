@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Michel Valentini">
+<title>Flashcards 11 – Fluides au repos</title>
+<style>
+  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
+        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
+  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
+  header h1 span{color:var(--bleu)}
+  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip b{font-weight:650}
+  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
+  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+
+  .scene{perspective:1400px;cursor:pointer;outline:none}
+  .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .scene.flipped .flash{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
+        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
+  .face.front{border-top:6px solid var(--bleu)}
+  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
+  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
+  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
+  .q{font-size:1.28rem;line-height:1.45;text-align:center}
+  .a{font-size:1.15rem;line-height:1.5}
+  .a .main{font-size:1.25rem;text-align:center}
+  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
+  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
+  .u{color:var(--muted);font-size:.92em}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
+  .m .r,.m sub{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+  .fr>span:last-child{padding:0 .2em}
+  .vec{position:relative;display:inline-block}
+  .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
+  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  svg{display:block;margin:4px auto 0;max-width:100%}
+
+  .btns{display:flex;gap:10px}
+  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
+  .btns button:disabled{opacity:.35;cursor:default}
+  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .end{text-align:center;display:none}
+  .end h2{margin:4px 0 6px;font-size:1.3rem}
+  .end p{margin:6px 0 14px;color:var(--muted)}
+  .end .row{display:flex;gap:10px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
+  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
+    <h1><span>Chapitre 11</span> — Fluides au repos</h1>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="chips"></div>
+    <div class="capline" id="capline"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="shuffle" checked> Mélanger les cartes</label>
+      <label><input type="checkbox" id="reverse" checked> Revoir à la fin les cartes ratées</label>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="pos"></span><span><span class="ok" id="nok">0 ✓</span> · <span class="ko" id="nko">0 ✗</span></span></div>
+    <div class="scene" id="scene" tabindex="0" aria-live="polite" style="margin-top:10px">
+      <div class="flash">
+        <div class="face front"><div class="tag" id="tagF"></div><div class="q" id="q"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+        <div class="face back"><div class="tag" id="tagB"></div><div class="a" id="a"></div><div class="hint">Sois honnête : savais-tu répondre ?</div></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="b-flip" id="bflip">Retourner</button>
+      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+    </div>
+    <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
+  </div>
+
+  <div class="panel end" id="end">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <table id="endTab"></table>
+    <div class="row">
+      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+    </div>
+  </div>
+
+  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+</div>
+
+<script>
+/* ============ Contenu du chapitre ============
+   type : def, rel, calc, piege, odg, exp */
+const CHAPITRE = {num:"11", titre:"Fluides au repos", cle:"fc-1re-11"};
+
+const CAPACITES = {
+  "C11.1":"Relier les grandeurs macroscopiques d'un fluide au comportement microscopique de ses entités.",
+  "C11.2":"Utiliser la loi de Mariotte.",
+  "C11.3":"Tester la loi de Mariotte.",
+  "C11.4":"Exploiter la relation F = P × S pour déterminer une force pressante.",
+  "C11.5":"Utiliser la loi fondamentale de la statique des fluides.",
+  "C11.6":"Tester la loi fondamentale de la statique des fluides.",
+  "C11.7":"Mesurer une pression dans un gaz et dans un liquide."
+};
+
+const CARTES = [
+ // C11.1
+ {c:"C11.1",t:"def",q:"Comment décrit-on un fluide à l'échelle microscopique ?",
+  a:`<div class="main">Des entités en <b>mouvement désordonné permanent</b>.</div><div class="why">Gaz : entités éloignées. Liquide : entités au contact.</div>`},
+ {c:"C11.1",t:"def",q:"Pourquoi un gaz est-il compressible et un liquide quasi incompressible ?",
+  a:`<div class="main">Dans un gaz, les entités sont <b>éloignées</b> : on peut les rapprocher. Dans un liquide, elles se <b>touchent déjà</b>.</div>`},
+ {c:"C11.1",t:"def",q:"À quelle grandeur macroscopique correspond l'agitation des entités ?",
+  a:`<div class="main">La <b>température</b> <span class="m">T</span>.</div>`},
+ {c:"C11.1",t:"def",q:"À quelle grandeur macroscopique correspondent les chocs des entités sur les parois ?",
+  a:`<div class="main">La <b>pression</b> <span class="m">P</span>.</div>`},
+ {c:"C11.1",t:"def",q:"On chauffe un gaz dans un récipient fermé. Pourquoi sa pression augmente-t-elle ?",
+  a:`<div class="main">Les entités vont plus vite : les chocs sur les parois sont <b>plus nombreux et plus violents</b>.</div>`},
+
+ // C11.4
+ {c:"C11.4",t:"rel",q:"Quelle relation lie force pressante, pression et surface ? Unités ?",
+  a:`<div class="main"><span class="box m">F = P × S</span></div><div class="why"><span class="m">F</span> en N, <span class="m">P</span> en Pa, <span class="m">S</span> en m<sup>2</sup>.</div>`},
+ {c:"C11.4",t:"def",q:"Caractérise la force pressante exercée par un fluide sur une paroi.",
+  a:`<div class="main"><b>Perpendiculaire</b> à la paroi, dirigée <b>du fluide vers la paroi</b>.</div>`},
+ {c:"C11.4",t:"rel",q:"Conversions : 1 hPa et 1 bar en pascals ?",
+  a:`<div class="main">1 hPa = <b>100 Pa</b><br>1 bar = <b>10<sup>5</sup> Pa</b></div>`},
+ {c:"C11.4",t:"odg",q:"Ordre de grandeur de la pression atmosphérique au niveau de la mer ?",
+  a:`<div class="main">Environ <b>1,013 × 10<sup>5</sup> Pa</b>, soit 1013 hPa ou 1 bar.</div>`},
+ {c:"C11.4",t:"calc",q:"Force pressante de l'air (1,013 × 10<sup>5</sup> Pa) sur une surface de 0,50 m<sup>2</sup> ?",
+  a:`<div class="main"><span class="m">F</span> = 1,013 × 10<sup>5</sup> × 0,50 ≈ <span class="box">5,1 × 10<sup>4</sup> N</span></div>`},
+ {c:"C11.4",t:"piege",q:"L'air exerce sur une table des forces énormes. Pourquoi ne l'écrasent-elles pas ?",
+  a:`<div class="main">L'air pousse sur les <b>deux faces</b> avec des forces égales et opposées : elles se <b>compensent</b>.</div><div class="why">Pour le hublot de la Station spatiale, il n'y a presque pas d'air dehors : rien ne compense.</div>`},
+ {c:"C11.4",t:"piege",q:"Le hublot est un disque de rayon 40 cm. Comment calcule-t-on sa surface ?",
+  a:`<div class="main"><span class="m">S</span> = π × <span class="m">r</span><sup>2</sup> = π × 0,40<sup>2</sup> ≈ 0,50 m<sup>2</sup></div><div class="why">Le rayon en mètre.</div>`},
+
+ // C11.2
+ {c:"C11.2",t:"rel",q:"Énonce la loi de Mariotte.",
+  a:`<div class="main">Pour une quantité de gaz donnée, à <b>température constante</b> :<br><span class="box m">P × V = constante</span></div>`},
+ {c:"C11.2",t:"rel",q:"Comment utilise-t-on la loi de Mariotte entre deux états 1 et 2 ?",
+  a:`<div class="main"><span class="box m">P<sub>1</sub> × V<sub>1</sub> = P<sub>2</sub> × V<sub>2</sub></span></div><div class="why">Mêmes unités pour les deux pressions et pour les deux volumes.</div>`},
+ {c:"C11.2",t:"def",q:"On divise le volume d'un gaz par 2 à température constante. Que devient sa pression ? Pourquoi ?",
+  a:`<div class="main">Elle <b>double</b> : les entités heurtent les parois deux fois plus souvent.</div>`},
+ {c:"C11.2",t:"calc",q:"Un paquet de 1,0 L à 1013 hPa monte au col où la pression vaut 795 hPa. Nouveau volume ?",
+  a:`<div class="main"><span class="m">V</span><sub>2</sub> = <span class="fr"><span>1013 × 1,0</span><span>795</span></span> ≈ <span class="box">1,3 L</span></div>`},
+ {c:"C11.2",t:"calc",q:"6,0 L d'air à 1,0 × 10<sup>5</sup> Pa sont comprimés à 3,0 × 10<sup>5</sup> Pa. Nouveau volume ?",
+  a:`<div class="main"><span class="m">V</span><sub>2</sub> = <span class="fr"><span>1,0 × 10<sup>5</sup> × 6,0</span><span>3,0 × 10<sup>5</sup></span></span> = <span class="box">2,0 L</span></div>`},
+
+ // C11.3
+ {c:"C11.3",t:"exp",q:"Quel graphique trace-t-on pour tester la loi de Mariotte ? Qu'attend-on ?",
+  a:`<div class="main"><span class="m">P</span> en fonction de <span class="fr"><span>1</span><span><span class="m">V</span></span></span> : une <b>droite passant par l'origine</b>.</div>`},
+ {c:"C11.3",t:"exp",q:"Quelles précautions avec la seringue et le pressiomètre ?",
+  a:`<div class="main">Déplacer le piston <b>lentement</b> et attendre que la pression soit <b>stable</b> avant de la lire.</div><div class="why">Le gaz doit rester à température constante.</div>`},
+ {c:"C11.3",t:"piege",q:"Pourquoi les produits <span class='m'>P × V</span> sont-ils un peu faussés aux petits volumes ?",
+  a:`<div class="main">Le volume réel d'air est un peu plus grand que celui lu sur la seringue (air du tuyau).</div>`},
+
+ // C11.5
+ {c:"C11.5",t:"rel",q:"Énonce la loi fondamentale de la statique des fluides (axe <span class='m'>z</span> vers le haut).",
+  a:`<div class="main"><span class="box m">P<sub>2</sub> − P<sub>1</sub> = ρ × g × (z<sub>1</sub> − z<sub>2</sub>)</span></div><div class="why"><span class="m">P</span> en Pa, <span class="m">ρ</span> en kg/m<sup>3</sup>, <span class="m">g</span> en N/kg, <span class="m">z</span> en m. Liquide incompressible au repos.</div>`},
+ {c:"C11.5",t:"def",q:"Comment évolue la pression quand on descend dans un liquide ?",
+  a:`<div class="main">Elle <b>augmente</b>.</div>`},
+ {c:"C11.5",t:"odg",q:"De combien la pression augmente-t-elle environ tous les 10 m sous l'eau ?",
+  a:`<div class="main">D'environ <b>1 bar</b> (10<sup>5</sup> Pa).</div>`},
+ {c:"C11.5",t:"rel",q:"À la profondeur <span class='m'>h</span> sous la surface (pression <span class='m'>P</span><sub>0</sub>), que vaut la pression ?",
+  a:`<div class="main"><span class="box m">P = P<sub>0</sub> + ρ × g × h</span></div>`},
+ {c:"C11.5",t:"calc",q:"Pression à 20 m de profondeur dans la mer ? (<span class='m'>ρ</span> = 1025 kg/m<sup>3</sup>, <span class='m'>g</span> = 9,81 N/kg, <span class='m'>P</span><sub>0</sub> = 1,013 × 10<sup>5</sup> Pa)",
+  a:`<div class="main"><span class="m">P</span> = 1,013 × 10<sup>5</sup> + 1025 × 9,81 × 20 ≈ <span class="box">3,0 × 10<sup>5</sup> Pa</span></div>`},
+ {c:"C11.5",t:"rel",q:"Comment un profondimètre déduit-il la profondeur de la pression mesurée ?",
+  a:`<div class="main"><span class="box m">h = <span class="fr"><span>P − P<sub>0</sub></span><span>ρ × g</span></span></span></div>`},
+
+ // C11.6
+ {c:"C11.6",t:"exp",q:"Comment tester la loi de la statique des fluides au laboratoire ?",
+  a:`<div class="main">Mesurer <span class="m">P</span> à différentes profondeurs <span class="m">h</span>, tracer <span class="m">P − P<sub>0</sub></span> en fonction de <span class="m">h</span> : droite passant par l'origine, de coefficient <span class="m">ρ × g</span>.</div>`},
+ {c:"C11.6",t:"calc",q:"Pour l'eau douce, quel coefficient directeur attend-on pour <span class='m'>ΔP</span> = f(<span class='m'>h</span>) ?",
+  a:`<div class="main"><span class="m">ρ × g</span> = 1000 × 9,81 ≈ <span class="box">9,8 × 10<sup>3</sup> Pa/m</span></div>`},
+
+ // C11.7
+ {c:"C11.7",t:"exp",q:"Avec quel appareil mesure-t-on une pression au laboratoire ?",
+  a:`<div class="main">Un <b>pressiomètre</b> (ou un capteur de pression relié à une interface).</div><div class="why">On attend que la valeur se stabilise avant de la lire.</div>`}
+];
+
+/* ============ Moteur (commun à tous les chapitres) ============ */
+const TYPES={def:"Définition",rel:"Relation",calc:"Calcul",piege:"Piège",odg:"Ordre de grandeur",exp:"Expérimental"};
+const $=id=>document.getElementById(id);
+let memo={}; try{memo=JSON.parse(localStorage.getItem(CHAPITRE.cle)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(CHAPITRE.cle,JSON.stringify(memo));}catch(e){}};
+CARTES.forEach((c,i)=>c.id=c.c+"-"+i);
+
+let filtre="tout", pile=[], idx=0, nok=0, nko=0, rates=[], flipped=false;
+
+function etatCap(code){
+  const cs=CARTES.filter(c=>code==="tout"||c.c===code);
+  const sues=cs.filter(c=>memo[c.id]===1).length;
+  return sues===cs.length?"ok":(sues>0?"mid":"");
+}
+function chips(){
+  const codes=["tout",...Object.keys(CAPACITES)];
+  $("chips").innerHTML=codes.map(k=>{
+    const n=CARTES.filter(c=>k==="tout"||c.c===k).length;
+    return `<button class="chip${k===filtre?" on":""}" data-k="${k}"><b>${k==="tout"?"Tout le chapitre":k}</b> · ${n}<span class="dot ${etatCap(k)}"></span></button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filtre=b.dataset.k;demarrer();});
+  $("capline").textContent=filtre==="tout"?"Toutes les capacités du chapitre. Pastille verte : toutes les cartes sues à la dernière révision.":filtre+" — "+CAPACITES[filtre];
+}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function demarrer(liste){
+  pile=liste?liste.slice():CARTES.filter(c=>filtre==="tout"||c.c===filtre);
+  if($("shuffle").checked) melanger(pile);
+  idx=0;nok=0;nko=0;rates=[];
+  $("game").style.display="";$("end").style.display="none";
+  chips();afficher();
+}
+function tagHTML(c){return `${c.c}<span class="k ${c.t}">${TYPES[c.t]}</span>`;}
+function afficher(){
+  const c=pile[idx];
+  flipped=false;$("scene").classList.remove("flipped");
+  $("bok").disabled=$("bko").disabled=true;$("bflip").disabled=false;
+  setTimeout(()=>{ $("q").innerHTML=c.q; $("tagF").innerHTML=tagHTML(c); $("a").innerHTML=c.a; $("tagB").innerHTML=tagHTML(c); ajuster(); }, $("scene").dataset.init?180:0);
+  $("scene").dataset.init=1;
+  $("pos").textContent=`Carte ${idx+1} / ${pile.length}`;
+  $("bar").style.width=(100*idx/pile.length)+"%";
+  $("nok").textContent=nok+" ✓";$("nko").textContent=nko+" ✗";
+}
+function ajuster(){ // hauteur de la carte = la plus haute des deux faces
+  const f=document.querySelector(".flash"); f.style.minHeight="";
+  let h=0; document.querySelectorAll(".face").forEach(el=>{h=Math.max(h,[...el.children].reduce((s,x)=>s+x.offsetHeight,0)+90);});
+  f.style.minHeight=Math.max(h, window.innerWidth<520?340:300)+"px";
+}
+function retourner(){
+  if($("game").style.display==="none")return;
+  flipped=!flipped;$("scene").classList.toggle("flipped",flipped);
+  if(flipped){$("bok").disabled=$("bko").disabled=false;}
+}
+function repondre(ok){
+  if(!flipped)return;
+  const c=pile[idx];
+  memo[c.id]=ok?1:0;save();
+  if(ok)nok++;else{nko++;rates.push(c);if($("reverse").checked)pile.push(c);}
+  idx++;
+  if(idx<pile.length)afficher();else fin();
+}
+function fin(){
+  $("bar").style.width="100%";
+  $("game").style.display="none";$("end").style.display="block";
+  const tot=nok+nko, uniq=[...new Set(rates)];
+  $("endTitle").textContent=nko===0?"Bravo, tout est su !":"Paquet terminé";
+  $("endText").textContent=`${nok} réponse${nok>1?"s":""} sue${nok>1?"s":""} sur ${tot}.`+(uniq.length?` Il reste ${uniq.length} carte${uniq.length>1?"s":""} à revoir.`:"");
+  const parCap={};uniq.forEach(c=>parCap[c.c]=(parCap[c.c]||0)+1);
+  $("endTab").innerHTML=Object.keys(parCap).map(k=>`<tr><td><b>${k}</b></td><td>${CAPACITES[k]}</td><td style="color:var(--rouge);font-weight:600">${parCap[k]} à revoir</td></tr>`).join("");
+  $("bagain").style.display=uniq.length?"":"none";
+  $("bagain").onclick=()=>demarrer(uniq);
+  chips();
+}
+$("scene").onclick=retourner;
+$("bflip").onclick=retourner;
+$("bok").onclick=()=>repondre(true);
+$("bko").onclick=()=>repondre(false);
+$("brestart").onclick=()=>demarrer();
+$("shuffle").onchange=()=>demarrer();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();retourner();}
+  if(e.key==="ArrowRight")repondre(true);
+  if(e.key==="ArrowLeft")repondre(false);
+});
+window.addEventListener("resize",ajuster);
+document.title="Flashcards "+CHAPITRE.num+" – "+CHAPITRE.titre;
+demarrer();
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Michel Valentini">
+<title>Flashcards 2 – Réactions d'oxydoréduction</title>
+<style>
+  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
+        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
+  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
+  header h1 span{color:var(--bleu)}
+  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip b{font-weight:650}
+  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
+  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+
+  .scene{perspective:1400px;cursor:pointer;outline:none}
+  .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .scene.flipped .flash{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
+        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
+  .face.front{border-top:6px solid var(--bleu)}
+  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
+  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
+  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
+  .q{font-size:1.28rem;line-height:1.45;text-align:center}
+  .a{font-size:1.15rem;line-height:1.5}
+  .a .main{font-size:1.25rem;text-align:center}
+  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
+  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
+  .u{color:var(--muted);font-size:.92em}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
+  .m .r,.m sub{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+  .fr>span:last-child{padding:0 .2em}
+  .vec{position:relative;display:inline-block}
+  .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
+  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  svg{display:block;margin:4px auto 0;max-width:100%}
+
+  .btns{display:flex;gap:10px}
+  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
+  .btns button:disabled{opacity:.35;cursor:default}
+  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .end{text-align:center;display:none}
+  .end h2{margin:4px 0 6px;font-size:1.3rem}
+  .end p{margin:6px 0 14px;color:var(--muted)}
+  .end .row{display:flex;gap:10px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
+  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
+    <h1><span>Chapitre 2</span> — Réactions d'oxydoréduction</h1>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="chips"></div>
+    <div class="capline" id="capline"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="shuffle" checked> Mélanger les cartes</label>
+      <label><input type="checkbox" id="reverse" checked> Revoir à la fin les cartes ratées</label>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="pos"></span><span><span class="ok" id="nok">0 ✓</span> · <span class="ko" id="nko">0 ✗</span></span></div>
+    <div class="scene" id="scene" tabindex="0" aria-live="polite" style="margin-top:10px">
+      <div class="flash">
+        <div class="face front"><div class="tag" id="tagF"></div><div class="q" id="q"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+        <div class="face back"><div class="tag" id="tagB"></div><div class="a" id="a"></div><div class="hint">Sois honnête : savais-tu répondre ?</div></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="b-flip" id="bflip">Retourner</button>
+      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+    </div>
+    <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
+  </div>
+
+  <div class="panel end" id="end">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <table id="endTab"></table>
+    <div class="row">
+      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+    </div>
+  </div>
+
+  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+</div>
+
+<script>
+/* ============ Contenu du chapitre ============
+   type : def, rel, calc, piege, odg, exp */
+const CHAPITRE = {num:"2", titre:"Réactions d'oxydoréduction", cle:"fc-1re-02"};
+
+const CAPACITES = {
+  "C2.1":"Identifier un transfert d'électrons et le modéliser par des demi-équations et une équation.",
+  "C2.2":"Établir l'équation de la réaction entre un oxydant et un réducteur, les couples étant donnés.",
+  "C2.3":"Mettre en œuvre des transformations modélisées par des réactions d'oxydoréduction.",
+  "C2.4":"Déterminer l'état final d'une transformation totale à l'aide d'un langage de programmation.",
+  "C2.5":"Mettre en œuvre un test de reconnaissance pour identifier une espèce chimique."
+};
+
+const CARTES = [
+ // C2.1
+ {c:"C2.1",t:"def",q:"Qu'est-ce qu'un <b>réducteur</b> ?",
+  a:`<div class="main">Une espèce chimique capable de <b>céder</b> un ou plusieurs électrons.</div><div class="why">Exemple : Mg = Mg<sup>2+</sup> + 2 e<sup>−</sup></div>`},
+ {c:"C2.1",t:"def",q:"Qu'est-ce qu'un <b>oxydant</b> ?",
+  a:`<div class="main">Une espèce chimique capable de <b>capter</b> un ou plusieurs électrons.</div><div class="why">Exemple : O<sub>2</sub> + 4 e<sup>−</sup> = 2 O<sup>2−</sup></div>`},
+ {c:"C2.1",t:"def",q:"Qu'est-ce qu'un couple oxydant/réducteur ? Comment écrit-on sa demi-équation ?",
+  a:`<div class="main">Un oxydant et un réducteur qui se transforment l'un en l'autre.<br><span class="box">Ox + <span class="m">n</span> e<sup>−</sup> = Red</span></div><div class="why">Une demi-équation conserve les éléments et les charges.</div>`},
+ {c:"C2.1",t:"rel",q:"Écris la demi-équation du couple Cu<sup>2+</sup>/Cu.",
+  a:`<div class="main">Cu<sup>2+</sup> + 2 e<sup>−</sup> = Cu</div>`},
+ {c:"C2.1",t:"rel",q:"Écris la demi-équation du couple H<sup>+</sup>/H<sub>2</sub>.",
+  a:`<div class="main">2 H<sup>+</sup> + 2 e<sup>−</sup> = H<sub>2</sub></div>`},
+ {c:"C2.1",t:"piege",q:"Un métal M, comme le zinc ou le fer, est-il un oxydant ou un réducteur ?",
+  a:`<div class="main">Toujours un <b>réducteur</b> : M = M<sup><span class="m">n</span>+</sup> + <span class="m">n</span> e<sup>−</sup></div>`},
+ {c:"C2.1",t:"def",q:"Qu'est-ce qu'une réaction d'oxydoréduction ?",
+  a:`<div class="main">Un <b>transfert d'électrons</b> du réducteur d'un couple vers l'oxydant d'un autre couple.</div>`},
+ {c:"C2.1",t:"piege",q:"Pourquoi les électrons n'apparaissent-ils pas dans l'équation d'une réaction d'oxydoréduction ?",
+  a:`<div class="main">Il y a <b>autant d'électrons cédés que d'électrons captés</b> : ils se simplifient.</div>`},
+ {c:"C2.1",t:"def",q:"Un fil de cuivre plongé dans du nitrate d'argent se couvre d'argent et la solution bleuit. Qui cède les électrons ?",
+  a:`<div class="main">Le <b>cuivre</b> (réducteur) : Cu = Cu<sup>2+</sup> + 2 e<sup>−</sup><br>L'ion argent (oxydant) les capte : Ag<sup>+</sup> + e<sup>−</sup> = Ag</div>`},
+ {c:"C2.1",t:"rel",q:"Écris l'équation de la réaction entre le cuivre Cu et les ions argent Ag<sup>+</sup>.",
+  a:`<div class="main">Cu(s) + 2 Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2 Ag(s)</div><div class="why">Le cuivre cède 2 électrons, un ion argent n'en capte qu'un : il en faut deux.</div>`},
+
+ // C2.2
+ {c:"C2.2",t:"exp",q:"Écrire une demi-équation en milieu acide : dans quel ordre ajuste-t-on ?",
+  a:`<div class="main" style="font-size:1rem;text-align:left">1. L'élément principal.<br>2. L'oxygène avec des molécules H<sub>2</sub>O.<br>3. L'hydrogène avec des ions H<sup>+</sup>.<br>4. Les charges avec des électrons.</div>`},
+ {c:"C2.2",t:"rel",q:"Écris la demi-équation du couple MnO<sub>4</sub><sup>−</sup>/Mn<sup>2+</sup> en milieu acide.",
+  a:`<div class="main">MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e<sup>−</sup> = Mn<sup>2+</sup> + 4 H<sub>2</sub>O</div><div class="why">Charges : −1 + 8 − 5 = +2 à gauche, +2 à droite.</div>`},
+ {c:"C2.2",t:"exp",q:"Quels sont les trois gestes pour passer de deux demi-équations à l'équation de la réaction ?",
+  a:`<div class="main" style="font-size:1rem;text-align:left">1. Écrire la demi-équation du réducteur dans le sens où il <b>cède</b>.<br>2. <b>Égaliser</b> les électrons cédés et captés (multiplier).<br>3. <b>Additionner</b>, puis simplifier.</div><div class="why">On vérifie ensuite la conservation des éléments et des charges.</div>`},
+ {c:"C2.2",t:"calc",q:"MnO<sub>4</sub><sup>−</sup> capte 5 e<sup>−</sup> ; Fe<sup>2+</sup> = Fe<sup>3+</sup> + e<sup>−</sup>. Par combien multiplier chaque demi-équation ?",
+  a:`<div class="main">Permanganate × 1, fer × 5 :<br>MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 Fe<sup>2+</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O + 5 Fe<sup>3+</sup></div>`},
+ {c:"C2.2",t:"calc",q:"L'oxydant capte 6 électrons, le réducteur en cède 4. Par combien multiplier chaque demi-équation ?",
+  a:`<div class="main">Oxydant × 2 et réducteur × 3 : <b>12 électrons</b> échangés.</div><div class="why">On cherche le plus petit multiple commun de 6 et 4.</div>`},
+ {c:"C2.2",t:"piege",q:"Comment vérifier qu'une équation d'oxydoréduction est juste ?",
+  a:`<div class="main">On compte chaque <b>élément</b> et la <b>charge totale</b> de chaque côté : ils doivent être égaux.</div>`},
+
+ // C2.3
+ {c:"C2.3",t:"exp",q:"Des observations à l'équation : par quoi commence-t-on ?",
+  a:`<div class="main">On observe ce qui <b>disparaît</b> et ce qui <b>apparaît</b> : couleur, dépôt, gaz, précipité.</div><div class="why">Puis on identifie réactifs et produits, au besoin par un test de reconnaissance.</div>`},
+ {c:"C2.3",t:"rel",q:"Écris l'équation de la réaction du zinc avec l'acide chlorhydrique (ions H<sup>+</sup>).",
+  a:`<div class="main">Zn(s) + 2 H<sup>+</sup>(aq) → Zn<sup>2+</sup>(aq) + H<sub>2</sub>(g)</div><div class="why">Le zinc cède les électrons, les ions hydrogène les captent.</div>`},
+ {c:"C2.3",t:"def",q:"Pourquoi une cuve en cuivre aurait-elle résisté à l'acide chlorhydrique ?",
+  a:`<div class="main">Le cuivre <b>ne réagit pas</b> avec les ions H<sup>+</sup> de l'acide, contrairement au fer et au zinc.</div>`},
+ {c:"C2.3",t:"piege",q:"Quel danger présente le gaz dégagé quand un métal est attaqué par un acide ?",
+  a:`<div class="main">C'est du <b>dihydrogène</b> : il forme avec l'air un mélange explosif.</div>`},
+
+ // C2.5
+ {c:"C2.5",t:"exp",q:"Comment met-on en évidence le dihydrogène H<sub>2</sub> ?",
+  a:`<div class="main">Une flamme à l'ouverture du tube produit une <b>détonation brève</b>.</div>`},
+ {c:"C2.5",t:"exp",q:"On ajoute de la soude : précipité <b>bleu</b>. Quel ion est présent ?",
+  a:`<div class="main">L'ion cuivre(II) <b>Cu<sup>2+</sup></b></div>`},
+ {c:"C2.5",t:"exp",q:"Test à la soude : quel précipité pour Fe<sup>2+</sup> ? Pour Fe<sup>3+</sup> ?",
+  a:`<div class="main">Fe<sup>2+</sup> : précipité <b>vert</b><br>Fe<sup>3+</sup> : précipité <b>rouille</b></div>`},
+ {c:"C2.5",t:"exp",q:"Test à la soude : précipité <b>blanc</b>. Quel ion parmi Cu<sup>2+</sup>, Fe<sup>2+</sup>, Zn<sup>2+</sup> ?",
+  a:`<div class="main">L'ion zinc <b>Zn<sup>2+</sup></b></div>`},
+ {c:"C2.5",t:"piege",q:"Sur quoi fait-on un test de reconnaissance ?",
+  a:`<div class="main">Sur un <b>petit prélèvement</b>, jamais sur toute la solution.</div><div class="why">En milieu acide, on verse la soude jusqu'à l'apparition du précipité.</div>`},
+
+ // C2.4
+ {c:"C2.4",t:"rel",q:"Transformation totale <span class='m'>a</span> A + <span class='m'>b</span> B → … : comment trouve-t-on l'avancement final ?",
+  a:`<div class="main"><span class="m">x</span><sub>1</sub> = <span class="fr"><span><span class="m">n</span><sub>A</sub></span><span><span class="m">a</span></span></span> &nbsp; et &nbsp; <span class="m">x</span><sub>2</sub> = <span class="fr"><span><span class="m">n</span><sub>B</sub></span><span><span class="m">b</span></span></span><br><span class="box"><span class="m">x<sub>f</sub></span> = la plus petite des deux</span></div><div class="why">La transformation s'arrête dès qu'un réactif manque.</div>`},
+ {c:"C2.4",t:"exp",q:"En Python, quelle fonction renvoie la plus petite de deux valeurs <code>x1</code> et <code>x2</code> ?",
+  a:`<div class="main"><code>xf = min(x1, x2)</code></div>`},
+ {c:"C2.4",t:"calc",q:"<code>etat_final(10, 1, 6, 2, 1, 0)</code> pour A + 2 B → C. Que valent <span class='m'>x<sub>f</sub></span> et ce qui reste ?",
+  a:`<div class="main"><span class="m">x</span><sub>1</sub> = 10, <span class="m">x</span><sub>2</sub> = 3, donc <span class="m">x<sub>f</sub></span> = 3 mol</div><div class="why">Reste de A : 10 − 3 = 7 mol ; reste de B : 0 mol ; C formé : 3 mol.</div>`},
+ {c:"C2.4",t:"exp",q:"Quelle ligne Python affiche la quantité restante du réactif B ?",
+  a:`<div class="main"><code>print("Reste de B :", nB - b * xf, "mol")</code></div>`}
+];
+
+/* ============ Moteur (commun à tous les chapitres) ============ */
+const TYPES={def:"Définition",rel:"Relation",calc:"Calcul",piege:"Piège",odg:"Ordre de grandeur",exp:"Expérimental"};
+const $=id=>document.getElementById(id);
+let memo={}; try{memo=JSON.parse(localStorage.getItem(CHAPITRE.cle)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(CHAPITRE.cle,JSON.stringify(memo));}catch(e){}};
+CARTES.forEach((c,i)=>c.id=c.c+"-"+i);
+
+let filtre="tout", pile=[], idx=0, nok=0, nko=0, rates=[], flipped=false;
+
+function etatCap(code){
+  const cs=CARTES.filter(c=>code==="tout"||c.c===code);
+  const sues=cs.filter(c=>memo[c.id]===1).length;
+  return sues===cs.length?"ok":(sues>0?"mid":"");
+}
+function chips(){
+  const codes=["tout",...Object.keys(CAPACITES)];
+  $("chips").innerHTML=codes.map(k=>{
+    const n=CARTES.filter(c=>k==="tout"||c.c===k).length;
+    return `<button class="chip${k===filtre?" on":""}" data-k="${k}"><b>${k==="tout"?"Tout le chapitre":k}</b> · ${n}<span class="dot ${etatCap(k)}"></span></button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filtre=b.dataset.k;demarrer();});
+  $("capline").textContent=filtre==="tout"?"Toutes les capacités du chapitre. Pastille verte : toutes les cartes sues à la dernière révision.":filtre+" — "+CAPACITES[filtre];
+}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function demarrer(liste){
+  pile=liste?liste.slice():CARTES.filter(c=>filtre==="tout"||c.c===filtre);
+  if($("shuffle").checked) melanger(pile);
+  idx=0;nok=0;nko=0;rates=[];
+  $("game").style.display="";$("end").style.display="none";
+  chips();afficher();
+}
+function tagHTML(c){return `${c.c}<span class="k ${c.t}">${TYPES[c.t]}</span>`;}
+function afficher(){
+  const c=pile[idx];
+  flipped=false;$("scene").classList.remove("flipped");
+  $("bok").disabled=$("bko").disabled=true;$("bflip").disabled=false;
+  setTimeout(()=>{ $("q").innerHTML=c.q; $("tagF").innerHTML=tagHTML(c); $("a").innerHTML=c.a; $("tagB").innerHTML=tagHTML(c); ajuster(); }, $("scene").dataset.init?180:0);
+  $("scene").dataset.init=1;
+  $("pos").textContent=`Carte ${idx+1} / ${pile.length}`;
+  $("bar").style.width=(100*idx/pile.length)+"%";
+  $("nok").textContent=nok+" ✓";$("nko").textContent=nko+" ✗";
+}
+function ajuster(){ // hauteur de la carte = la plus haute des deux faces
+  const f=document.querySelector(".flash"); f.style.minHeight="";
+  let h=0; document.querySelectorAll(".face").forEach(el=>{h=Math.max(h,[...el.children].reduce((s,x)=>s+x.offsetHeight,0)+90);});
+  f.style.minHeight=Math.max(h, window.innerWidth<520?340:300)+"px";
+}
+function retourner(){
+  if($("game").style.display==="none")return;
+  flipped=!flipped;$("scene").classList.toggle("flipped",flipped);
+  if(flipped){$("bok").disabled=$("bko").disabled=false;}
+}
+function repondre(ok){
+  if(!flipped)return;
+  const c=pile[idx];
+  memo[c.id]=ok?1:0;save();
+  if(ok)nok++;else{nko++;rates.push(c);if($("reverse").checked)pile.push(c);}
+  idx++;
+  if(idx<pile.length)afficher();else fin();
+}
+function fin(){
+  $("bar").style.width="100%";
+  $("game").style.display="none";$("end").style.display="block";
+  const tot=nok+nko, uniq=[...new Set(rates)];
+  $("endTitle").textContent=nko===0?"Bravo, tout est su !":"Paquet terminé";
+  $("endText").textContent=`${nok} réponse${nok>1?"s":""} sue${nok>1?"s":""} sur ${tot}.`+(uniq.length?` Il reste ${uniq.length} carte${uniq.length>1?"s":""} à revoir.`:"");
+  const parCap={};uniq.forEach(c=>parCap[c.c]=(parCap[c.c]||0)+1);
+  $("endTab").innerHTML=Object.keys(parCap).map(k=>`<tr><td><b>${k}</b></td><td>${CAPACITES[k]}</td><td style="color:var(--rouge);font-weight:600">${parCap[k]} à revoir</td></tr>`).join("");
+  $("bagain").style.display=uniq.length?"":"none";
+  $("bagain").onclick=()=>demarrer(uniq);
+  chips();
+}
+$("scene").onclick=retourner;
+$("bflip").onclick=retourner;
+$("bok").onclick=()=>repondre(true);
+$("bko").onclick=()=>repondre(false);
+$("brestart").onclick=()=>demarrer();
+$("shuffle").onchange=()=>demarrer();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();retourner();}
+  if(e.key==="ArrowRight")repondre(true);
+  if(e.key==="ArrowLeft")repondre(false);
+});
+window.addEventListener("resize",ajuster);
+document.title="Flashcards "+CHAPITRE.num+" – "+CHAPITRE.titre;
+demarrer();
+</script>
+</body>
+</html>

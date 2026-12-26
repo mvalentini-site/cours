@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Michel Valentini">
+<title>Flashcards 1 (partie 2) – Dosage par étalonnage</title>
+<style>
+  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
+        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
+  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
+  header h1 span{color:var(--bleu)}
+  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip b{font-weight:650}
+  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
+  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+
+  .scene{perspective:1400px;cursor:pointer;outline:none}
+  .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .scene.flipped .flash{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
+        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
+  .face.front{border-top:6px solid var(--bleu)}
+  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
+  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
+  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
+  .q{font-size:1.28rem;line-height:1.45;text-align:center}
+  .a{font-size:1.15rem;line-height:1.5}
+  .a .main{font-size:1.25rem;text-align:center}
+  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
+  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
+  .u{color:var(--muted);font-size:.92em}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
+  .m .r,.m sub{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+  .fr>span:last-child{padding:0 .2em}
+  .vec{position:relative;display:inline-block}
+  .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
+  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  svg{display:block;margin:4px auto 0;max-width:100%}
+
+  .btns{display:flex;gap:10px}
+  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
+  .btns button:disabled{opacity:.35;cursor:default}
+  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .end{text-align:center;display:none}
+  .end h2{margin:4px 0 6px;font-size:1.3rem}
+  .end p{margin:6px 0 14px;color:var(--muted)}
+  .end .row{display:flex;gap:10px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
+  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
+    <h1><span>Chapitre 1 (partie 2)</span> — Dosage par étalonnage</h1>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="chips"></div>
+    <div class="capline" id="capline"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="shuffle" checked> Mélanger les cartes</label>
+      <label><input type="checkbox" id="reverse" checked> Revoir à la fin les cartes ratées</label>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="pos"></span><span><span class="ok" id="nok">0 ✓</span> · <span class="ko" id="nko">0 ✗</span></span></div>
+    <div class="scene" id="scene" tabindex="0" aria-live="polite" style="margin-top:10px">
+      <div class="flash">
+        <div class="face front"><div class="tag" id="tagF"></div><div class="q" id="q"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+        <div class="face back"><div class="tag" id="tagB"></div><div class="a" id="a"></div><div class="hint">Sois honnête : savais-tu répondre ?</div></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="b-flip" id="bflip">Retourner</button>
+      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+    </div>
+    <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
+  </div>
+
+  <div class="panel end" id="end">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <table id="endTab"></table>
+    <div class="row">
+      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+    </div>
+  </div>
+
+  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+</div>
+
+<script>
+/* ============ Contenu du chapitre ============
+   Pour un autre chapitre : changer CHAPITRE, CAPACITES et CARTES.
+   type : def (définition), rel (relation), calc (calcul), piege, odg (ordre de grandeur), exp (expérimental) */
+const CHAPITRE = {num:"1 (partie 2)", titre:"Dosage par étalonnage", cle:"fc-1re-01b"};
+
+const CAPACITES = {
+  "C1b.1":"Expliquer ou prévoir la couleur d'une espèce en solution à partir de son spectre UV-visible.",
+  "C1b.2":"Déterminer une concentration à partir de l'absorbance de solutions de concentrations connues.",
+  "C1b.3":"Réaliser une gamme étalon et tester les limites du protocole.",
+  "C1b.5":"Réaliser le spectre d'absorption UV-visible d'une espèce chimique.",
+  "C1b.6":"Réaliser des mesures d'absorbance en s'aidant d'une notice.",
+  "C0.2":"Comparer qualitativement un résultat à une valeur de référence."
+};
+
+const CERCLE = `<svg viewBox="0 0 200 200" width="170" height="170" font-family="Segoe UI,sans-serif" font-size="12" text-anchor="middle">
+ <circle cx="100" cy="100" r="62" fill="none" stroke="#dde1ea" stroke-width="2"/>
+ <circle cx="100" cy="30" r="15" fill="#e03131"/><text x="100" y="12">rouge</text>
+ <circle cx="161" cy="65" r="15" fill="#f5d000"/><text x="181" y="44">jaune</text>
+ <circle cx="161" cy="135" r="15" fill="#2f9e44"/><text x="183" y="164">vert</text>
+ <circle cx="100" cy="170" r="15" fill="#15aabf"/><text x="100" y="198">cyan</text>
+ <circle cx="39" cy="135" r="15" fill="#1c7ed6"/><text x="17" y="164">bleu</text>
+ <circle cx="39" cy="65" r="15" fill="#d6336c"/><text x="22" y="44">magenta</text>
+ <line x1="100" y1="45" x2="100" y2="155" stroke="#888" stroke-dasharray="4 3"/>
+ <line x1="148" y1="72" x2="52" y2="128" stroke="#888" stroke-dasharray="4 3"/>
+ <line x1="148" y1="128" x2="52" y2="72" stroke="#888" stroke-dasharray="4 3"/>
+</svg>`;
+
+const CARTES = [
+ // C1b.1
+ {c:"C1b.1",t:"odg",q:"Entre quelles longueurs d'onde s'étend le domaine visible ?",
+  a:`<div class="main">De <b>400 nm</b> (violet) à <b>800 nm</b> (rouge).</div>`},
+ {c:"C1b.1",t:"def",q:"Pourquoi une solution paraît-elle colorée en lumière blanche ?",
+  a:`<div class="main">Elle <b>absorbe</b> une partie des radiations visibles et <b>transmet</b> les autres.</div><div class="why">L'œil perçoit le mélange des radiations transmises.</div>`},
+ {c:"C1b.1",t:"def",q:"Une espèce absorbe dans une seule bande. Quelle couleur a sa solution ?",
+  a:`<div class="main">La <b>couleur complémentaire</b> de la couleur absorbée : diamétralement opposée sur le cercle chromatique.</div>${CERCLE}`},
+ {c:"C1b.1",t:"calc",q:"Le spectre d'une solution présente un maximum à λ<sub>max</sub> ≈ 520 nm (vert). Quelle est sa couleur ?",
+  a:`<div class="main">Le vert est absorbé : la solution paraît <b>magenta</b>.</div>${CERCLE}`},
+ {c:"C1b.1",t:"calc",q:"La tartrazine absorbe surtout vers 430 nm (violet-bleu). De quelle couleur est sa solution ?",
+  a:`<div class="main"><b>Jaune</b> : la couleur complémentaire du bleu.</div>`},
+ {c:"C1b.1",t:"def",q:"Le sirop de menthe absorbe dans deux bandes : le violet-bleu et l'orange-rouge. Pourquoi paraît-il vert ?",
+  a:`<div class="main">Avec plusieurs bandes, la couleur perçue est celle des <b>radiations transmises</b> : ici surtout entre 500 et 570 nm, le vert.</div>`},
+ {c:"C1b.1",t:"piege",q:"Une espèce incolore absorbe-t-elle de la lumière ?",
+  a:`<div class="main">Pas dans le visible, mais elle peut absorber dans l'<b>UV</b>.</div>`},
+
+ // C1b.5
+ {c:"C1b.5",t:"def",q:"Qu'est-ce qu'un spectre d'absorption ?",
+  a:`<div class="main">Le graphique de l'absorbance <span class="m">A</span> d'une solution en fonction de la longueur d'onde <span class="m">λ</span>.</div><div class="why">On y repère <span class="m">λ</span><sub>max</sub>, la longueur d'onde du maximum d'absorption.</div>`},
+ {c:"C1b.5",t:"def",q:"L'absorbance a-t-elle une unité ? Que signifie une grande absorbance ?",
+  a:`<div class="main"><span class="m">A</span> n'a <b>pas d'unité</b>. Plus <span class="m">A</span> est grande, plus la radiation est absorbée.</div>`},
+ {c:"C1b.5",t:"exp",q:"Comment trace-t-on un spectre point par point ?",
+  a:`<div class="main" style="font-size:1rem;text-align:left">1. Choisir une échelle qui occupe tout le graphique.<br>2. Placer chaque point avec une petite croix, sans relier par des segments.<br>3. Tracer une courbe régulière au plus près des points.<br>4. Relever <span class="m">λ</span><sub>max</sub> par un trait vertical depuis le sommet.</div>`},
+
+ // C1b.6
+ {c:"C1b.6",t:"exp",q:"Que faut-il faire avant de mesurer une absorbance ?",
+  a:`<div class="main">Le <b>« blanc »</b> : une cuve remplie de solvant seul.</div><div class="why">À refaire à chaque changement de longueur d'onde.</div>`},
+ {c:"C1b.6",t:"exp",q:"À quelle longueur d'onde réglé-t-on le spectrophotomètre pour un dosage ? Pourquoi ?",
+  a:`<div class="main">À <b><span class="m">λ</span><sub>max</sub></b>, le maximum d'absorption de l'espèce.</div><div class="why">C'est là que l'absorbance varie le plus avec la concentration : la mesure est plus précise.</div>`},
+ {c:"C1b.6",t:"exp",q:"Que fait-on avec la cuve entre deux mesures de la gamme ?",
+  a:`<div class="main">On la <b>rince avec la solution suivante</b> avant de la remplir.</div>`},
+
+ // C1b.2
+ {c:"C1b.2",t:"rel",q:"Énonce la loi de Beer-Lambert.",
+  a:`<div class="main">À une longueur d'onde donnée, pour des solutions <b>diluées</b> :<br><span class="box m">A = k × C</span></div><div class="why"><span class="m">k</span> dépend de l'espèce, de <span class="m">λ</span>, du solvant et de la largeur de la cuve.</div>`},
+ {c:"C1b.2",t:"piege",q:"Dans <span class='m'>A = k × C</span>, quelle est l'unité de <span class='m'>k</span> ?",
+  a:`<div class="main">Si <span class="m">C</span> est en mol/L, <span class="m">k</span> est en <b>L/mol</b>.<br>Si <span class="m">C<sub>m</sub></span> est en g/L, <span class="m">k</span> est en <b>L/g</b>.</div><div class="why"><span class="m">A</span> n'a pas d'unité.</div>`},
+ {c:"C1b.2",t:"def",q:"Quelle est l'allure de la droite d'étalonnage <span class='m'>A = f(C)</span> ?",
+  a:`<div class="main">Une <b>droite passant par l'origine</b> (dans le domaine des solutions diluées).</div>`},
+ {c:"C1b.2",t:"rel",q:"Comment obtient-on la concentration <span class='m'>C<sub>x</sub></span> d'une solution inconnue d'absorbance <span class='m'>A<sub>x</sub></span> ?",
+  a:`<div class="main">On la lit sur la droite d'étalonnage, ou on calcule :<br><span class="box m">C<sub>x</sub> = <span class="fr"><span>A<sub>x</sub></span><span>k</span></span></span></div>`},
+ {c:"C1b.2",t:"calc",q:"La droite d'étalonnage est <span class='m'>A</span> = 15 × <span class='m'>C<sub>m</sub></span> (<span class='m'>C<sub>m</sub></span> en g/L). L'inconnue a <span class='m'>A</span> = 0,15. Que vaut <span class='m'>C<sub>m</sub></span> ?",
+  a:`<div class="main"><span class="m">C<sub>m</sub></span> = <span class="fr"><span>0,15</span><span>15</span></span> = <span class="box">1,0 × 10<sup>−2</sup> g/L</span></div>`},
+ {c:"C1b.2",t:"calc",q:"La droite passe par le point (0,50 mmol/L ; 0,80). Que vaut le coefficient <span class='m'>k</span> ?",
+  a:`<div class="main"><span class="m">k</span> = <span class="fr"><span>0,80</span><span>0,50</span></span> = <span class="box">1,6 L/mmol</span></div>`},
+
+ // C1b.3
+ {c:"C1b.3",t:"def",q:"Qu'est-ce qu'une gamme étalon ?",
+  a:`<div class="main">Une série de solutions de <b>concentrations connues</b> de l'espèce à doser, souvent préparées par dilution d'une solution mère.</div>`},
+ {c:"C1b.3",t:"exp",q:"Quelles sont les étapes d'un dosage par étalonnage ?",
+  a:`<div class="main" style="font-size:1rem;text-align:left">1. Préparer la gamme étalon.<br>2. Mesurer l'absorbance de chaque solution à <span class="m">λ</span> fixée.<br>3. Tracer <span class="m">A = f(C)</span>.<br>4. Mesurer l'absorbance de l'inconnue.<br>5. En déduire <span class="m">C<sub>x</sub></span>.</div>`},
+ {c:"C1b.3",t:"piege",q:"Peut-on utiliser une absorbance plus grande que celle de la solution la plus concentrée de la gamme ?",
+  a:`<div class="main">Non : une mesure n'est exploitable que <b>dans le domaine de la gamme</b>.</div><div class="why">Au-delà, la loi de Beer-Lambert peut ne plus être vérifiée : la courbe s'infléchit.</div>`},
+ {c:"C1b.3",t:"exp",q:"La solution inconnue est trop concentrée. Que fait-on ?",
+  a:`<div class="main">On la <b>dilue</b> d'un facteur <span class="m">F</span> connu, on la dose, puis on <b>multiplie par <span class="m">F</span></b>.</div>`},
+ {c:"C1b.3",t:"calc",q:"Une solution diluée 100 fois a une concentration mesurée de 0,34 mmol/L. Quelle est la concentration de la solution de départ ?",
+  a:`<div class="main">100 × 0,34 = <span class="box">34 mmol/L</span></div>`},
+ {c:"C1b.3",t:"piege",q:"Quelle condition doit remplir l'espèce dosée à la longueur d'onde choisie ?",
+  a:`<div class="main">Elle doit être la <b>seule à absorber</b> à cette longueur d'onde.</div>`},
+
+ // C0.2
+ {c:"C0.2",t:"rel",q:"Comment calcule-t-on l'écart relatif entre une valeur mesurée et une valeur de référence ?",
+  a:`<div class="main"><span class="box">écart relatif = <span class="fr"><span>| <span class="m">C</span><sub>mesurée</sub> − <span class="m">C</span><sub>référence</sub> |</span><span><span class="m">C</span><sub>référence</sub></span></span></span></div><div class="why">On l'exprime en pourcentage et on le compare à la tolérance fixée.</div>`},
+ {c:"C0.2",t:"calc",q:"Valeur annoncée 2,0 g/L, valeur mesurée 1,9 g/L. Écart relatif ? Le produit est-il conforme si la tolérance est 10 % ?",
+  a:`<div class="main"><span class="fr"><span>0,1</span><span>2,0</span></span> = 0,05 = <span class="box">5 %</span></div><div class="why">5 % &lt; 10 % : le produit est conforme.</div>`}
+];
+
+/* ============ Moteur (commun à tous les chapitres) ============ */
+const TYPES={def:"Définition",rel:"Relation",calc:"Calcul",piege:"Piège",odg:"Ordre de grandeur",exp:"Expérimental"};
+const $=id=>document.getElementById(id);
+let memo={}; try{memo=JSON.parse(localStorage.getItem(CHAPITRE.cle)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(CHAPITRE.cle,JSON.stringify(memo));}catch(e){}};
+CARTES.forEach((c,i)=>c.id=c.c+"-"+i);
+
+let filtre="tout", pile=[], idx=0, nok=0, nko=0, rates=[], flipped=false;
+
+function etatCap(code){
+  const cs=CARTES.filter(c=>code==="tout"||c.c===code);
+  const sues=cs.filter(c=>memo[c.id]===1).length;
+  return sues===cs.length?"ok":(sues>0?"mid":"");
+}
+function chips(){
+  const codes=["tout",...Object.keys(CAPACITES)];
+  $("chips").innerHTML=codes.map(k=>{
+    const n=CARTES.filter(c=>k==="tout"||c.c===k).length;
+    return `<button class="chip${k===filtre?" on":""}" data-k="${k}"><b>${k==="tout"?"Tout le chapitre":k}</b> · ${n}<span class="dot ${etatCap(k)}"></span></button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filtre=b.dataset.k;demarrer();});
+  $("capline").textContent=filtre==="tout"?"Toutes les capacités du chapitre. Pastille verte : toutes les cartes sues à la dernière révision.":filtre+" — "+CAPACITES[filtre];
+}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function demarrer(liste){
+  pile=liste?liste.slice():CARTES.filter(c=>filtre==="tout"||c.c===filtre);
+  if($("shuffle").checked) melanger(pile);
+  idx=0;nok=0;nko=0;rates=[];
+  $("game").style.display="";$("end").style.display="none";
+  chips();afficher();
+}
+function tagHTML(c){return `${c.c}<span class="k ${c.t}">${TYPES[c.t]}</span>`;}
+function afficher(){
+  const c=pile[idx];
+  flipped=false;$("scene").classList.remove("flipped");
+  $("bok").disabled=$("bko").disabled=true;$("bflip").disabled=false;
+  setTimeout(()=>{ $("q").innerHTML=c.q; $("tagF").innerHTML=tagHTML(c); $("a").innerHTML=c.a; $("tagB").innerHTML=tagHTML(c); ajuster(); }, $("scene").dataset.init?180:0);
+  $("scene").dataset.init=1;
+  $("pos").textContent=`Carte ${idx+1} / ${pile.length}`;
+  $("bar").style.width=(100*idx/pile.length)+"%";
+  $("nok").textContent=nok+" ✓";$("nko").textContent=nko+" ✗";
+}
+function ajuster(){ // hauteur de la carte = la plus haute des deux faces
+  const f=document.querySelector(".flash"); f.style.minHeight="";
+  let h=0; document.querySelectorAll(".face").forEach(el=>{h=Math.max(h,[...el.children].reduce((s,x)=>s+x.offsetHeight,0)+90);});
+  f.style.minHeight=Math.max(h, window.innerWidth<520?340:300)+"px";
+}
+function retourner(){
+  if($("game").style.display==="none")return;
+  flipped=!flipped;$("scene").classList.toggle("flipped",flipped);
+  if(flipped){$("bok").disabled=$("bko").disabled=false;}
+}
+function repondre(ok){
+  if(!flipped)return;
+  const c=pile[idx];
+  memo[c.id]=ok?1:0;save();
+  if(ok)nok++;else{nko++;rates.push(c);if($("reverse").checked)pile.push(c);}
+  idx++;
+  if(idx<pile.length)afficher();else fin();
+}
+function fin(){
+  $("bar").style.width="100%";
+  $("game").style.display="none";$("end").style.display="block";
+  const tot=nok+nko, uniq=[...new Set(rates)];
+  $("endTitle").textContent=nko===0?"Bravo, tout est su !":"Paquet terminé";
+  $("endText").textContent=`${nok} réponse${nok>1?"s":""} sue${nok>1?"s":""} sur ${tot}.`+(uniq.length?` Il reste ${uniq.length} carte${uniq.length>1?"s":""} à revoir.`:"");
+  const parCap={};uniq.forEach(c=>parCap[c.c]=(parCap[c.c]||0)+1);
+  $("endTab").innerHTML=Object.keys(parCap).map(k=>`<tr><td><b>${k}</b></td><td>${CAPACITES[k]}</td><td style="color:var(--rouge);font-weight:600">${parCap[k]} à revoir</td></tr>`).join("");
+  $("bagain").style.display=uniq.length?"":"none";
+  $("bagain").onclick=()=>demarrer(uniq);
+  chips();
+}
+$("scene").onclick=retourner;
+$("bflip").onclick=retourner;
+$("bok").onclick=()=>repondre(true);
+$("bko").onclick=()=>repondre(false);
+$("brestart").onclick=()=>demarrer();
+$("shuffle").onchange=()=>demarrer();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();retourner();}
+  if(e.key==="ArrowRight")repondre(true);
+  if(e.key==="ArrowLeft")repondre(false);
+});
+window.addEventListener("resize",ajuster);
+document.title="Flashcards "+CHAPITRE.num+" – "+CHAPITRE.titre;
+demarrer();
+</script>
+</body>
+</html>

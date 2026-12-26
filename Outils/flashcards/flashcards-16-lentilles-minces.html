@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Michel Valentini">
+<title>Flashcards 16 – Lentilles minces</title>
+<style>
+  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
+        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
+  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
+  header h1 span{color:var(--bleu)}
+  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip b{font-weight:650}
+  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
+  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+
+  .scene{perspective:1400px;cursor:pointer;outline:none}
+  .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .scene.flipped .flash{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
+        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
+  .face.front{border-top:6px solid var(--bleu)}
+  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
+  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
+  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
+  .q{font-size:1.28rem;line-height:1.45;text-align:center}
+  .a{font-size:1.15rem;line-height:1.5}
+  .a .main{font-size:1.25rem;text-align:center}
+  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
+  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
+  .u{color:var(--muted);font-size:.92em}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
+  .m .r,.m sub{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+  .fr>span:last-child{padding:0 .2em}
+  .vec{position:relative;display:inline-block}
+  .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
+  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  svg{display:block;margin:4px auto 0;max-width:100%}
+
+  .btns{display:flex;gap:10px}
+  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
+  .btns button:disabled{opacity:.35;cursor:default}
+  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .end{text-align:center;display:none}
+  .end h2{margin:4px 0 6px;font-size:1.3rem}
+  .end p{margin:6px 0 14px;color:var(--muted)}
+  .end .row{display:flex;gap:10px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
+  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
+    <h1><span>Chapitre 16</span> — Lentilles minces</h1>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="chips"></div>
+    <div class="capline" id="capline"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="shuffle" checked> Mélanger les cartes</label>
+      <label><input type="checkbox" id="reverse" checked> Revoir à la fin les cartes ratées</label>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="pos"></span><span><span class="ok" id="nok">0 ✓</span> · <span class="ko" id="nko">0 ✗</span></span></div>
+    <div class="scene" id="scene" tabindex="0" aria-live="polite" style="margin-top:10px">
+      <div class="flash">
+        <div class="face front"><div class="tag" id="tagF"></div><div class="q" id="q"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+        <div class="face back"><div class="tag" id="tagB"></div><div class="a" id="a"></div><div class="hint">Sois honnête : savais-tu répondre ?</div></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="b-flip" id="bflip">Retourner</button>
+      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+    </div>
+    <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
+  </div>
+
+  <div class="panel end" id="end">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <table id="endTab"></table>
+    <div class="row">
+      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+    </div>
+  </div>
+
+  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+</div>
+
+<script>
+/* ============ Contenu du chapitre ============
+   type : def, rel, calc, piege, odg, exp */
+const CHAPITRE = {num:"16", titre:"Lentilles minces", cle:"fc-1re-16"};
+
+const CAPACITES = {
+  "C16.1":"Exploiter les relations de conjugaison et de grandissement fournies pour déterminer la position et la taille de l'image.",
+  "C16.2":"Déterminer les caractéristiques de l'image d'un objet-plan réel formée par une lentille mince convergente.",
+  "C16.3":"Estimer la distance focale d'une lentille mince convergente.",
+  "C16.4":"Tester la relation de conjugaison d'une lentille mince convergente.",
+  "C16.5":"Réaliser une mise au point.",
+  "C16.6":"Utiliser le théorème de Thalès.",
+  "C16.7":"Utiliser des grandeurs algébriques.",
+  "C16.10":"Respecter les règles de sécurité préconisées lors de l'utilisation de sources lumineuses."
+};
+
+const OA = `<span class="m" style="text-decoration:overline">OA</span>`;
+const OA2 = `<span class="m" style="text-decoration:overline">OA′</span>`;
+const OF2 = `<span class="m" style="text-decoration:overline">OF′</span>`;
+const AB = `<span class="m" style="text-decoration:overline">AB</span>`;
+const AB2 = `<span class="m" style="text-decoration:overline">A′B′</span>`;
+
+/* Construction de l'image : objet avant F */
+const SCHEMA = `<svg viewBox="0 0 300 130" style="max-width:320px;width:100%">
+ <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1a5fb4"/></marker></defs>
+ <line x1="5" y1="70" x2="295" y2="70" stroke="#555" stroke-width="1"/>
+ <line x1="150" y1="15" x2="150" y2="125" stroke="#1a5fb4" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+ <line x1="40" y1="70" x2="40" y2="35" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#ar)"/>
+ <text x="35" y="85" font-size="11">A</text><text x="30" y="33" font-size="11">B</text>
+ <circle cx="105" cy="70" r="2.5"/><text x="101" y="85" font-size="11">F</text>
+ <circle cx="195" cy="70" r="2.5"/><text x="191" y="85" font-size="11">F′</text>
+ <text x="153" y="84" font-size="11">O</text>
+ <polyline points="40,35 150,35 250,113.6" fill="none" stroke="#c0392b" stroke-width="1.4"/>
+ <line x1="40" y1="35" x2="250" y2="101.8" stroke="#e67e22" stroke-width="1.4"/>
+ <line x1="226" y1="70" x2="226" y2="92" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#ar)"/>
+ <text x="220" y="64" font-size="11">A′</text><text x="230" y="110" font-size="11">B′</text>
+</svg>`;
+
+const CARTES = [
+ // C16.2
+ {c:"C16.2",t:"def",q:"Où converge un faisceau de rayons parallèles à l'axe optique d'une lentille convergente ?",
+  a:`<div class="main">Au <b>foyer image F′</b>.</div>`},
+ {c:"C16.2",t:"def",q:"Où se trouve le foyer objet F ?",
+  a:`<div class="main">C'est le <b>symétrique de F′</b> par rapport au centre optique O.</div>`},
+ {c:"C16.2",t:"def",q:"Qu'est-ce que la distance focale <span class='m'>f′</span> ?",
+  a:`<div class="main"><span class="m">f′</span> = ${OF2}, en mètre.</div>`},
+ {c:"C16.2",t:"def",q:"Que devient un rayon qui passe par le centre optique O ?",
+  a:`<div class="main">Il n'est <b>pas dévié</b>.</div>`},
+ {c:"C16.2",t:"def",q:"Que devient un rayon parallèle à l'axe optique ?",
+  a:`<div class="main">Il ressort en passant par le <b>foyer image F′</b>.</div>`},
+ {c:"C16.2",t:"def",q:"Que devient un rayon qui passe par le foyer objet F ?",
+  a:`<div class="main">Il ressort <b>parallèle à l'axe</b>.</div>`},
+ {c:"C16.2",t:"exp",q:"Comment construit-on l'image B′ d'un point B ?",
+  a:`<div class="main">On trace <b>deux</b> rayons particuliers issus de B : ils se coupent en B′. A′ est sur l'axe, à la verticale de B′.</div>${SCHEMA}`},
+ {c:"C16.2",t:"def",q:"Image réelle ou virtuelle : quelle différence ?",
+  a:`<div class="main"><b>Réelle</b> : les rayons s'y croisent vraiment, on la recueille sur un écran.<br><b>Virtuelle</b> : on ne la voit qu'en regardant à travers la lentille.</div>`},
+ {c:"C16.2",t:"def",q:"Objet placé avant F : comment est l'image ?",
+  a:`<div class="main"><b>Réelle</b> et <b>renversée</b>.</div>`},
+ {c:"C16.2",t:"def",q:"Objet placé entre F et O : comment est l'image ?",
+  a:`<div class="main"><b>Virtuelle</b>, <b>droite</b> et <b>agrandie</b> : c'est l'effet loupe.</div>`},
+ {c:"C16.2",t:"piege",q:"Avec une loupe, peut-on recueillir l'image sur un écran ?",
+  a:`<div class="main">Non : l'image est <b>virtuelle</b>. Les rayons ne se croisent pas après la lentille, seuls leurs prolongements se croisent.</div>`},
+
+ // C16.7
+ {c:"C16.7",t:"def",q:"Comment oriente-t-on les axes pour les mesures algébriques ?",
+  a:`<div class="main">Axe optique dans le <b>sens de la lumière</b> (vers la droite), axe vertical <b>vers le haut</b>.</div>`},
+ {c:"C16.7",t:"piege",q:`Un objet est à 30 cm à gauche de la lentille. Que vaut ${OA} ?`,
+  a:`<div class="main">${OA} = <span class="box">−30 cm</span></div><div class="why">A est à gauche de O : la mesure algébrique est négative.</div>`},
+ {c:"C16.7",t:"def",q:`Que signifie ${AB2} &lt; 0 ?`,
+  a:`<div class="main">L'image est <b>sous l'axe</b> : elle est renversée.</div>`},
+
+ // C16.6
+ {c:"C16.6",t:"rel",q:"Relation de grandissement ?",
+  a:`<div class="main"><span class="box m">γ = <span class="fr"><span>${AB2}</span><span>${AB}</span></span> = <span class="fr"><span>${OA2}</span><span>${OA}</span></span></span></div><div class="why">Sans unité.</div>`},
+ {c:"C16.6",t:"def",q:"Quel théorème justifie <span class='m'>A′B′/AB = OA′/OA</span> ?",
+  a:`<div class="main">Le <b>théorème de Thalès</b> : (AB) et (A′B′) sont parallèles, (AA′) et (BB′) se coupent en O.</div>`},
+ {c:"C16.6",t:"def",q:"Que signifient <span class='m'>γ</span> &lt; 0 et |<span class='m'>γ</span>| &gt; 1 ?",
+  a:`<div class="main"><span class="m">γ</span> &lt; 0 : image <b>renversée</b>.<br>|<span class="m">γ</span>| &gt; 1 : image <b>agrandie</b>.</div>`},
+ {c:"C16.6",t:"calc",q:`${AB} = 2,0 cm et ${AB2} = −1,0 cm. Grandissement ? Description ?`,
+  a:`<div class="main"><span class="m">γ</span> = <span class="fr"><span>−1,0</span><span>2,0</span></span> = <span class="box">−0,50</span></div><div class="why">Image renversée, deux fois plus petite.</div>`},
+
+ // C16.1
+ {c:"C16.1",t:"rel",q:"Relation de conjugaison d'une lentille mince ?",
+  a:`<div class="main"><span class="box m"><span class="fr"><span>1</span><span>${OA2}</span></span> − <span class="fr"><span>1</span><span>${OA}</span></span> = <span class="fr"><span>1</span><span>${OF2}</span></span></span></div><div class="why">Toutes les longueurs dans la même unité. Relation toujours fournie dans un énoncé.</div>`},
+ {c:"C16.1",t:"exp",q:`La méthode pour calculer ${OA2} avec la relation de conjugaison ?`,
+  a:`<div class="main">1. Écrire ${OA} avec son <b>signe</b>.<br>2. Isoler 1/${OA2}, calculer, puis <b>inverser</b>.<br>3. Calculer <span class="m">γ</span>, puis ${AB2} = <span class="m">γ</span> × ${AB}.</div>`},
+ {c:"C16.1",t:"calc",q:`<span class='m'>f′</span> = 10,0 cm, ${OA} = −35,0 cm. Position de l'image ?`,
+  a:`<div class="main"><span class="fr"><span>1</span><span>${OA2}</span></span> = <span class="fr"><span>1</span><span>−35,0</span></span> + <span class="fr"><span>1</span><span>10,0</span></span> ≈ 0,0714 cm<sup>−1</sup></div><div class="main">${OA2} = <span class="box">14,0 cm</span></div>`},
+ {c:"C16.1",t:"calc",q:`${OA} = −35,0 cm, ${OA2} = 14,0 cm, ${AB} = 6,0 cm. Taille de l'image ?`,
+  a:`<div class="main"><span class="m">γ</span> = <span class="fr"><span>14,0</span><span>−35,0</span></span> = −0,40 ; ${AB2} = −0,40 × 6,0 = <span class="box">−2,4 cm</span></div><div class="why">Image renversée de 2,4 cm.</div>`},
+ {c:"C16.1",t:"piege",q:"Erreur fréquente dans la relation de conjugaison ?",
+  a:`<div class="main">Oublier le <b>signe moins</b> de ${OA}, ou oublier d'<b>inverser</b> à la fin.</div>`},
+
+ // C16.4
+ {c:"C16.4",t:"exp",q:"Pour tester la relation de conjugaison au tableur, quelles grandeurs pose-t-on ?",
+  a:`<div class="main"><span class="m">x</span> = 1/${OA} et <span class="m">y</span> = 1/${OA2} : la relation devient <span class="m">y = x</span> + 1/<span class="m">f′</span>, une fonction affine.</div>`},
+ {c:"C16.4",t:"exp",q:"La courbe de tendance donne <span class='m'>y</span> = 1,0 <span class='m'>x</span> + 0,10 (en cm<sup>−1</sup>). Conclusion ?",
+  a:`<div class="main">Coefficient directeur ≈ 1 : la relation est <b>validée</b>.<br><span class="m">f′</span> = 1/0,10 = <span class="box">10 cm</span></div>`},
+
+ // C16.3
+ {c:"C16.3",t:"exp",q:"Comment estimer rapidement la distance focale d'une lentille convergente ?",
+  a:`<div class="main">Former sur une feuille l'image nette d'un <b>objet lointain</b> et mesurer la distance lentille–feuille : c'est environ <span class="m">f′</span>.</div>`},
+ {c:"C16.3",t:"def",q:"Pourquoi l'image d'un objet très éloigné se forme-t-elle dans le plan focal ?",
+  a:`<div class="main">L'objet envoie des rayons presque <b>parallèles</b> : ils convergent pratiquement en F′.</div>`},
+
+ // C16.5
+ {c:"C16.5",t:"def",q:"Pourquoi la photo est-elle floue si l'image ne se forme pas sur le capteur ?",
+  a:`<div class="main">Le capteur est <b>fixe</b> : l'image n'est nette que si elle se forme exactement sur lui.</div>`},
+ {c:"C16.5",t:"exp",q:"Quelles sont les deux façons de faire la mise au point ?",
+  a:`<div class="main">Modifier la <b>géométrie</b> du montage (déplacer la lentille ou l'écran, comme l'appareil photo) ou modifier la <b>distance focale</b> (comme le cristallin de l'œil).</div>`},
+ {c:"C16.5",t:"def",q:"L'objet se rapproche de la lentille. Que fait l'image ?",
+  a:`<div class="main">Elle <b>s'éloigne</b> de la lentille et <b>grandit</b>.</div>`},
+
+ // C16.10
+ {c:"C16.10",t:"piege",q:"Quelle règle de sécurité respecter avec une lentille ?",
+  a:`<div class="main">Ne <b>jamais</b> regarder le Soleil ni une lampe à travers une lentille.</div>`}
+];
+
+/* ============ Moteur (commun à tous les chapitres) ============ */
+const TYPES={def:"Définition",rel:"Relation",calc:"Calcul",piege:"Piège",odg:"Ordre de grandeur",exp:"Expérimental"};
+const $=id=>document.getElementById(id);
+let memo={}; try{memo=JSON.parse(localStorage.getItem(CHAPITRE.cle)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(CHAPITRE.cle,JSON.stringify(memo));}catch(e){}};
+CARTES.forEach((c,i)=>c.id=c.c+"-"+i);
+
+let filtre="tout", pile=[], idx=0, nok=0, nko=0, rates=[], flipped=false;
+
+function etatCap(code){
+  const cs=CARTES.filter(c=>code==="tout"||c.c===code);
+  const sues=cs.filter(c=>memo[c.id]===1).length;
+  return sues===cs.length?"ok":(sues>0?"mid":"");
+}
+function chips(){
+  const codes=["tout",...Object.keys(CAPACITES)];
+  $("chips").innerHTML=codes.map(k=>{
+    const n=CARTES.filter(c=>k==="tout"||c.c===k).length;
+    return `<button class="chip${k===filtre?" on":""}" data-k="${k}"><b>${k==="tout"?"Tout le chapitre":k}</b> · ${n}<span class="dot ${etatCap(k)}"></span></button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filtre=b.dataset.k;demarrer();});
+  $("capline").textContent=filtre==="tout"?"Toutes les capacités du chapitre. Pastille verte : toutes les cartes sues à la dernière révision.":filtre+" — "+CAPACITES[filtre];
+}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function demarrer(liste){
+  pile=liste?liste.slice():CARTES.filter(c=>filtre==="tout"||c.c===filtre);
+  if($("shuffle").checked) melanger(pile);
+  idx=0;nok=0;nko=0;rates=[];
+  $("game").style.display="";$("end").style.display="none";
+  chips();afficher();
+}
+function tagHTML(c){return `${c.c}<span class="k ${c.t}">${TYPES[c.t]}</span>`;}
+function afficher(){
+  const c=pile[idx];
+  flipped=false;$("scene").classList.remove("flipped");
+  $("bok").disabled=$("bko").disabled=true;$("bflip").disabled=false;
+  setTimeout(()=>{ $("q").innerHTML=c.q; $("tagF").innerHTML=tagHTML(c); $("a").innerHTML=c.a; $("tagB").innerHTML=tagHTML(c); ajuster(); }, $("scene").dataset.init?180:0);
+  $("scene").dataset.init=1;
+  $("pos").textContent=`Carte ${idx+1} / ${pile.length}`;
+  $("bar").style.width=(100*idx/pile.length)+"%";
+  $("nok").textContent=nok+" ✓";$("nko").textContent=nko+" ✗";
+}
+function ajuster(){ // hauteur de la carte = la plus haute des deux faces
+  const f=document.querySelector(".flash"); f.style.minHeight="";
+  let h=0; document.querySelectorAll(".face").forEach(el=>{h=Math.max(h,[...el.children].reduce((s,x)=>s+x.offsetHeight,0)+90);});
+  f.style.minHeight=Math.max(h, window.innerWidth<520?340:300)+"px";
+}
+function retourner(){
+  if($("game").style.display==="none")return;
+  flipped=!flipped;$("scene").classList.toggle("flipped",flipped);
+  if(flipped){$("bok").disabled=$("bko").disabled=false;}
+}
+function repondre(ok){
+  if(!flipped)return;
+  const c=pile[idx];
+  memo[c.id]=ok?1:0;save();
+  if(ok)nok++;else{nko++;rates.push(c);if($("reverse").checked)pile.push(c);}
+  idx++;
+  if(idx<pile.length)afficher();else fin();
+}
+function fin(){
+  $("bar").style.width="100%";
+  $("game").style.display="none";$("end").style.display="block";
+  const tot=nok+nko, uniq=[...new Set(rates)];
+  $("endTitle").textContent=nko===0?"Bravo, tout est su !":"Paquet terminé";
+  $("endText").textContent=`${nok} réponse${nok>1?"s":""} sue${nok>1?"s":""} sur ${tot}.`+(uniq.length?` Il reste ${uniq.length} carte${uniq.length>1?"s":""} à revoir.`:"");
+  const parCap={};uniq.forEach(c=>parCap[c.c]=(parCap[c.c]||0)+1);
+  $("endTab").innerHTML=Object.keys(parCap).map(k=>`<tr><td><b>${k}</b></td><td>${CAPACITES[k]}</td><td style="color:var(--rouge);font-weight:600">${parCap[k]} à revoir</td></tr>`).join("");
+  $("bagain").style.display=uniq.length?"":"none";
+  $("bagain").onclick=()=>demarrer(uniq);
+  chips();
+}
+$("scene").onclick=retourner;
+$("bflip").onclick=retourner;
+$("bok").onclick=()=>repondre(true);
+$("bko").onclick=()=>repondre(false);
+$("brestart").onclick=()=>demarrer();
+$("shuffle").onchange=()=>demarrer();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();retourner();}
+  if(e.key==="ArrowRight")repondre(true);
+  if(e.key==="ArrowLeft")repondre(false);
+});
+window.addEventListener("resize",ajuster);
+document.title="Flashcards "+CHAPITRE.num+" – "+CHAPITRE.titre;
+demarrer();
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Michel Valentini">
+<title>Flashcards 15 – Ondes mécaniques</title>
+<style>
+  :root{--bg:#f1f3f8;--card:#fff;--ink:#1a1a1a;--muted:#5c6370;--line:#dde1ea;
+        --bleu:#1c7ed6;--vert:#2f9e44;--rouge:#e03131;--orange:#f08c00;--violet:#7048e8;--jaune:#fff3bf}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+  header .niv{font-size:.85rem;color:var(--muted);letter-spacing:.03em}
+  header h1{margin:2px 0 0;font-size:1.45rem;font-weight:650}
+  header h1 span{color:var(--bleu)}
+  .panel{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0000000f;padding:12px 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:.86rem;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip b{font-weight:650}
+  .chip.on{border-color:var(--bleu);background:#e7f1fc;color:#0b4f8a}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;background:#d0d5df}
+  .chip .dot.ok{background:var(--vert)} .chip .dot.mid{background:var(--orange)}
+  .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .capline{font-size:.88rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  .bar{height:8px;background:#e3e7ef;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+  .count{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .count .ok{color:var(--vert);font-weight:600} .count .ko{color:var(--rouge);font-weight:600}
+
+  .scene{perspective:1400px;cursor:pointer;outline:none}
+  .flash{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .scene.flipped .flash{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:18px;
+        box-shadow:0 4px 18px #0000001a;padding:22px 24px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+  .face.back{transform:rotateY(180deg);border-top:6px solid var(--vert)}
+  .face.front{border-top:6px solid var(--bleu)}
+  .tag{position:absolute;top:12px;left:16px;font-size:.78rem;font-weight:650;letter-spacing:.03em;color:var(--muted)}
+  .tag .k{display:inline-block;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600;color:#fff}
+  .k.def{background:var(--bleu)} .k.rel{background:var(--violet)} .k.calc{background:var(--orange)} .k.piege{background:var(--rouge)} .k.odg{background:var(--vert)} .k.exp{background:#495057}
+  .q{font-size:1.28rem;line-height:1.45;text-align:center}
+  .a{font-size:1.15rem;line-height:1.5}
+  .a .main{font-size:1.25rem;text-align:center}
+  .a .why{font-size:.98rem;color:var(--muted);border-left:4px solid var(--line);padding-left:10px;margin-top:4px}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.8rem;color:#9aa1ad}
+  .box{display:inline-block;border:2.5px solid var(--rouge);border-radius:8px;padding:2px 10px}
+  .u{color:var(--muted);font-size:.92em}
+  .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.08em}
+  .m .r,.m sub{font-style:normal}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+  .fr>span:last-child{padding:0 .2em}
+  .vec{position:relative;display:inline-block}
+  .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.62em;font-size:.72em;text-align:center;font-style:normal;line-height:1}
+  .hl{background:var(--jaune);padding:0 .2em;border-radius:3px}
+  svg{display:block;margin:4px auto 0;max-width:100%}
+
+  .btns{display:flex;gap:10px}
+  .btns button,.end button{flex:1;font:inherit;font-size:1rem;font-weight:600;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+  .b-ko{background:var(--rouge)} .b-ok{background:var(--vert)} .b-flip{background:var(--bleu)}
+  .btns button:disabled{opacity:.35;cursor:default}
+  .keys{font-size:.78rem;color:#9aa1ad;text-align:center}
+  .end{text-align:center;display:none}
+  .end h2{margin:4px 0 6px;font-size:1.3rem}
+  .end p{margin:6px 0 14px;color:var(--muted)}
+  .end .row{display:flex;gap:10px;flex-wrap:wrap}
+  .end table{margin:6px auto 14px;border-collapse:collapse;font-size:.9rem}
+  .end td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
+  footer{font-size:.78rem;color:#9aa1ad;text-align:center;margin-top:6px}
+  @media (max-width:520px){ .q{font-size:1.12rem} .a{font-size:1.02rem} .a .main{font-size:1.1rem} .flash{min-height:340px} header h1{font-size:1.2rem} .keys{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="niv">1<sup>re</sup> spécialité physique-chimie · Flashcards</div>
+    <h1><span>Chapitre 15</span> — Ondes mécaniques</h1>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="chips"></div>
+    <div class="capline" id="capline"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="shuffle" checked> Mélanger les cartes</label>
+      <label><input type="checkbox" id="reverse" checked> Revoir à la fin les cartes ratées</label>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count"><span id="pos"></span><span><span class="ok" id="nok">0 ✓</span> · <span class="ko" id="nko">0 ✗</span></span></div>
+    <div class="scene" id="scene" tabindex="0" aria-live="polite" style="margin-top:10px">
+      <div class="flash">
+        <div class="face front"><div class="tag" id="tagF"></div><div class="q" id="q"></div><div class="hint">Clique ou appuie sur Espace pour voir la réponse</div></div>
+        <div class="face back"><div class="tag" id="tagB"></div><div class="a" id="a"></div><div class="hint">Sois honnête : savais-tu répondre ?</div></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button class="b-ko" id="bko" disabled>✗ Je ne savais pas</button>
+      <button class="b-flip" id="bflip">Retourner</button>
+      <button class="b-ok" id="bok" disabled>✓ Je savais</button>
+    </div>
+    <div class="keys" style="margin-top:6px">Clavier : Espace = retourner · ← = je ne savais pas · → = je savais</div>
+  </div>
+
+  <div class="panel end" id="end">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <table id="endTab"></table>
+    <div class="row">
+      <button class="b-ko" id="bagain">Revoir les cartes ratées</button>
+      <button class="b-flip" id="brestart">Recommencer tout le paquet</button>
+    </div>
+  </div>
+
+  <footer>M. Valentini · Lycée Sévigné · Ta progression reste enregistrée dans ce navigateur.</footer>
+</div>
+
+<script>
+/* ============ Contenu du chapitre ============
+   type : def, rel, calc, piege, odg, exp */
+const CHAPITRE = {num:"15", titre:"Ondes mécaniques", cle:"fc-1re-15"};
+
+const CAPACITES = {
+  "C15a.1":"Décrire la propagation d'une perturbation mécanique dans l'espace et au cours du temps.",
+  "C15a.2":"Expliquer, avec un modèle qualitatif, la propagation d'une perturbation dans un milieu matériel.",
+  "C15a.4":"Exploiter la relation entre durée de propagation, distance et célérité ; localiser une source.",
+  "C15a.5":"Illustrer l'influence du milieu sur la célérité d'une onde.",
+  "C15b.1":"Évaluer une incertitude-type par une approche non statistique (type B).",
+  "C15b.3":"Distinguer périodicité spatiale et périodicité temporelle.",
+  "C15b.4":"Justifier et exploiter la relation entre période, longueur d'onde et célérité.",
+  "C15b.5":"Déterminer les caractéristiques d'une onde périodique à partir de représentations.",
+  "C15b.6":"Mesurer la période, la longueur d'onde et la célérité d'une onde.",
+  "C15b.8":"Simuler à l'aide d'un langage de programmation la propagation d'une onde périodique."
+};
+
+const CARTES = [
+ // C15a.2
+ {c:"C15a.2",t:"def",q:"Qu'est-ce qu'une onde mécanique progressive ?",
+  a:`<div class="main">La propagation d'une <b>perturbation</b> dans un <b>milieu matériel</b>, de proche en proche, <b>sans transport de matière</b> mais avec transport d'énergie.</div>`},
+ {c:"C15a.2",t:"def",q:"Que signifie « de proche en proche » ?",
+  a:`<div class="main">Chaque point du milieu reproduit le mouvement de son <b>voisin</b>, avec un retard.</div>`},
+ {c:"C15a.2",t:"piege",q:"Une onde mécanique peut-elle se propager dans le vide ?",
+  a:`<div class="main">Non : il faut un <b>milieu matériel</b>.</div>`},
+ {c:"C15a.2",t:"piege",q:"Pendant une ola, qu'est-ce qui fait le tour du stade ?",
+  a:`<div class="main">La <b>perturbation</b> (« être debout ») ; les supporters, eux, restent à leur place.</div>`},
+ {c:"C15a.2",t:"def",q:"Un bouchon sur l'eau monte et descend au passage d'une vague. Qu'en déduit-on ?",
+  a:`<div class="main">L'onde transporte de l'<b>énergie</b>, pas de <b>matière</b> : le bouchon ne se déplace pas avec elle.</div>`},
+
+ // C15a.1
+ {c:"C15a.1",t:"def",q:"Onde transversale : comment bouge le milieu ?",
+  a:`<div class="main"><b>Perpendiculairement</b> à la direction de propagation.</div><div class="why">Corde, ola, vagues, ondes sismiques S.</div>`},
+ {c:"C15a.1",t:"def",q:"Onde longitudinale : comment bouge le milieu ?",
+  a:`<div class="main">Dans la <b>même direction</b> que la propagation.</div><div class="why">Son, compression d'un ressort, ondes sismiques P.</div>`},
+ {c:"C15a.1",t:"odg",q:"Le son est-il une onde transversale ou longitudinale ?",
+  a:`<div class="main"><b>Longitudinale</b> : l'air est comprimé dans la direction de propagation.</div>`},
+
+ // C15a.4
+ {c:"C15a.4",t:"def",q:"Qu'est-ce que le retard <span class='m'>τ</span> entre deux points A et B ?",
+  a:`<div class="main">La durée entre le passage de la perturbation en A et en B : <span class="box m">τ = t<sub>B</sub> − t<sub>A</sub></span></div>`},
+ {c:"C15a.4",t:"rel",q:"Relation entre célérité, distance et retard ? Unités ?",
+  a:`<div class="main"><span class="box m">v = <span class="fr"><span>d</span><span>τ</span></span></span></div><div class="why"><span class="m">v</span> en m/s, <span class="m">d</span> en m, <span class="m">τ</span> en s. Convertir km en m, ms en s.</div>`},
+ {c:"C15a.4",t:"calc",q:"Une ola parcourt 500 m à 12 m/s. Durée du tour ?",
+  a:`<div class="main"><span class="m">Δt</span> = <span class="fr"><span>500</span><span>12</span></span> ≈ <span class="box">42 s</span></div>`},
+ {c:"C15a.4",t:"calc",q:"Une impulsion parcourt 2,0 m en 0,50 s le long d'un ressort. Célérité ?",
+  a:`<div class="main"><span class="m">v</span> = <span class="fr"><span>2,0</span><span>0,50</span></span> = <span class="box">4,0 m/s</span></div>`},
+ {c:"C15a.4",t:"rel",q:"Comment localise-t-on une source d'onde quand on connaît la célérité et la durée de propagation ?",
+  a:`<div class="main">On calcule la distance <span class="box m">d = v × τ</span></div>`},
+ {c:"C15a.4",t:"def",q:"Pourquoi faut-il trois stations pour localiser l'épicentre d'un séisme ?",
+  a:`<div class="main">Un cercle : une infinité de positions. Deux cercles : deux points possibles. Le <b>troisième</b> cercle désigne le bon.</div>`},
+ {c:"C15a.4",t:"def",q:"Ondes sismiques P et S : lesquelles arrivent en premier ?",
+  a:`<div class="main">Les ondes <b>P</b>, plus rapides (environ 6 km/s contre 3,5 km/s pour les S).</div>`},
+
+ // C15a.5
+ {c:"C15a.5",t:"def",q:"De quoi dépend la célérité d'une onde ? De quoi ne dépend-elle pas ?",
+  a:`<div class="main">Elle dépend du <b>milieu</b> (et du type d'onde), pas de l'<b>amplitude</b> de la perturbation.</div>`},
+ {c:"C15a.5",t:"odg",q:"Célérité du son dans l'air, dans l'eau, dans l'acier ?",
+  a:`<div class="main">Air (20 °C) : <b>343 m/s</b><br>Eau : <b>1480 m/s</b><br>Acier : <b>5900 m/s</b></div>`},
+ {c:"C15a.5",t:"def",q:"On tend davantage un ressort. Comment évolue la célérité de l'impulsion ?",
+  a:`<div class="main">Elle <b>augmente</b> : le milieu a changé.</div>`},
+
+ // C15b.3
+ {c:"C15b.3",t:"def",q:"Qu'est-ce que la période <span class='m'>T</span> d'une onde périodique ?",
+  a:`<div class="main">La durée au bout de laquelle le mouvement d'un <b>point fixe</b> se répète : périodicité <b>temporelle</b>.</div>`},
+ {c:"C15b.3",t:"def",q:"Qu'est-ce que la longueur d'onde <span class='m'>λ</span> ?",
+  a:`<div class="main">La distance au bout de laquelle la forme du milieu se répète, à un <b>instant donné</b> : périodicité <b>spatiale</b>.</div>`},
+ {c:"C15b.3",t:"rel",q:"Relation entre fréquence et période ? Unités ?",
+  a:`<div class="main"><span class="box m">f = <span class="fr"><span>1</span><span>T</span></span></span></div><div class="why"><span class="m">f</span> en Hz, <span class="m">T</span> en s.</div>`},
+ {c:"C15b.3",t:"piege",q:"Un graphique d'onde : comment savoir si on lit <span class='m'>T</span> ou <span class='m'>λ</span> ?",
+  a:`<div class="main">On lit l'<b>axe horizontal</b> : en fonction de <span class="m">t</span>, on lit <span class="m">T</span> ; en fonction de <span class="m">x</span>, on lit <span class="m">λ</span>.</div>`},
+
+ // C15b.4
+ {c:"C15b.4",t:"rel",q:"Relation entre <span class='m'>λ</span>, <span class='m'>T</span> et <span class='m'>v</span> ?",
+  a:`<div class="main"><span class="box m">v = <span class="fr"><span>λ</span><span>T</span></span> = λ × f</span></div><div class="why"><span class="m">v</span> en m/s, <span class="m">λ</span> en m, <span class="m">T</span> en s, <span class="m">f</span> en Hz.</div>`},
+ {c:"C15b.4",t:"def",q:"Pourquoi a-t-on <span class='m'>v</span> = <span class='m'>λ</span>/<span class='m'>T</span> ?",
+  a:`<div class="main">Pendant une période <span class="m">T</span>, une crête avance d'<b>une longueur d'onde</b> <span class="m">λ</span>.</div>`},
+ {c:"C15b.4",t:"calc",q:"Houle : <span class='m'>λ</span> = 56 m, <span class='m'>T</span> = 6,0 s. Célérité ?",
+  a:`<div class="main"><span class="m">v</span> = <span class="fr"><span>56</span><span>6,0</span></span> ≈ <span class="box">9,3 m/s</span></div>`},
+ {c:"C15b.4",t:"calc",q:"Ultrasons : <span class='m'>λ</span> = 8,6 mm, <span class='m'>T</span> = 25 µs. Célérité ?",
+  a:`<div class="main"><span class="m">v</span> = <span class="fr"><span>8,6 × 10<sup>−3</sup></span><span>25 × 10<sup>−6</sup></span></span> ≈ <span class="box">344 m/s</span></div><div class="why">Convertir mm en m et µs en s.</div>`},
+ {c:"C15b.4",t:"def",q:"Deux points distants de <span class='m'>λ</span>, puis de <span class='m'>λ</span>/2 : comment vibrent-ils ?",
+  a:`<div class="main">Distants de <span class="m">λ</span> (2<span class="m">λ</span>…) : <b>en phase</b>.<br>Distants de <span class="m">λ</span>/2 : <b>en opposition de phase</b>.</div>`},
+
+ // C15b.5
+ {c:"C15b.5",t:"rel",q:"Expression d'une onde sinusoïdale en un point fixe ?",
+  a:`<div class="main"><span class="box m">s(t) = A × sin(<span class="fr"><span>2π</span><span>T</span></span> t)</span></div><div class="why"><span class="m">A</span> : amplitude, même unité que <span class="m">s</span>.</div>`},
+ {c:"C15b.5",t:"calc",q:"On compte 4 périodes en 24 s. Période et fréquence ?",
+  a:`<div class="main"><span class="m">T</span> = 24/4 = <span class="box">6,0 s</span> ; <span class="m">f</span> = 1/6,0 ≈ <span class="box">0,17 Hz</span></div>`},
+ {c:"C15b.5",t:"exp",q:"Pourquoi mesure-t-on plusieurs périodes ou longueurs d'onde d'un coup ?",
+  a:`<div class="main">L'incertitude de lecture se répartit sur toutes : l'incertitude sur une seule est <b>divisée d'autant</b>.</div>`},
+
+ // C15b.8
+ {c:"C15b.8",t:"exp",q:"Dans la simulation de la houle, que calcule la ligne <code>lam = v * T</code> ?",
+  a:`<div class="main">La <b>longueur d'onde</b> : <span class="m">λ = v × T</span>.</div>`},
+ {c:"C15b.8",t:"exp",q:"Dans la simulation, on double l'amplitude A. Que deviennent <span class='m'>λ</span> et la vitesse des crêtes ?",
+  a:`<div class="main">Elles <b>ne changent pas</b> : seules les crêtes sont plus hautes.</div><div class="why"><span class="m">λ</span> dépend de <span class="m">T</span> et de <span class="m">v</span>, pas de <span class="m">A</span>.</div>`},
+
+ // C15b.6
+ {c:"C15b.6",t:"exp",q:"À l'oscilloscope, 4 périodes occupent 100 µs. Période et fréquence ?",
+  a:`<div class="main"><span class="m">T</span> = <span class="box">25 µs</span> ; <span class="m">f</span> = 1/(25 × 10<sup>−6</sup>) = <span class="box">40 kHz</span></div>`},
+ {c:"C15b.6",t:"exp",q:"Comment mesure-t-on la longueur d'onde des ultrasons avec deux récepteurs ?",
+  a:`<div class="main">On déplace un récepteur et on compte les retours <b>en phase</b> : on mesure la distance parcourue pour 10 longueurs d'onde, puis on divise par 10.</div>`},
+
+ // C15b.1
+ {c:"C15b.1",t:"rel",q:"Incertitude-type de type B pour une double lecture sur une règle de graduation <span class='m'>g</span> ?",
+  a:`<div class="main"><span class="box m">u(L) = <span class="fr"><span>√2 × g</span><span>√12</span></span></span></div><div class="why">Pour une seule mesure, on estime l'incertitude à partir de l'instrument.</div>`},
+ {c:"C15b.1",t:"rel",q:"Comment juge-t-on la compatibilité d'une mesure avec une valeur de référence ?",
+  a:`<div class="main"><span class="box"><span class="m">z</span> = <span class="fr"><span>|<span class="m">v − v</span><sub>réf</sub>|</span><span><span class="m">u</span>(<span class="m">v</span>)</span></span> ≤ 2</span> : compatible.</div>`}
+];
+
+/* ============ Moteur (commun à tous les chapitres) ============ */
+const TYPES={def:"Définition",rel:"Relation",calc:"Calcul",piege:"Piège",odg:"Ordre de grandeur",exp:"Expérimental"};
+const $=id=>document.getElementById(id);
+let memo={}; try{memo=JSON.parse(localStorage.getItem(CHAPITRE.cle)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(CHAPITRE.cle,JSON.stringify(memo));}catch(e){}};
+CARTES.forEach((c,i)=>c.id=c.c+"-"+i);
+
+let filtre="tout", pile=[], idx=0, nok=0, nko=0, rates=[], flipped=false;
+
+function etatCap(code){
+  const cs=CARTES.filter(c=>code==="tout"||c.c===code);
+  const sues=cs.filter(c=>memo[c.id]===1).length;
+  return sues===cs.length?"ok":(sues>0?"mid":"");
+}
+function chips(){
+  const codes=["tout",...Object.keys(CAPACITES)];
+  $("chips").innerHTML=codes.map(k=>{
+    const n=CARTES.filter(c=>k==="tout"||c.c===k).length;
+    return `<button class="chip${k===filtre?" on":""}" data-k="${k}"><b>${k==="tout"?"Tout le chapitre":k}</b> · ${n}<span class="dot ${etatCap(k)}"></span></button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filtre=b.dataset.k;demarrer();});
+  $("capline").textContent=filtre==="tout"?"Toutes les capacités du chapitre. Pastille verte : toutes les cartes sues à la dernière révision.":filtre+" — "+CAPACITES[filtre];
+}
+function melanger(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function demarrer(liste){
+  pile=liste?liste.slice():CARTES.filter(c=>filtre==="tout"||c.c===filtre);
+  if($("shuffle").checked) melanger(pile);
+  idx=0;nok=0;nko=0;rates=[];
+  $("game").style.display="";$("end").style.display="none";
+  chips();afficher();
+}
+function tagHTML(c){return `${c.c}<span class="k ${c.t}">${TYPES[c.t]}</span>`;}
+function afficher(){
+  const c=pile[idx];
+  flipped=false;$("scene").classList.remove("flipped");
+  $("bok").disabled=$("bko").disabled=true;$("bflip").disabled=false;
+  setTimeout(()=>{ $("q").innerHTML=c.q; $("tagF").innerHTML=tagHTML(c); $("a").innerHTML=c.a; $("tagB").innerHTML=tagHTML(c); ajuster(); }, $("scene").dataset.init?180:0);
+  $("scene").dataset.init=1;
+  $("pos").textContent=`Carte ${idx+1} / ${pile.length}`;
+  $("bar").style.width=(100*idx/pile.length)+"%";
+  $("nok").textContent=nok+" ✓";$("nko").textContent=nko+" ✗";
+}
+function ajuster(){ // hauteur de la carte = la plus haute des deux faces
+  const f=document.querySelector(".flash"); f.style.minHeight="";
+  let h=0; document.querySelectorAll(".face").forEach(el=>{h=Math.max(h,[...el.children].reduce((s,x)=>s+x.offsetHeight,0)+90);});
+  f.style.minHeight=Math.max(h, window.innerWidth<520?340:300)+"px";
+}
+function retourner(){
+  if($("game").style.display==="none")return;
+  flipped=!flipped;$("scene").classList.toggle("flipped",flipped);
+  if(flipped){$("bok").disabled=$("bko").disabled=false;}
+}
+function repondre(ok){
+  if(!flipped)return;
+  const c=pile[idx];
+  memo[c.id]=ok?1:0;save();
+  if(ok)nok++;else{nko++;rates.push(c);if($("reverse").checked)pile.push(c);}
+  idx++;
+  if(idx<pile.length)afficher();else fin();
+}
+function fin(){
+  $("bar").style.width="100%";
+  $("game").style.display="none";$("end").style.display="block";
+  const tot=nok+nko, uniq=[...new Set(rates)];
+  $("endTitle").textContent=nko===0?"Bravo, tout est su !":"Paquet terminé";
+  $("endText").textContent=`${nok} réponse${nok>1?"s":""} sue${nok>1?"s":""} sur ${tot}.`+(uniq.length?` Il reste ${uniq.length} carte${uniq.length>1?"s":""} à revoir.`:"");
+  const parCap={};uniq.forEach(c=>parCap[c.c]=(parCap[c.c]||0)+1);
+  $("endTab").innerHTML=Object.keys(parCap).map(k=>`<tr><td><b>${k}</b></td><td>${CAPACITES[k]}</td><td style="color:var(--rouge);font-weight:600">${parCap[k]} à revoir</td></tr>`).join("");
+  $("bagain").style.display=uniq.length?"":"none";
+  $("bagain").onclick=()=>demarrer(uniq);
+  chips();
+}
+$("scene").onclick=retourner;
+$("bflip").onclick=retourner;
+$("bok").onclick=()=>repondre(true);
+$("bko").onclick=()=>repondre(false);
+$("brestart").onclick=()=>demarrer();
+$("shuffle").onchange=()=>demarrer();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();retourner();}
+  if(e.key==="ArrowRight")repondre(true);
+  if(e.key==="ArrowLeft")repondre(false);
+});
+window.addEventListener("resize",ajuster);
+document.title="Flashcards "+CHAPITRE.num+" – "+CHAPITRE.titre;
+demarrer();
+</script>
+</body>
+</html>
